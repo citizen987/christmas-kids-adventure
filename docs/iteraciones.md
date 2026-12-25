@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 5 — Puertas y estancias que se distinguen (0.5.0)
+
+**Análisis:** casi toda la casa tenía el mismo suelo, los pasos eran huecos sin marco y todo estaba igual de iluminado.
+
+**Entregado**
+
+- Marcos de puerta con dintel, umbral y cartel con dibujo; se pasa por debajo.
+- Suelo propio en cada estancia y paredes de color en los dormitorios.
+- Columnas y cambio de parqué entre salón y comedor.
+- La zona en la que se está se ilumina y las demás quedan en penumbra.
+- El nombre de la estancia se anima al cambiar.
+
+**Para probar**
+
+- ¿Queda claro por dónde se sale y a dónde lleva cada puerta?
+- ¿La penumbra tiene buena intensidad?
+
 ## Iteración 4 — Más compacto y con volumen (0.4.0)
 
 **Análisis:** los muebles ocupaban el 1 % del pasillo, el 6 % del salón y el 3 % del jardín. Recorrerlo todo llevaba 66 segundos de caminata.
@@ -16,6 +33,8 @@
 
 - ¿Se llega rápido a todas partes? ¿Falta o sobra algo?
 - ¿Se distinguen bien los personajes sobre los muebles?
+
+**Resultado:** aprobada, mucho mejor en general. Se pide distinguir mejor las estancias y sus entradas.
 
 ## Iteración 3 — La casa del dibujo (0.3.0)
 

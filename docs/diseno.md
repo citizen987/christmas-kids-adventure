@@ -23,6 +23,13 @@ Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha esc
 
 Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve sin techo y se recorre andando, sin cortes. No hay pasillos: el salón hace de centro y el recibidor es la única salida al jardín.
 
+### Cómo se distingue una estancia de otra
+
+- **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel.
+- **Qué estancia es:** cada una tiene su suelo; los dormitorios, además, su color de pared. Salón y comedor comparten espacio: los separan dos columnas, un listón y distinto parqué.
+- **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos, los bocadillos y los brillos no se atenúan, porque indican a dónde ir. El nombre de la estancia salta al cambiar.
+- Salón y comedor se iluminan juntos; jardín y piscina, también.
+
 ### Escala
 
 - **Una estancia cabe en una pantalla**, con sus muebles pegados a las paredes y un protagonista claro: la litera, la chimenea, el billar…

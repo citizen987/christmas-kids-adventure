@@ -41,7 +41,34 @@ const cuadros = (a, b, t) => (x, y) => {
   return x % t === t - 1 || y % t === t - 1 ? mezcla(m[3], m[2], 0.5) : ruido(Math.floor(x / t), Math.floor(y / t), 11) > 0.6 ? m[4] : mezcla(m[3], m[4], 0.5);
 };
 
+/** Moqueta: mullida, con un dibujo pequeño que cambia de cuarto en cuarto. */
+const moqueta = (base, motivo) => {
+  const m = rampa(base);
+  const claro = mezcla(m[3], m[4], 0.6);
+  const oscuro = mezcla(m[3], m[2], 0.35);
+  return (x, y) => {
+    if (motivo(((x % 14) + 14) % 14, y % 14, (Math.floor(x / 14) + Math.floor(y / 14)) % 2)) return m[4];
+    const n = ruido(x, y, 5);
+    return n > 0.84 ? claro : n < 0.16 ? oscuro : m[3];
+  };
+};
+/** Tablas en espiga: distingue el comedor del salón, que comparten espacio. */
+const espiga = (m) => (x, y) => {
+  const lado = Math.floor(x / 14) % 2;
+  const v = y + (lado ? x % 14 : 13 - (x % 14));
+  if (x % 14 === 0) return m[1];
+  if (v % 8 === 0) return m[1];
+  return v % 8 === 1 ? m[4] : ruido(Math.floor(v / 8), Math.floor(x / 14), 6) > 0.5 ? m[3] : mezcla(m[3], m[2], 0.45);
+};
+
 const suelos = {
+  espiga: espiga(rampa('#96603a')),
+  moqueta_ninos: moqueta('#7fa9cc', (i, j, k) => (k ? Math.abs(i - 7) + Math.abs(j - 7) < 2 : i === 7 && j === 7)),
+  moqueta_padres: moqueta('#c48f86', (i, j) => (i + j) % 14 === 0 && (i - j + 28) % 14 < 5),
+  moqueta_abuelos: moqueta('#84465c', (i, j, k) => k === 1 && Math.abs(i - 7) + Math.abs(j - 7) === 3),
+  moqueta_tios: moqueta('#7f9a70', (i) => i === 3 || i === 5),
+  moqueta_juegos: moqueta('#48598a', (i, j, k) => k === 1 && ((i === 7 && Math.abs(j - 7) < 3) || (j === 7 && Math.abs(i - 7) < 3))),
+  terracota: cuadros(rampa('#c07a55'), rampa('#ad6646'), 13),
   parque: madera(rampa('#b27a48')),
   baldosa: cuadros(rampa('#e6d6b4', '#6b4a5a', '#ffffff'), rampa('#d9c39a', '#6b4a5a', '#ffffff'), 14),
   azulejo: cuadros(rampa('#bcdeea', '#3f5f94', '#ffffff'), rampa('#a4cfe0', '#3f5f94', '#ffffff'), 12),
@@ -132,6 +159,9 @@ const cielo = rampa('#bfdce8', '#4a5f94', '#ffffff');
 const muros = {
   casa: interior(crema, (x, y) => (x % 14 < 2 ? crema[4] : x % 14 === 8 && y % 7 === 3 ? crema[2] : null)),
   infantil: interior(cielo, (x, y) => ((x % 16 === 4 && y % 8 === 5) || (x % 16 === 12 && y % 8 === 1) ? M.oro[4] : null)),
+  rosa: interior(rampa('#eec4b4', '#6e3f56', '#ffffff'), (x) => (x % 12 < 3 ? '#f6d8cc' : null)),
+  lila: interior(rampa('#cdb6d6', '#4a3266', '#ffffff'), (x, y) => ((x % 12 === 3 && y % 8 === 4) || (x % 12 === 9 && y % 8 === 0) ? '#f0e4f6' : null)),
+  salvia: interior(rampa('#c3d3ac', '#3f5a50', '#ffffff'), (x) => (x % 10 === 0 ? '#a5ba8d' : null)),
   verde: interior(verdes, (x) => (x % 10 < 2 ? verdes[4] : null)),
   azulejo: alicatado(rampa('#cfe8f1', '#3f5f94', '#ffffff'), M.azul),
   azulejo_crema: alicatado(rampa('#f0e2c2', '#6b4a5a', '#ffffff'), M.rojo),
@@ -254,7 +284,20 @@ export function escenario() {
     if (d < 10) oscurecer(c, x, y, d < 5 ? 0.66 : d < 8 ? 0.79 : 0.9);
   }
 
-  const planos = mapa.furniture.filter((f) => huecos[f.type].flat);
+  // Umbrales: penumbra bajo el dintel y un listón claro donde empieza la otra estancia
+  for (const f of mapa.furniture.filter((f) => huecos[f.type].flat === 'dintel')) {
+    const w = mueble(f.type).w - 10;
+    const x0 = f.x - w / 2;
+    for (let x = x0; x < x0 + w; x++) {
+      for (let j = 0; j < 26; j++) oscurecer(c, x, f.y - 40 + j, j < 18 ? 0.62 : 0.8);
+      M.clara.slice(1).reverse().forEach((k, j) => c.px(x, f.y - 5 + j, k));
+    }
+  }
+  // Entre salón y comedor no hay muro: un listón en el suelo, de columna a columna
+  const columnas = mapa.furniture.filter((f) => f.type === 'columna');
+  for (let y = Math.min(...columnas.map((f) => f.y)); y < Math.max(...columnas.map((f) => f.y)); y++) [5, 4, 3, 1].forEach((k, i) => c.px(columnas[0].x - 2 + i, y, M.clara[k]));
+
+  const planos = mapa.furniture.filter((f) => ['suelo', 'pared'].includes(huecos[f.type].flat));
   // Manchas de luz: ventanas en el suelo y resplandor de lámparas y fuegos
   for (const f of planos.filter((f) => f.type === 'ventana_cortina')) haz(c, f.x, f.y + 6, cara);
   for (const f of planos) {

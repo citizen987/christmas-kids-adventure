@@ -53,4 +53,4 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Estado
 
-Iteración 4: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 5: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

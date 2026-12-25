@@ -46,6 +46,8 @@ test('capturas', async ({ page }) => {
   await foto(page, '11-sala-juegos');
   await en(page, 336, 300, 'right');
   await foto(page, '12-comedor');
+  await en(page, 254, 384, 'up');
+  await foto(page, '13-puerta');
   await quieto(page);
   await page.setViewportSize({ width: 839, height: 412 });
   await en(page, 200, 800, 'left');

@@ -77,6 +77,11 @@ export class World {
     return true;
   }
 
+  /** Zona de luz de un punto. Los muros no pertenecen a ninguna. */
+  zoneAt({ x, y }: Point): string | undefined {
+    return this.map.zones.find((z) => z.rects.some(([a, b, w, h]) => contains(['rect', a, b, w, h], { x, y })))?.id;
+  }
+
   /** Las estancias pequeñas (piscina, fuente, cabaña) van antes que el jardín que las rodea. */
   roomAt(p: Point): RoomDef | undefined {
     return this.map.rooms.find((room) => room.shapes.some((s) => contains(s, p)));

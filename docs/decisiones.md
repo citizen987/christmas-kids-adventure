@@ -65,3 +65,9 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué:** una sola función de luz para todos los dibujos asegura que combinen y permite añadir muebles nuevos sin repintar sombras.
 **Alfombras, cuadros y sombras van en el fondo:** el móvil dibuja menos piezas. A cambio, mover un mueble obliga a ejecutar `npm run assets`.
 **Referencias:** guías generales de luz y sombra en pixel art y de interiores en juegos cenitales; no se ha usado ningún gráfico ajeno.
+
+## 12. Distinguir estancias con marco, suelo y luz
+
+**Por qué las tres cosas:** el marco dice por dónde, el suelo dice dónde y la luz dice cuándo. Una sola no bastaba.
+**Alternativas:** ocultar del todo las demás estancias (se pierde de vista a la familia y no se puede tocar lejos); puertas que se abren y se cierran (más toques y más espera en cada paso).
+**Carteles con dibujo y no con texto:** se entienden de un vistazo y no hay que traducirlos.

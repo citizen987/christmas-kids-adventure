@@ -1,6 +1,6 @@
 # Backlog
 
-## Siguiente: iteración 5 — Primer regalo
+## Siguiente: iteración 6 — Primer regalo
 
 El guion general está aprobado.
 

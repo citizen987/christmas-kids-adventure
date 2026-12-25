@@ -15,6 +15,11 @@ const STEP_SECONDS = 0.14;
 /** Para que un objeto se vea encima de la mesa en la que está. */
 const ITEM_LIFT = 12;
 
+/** Cuánto se oscurecen las zonas en las que no se está, y lo que tarda el cambio. */
+const DIM = 0.33;
+const DIM_SECONDS = 0.3;
+const DIM_COLOR = 0x170f30;
+
 export interface GameView {
   destroy(): void;
   /** Un punto del escenario en píxeles CSS de la pantalla. */
@@ -76,6 +81,8 @@ class WorldScene extends Phaser.Scene {
   private readonly itemSprites = new Map<string, Phaser.GameObjects.Image[]>();
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
+  /** Luz de cada zona: su velo sobre el fondo, lo que hay en ella y cuánto está atenuada (0 a 1). */
+  private readonly zones = new Map<string, { veil: Phaser.GameObjects.Graphics; things: (Phaser.GameObjects.Image | Phaser.GameObjects.Sprite)[]; dim: number }>();
 
   constructor(private readonly options: GameOptions, private readonly onReady: () => void, private readonly onFail: () => void) {
     super('world');
@@ -92,22 +99,26 @@ class WorldScene extends Phaser.Scene {
     if (!this.textures.exists('atlas') || !this.textures.exists('background')) return;
     this.cameras.main.setBackgroundColor('#1c2440');
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
+    this.addZones();
     this.addFurniture();
     for (const c of session.world.characters) {
       const actor = new Actor(this, c.id, c, 'down');
       this.actors.set(c.id, actor);
+      this.belongs(actor.sprite, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
       this.bubbles.set(c.id, bubble);
     }
     for (const item of session.itemsInWorld) {
       const { x, y } = item;
       const sprite = this.add.image(x, y - 8, 'atlas', itemDefs[item.id].sprite).setDepth(y + ITEM_LIFT);
+      this.belongs(sprite, item);
       const shine = this.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(y + ITEM_LIFT);
       this.itemSprites.set(item.id, [sprite, shine]);
     }
     this.hero = new Actor(this, session.state.hero, session.position, session.state.facing);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.tap(pointer));
+    this.light(Infinity);
     this.follow();
     this.onReady();
   }
@@ -117,8 +128,39 @@ class WorldScene extends Phaser.Scene {
     for (const f of world.map.furniture) {
       // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
       const { flat, h } = world.furnitureDefs[f.type];
-      if (flat) continue;
-      this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(f.y - h / 2);
+      if (flat === 'suelo' || flat === 'pared') continue;
+      const image = this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(f.y - h / 2);
+      // Los marcos de las puertas nunca se atenúan: señalan las salidas.
+      if (flat !== 'dintel') this.belongs(image, { x: f.x, y: f.y - 1 });
+    }
+  }
+
+  private addZones(): void {
+    for (const { id, rects } of this.options.session.world.map.zones) {
+      const veil = this.add.graphics().setDepth(-1).fillStyle(DIM_COLOR, 1);
+      for (const [x, y, w, h] of rects) veil.fillRect(x, y, w, h);
+      this.zones.set(id, { veil, things: [], dim: 1 });
+    }
+  }
+
+  private belongs(thing: Phaser.GameObjects.Image | Phaser.GameObjects.Sprite, at: Point): void {
+    this.zones.get(this.options.session.world.zoneAt(at) ?? '')?.things.push(thing);
+  }
+
+  /** Ilumina la zona en la que se está y atenúa las demás, con un fundido corto. */
+  private light(seconds: number): void {
+    const { world, state } = this.options.session;
+    const here = world.roomAt(state.pos)?.zone;
+    if (!here) return;
+    for (const [id, zone] of this.zones) {
+      const target = id === here ? 0 : 1;
+      if (zone.dim === target && seconds !== Infinity) continue;
+      const step = seconds / DIM_SECONDS;
+      zone.dim = target > zone.dim ? Math.min(target, zone.dim + step) : Math.max(target, zone.dim - step);
+      zone.veil.setAlpha(zone.dim * DIM);
+      const mix = (light: number, dark: number) => Math.round(light * (1 - zone.dim * DIM) + dark * zone.dim * DIM);
+      const tint = (mix(255, 0x17) << 16) | (mix(255, 0x0f) << 8) | mix(255, 0x60);
+      for (const thing of zone.things) if (thing.active) thing.setTint(tint);
     }
   }
 
@@ -161,6 +203,7 @@ class WorldScene extends Phaser.Scene {
     const walking = session.moving;
     const events = session.update(seconds, speed());
     this.hero.place(session.position);
+    this.light(seconds);
     this.hero.facing = session.state.facing;
     this.hero.animate(this.clock, walking && session.moving);
 

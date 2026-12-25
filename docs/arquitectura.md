@@ -44,6 +44,7 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
 - `escenario.png` es el fondo entero, pintado a partir de `data/mapa.json`: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble. Lee los PNG ya guardados, así que respeta los retoques a mano. Un test avisa si no coinciden.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería.
+- Cada estancia pertenece a una zona de luz (`zones` en `mapa.json`). El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.
 - Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros ya van pintados en el fondo.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.
 

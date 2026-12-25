@@ -26,6 +26,10 @@ export class Hud {
 
   setRoom(name: string): void {
     this.room.textContent = name;
+    // Reinicia la animación para que se note el cambio.
+    this.room.classList.remove('nueva');
+    void this.room.offsetWidth;
+    this.room.classList.add('nueva');
   }
 
   toast(text: string): void {

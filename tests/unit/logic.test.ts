@@ -29,10 +29,28 @@ describe('datos', () => {
       expect(def, f.type).toBeDefined();
       // Los abetos también forman el bosque de alrededor, donde no se llega.
       if (def.flat || f.type.startsWith('abeto')) continue;
+      // Las columnas marcan justo el límite entre salón y comedor.
+      if (f.type === 'columna') continue;
       const rooms = [f.x - def.w / 2 + 1, f.x, f.x + def.w / 2 - 1].map((x) => world.roomAt({ x, y: f.y - def.h / 2 })?.id);
       expect(rooms[1], `${f.type} en ${f.x},${f.y}`).toBeDefined();
       expect(new Set(rooms).size, `${f.type} en ${f.x},${f.y}: ${rooms}`).toBe(1);
     }
+  });
+
+  it('cada estancia y cada mueble pertenecen a una zona de luz', () => {
+    const zones = map.zones.map((z) => z.id);
+    for (const room of map.rooms) {
+      expect(zones, room.id).toContain(room.zone);
+      expect(world.zoneAt(center(room.shapes[0])), room.id).toBe(room.zone);
+    }
+    for (const f of map.furniture) if (!furniture[f.type].flat) expect(world.zoneAt({ x: f.x, y: f.y - 1 }), `${f.type} en ${f.x},${f.y}`).toBeDefined();
+  });
+
+  it('todas las puertas tienen marco y se pasa por debajo', () => {
+    const doors = map.furniture.filter((f) => furniture[f.type].flat === 'dintel');
+    for (const d of doors) expect(world.clearLine({ x: d.x, y: d.y - 44 }, { x: d.x, y: d.y + 2 }), d.type).toBe(true);
+    const inside = map.rooms.filter((r) => r.zone !== 'fuera' && r.zone !== 'estar').length;
+    expect(doors.length).toBeGreaterThanOrEqual(inside);
   });
 
   it('todo lo que se dibuja tiene gráfico', () => {
