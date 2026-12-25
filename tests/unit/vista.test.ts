@@ -4,7 +4,7 @@ import { newState } from '../../src/logic/save/state.ts';
 import { Session } from '../../src/logic/session.ts';
 import { Camera } from '../../src/logic/view/camera.ts';
 import { Gestures } from '../../src/logic/view/gestures.ts';
-import { scalesFor } from '../../src/logic/view/scales.ts';
+import { scalesFor, settled } from '../../src/logic/view/scales.ts';
 
 describe('gestos', () => {
   const probar = () => {
@@ -13,6 +13,8 @@ describe('gestos', () => {
       onTap: (p) => log.push(`toque ${p.x},${p.y}`),
       onDrag: (p) => log.push(`arrastre ${p.x},${p.y}`),
       onRelease: (v) => log.push(`suelta ${Math.round(v.x)},${Math.round(v.y)}`),
+      onPinch: ({ factor, at, by }) => log.push(`pellizco ×${factor} en ${at.x},${at.y} mueve ${by.x},${by.y}`),
+      onPinchEnd: () => log.push('fin'),
     });
     return { g, log };
   };
@@ -44,18 +46,42 @@ describe('gestos', () => {
     expect(log.at(-1)).toBe('suelta 2000,0');
   });
 
-  test('con dos dedos no pasa nada hasta levantar los dos', () => {
+  test('pellizcar no toca ni arrastra, tampoco con el dedo que queda al final', () => {
     const { g, log } = probar();
     g.down(1, { x: 0, y: 0 }, 0);
     g.down(2, { x: 50, y: 0 }, 5);
-    g.move(1, { x: -40, y: 0 }, 10);
-    g.up(1, { x: -40, y: 0 }, 20);
+    g.move(1, { x: -50, y: 0 }, 10);
+    g.up(1, { x: -50, y: 0 }, 20);
     g.move(2, { x: 90, y: 0 }, 25);
     g.up(2, { x: 90, y: 0 }, 30);
-    expect(log).toEqual([]);
+    expect(log).toEqual(['pellizco ×2 en 0,0 mueve -25,0', 'fin']);
+    log.length = 0;
     g.down(3, { x: 1, y: 1 }, 40);
     g.up(3, { x: 1, y: 1 }, 50);
     expect(log).toEqual(['toque 1,1']);
+  });
+
+  test('se puede volver a pellizcar sin levantar el primer dedo, y la palma no cuenta', () => {
+    const { g, log } = probar();
+    g.down(1, { x: 0, y: 0 }, 0);
+    g.down(2, { x: 100, y: 0 }, 5);
+    g.down(3, { x: 300, y: 300 }, 6);
+    g.move(3, { x: 200, y: 300 }, 7);
+    g.move(2, { x: 50, y: 0 }, 10);
+    g.up(3, { x: 200, y: 300 }, 12);
+    g.up(2, { x: 50, y: 0 }, 15);
+    g.down(4, { x: 100, y: 0 }, 20);
+    g.move(4, { x: 200, y: 0 }, 25);
+    expect(log).toEqual(['pellizco ×1 en 50,0 mueve 0,0', 'pellizco ×0.5 en 25,0 mueve -25,0', 'fin', 'pellizco ×2 en 100,0 mueve 50,0']);
+  });
+
+  test('pasar de arrastrar a pellizcar frena la vista', () => {
+    const { g, log } = probar();
+    g.down(1, { x: 0, y: 0 }, 0);
+    g.move(1, { x: 20, y: 0 }, 10);
+    g.move(1, { x: 40, y: 0 }, 20);
+    g.down(2, { x: 140, y: 0 }, 25);
+    expect(log).toEqual(['arrastre 20,0', 'suelta 0,0']);
   });
 
   test('si el navegador se queda con el dedo, no se toca nada', () => {
@@ -118,6 +144,26 @@ describe('cámara', () => {
     pasar(c, focus, 1);
     expect(c.scale).toBe(2);
     expect(c.view).toEqual({ w: 400, h: 800 });
+  });
+
+  test('al pellizcar, lo que hay entre los dedos se queda donde está, también al ajustarse', () => {
+    const c = nueva();
+    const focus = { x: 250, y: 450 };
+    c.update(0, focus);
+    const at = { x: 600, y: 400 };
+    const bajo = () => ({ x: c.corner.x + at.x / c.scale, y: c.corner.y + at.y / c.scale });
+    const antes = bajo();
+    c.zoomAround(5.4, at);
+    expect(Math.hypot(bajo().x - antes.x, bajo().y - antes.y)).toBeLessThan(1.5);
+    c.zoomTo(5);
+    pasar(c, focus, 1);
+    expect(c.scale).toBe(5);
+    expect(Math.hypot(bajo().x - antes.x, bajo().y - antes.y)).toBeLessThan(1.5);
+  });
+
+  test('al soltar se queda en una distancia nítida y dentro de los límites', () => {
+    const scales = { far: 2, near: 4, closest: 6 };
+    expect([1, 2.4, 3.3, 4.6, 9].map((s) => settled(s, scales))).toEqual([2, 2, 3, 5, 6]);
   });
 
   test('si el móvil pide menos movimiento, todo va de golpe', () => {

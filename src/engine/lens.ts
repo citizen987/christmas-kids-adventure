@@ -2,7 +2,8 @@
 import type * as Phaser from 'phaser';
 import type { Point } from '../logic/types.ts';
 import { Camera, type Size } from '../logic/view/camera.ts';
-import { scalesFor, type Scales } from '../logic/view/scales.ts';
+import type { Pinch } from '../logic/view/gestures.ts';
+import { scalesFor, settled, within, type Scales } from '../logic/view/scales.ts';
 import { calm } from '../motion.ts';
 
 const density = () => window.devicePixelRatio || 1;
@@ -28,24 +29,40 @@ export class Lens {
   private readonly camera: Camera;
   private scales: Scales;
   private canvas: Size;
-  private isFar = false;
+  /** Distancia elegida: una de las nítidas. */
+  private level: number;
 
   constructor(private readonly scene: Phaser.Scene, private readonly world: Size, private readonly onFar: (far: boolean) => void) {
     this.scales = scalesFor(physical(), world);
-    this.canvas = canvasFor(physical(), this.scales.near);
+    this.level = this.scales.near;
+    this.canvas = canvasFor(physical(), this.level);
     this.camera = new Camera(world, physical(), this.scales.near, () => calm.matches);
   }
 
-  /** ¿Se está viendo la casa desde lejos? */
+  /** ¿Se está viendo la casa lo más lejos posible? */
   get far(): boolean {
-    return this.isFar;
+    return this.level === this.scales.far;
   }
 
   set far(far: boolean) {
-    if (far === this.isFar) return;
-    this.isFar = far;
-    this.camera.zoomTo(far ? this.scales.far : this.scales.near);
-    this.onFar(far);
+    if (far !== this.far) this.choose(far ? this.scales.far : this.scales.near);
+  }
+
+  private choose(level: number): void {
+    this.level = level;
+    this.camera.zoomTo(level);
+    this.onFar(this.far);
+  }
+
+  /** Los dedos acercan, alejan y mueven la vista a la vez. */
+  pinch({ factor, at, by }: Pinch): void {
+    this.drag(by);
+    this.camera.zoomAround(within(this.camera.scale * factor, this.scales), { x: at.x * density(), y: at.y * density() });
+  }
+
+  /** Al soltar, se ajusta a una distancia nítida. */
+  pinchEnd(): void {
+    this.choose(settled(this.camera.scale, this.scales));
   }
 
   /** Píxeles de la página que mide un píxel del escenario. */
@@ -55,7 +72,9 @@ export class Lens {
 
   resize(): void {
     this.scales = scalesFor(physical(), this.world);
-    this.camera.resize(physical(), this.isFar ? this.scales.far : this.scales.near);
+    this.level = settled(this.level, this.scales);
+    this.camera.resize(physical(), this.level);
+    this.onFar(this.far);
     this.apply();
   }
 
@@ -68,9 +87,9 @@ export class Lens {
     this.camera.fling({ x: velocity.x * density(), y: velocity.y * density() });
   }
 
-  /** Vuelve a `focus`, de cerca. */
+  /** Vuelve a `focus`. Si se estaba lejos, se acerca; si no, respeta la distancia elegida. */
   comeBack(focus: Point): void {
-    this.far = false;
+    this.choose(this.far ? this.scales.near : this.level);
     this.camera.follow(focus);
   }
 

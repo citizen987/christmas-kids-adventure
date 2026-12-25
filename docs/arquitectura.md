@@ -55,7 +55,7 @@ Tres reglas mantienen las piezas separadas:
 
 ## Cómo fluye un toque
 
-1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar de arrastrar. Arrastrar mueve `Camera` y ahí acaba.
+1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban.
 2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 3. `Session.tap()` calcula el camino.
 4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
@@ -90,7 +90,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble. Lee los PNG ya guardados, así que respeta los retoques a mano.
-- El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. De cerca y de lejos usa dos ampliaciones enteras; solo durante el cambio pasa por valores intermedios.
+- El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. Todas las distancias en las que se queda la vista son ampliaciones enteras; solo mientras se pellizca o cambia pasa por valores intermedios.
 - `alrededores.png` es la nieve de fuera del escenario, que asoma al verlo de lejos.
 - Cada estancia pertenece a una zona de luz. El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.
 - Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros ya van pintados en el fondo.
