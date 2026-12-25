@@ -24,6 +24,9 @@ const GESTURES: readonly LookGesture[] = ['drag', 'pinch', 'hold'];
 /** Cada cuánto se mira si toca enseñar alguno. */
 const COACH_SECONDS = 0.25;
 
+/** Segundos que dura el sonido del final. Detrás entra la música. */
+const FANFARE = 1.7;
+
 export class Play {
   session: Session | null = null;
   view: GameView | null = null;
@@ -187,6 +190,7 @@ export class Play {
 
   private showEnding(): void {
     sounds.play('final');
+    music.play('fiesta', FANFARE);
     this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art, party: true });
   }
 }

@@ -85,3 +85,59 @@ casa:
         fuerza: 0.5
         notas: >
           | do3 - - - sol3 - - - | la3 - - - mi4 - - - | re3 - - - la3 - - - | do3 - - - sol3 - - - |
+
+# El final: todos a la mesa. Suena una vez y luego vuelve la de la casa.
+fiesta:
+  volumen: 0.075
+  pulsos: 126
+  compas: 4
+  orden: [corro, baile, corro, cierre]
+  descanso: 5
+  luego: casa
+  partes:
+    corro:
+      - con: cajita
+        notas: >
+          | sol5 - sol5 la5 sol5 - mi5 - | do6 - do6 re6 do6 - sol5 - | la5 - la5 do6 la5 - mi5 - | re5 mi5 sol5 la5 sol5 - - -
+          | sol5 - sol5 la5 sol5 - mi5 - | do6 - do6 re6 mi6 - do6 - | re6 - do6 la5 sol5 - mi5 re5 | do5 - mi5 - do5 - - - |
+      - con: madera
+        fuerza: 0.45
+        notas: >
+          | sol5 - sol5 la5 sol5 - mi5 - | do6 - do6 re6 do6 - sol5 - | la5 - la5 do6 la5 - mi5 - | re5 mi5 sol5 la5 sol5 - - -
+          | sol5 - sol5 la5 sol5 - mi5 - | do6 - do6 re6 mi6 - do6 - | re6 - do6 la5 sol5 - mi5 re5 | do5 - mi5 - do5 - - - |
+      - con: arpa
+        fuerza: 0.55
+        notas: >
+          | do3 - mi4+sol4 - sol3 - mi4+sol4 - | do3 - mi4+sol4 - sol3 - mi4+sol4 - | la3 - do4+mi4 - mi3 - do4+mi4 - | sol3 - re4+sol4 - re3 - re4+sol4 -
+          | do3 - mi4+sol4 - sol3 - mi4+sol4 - | do3 - mi4+sol4 - sol3 - mi4+sol4 - | re3 - la3+re4 - sol3 - re4+sol4 - | do3 - mi4+sol4 - do3 - - - |
+      - con: cascabel
+        fuerza: 0.16
+        notas: "| - - do6 - - - do6 - |"
+    baile:
+      - con: flauta
+        fuerza: 0.75
+        notas: >
+          | la5 - - mi5 la5 - do6 - | sol5 - - mi5 sol5 - - - | re5 - mi5 sol5 la5 - sol5 - | mi5 - - - - - - -
+          | la5 - - mi5 la5 - do6 - | re6 - do6 - sol5 - - - | la5 - sol5 mi5 re5 - mi5 - | sol5 - - - - - - - |
+      - con: arpa
+        fuerza: 0.55
+        notas: >
+          | la3 - do4+mi4 - mi3 - do4+mi4 - | do3 - mi4+sol4 - sol3 - mi4+sol4 - | re3 - la3+re4 - la3 - re4 - | do3 - mi4+sol4 - sol3 - mi4+sol4 -
+          | la3 - do4+mi4 - mi3 - do4+mi4 - | do3 - mi4+sol4 - sol3 - mi4+sol4 - | re3 - la3+re4 - la3 - re4 - | sol3 - re4+sol4 - re3 - re4+sol4 - |
+      - con: cajita
+        fuerza: 0.5
+        notas: >
+          | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - sol6 mi6 do6 - - -
+          | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - re6 mi6 sol6 - - - |
+      - con: cascabel
+        fuerza: 0.12
+        notas: "| - - do6 - - - do6 - |"
+    cierre:
+      - con: cajita
+        notas: "| do6 - sol5 - mi5 - sol5 - | do5+mi5+do6 - - - - - - - |"
+      - con: arpa
+        fuerza: 0.6
+        notas: "| do3 - sol3 - do4 - sol3 - | do3+sol3+mi4 - - - - - - - |"
+      - con: cascabel
+        fuerza: 0.18
+        notas: "| do6 - do6 - do6 - do6 - | do6 - - - - - - - |"
