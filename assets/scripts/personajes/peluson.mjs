@@ -64,6 +64,13 @@ export function peluson(dir, n) {
   return contorno(c);
 }
 
+/** En su banqueta, que le deja a la altura de la mesa. */
+export function pelusonSentado(dir, n) {
+  const c = new Lienzo(W, H + 3);
+  c.paste(peluson(dir, n === 3 ? 3 : 0), 0, 0);
+  return c;
+}
+
 /** Cara de los diálogos. */
 export function retratoPeluson() {
   const c = new Lienzo(44, 44);

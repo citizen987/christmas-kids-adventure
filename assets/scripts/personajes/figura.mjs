@@ -27,6 +27,10 @@ const tela = (o) => (x, y, z) => {
 };
 const { abs, max } = Math;
 
+/** La misma persona sentada: el tronco baja hasta el asiento, que queda a esta altura. */
+const ASIENTO = 9;
+export const sentada = (o) => ({ ...o, pierna: ASIENTO, sentada: true, falda: null, muslo: o.falda ?? o.pantalon });
+
 /** Piezas del cuerpo. `izq` y `der`, cuánto adelanta cada pie. */
 export function cuerpo(o, izq = 0, der = 0) {
   const { pierna, cuerpo: alto, hombros, barriga } = o;
@@ -34,13 +38,18 @@ export function cuerpo(o, izq = 0, der = 0) {
   const grueso = max(1.7, barriga * 0.36);
   const paso = o.pierna * 0.34;
   const manga = o.chaqueta ?? o.ropa;
-  const pata = (i, d) => [
+  // Sentada: muslos hacia delante y pantorrillas colgando; a los niños no les llegan los pies al suelo.
+  const pata = o.sentada ? (i) => {
+    const [x, y, z] = [i * cadera * 1.1, barriga * 0.3 + 5, pierna + 0.6];
+    const pie = o.nino ? 3.6 : 1.4;
+    return [barra(o.muslo, [i * cadera, 0, z], [x, y, z], grueso + 0.2), barra(o.pantalon, [x, y, z], [x, y + 0.6, pie + 0.6], grueso * 0.9), bola(o.zapato, [x, y + 1.8, pie], [grueso + 0.2, grueso + 1.2, 1.6])];
+  } : (i, d) => [
     barra(o.pantalon, [i * cadera, 0, pierna + 1], [i * cadera, d * paso, 1.8], grueso),
     bola(o.zapato, [i * cadera, d * paso + 0.9, 1.4], [grueso + 0.3, grueso + 1.2, 1.7]),
   ];
   const brazo = (i, d) => {
     const [x, z] = [i * (hombros + 0.3), pierna + alto - 2.4];
-    const mano = [i * (max(hombros, barriga * 0.92) + 1.5), d * paso * 0.9 + 0.8, pierna + alto * 0.24];
+    const mano = o.sentada ? [i * hombros * 0.75, barriga * 0.74 + 3, pierna + alto * 0.36] : [i * (max(hombros, barriga * 0.92) + 1.5), d * paso * 0.9 + 0.8, pierna + alto * 0.24];
     return [barra(manga, [x, 0, z], mano, o.nino ? 1.5 : 1.75), bola(PIEL, [mano[0], mano[1] + 0.2, mano[2] - 1.7], o.nino ? 1.45 : 1.6)];
   };
   // Hombros redondeados arriba; las barrigas se recogen por abajo.
@@ -54,10 +63,11 @@ export function cuerpo(o, izq = 0, der = 0) {
   ];
 }
 
-export function persona(o, dir, n) {
+export function persona(quien, dir, n, asiento = false) {
+  const o = asiento ? sentada(quien) : quien;
   const c = new Lienzo(W, H);
   const pie = H - 3;
-  const [izq, der] = [[0, 0], [1, -1], [-1, 1], [0, 0]][n];
+  const [izq, der] = asiento ? [0, 0] : [[0, 0], [1, -1], [-1, 1], [0, 0]][n];
   const bote = izq ? 1 : 0;
   pintar(c, girar(cuerpo(o, izq, der), GRADOS[dir]), W / 2, pie - bote, CAMARA);
   if (dir !== 'up') cara(c, o, dir === 'side', pie - bote, n === 3);

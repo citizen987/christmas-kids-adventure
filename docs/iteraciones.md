@@ -1,5 +1,15 @@
 # Registro de iteraciones
 
+## Iteración 13.3 — Todos a la mesa, en dibujo (0.13.3)
+
+**Entregado**
+
+- Postura sentada de las ocho personas, los dos perros y el Pelusón, de frente, de espaldas y de lado. Se verá en la comida final; la escena llega con la iteración 14.
+
+**Para probar**
+
+- Nada todavía: el juego se ve igual que en la 13.2.
+
 ## Iteración 13.2 — Perros y Pelusón (0.13.2)
 
 **Entregado**
@@ -12,6 +22,8 @@
 **Para probar**
 
 - Hablar con los perros antes y después de sus regalos, y con el Pelusón.
+
+**Resultado:** se pide dibujar a la familia sentada para la comida final.
 
 ## Iteración 13.1 — Personajes con cara propia (0.13.1)
 
