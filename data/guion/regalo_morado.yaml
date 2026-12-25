@@ -61,7 +61,9 @@ roman_despues_del_bano:
 baston_con_banera:
   cuando: {usar: baston, con: banera}
   dice:
+    - {suena: plop}
     - Engancho la cadena, tiro y… ¡plop!
+    - {suena: desague}
     - ¡Glu, glu, GLUUUB! El desagüe ronca igualito que el abuelo.
     - "Dejo el bastón a secar. El abuelo no se ha movido en toda la mañana: hay tiempo."
   hace: [{quitar: baston}, {marcar: banera_vacia}]

@@ -29,6 +29,8 @@ export function exposeDebug(play: Play): void {
       discovered: (p: Point) => play.session?.discovered(p) ?? false,
       /** Lo último que ha sonado de verdad. */
       sounds: () => [...sounds.recent],
+      /** Ambientes que se oyen ahora. */
+      around: () => sounds.around,
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
     },
   });

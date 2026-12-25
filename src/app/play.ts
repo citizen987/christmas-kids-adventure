@@ -137,7 +137,8 @@ export class Play {
     const next = () => {
       const lines = scenes.shift();
       if (!lines) return after.forEach((show) => show());
-      hud.talk(lines.map(({ who, text }) => ({
+      hud.talk(lines.map(({ who, text, sound }) => ({
+        sound,
         character: who,
         name: who === session.state.hero ? session.state.heroName : t(`char.${who}`),
         text: t(text, { hero: session.state.heroName }),

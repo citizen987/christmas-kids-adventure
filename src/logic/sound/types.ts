@@ -1,6 +1,6 @@
 /** Forma de los sonidos ya compilados. Se escriben en `data/sonidos.yaml`. */
 
-/** Momentos de la interfaz que suenan. Cada uno necesita su sonido, con el mismo nombre, en los datos. */
+/** Momentos de la interfaz que suenan. Los del mundo no están aquí: los nombran los datos. Cada uno necesita su sonido, con el mismo nombre, en los datos. */
 export const CUES = [
   'boton', 'principal', 'volver', 'elegir', 'peligro', 'pausa', 'campana',
   'sacar', 'guardar', 'carta', 'pasar',
@@ -21,6 +21,8 @@ export interface Instrument {
   attack: number;
   decay: number;
   noise?: Noise;
+  /** La altura se desliza mientras suena: ladridos, gotas. Respecto a la nota. */
+  glide?: [from: number, to: number];
 }
 export interface Note { instrument: string; /** En hercios; 0 si el instrumento solo sopla. */ pitch: number; at: number; gain: number }
 export interface Sound {
@@ -28,6 +30,8 @@ export interface Sound {
   volume: number;
   /** Cuánto cambia el tono cada vez, para que no canse: 0.02 es un 2 %. */
   variation: number;
+  /** Si se repite sin fin, cuánto dura cada vuelta, en segundos. */
+  loop?: number;
   notes: Note[];
 }
 export interface SoundData { instruments: Record<string, Instrument>; sounds: Record<string, Sound> }

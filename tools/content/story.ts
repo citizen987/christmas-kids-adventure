@@ -3,12 +3,13 @@ import { ANY, HERO, type ArgKind, type Happening, type Line, type Scene, type St
 import { matches } from '../../src/logic/story/matches.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
+import type { SoundReader } from './sounds.ts';
 
 /** Lo que cabe en la caja de diálogo del móvil, y lo que lee sin cansarse un niño de 7 años. */
 export const MAX_LINE = 140;
 const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble', reunir: 'coleccion' };
 
-export function compileStory(chapters: [id: string, node: Node][], ending: Node, clauses: ClauseReader, texts: Record<string, string>): StoryData {
+export function compileStory(chapters: [id: string, node: Node][], ending: Node, clauses: ClauseReader, sounds: SoundReader, texts: Record<string, string>): StoryData {
   const { known, people, furniture } = clauses;
 
   const trigger = (node: Node): Trigger => {
@@ -55,6 +56,22 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
     return { who, text: key };
   };
 
+  /** `{suena: ladrido}` se oye con la frase que lleva detrás. */
+  const lines = (node: Node, speaker: string, id: string): Line[] => {
+    const result: Line[] = [];
+    let sound: string | undefined;
+    for (const item of node.list()) {
+      const pair = typeof item.value === 'object' && item.value !== null && 'suena' in item.value && item.pair();
+      if (pair) sound = sounds.one(pair[1]);
+      else {
+        result.push({ ...line(item, speaker, `guion.${id}.${result.length + 1}`), ...(sound && { sound }) });
+        sound = undefined;
+      }
+    }
+    if (sound) node.fail(`detrás de {suena: ${sound}} falta la frase con la que se oye`);
+    return result;
+  };
+
   const scenes = chapters.flatMap(([chapter, node]) => Object.entries(node.fields()).map(([name, scene]): [Scene, Node] => {
     const id = `${chapter}.${name}`;
     const f = scene.fields(['cuando', 'si', 'dice', 'hace', 'repite']);
@@ -67,7 +84,7 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
       id,
       trigger: on,
       when: clauses.conditions(f.si),
-      lines: f.dice.list().map((l, i) => line(l, speaker, `guion.${id}.${i + 1}`)),
+      lines: lines(f.dice, speaker, id),
       effects: clauses.effects(f.hace),
       repeat: f.repite.flag(),
     }, scene];

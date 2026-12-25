@@ -2,13 +2,15 @@
 #   base: hueco que ocupa en el suelo, [forma, ancho, alto], apoyado en su punto.
 #   plano: no estorba. "suelo" y "pared" van pintados en el fondo; "dintel" es un marco por el que se pasa.
 #   ritmo: se mueve solo, a tantos dibujos por segundo. Su tira de ocho está en assets/graficos/animacion/.
+#   ambiente: lo que se oye al acercarse. al_pasar: lo que suena al cruzar una puerta. Son nombres de sonidos.yaml.
+#   alfombra: cambia el sonido de los pasos.
 #   resplandor: alumbra el suelo con la luz viva del fuego.
-alfombra_grande: {plano: suelo}
-alfombra_comedor: {plano: suelo}
-alfombra_oro: {plano: suelo}
-alfombra_persa: {plano: suelo}
-alfombra_juegos: {plano: suelo}
-alfombrilla: {plano: suelo}
+alfombra_grande: {plano: suelo, alfombra: true}
+alfombra_comedor: {plano: suelo, alfombra: true}
+alfombra_oro: {plano: suelo, alfombra: true}
+alfombra_persa: {plano: suelo, alfombra: true}
+alfombra_juegos: {plano: suelo, alfombra: true}
+alfombrilla: {plano: suelo, alfombra: true}
 nota: {plano: suelo}
 huellas: {plano: suelo}
 huellas_redondas: {plano: suelo}
@@ -36,8 +38,8 @@ puerta_bano: {plano: dintel}
 puerta_juegos: {plano: dintel}
 puerta_recibidor: {plano: dintel}
 puerta_cocina: {plano: dintel}
-puerta_casa: {plano: dintel}
-puerta_cabana: {plano: dintel}
+puerta_casa: {plano: dintel, al_pasar: corona}
+puerta_cabana: {plano: dintel, al_pasar: corona}
 hoja_izquierda: {base: [rect, 20, 8]}
 hoja_derecha: {base: [rect, 20, 8]}
 columna: {base: [ellipse, 12, 8]}
@@ -52,8 +54,8 @@ aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
 banera: {base: [rect, 48, 22]}
 banera_vacia: {base: [rect, 48, 22]}
-chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true}
-chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true}
+chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
+chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
 banco: {base: [rect, 38, 10]}
@@ -77,12 +79,12 @@ sillon_izquierda: {base: [ellipse, 28, 18]}
 sillon_rojo: {base: [ellipse, 28, 18]}
 nevera: {base: [rect, 20, 12]}
 encimera: {base: [rect, 16, 14]}
-horno: {base: [rect, 16, 14], ritmo: 5}
+horno: {base: [rect, 16, 14], ritmo: 5, ambiente: burbujas}
 fregadero: {base: [rect, 16, 14]}
 mesilla: {base: [rect, 16, 11]}
 lavabo: {base: [rect, 16, 11]}
 vater: {base: [rect, 16, 11]}
-reloj: {base: [rect, 16, 11], ritmo: 5}
+reloj: {base: [rect, 16, 11], ritmo: 5, ambiente: tictac}
 maletas: {base: [rect, 28, 12]}
 cajas_juegos: {base: [rect, 28, 12]}
 planta: {base: [ellipse, 16, 10]}
@@ -94,7 +96,7 @@ lampara: {base: [ellipse, 10, 7]}
 farola: {base: [ellipse, 10, 7], ritmo: 3}
 seto: {base: [rect, 56, 16]}
 lenera: {base: [rect, 62, 20]}
-fuente: {base: [ellipse, 80, 38], ritmo: 8}
+fuente: {base: [ellipse, 80, 38], ritmo: 8, ambiente: agua}
 abeto_grande: {base: [ellipse, 22, 12]}
 abeto: {base: [ellipse, 18, 10]}
 muneco_nieve: {base: [ellipse, 18, 10]}

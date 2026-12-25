@@ -9,7 +9,7 @@ import { face } from '../picture.ts';
 const GUARD_MS = 300;
 const LETTERS_PER_SECOND = 45;
 
-export interface Speech { character: string; name: string; text: string }
+export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string }
 
 export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   const instant = calm.matches;
@@ -39,6 +39,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
     const speech = speeches[index];
     if (speech.character !== speeches[index - 1]?.character) stamp.replaceChildren(face(speech.character));
     name.textContent = speech.name;
+    if (speech.sound) sounds.playWorld(speech.sound);
     shownAt = performance.now();
     write(instant ? Infinity : 0);
     requestAnimationFrame(tick);

@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 22 — Pellizcar (0.22.0)
+## Iteración 23 — Pellizcar (0.23.0)
 
 **Entregado**
 
@@ -15,6 +15,25 @@
 - Pellizcar con la palma apoyada, o mientras se anda.
 
 **Resultado de la 19:** los regalos de la bañera y del muñeco de nieve se quedan a la vista desde el principio.
+
+## Iteración 22 — El mundo suena (0.22.0)
+
+**Entregado**
+
+- Pasos distintos en madera, baldosa, alfombra, piedra, nieve y hielo.
+- Crepitan las chimeneas, corre el agua de la fuente, el reloj hace tictac, hierve la olla y fuera sopla el viento. Suben al acercarse, bajan mientras alguien habla y callan en la pausa.
+- Los cascabeles de la corona suenan al cruzar la puerta de casa y la de la cabaña.
+- Zuco ladra grave; Siro, agudo y dos veces. También ronquidos, olfateo, el pito de la pelota, el bocado de la galleta, el desagüe y lo que Zuco dice que no ha sido.
+- En el guion, `{suena: …}` pone sonido a cualquier frase.
+
+**Para probar**
+
+- Caminar un minuto seguido: ¿cansan los pasos? ¿Se distingue la nieve del parqué?
+- Acercarse y alejarse de la chimenea, la fuente y el reloj.
+- Hablar con Zuco dos veces y con Siro dormido. ¿Hacen gracia?
+- ¿El viento molesta en un rato largo en el jardín?
+
+**Resultado de la 16:** los sonidos de la interfaz gustan.
 
 ## Iteración 21 — Todo responde (0.21.0)
 

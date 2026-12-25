@@ -12,7 +12,7 @@ export type Rect = [x: number, y: number, w: number, h: number];
 
 export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
-export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y se ve el aliento. */ open?: boolean }
+export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y se ve el aliento. */ open?: boolean; /** Lo que se oye en toda ella. */ ambience?: string }
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
 export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
@@ -39,6 +39,12 @@ export interface FurnitureDef {
   fps?: number;
   /** Alumbra el suelo con luz de fuego. */
   glow?: boolean;
+  /** Lo que se oye al acercarse. */
+  ambience?: string;
+  /** En una puerta, lo que suena al cruzarla. */
+  passing?: string;
+  /** Alfombra: cambia el sonido de los pasos. */
+  rug?: boolean;
 }
 
 /** Todas las medidas van en píxeles del escenario, sin cuadrícula. */
@@ -56,7 +62,7 @@ export interface MapData {
   characters: Placement[];
   items: Placement[];
   furniture: FurniturePlacement[];
-  // Solo para pintar el fondo:
+  // Para pintar el fondo y saber qué se pisa:
   floors: { type: string; rects: Rect[] }[];
   path: { width: number; lines: [number, number][][] };
   decks: Rect[];
@@ -83,6 +89,8 @@ export interface Content {
   cover: string[];
   story: StoryData;
   sounds: SoundData;
+  /** Sonido de los pasos en cada tipo de suelo. */
+  steps: Record<string, string>;
   /** Personajes que salen en la imagen del final. */
   ending: { art: string[] };
 }

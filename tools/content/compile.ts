@@ -5,7 +5,7 @@ import { ContentError, Node, type Problems } from './check.ts';
 import { ClauseReader } from './clauses.ts';
 import { compileFurniture, compileMap } from './map.ts';
 import { readSources, type Sources } from './read.ts';
-import { compileSounds } from './sounds.ts';
+import { SoundReader } from './sounds.ts';
 import { compileStory } from './story.ts';
 import { ThingReader } from './things.ts';
 import { compileTranslations } from './translations.ts';
@@ -66,10 +66,11 @@ export function compile(sources: Sources = readSources()): Content {
   }
   for (const c of collections) if (c.items.length === 0) game.colecciones.fail(`ningún objeto es de la colección «${c.id}»`);
 
-  const furniture = compileFurniture(file('mobiliario.yaml'));
+  const sounds = new SoundReader(file('sonidos.yaml'));
+  const furniture = compileFurniture(file('mobiliario.yaml'), sounds);
   const rooms = folder('estancias');
   const map: Content['map'] = {
-    ...compileMap(file('escenario.yaml'), rooms, furniture, things, texts),
+    ...compileMap(file('escenario.yaml'), rooms, furniture, things, sounds, texts),
     spawn: game.inicio.point(),
     characters: placedCharacters,
     items: placedItems,
@@ -89,8 +90,9 @@ export function compile(sources: Sources = readSources()): Content {
     scenes: Object.entries(chapters).flatMap(([chapter, node]) => Object.keys(node.fields()).map((id) => `${chapter}.${id}`)),
   });
   things.finish(clauses);
-  const story = compileStory(order.filter((id) => id in chapters).map((id) => [id, chapters[id]]), end.si, clauses, texts);
+  const story = compileStory(order.filter((id) => id in chapters).map((id) => [id, chapters[id]]), end.si, clauses, sounds, texts);
   clauses.finish(itemFile);
+  const steps = sounds.steps(map.floors.map((f) => f.type));
   const languages = Object.entries(game.idiomas.fields()).map(([id, name]) => ({ id, name: name.text() }));
   if (languages.length === 0) game.idiomas.fail('hace falta al menos un idioma');
   const { texts: translated, missing } = compileTranslations(Object.values(folder('traducciones')), texts, languages.map((l) => l.id));
@@ -98,7 +100,8 @@ export function compile(sources: Sources = readSources()): Content {
     languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
-    sounds: compileSounds(file('sonidos.yaml')),
+    sounds: sounds.compiled,
+    steps,
     ending: { art: end.imagen.list().map((n) => n.one([...characters, ...looks], 'el personaje')) },
   };
   if (problems.length) throw new ContentError(problems);

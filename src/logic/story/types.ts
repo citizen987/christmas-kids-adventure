@@ -26,8 +26,8 @@ export interface Clause {
   /** En `alguna`: basta con que se cumpla una de estas. */
   any?: Clause[];
 }
-/** `text` es una clave de texto. */
-export interface Line { who: string; text: string }
+/** `text` es una clave de texto; `sound`, lo que suena al salir la frase. */
+export interface Line { who: string; text: string; sound?: string }
 
 export interface Scene {
   /** `capitulo.escena` */

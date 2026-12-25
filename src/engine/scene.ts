@@ -15,6 +15,7 @@ import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
 import { Snow } from './snow.ts';
+import { Soundscape } from './soundscape.ts';
 import { targetAt } from './targets.ts';
 import { listenTouches } from './touch.ts';
 
@@ -30,6 +31,7 @@ export class WorldScene extends Phaser.Scene {
   private lighting!: Lighting;
   lens!: Lens;
   readonly ambient = new Ambient();
+  soundscape!: Soundscape;
   private snow!: Snow;
   private breath!: Breath;
   private dust!: Dust;
@@ -67,6 +69,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.items.sync(session.itemsInSight);
     this.hero = new Actor(this, { id: session.state.hero, ...session.position }, session.state.facing);
+    this.soundscape = new Soundscape(session);
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.dust = new Dust(this, session.world);
@@ -103,10 +106,12 @@ export class WorldScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     const { session, speed, frozen, paused, onEvents } = this.options;
-    if (!this.hero || paused()) return;
+    if (!this.hero) return;
+    if (paused()) return this.soundscape.quiet();
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
     this.breathe(seconds);
+    this.soundscape.listen(seconds, frozen());
     if (frozen()) {
       for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
       for (const actor of this.actors.values()) actor.brighten(seconds);
@@ -121,7 +126,7 @@ export class WorldScene extends Phaser.Scene {
     this.hero.place(session.position);
     this.lighting.update(session.state.pos, seconds);
     this.hero.facing = session.state.facing;
-    this.walk(this.hero, walking && session.moving);
+    this.soundscape.move(this.walk(this.hero, walking && session.moving));
 
     for (const event of events) {
       if (event.type === 'gained') this.items.keep(session.itemsInSight);
@@ -140,9 +145,11 @@ export class WorldScene extends Phaser.Scene {
     if (events.length) onEvents(events);
   }
 
-  private walk(actor: Actor, walking: boolean): void {
-    actor.animate(this.clock, walking);
+  /** Devuelve si acaba de pisar. */
+  private walk(actor: Actor, walking: boolean): boolean {
+    const step = actor.animate(this.clock, walking);
     if (walking) this.dust.follow(actor);
+    return step;
   }
 
   /** Lo que sigue en marcha aunque alguien esté hablando. */
