@@ -180,10 +180,10 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await leerDialogo(page);
   await expect(toast).toContainText('Regalo rojo');
   await expect(slot).toHaveCount(0);
-  await expect(page.getByTestId('collections')).toContainText('1/2');
+  await expect(page.getByTestId('collections')).toContainText('1/3');
   await page.reload();
   await boton(page, 'Continuar').tap();
-  await expect(page.getByTestId('collections')).toContainText('1/2');
+  await expect(page.getByTestId('collections')).toContainText('1/3');
   await hablar(page, 'zuco');
 });
 
@@ -309,7 +309,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'zuco');
   await page.waitForTimeout(1200);
   await coger('regalo_rojo');
-  await expect(page.getByTestId('collections')).toContainText('1/2');
+  await expect(page.getByTestId('collections')).toContainText('1/3');
   await hablar(page, 'siro');
   await coger('pelota');
   await tocar(page, { x: 392, y: 690 });
@@ -317,11 +317,26 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'siro');
   await page.waitForTimeout(1500);
   await coger('regalo_azul');
-  await expect(page.getByTestId('collections')).toContainText('2/2');
+  await expect(page.getByTestId('collections')).toContainText('2/3');
   await hablar(page, 'bruno');
+  await hablar(page, 'damian');
+  await hablar(page, 'sira');
+  await tocar(page, await page.evaluate(() => { const i = window.__juego.items().find((i) => i.id === 'bufanda')!; return { x: i.x, y: i.y - 8 }; }));
+  await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(2);
+  // Primero la zanahoria, tocando al muñeco; luego la bufanda, tocando a Bruno.
+  await tocar(page, { x: 434, y: 790 });
+  await page.getByTestId('inventory').getByRole('button').first().tap();
+  const [snowman] = await page.evaluate(() => window.__juego.furniture('muneco_nieve'));
+  await tocar(page, snowman);
+  await leerDialogo(page);
+  await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await hablar(page, 'bruno');
+  await coger('regalo_dorado');
+  await expect(page.getByTestId('collections')).toContainText('3/3');
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
-  await expect(page.getByTestId('message')).toContainText('¡Dos regalos a salvo!');
+  await expect(page.getByTestId('message')).toContainText('¡Tres regalos a salvo!');
   await cabe(page, 'message');
   await boton(page, 'Seguir paseando').tap();
   await quieto(page);

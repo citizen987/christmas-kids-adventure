@@ -1,5 +1,5 @@
 /** Guion: un archivo por capítulo en `data/guion/`. Formato en `docs/escribir-el-guion.md`. */
-import { ANY, HERO, type ArgKind, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
+import { ANY, HERO, type ArgKind, type Happening, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
 import { matches } from '../../src/logic/story/matches.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
@@ -21,14 +21,18 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
     const id = clauses.ref(f[on], TRIGGERS[on], on === 'usar' ? ANY : undefined);
     const result: Trigger = { on, id };
     if (!f.con.missing) {
-      const kinds = [people, known.items, furniture].filter((list) => list.includes(f.con.value as string));
-      if (kinds.length > 1) f.con.fail(`«${f.con.value}» es a la vez un objeto y un mueble. Cambia el nombre de uno`);
-      result.with = known.heroes.includes(f.con.value as string) ? clauses.ref(f.con, 'personaje') : f.con.one([...people, ...known.items, ...furniture], 'el personaje, objeto o mueble');
+      result.with = (Array.isArray(f.con.value) ? f.con.list() : [f.con]).map((target) => {
+        const name = target.value as string;
+        const kinds = [people, known.items, furniture].filter((list) => list.includes(name));
+        if (kinds.length > 1) target.fail(`«${name}» es a la vez un objeto y un mueble. Cambia el nombre de uno`);
+        return known.heroes.includes(name) ? clauses.ref(target, 'personaje') : target.one([...people, ...known.items, ...furniture], 'el personaje, objeto o mueble');
+      });
+      if (result.with.length === 0) f.con.fail('la lista está vacía');
     }
     if (!f.en.missing) {
-      const type = on === 'tocar' ? id : result.with;
+      const types = on === 'tocar' ? [id] : result.with ?? [];
       result.room = clauses.ref(f.en, 'estancia');
-      if (!known.furniture.some((p) => p.type === type && p.room === result.room)) f.en.fail(`en «${result.room}» no hay ningún mueble «${type}»`);
+      if (!known.furniture.some((p) => types.includes(p.type) && p.room === result.room)) f.en.fail(`en «${result.room}» no hay ningún mueble «${types.join('» o «')}»`);
     }
     return result;
   };
@@ -54,7 +58,8 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
     const id = `${chapter}.${name}`;
     const f = scene.fields(['cuando', 'si', 'dice', 'hace', 'repite']);
     const on = trigger(f.cuando);
-    const target = on.on === 'hablar' ? on.id : on.with;
+    // Con varios destinatarios no se sabe a quién se ha tocado: habla quien juega, salvo que se diga otra cosa.
+    const target = on.on === 'hablar' ? on.id : on.with?.length === 1 ? on.with[0] : undefined;
     const speaker = target && people.includes(target) ? target : HERO;
     if (f.dice.missing && f.hace.missing) scene.fail('no dice ni hace nada');
     return [{
@@ -69,9 +74,11 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
 
   // Lo que está detrás de una escena que siempre encaja no saldría nunca.
   const closed: Scene[] = [];
-  const blockerOf = (t: Trigger) => closed.find((s) => matches(s.trigger, t));
+  const blockerOf = (t: Happening) => closed.find((s) => matches(s.trigger, t));
   for (const [scene, node] of scenes) {
-    const blocker = blockerOf(scene.trigger);
+    const { with: targets, ...rest } = scene.trigger;
+    const blockers = targets ? targets.map((w) => blockerOf({ ...rest, with: w })) : [blockerOf(rest)];
+    const blocker = blockers.every(Boolean) && blockers[0];
     if (blocker) node.fail(`no saldrá nunca, porque «${blocker.id}» va antes, se repite y no tiene condiciones`);
     else if (scene.repeat && scene.when.length === 0) closed.push(scene);
   }

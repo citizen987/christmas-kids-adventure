@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion general aprobado. Hechos la nota y los regalos rojo y azul** (`inicio`, `regalo_rojo`, `regalo_azul` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
+**Estado: guion general aprobado. Hechos la nota y los regalos rojo, azul y dorado** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 
@@ -42,6 +42,14 @@ Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El P
 3. Al lanzársela, Siro sale patinando detrás y suelta el regalo.
 4. Se coge el regalo. En el lazo hay otro pelo verde.
 
+### El regalo dorado, paso a paso
+
+1. El muñeco de nieve lleva el regalo de sombrero. Bruno propone un trato: una nariz y una bufanda a cambio.
+2. Damián da la zanahoria al pedírsela.
+3. La bufanda está en el cuarto de los tíos. Sin permiso de Sira no se coge.
+4. Se le ponen en cualquier orden, tocando al muñeco o a Bruno.
+5. Con las dos, Bruno le pone su chistera y deja el regalo en la nieve.
+
 El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`: primero, lo que esté a medias.
 
 Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del Pelusón y una broma, para que visitarlas tenga gracia.
@@ -63,7 +71,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 - Frases de una o dos líneas. Lo importante no depende de entender un chiste.
 - El otro niño da siempre una pista del siguiente paso, cada vez más clara.
 - No se puede perder ni quedarse atascado. Un objeto mal usado da una respuesta graciosa.
-- Como mucho, tres objetos a la vez en el inventario.
+- Pocos objetos a la vez en el inventario: tres si se va regalo a regalo, cuatro si se empiezan todos.
 
 ## Opcional, para alargar
 

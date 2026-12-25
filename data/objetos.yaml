@@ -24,3 +24,18 @@ regalo_azul:
   estados:
     - si: [{marca: siro_se_despierta}]
       lugar: [424, 682]
+zanahoria:
+  nombre: Zanahoria
+  descripcion: Sirve de nariz. En casos extremos, de comida.
+bufanda:
+  nombre: Bufanda de Sira
+  descripcion: Abriga tanto que da calor solo mirarla.
+  lugar: [410, 162]
+# Hasta que el muñeco está arreglado, el regalo va en su dibujo.
+regalo_dorado:
+  nombre: Regalo dorado
+  descripcion: Todavía tiene un poco de nieve. Ha sido un gran sombrero.
+  coleccion: regalos
+  estados:
+    - si: [{marca: con_nariz}, {marca: con_bufanda}]
+      lugar: [380, 856]

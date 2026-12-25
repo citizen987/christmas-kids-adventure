@@ -85,6 +85,9 @@ fuente: {base: [ellipse, 80, 38]}
 abeto_grande: {base: [ellipse, 22, 12]}
 abeto: {base: [ellipse, 18, 10]}
 muneco_nieve: {base: [ellipse, 18, 10]}
+muneco_sin_nada: {base: [ellipse, 18, 10]}
+muneco_con_nariz: {base: [ellipse, 18, 10]}
+muneco_con_bufanda: {base: [ellipse, 18, 10]}
 tocon: {base: [ellipse, 18, 10]}
 arbol_pelado: {base: [ellipse, 9, 7]}
 abeto_pequeno: {base: [ellipse, 16, 9]}

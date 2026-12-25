@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 12 — El regalo dorado (0.12.0)
+
+**Entregado**
+
+- El regalo dorado de principio a fin: el muñeco de nieve lo lleva de sombrero y Bruno lo cambia por una nariz y una bufanda. La zanahoria la da Damián; la bufanda está en el cuarto de los tíos y hace falta permiso de Sira.
+- El muñeco cambia a la vista con cada cosa que se le pone, en cualquier orden, tocándolo a él o a Bruno.
+- Pistas para los tres regalos.
+- En el guion, `con` admite varios destinatarios.
+- El jugador automático prueba también a acabar un regalo antes de empezar otro. Así salen todas las escenas en menos partidas.
+
+**Para probar**
+
+- ¿Se entiende el trato de Bruno y a quién pedir cada cosa?
+- Poner la nariz y la bufanda en los dos órdenes.
+
 ## Iteración 11 — El regalo azul (0.11.0)
 
 **Entregado**

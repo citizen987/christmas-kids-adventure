@@ -21,7 +21,15 @@ muebles:
   - lenera: [220, 606]
   - trineo: [222, 668]
   - fuente: [112, 828]
-  - muneco_nieve: [396, 836]
+  - muneco_nieve: # Terminado. Hasta entonces lleva el regalo de sombrero.
+      lugar: [396, 836]
+      estados:
+        - si: [{no: {marca: con_nariz}}, {no: {marca: con_bufanda}}]
+          dibujo: muneco_sin_nada
+        - si: [{no: {marca: con_bufanda}}]
+          dibujo: muneco_con_nariz
+        - si: [{no: {marca: con_nariz}}]
+          dibujo: muneco_con_bufanda
   - banco: [462, 832]
   - banco: [196, 766]
   - porton: [270, 896]

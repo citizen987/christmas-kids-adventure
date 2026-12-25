@@ -1,7 +1,7 @@
 /** Objetos del inventario y efectos. */
 import { Lienzo } from './lienzo.mjs';
 import { P } from './paleta.mjs';
-import { M, dibujo, esfera } from './volumen.mjs';
+import { M, cojin, dibujo, esfera } from './volumen.mjs';
 
 /** Paquete con lazo: tapa clara, frente medio y lado derecho oscuro. */
 export const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
@@ -11,6 +11,9 @@ export const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
   esfera(c, 4.8, 2.6, 2.3, 1.7, lazo); esfera(c, 10.2, 2.6, 2.3, 1.7, lazo);
   c.rect(7, 2, 2, 2, lazo[1]);
 });
+
+/** Lo comparten el objeto y el sombrero del muñeco de nieve. */
+export const regaloDorado = () => regalo(M.oro, M.verde);
 
 /** La pelota de Siro, amarilla con una franja roja. */
 export const pelota = (c, cx, cy, r) => {
@@ -22,6 +25,17 @@ export const pelota = (c, cx, cy, r) => {
 export const objetos = () => ({
   regalo_rojo: regalo(M.rojo, M.oro),
   regalo_azul: regalo(M.azul, M.blanco),
+  regalo_dorado: regaloDorado(),
+  zanahoria: dibujo(16, 16, (c) => {
+    for (let i = 0; i <= 10; i++) { const r = 2.7 - i * 0.2; esfera(c, 10 - i * 0.75, 5.5 + i * 0.75, r, r, M.naranja, 0.15); }
+    c.rect(7, 8, 2, 1, M.naranja[1]).rect(5, 11, 2, 1, M.naranja[1]).rect(9, 5, 2, 1, M.naranja[1]);
+    for (const [x, y] of [[11, 3], [12, 2], [13, 1], [12, 4], [13, 4], [14, 3], [11, 1], [11, 2]]) c.px(x, y, M.hoja[4]).px(x, y + 1, M.hoja[2]);
+  }),
+  bufanda: dibujo(16, 16, (c) => {
+    cojin(c, 1, 3, 13, 5, 2, M.rojo, 2); cojin(c, 2, 6, 11, 4, 2, M.rojo, 2); cojin(c, 9, 7, 5, 7, 1, M.rojo, 2);
+    for (const x of [4, 7]) c.rect(x, 4, 1, 5, M.blanco[4]);
+    c.rect(9, 11, 5, 1, M.blanco[4]); for (const x of [9, 11, 13]) c.rect(x, 14, 1, 1, M.rojo[4]);
+  }),
   pelota: dibujo(16, 16, (c) => pelota(c, 7, 8, 5.2)),
   galleta: dibujo(16, 16, (c) => {
     esfera(c, 4.5, 12, 2, 2.6, M.pino); esfera(c, 10.5, 12, 2, 2.6, M.pino); esfera(c, 3.5, 8, 2.6, 1.7, M.pino); esfera(c, 11.5, 8, 2.6, 1.7, M.pino);

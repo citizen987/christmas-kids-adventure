@@ -1,8 +1,8 @@
 # Diálogos de guion/pistas.yaml.
 
-- es: ¡Un regalo a salvo! Zuco lo ha incubado como si fuera un huevo.
-  ca: Un regal fora de perill! En Zuco l'ha covat com si fos un ou.
-  en: One present is safe! Zuco was hatching it like an egg.
+- es: ¡El regalo rojo está a salvo! Zuco lo ha incubado como si fuera un huevo.
+  ca: El regal vermell està fora de perill! En Zuco l'ha covat com si fos un ou.
+  en: The red present is safe! Zuco was hatching it like an egg.
 
 - es: Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
   ca: Saluda tothom i mira a cada racó. Algú deu haver vist el Pelusón.
@@ -28,9 +28,9 @@
   ca: En Zuco és a la cuina, assegut molt amunt. Massa amunt per ser en Zuco.
   en: Zuco is in the kitchen, sitting very tall. Too tall to be Zuco.
 
-- es: ¡Dos regalos a salvo! Uno huele a Zuco y el otro, a Siro.
-  ca: Dos regals fora de perill! L'un fa olor d'en Zuco i l'altre, d'en Siro.
-  en: Two presents are safe! One smells of Zuco and the other of Siro.
+- es: ¡Tres regalos a salvo! Uno huele a Zuco, otro a Siro y otro a zanahoria.
+  ca: Tres regals fora de perill! L'un fa olor d'en Zuco, l'altre d'en Siro i l'altre de pastanaga.
+  en: Three presents are safe! One smells of Zuco, one of Siro and one of carrot.
 
 - es: ¿Siro ya tiene su pelota? ¡Pues el regalo azul está solo en el hielo! Ve a por él.
   ca: En Siro ja té la pilota? Doncs el regal blau està sol al gel! Ves a buscar-lo.
@@ -47,3 +47,35 @@
 - es: Siro duerme en la piscina abrazado a algo azul. Y las mantas no llevan lazo.
   ca: En Siro dorm a la piscina abraçat a una cosa blava. I les mantes no porten llaç.
   en: Siro is asleep at the pool, hugging something blue. And blankets don't have ribbons.
+
+- es: ¡El muñeco tiene sombrero nuevo! El regalo dorado está en la nieve, a su lado.
+  ca: El ninot té barret nou! El regal daurat és a la neu, al seu costat.
+  en: The snowman has a new hat! The golden present is in the snow, right beside him.
+
+- es: No te comas esa nariz. Toca la zanahoria y luego toca al muñeco de nieve.
+  ca: No et mengis aquest nas. Toca la pastanaga i després toca el ninot de neu.
+  en: Don't eat that nose. Tap the carrot, then tap the snowman.
+
+- es: Esa bufanda es para el muñeco de nieve. Toca la bufanda y luego toca al muñeco.
+  ca: Aquesta bufanda és per al ninot de neu. Toca la bufanda i després toca el ninot.
+  en: That scarf is for the snowman. Tap the scarf, then tap the snowman.
+
+- es: La bufanda roja está en el cuarto de los tíos. La tía Sira ya ha dicho que sí.
+  ca: La bufanda vermella és a l'habitació dels tiets. La tieta Sira ja ha dit que sí.
+  en: The red scarf is in our aunt and uncle's bedroom. Aunt Sira already said yes.
+
+- es: Las narices de los muñecos son zanahorias. Papá está en el comedor. Pídele una.
+  ca: Els nassos dels ninots són pastanagues. El pare és al menjador. Demana-n'hi una.
+  en: Snowman noses are carrots. Dad is in the dining room. Ask him for one.
+
+- es: ¿Una bufanda? La tía Sira las colecciona. Está jugando al billar contra ella misma.
+  ca: Una bufanda? La tieta Sira les col·lecciona. Està jugant al billar contra ella mateixa.
+  en: A scarf? Aunt Sira collects them. She's playing pool against herself.
+
+- es: El muñeco de nieve del jardín lleva un sombrero rarísimo. Tiene hasta lazo.
+  ca: El ninot de neu del jardí porta un barret estranyíssim. Fins i tot té llaç.
+  en: The snowman in the garden is wearing a very odd hat. It even has a ribbon.
+
+- es: Pregúntale al tío Bruno, que está a su lado. Es el que parpadea.
+  ca: Pregunta-ho al tiet Bruno, que és al seu costat. És el que parpelleja.
+  en: Ask Uncle Bruno, who's standing next to it. He's the one that blinks.

@@ -3,10 +3,10 @@
 
 regalos_conseguidos:
   cuando: {hablar: acompanante}
-  si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}]
+  si: [{saludado: acompanante}, {coleccion: regalos}]
   repite: true
   dice:
-    - ¡Dos regalos a salvo! Uno huele a Zuco y el otro, a Siro.
+    - ¡Tres regalos a salvo! Uno huele a Zuco, otro a Siro y otro a zanahoria.
     - Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
 
 # Regalo rojo.
@@ -60,13 +60,64 @@ buscar_pelota:
   dice:
     - La pelota de Siro está en el salón, junto a la cama de los perros. La que brilla de babas.
 
+# Regalo dorado.
+coger_regalo_dorado:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {no: {tiene: regalo_dorado}}, {marca: con_nariz}, {marca: con_bufanda}]
+  repite: true
+  dice:
+    - ¡El muñeco tiene sombrero nuevo! El regalo dorado está en la nieve, a su lado.
+
+poner_nariz:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: zanahoria}]
+  repite: true
+  dice:
+    - No te comas esa nariz. Toca la zanahoria y luego toca al muñeco de nieve.
+
+poner_bufanda:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: bufanda}]
+  repite: true
+  dice:
+    - Esa bufanda es para el muñeco de nieve. Toca la bufanda y luego toca al muñeco.
+
+coger_bufanda:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: bufanda_permiso}, {no: {marca: con_bufanda}}]
+  repite: true
+  dice:
+    - La bufanda roja está en el cuarto de los tíos. La tía Sira ya ha dicho que sí.
+
+pedir_zanahoria:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: quiere_arreglar}, {no: {marca: con_nariz}}]
+  repite: true
+  dice:
+    - Las narices de los muñecos son zanahorias. Papá está en el comedor. Pídele una.
+
+pedir_bufanda:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: quiere_arreglar}, {no: {marca: con_bufanda}}]
+  repite: true
+  dice:
+    - ¿Una bufanda? La tía Sira las colecciona. Está jugando al billar contra ella misma.
+
 # Por dónde empezar.
+mirar_a_bruno:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}]
+  repite: true
+  dice:
+    - El muñeco de nieve del jardín lleva un sombrero rarísimo. Tiene hasta lazo.
+    - Pregúntale al tío Bruno, que está a su lado. Es el que parpadea.
+
 mirar_a_siro:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: regalo_rojo}]
   repite: true
   dice:
-    - ¡Un regalo a salvo! Zuco lo ha incubado como si fuera un huevo.
+    - ¡El regalo rojo está a salvo! Zuco lo ha incubado como si fuera un huevo.
     - Siro duerme en la piscina abrazado a algo azul. Y las mantas no llevan lazo.
 
 mirar_a_zuco:

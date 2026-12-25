@@ -1,0 +1,117 @@
+# El regalo dorado: el muñeco de nieve lo lleva de sombrero. Bruno lo cambia por una nariz y una bufanda.
+#   quiere_arreglar    Bruno ha propuesto el trato
+#   bufanda_permiso    Sira ha dicho que sí
+#   con_nariz          el muñeco ya tiene la zanahoria
+#   con_bufanda        el muñeco ya tiene la bufanda. Con las dos cosas, el regalo está libre
+
+bruno_trato:
+  cuando: {hablar: bruno}
+  dice:
+    - yo: Tío, ese muñeco lleva un regalo dorado de sombrero.
+    - Es que sin nariz ni bufanda estaba triste. Mira qué cara.
+    - Hagamos un trato. Si le traes una nariz y una bufanda, el regalo es tuyo.
+  hace: [{marcar: quiere_arreglar}]
+
+bruno_espera:
+  cuando: {hablar: bruno}
+  si: [{alguna: [{no: {marca: con_nariz}}, {no: {marca: con_bufanda}}]}]
+  repite: true
+  dice:
+    - El muñeco y yo tenemos el mismo entrenador personal. Aquí seguimos, sin movernos.
+
+mira_muneco:
+  cuando: {tocar: muneco_nieve}
+  si: [{alguna: [{no: {marca: con_nariz}}, {no: {marca: con_bufanda}}]}]
+  repite: true
+  dice:
+    - Lleva un regalo dorado de sombrero. Desde aquí no llego, pero el tío Bruno es muy alto.
+
+mira_muneco_listo:
+  cuando: {tocar: muneco_nieve}
+  repite: true
+  dice:
+    - Nariz, bufanda y chistera. Va más elegante que toda la familia junta.
+
+# La zanahoria.
+damian_zanahoria:
+  cuando: {hablar: damian}
+  si: [{marca: quiere_arreglar}]
+  dice:
+    - yo: Papá, ¿tienes una zanahoria? Es para una nariz.
+    - No voy a preguntar. Toma, era para la ensalada.
+    - En Navidad nadie echa de menos la ensalada.
+  hace: [{dar: zanahoria}]
+
+# La bufanda.
+bufanda_de_sira:
+  cuando: {coger: bufanda}
+  si: [{no: {marca: bufanda_permiso}}]
+  repite: true
+  dice:
+    - Es la bufanda de la tía Sira. Sin permiso no, que es capaz de tener más frío todavía.
+
+sira_permiso:
+  cuando: {hablar: sira}
+  si: [{marca: quiere_arreglar}]
+  dice:
+    - yo: Tía, ¿me dejas una bufanda? Es para alguien que vive en la nieve.
+    - ¡Por fin alguien con más frío que yo! Llévate la roja, que está en nuestro cuarto.
+    - Me quedan cinco. Puestas.
+  hace: [{marcar: bufanda_permiso}]
+
+# Se le ponen en cualquier orden, tocando al muñeco o a Bruno.
+nariz_y_listo:
+  cuando: {usar: zanahoria, con: [muneco_nieve, bruno]}
+  si: [{marca: con_bufanda}]
+  dice:
+    - bruno: ¡Una nariz! Ya puede oler la comida desde aquí.
+    - bruno: Un trato es un trato. Yo le pongo mi chistera y el regalo es tuyo.
+  hace: [{quitar: zanahoria}, {marcar: con_nariz}]
+
+nariz:
+  cuando: {usar: zanahoria, con: [muneco_nieve, bruno]}
+  dice:
+    - bruno: ¡Una nariz! Ya puede oler la comida desde aquí.
+    - bruno: Ahora falta la bufanda. Va con el cuello al aire, como los valientes.
+  hace: [{quitar: zanahoria}, {marcar: con_nariz}]
+
+bufanda_y_listo:
+  cuando: {usar: bufanda, con: [muneco_nieve, bruno]}
+  si: [{marca: con_nariz}]
+  dice:
+    - bruno: ¡Qué elegante! Parece el alcalde del jardín.
+    - bruno: Un trato es un trato. Yo le pongo mi chistera y el regalo es tuyo.
+  hace: [{quitar: bufanda}, {marcar: con_bufanda}]
+
+bufanda:
+  cuando: {usar: bufanda, con: [muneco_nieve, bruno]}
+  dice:
+    - bruno: ¡Qué elegante! Parece el alcalde del jardín.
+    - bruno: Ahora falta la nariz. Sin ella no se entera de cuándo está la comida.
+  hace: [{quitar: bufanda}, {marcar: con_bufanda}]
+
+# Dárselas a quien no es.
+zanahoria_con_zuco:
+  cuando: {usar: zanahoria, con: zuco}
+  repite: true
+  dice:
+    - (Zuco la huele y te mira con pena. Eso no es comida. Eso es verdura).
+
+bufanda_con_roman:
+  cuando: {usar: bufanda, con: roman}
+  repite: true
+  dice:
+    - Gracias, {hero}, pero yo ya llevo la barba.
+
+bufanda_con_peluson:
+  cuando: {usar: bufanda, con: peluson}
+  repite: true
+  dice:
+    - Un cojín con bufanda llamaría la atención. Pero… ¿me queda bien?
+
+coge_regalo_dorado:
+  cuando: {coger: regalo_dorado}
+  dice:
+    - ¡El regalo dorado! Brilla como el diente del abuelo.
+    - Otro pelo verde en el lazo. A este paso, el Pelusón se queda calvo.
+  hace: [{dar: regalo_dorado}]

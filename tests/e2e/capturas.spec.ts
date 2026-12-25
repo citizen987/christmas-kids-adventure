@@ -74,7 +74,7 @@ test('capturas', async ({ page }) => {
   const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items().find((i) => i.id === 'regalo_rojo')!)!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
   await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/2');
+  await expect(page.getByTestId('collections')).toContainText('1/3');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');
   await en(page, 392, 690, 'right', ['pelota']);
@@ -85,6 +85,16 @@ test('capturas', async ({ page }) => {
   await leerDialogo(page);
   await page.waitForTimeout(1500);
   await foto(page, '22-siro-patina');
+  await en(page, 408, 856, 'up', ['zanahoria', 'bufanda', 'pelota', 'galleta']);
+  await foto(page, '23-muneco-sin-nariz');
+  for (let i = 0; i < 2; i++) {
+    await page.getByTestId('inventory').getByRole('button').first().tap();
+    const muneco = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('muneco_nieve')[0])!);
+    await page.touchscreen.tap(muneco.x, muneco.y);
+    await leerDialogo(page);
+  }
+  await page.waitForTimeout(600);
+  await foto(page, '24-muneco-elegante');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');

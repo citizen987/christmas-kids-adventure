@@ -26,7 +26,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{coger: galleta}` | tocar un objeto. Sin escena, se coge y ya está; con escena, solo se coge si `hace` lo da |
 | `{entrar: cocina}` | entrar en una estancia |
 | `{tocar: reloj}` | tocar un mueble. Si hay varios iguales, `{tocar: planta, en: bano}` elige la estancia |
-| `{usar: galleta, con: zuco}` | usar un objeto con un personaje, otro objeto o un mueble (también admite `en`) |
+| `{usar: galleta, con: zuco}` | usar un objeto con un personaje, otro objeto o un mueble (también admite `en`). Si vale con varios: `con: [bruno, muneco_nieve]` |
 | `{usar: cualquiera}` | usar cualquier objeto donde no hay nada previsto |
 
 ### `si`
@@ -52,7 +52,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 
 ### Quién habla
 
-- Una frase suelta la dice el personaje que se ha tocado, o quien juega si no hay nadie.
+- Una frase suelta la dice el personaje que se ha tocado, o quien juega si no hay nadie. Con varios en `con`, también quien juega: para otro, se escribe `bruno: …`.
 - `yo: …` es quien juega y `acompanante: …`, el otro niño. No se usan `aleix` ni `nora`, porque pueden ser cualquiera de los dos.
 - `{hero}` se cambia por el nombre elegido.
 - Si la frase lleva dos puntos o empieza por `{`, va entre comillas: `"Ojo: quema"`.
@@ -92,8 +92,8 @@ muebles:
   - muneco_nieve:
       lugar: [396, 836]
       estados:
-        - si: [{tiene: regalo_dorado}]
-          dibujo: muneco_sin_sombrero
+        - si: [{no: {marca: con_bufanda}}]
+          dibujo: muneco_con_nariz
 ```
 
 | Un estado puede llevar | Qué hace |

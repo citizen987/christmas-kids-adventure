@@ -72,7 +72,7 @@ describe.each(game.heroes)('recorrido con %s', (hero) => {
 
   it('se llega junto a todos los muebles de los que habla el guion', () => {
     const reach = new Reach(w, map.spawn);
-    const named = new Set(game.content.story.scenes.flatMap(({ trigger: t }) => [t.on === 'tocar' ? t.id : '', t.with ?? '']));
+    const named = new Set(game.content.story.scenes.flatMap(({ trigger: t }) => [t.on === 'tocar' ? t.id : '', ...(t.with ?? [])]));
     for (const f of map.furniture.filter((f) => f.room && named.has(f.type))) {
       const spot = reach.nextTo(f)!;
       expect(w.roomAt(spot)?.id, f.type).toBe(f.room);

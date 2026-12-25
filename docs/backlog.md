@@ -1,12 +1,12 @@
 # Backlog
 
-## Siguiente: iteración 12 — Regalo dorado
+## Siguiente: iteración 13 — Regalo morado
 
-El muñeco de nieve lo lleva de sombrero y Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda está en el cuarto de los tíos y Sira da permiso. Por dibujar: el regalo dorado, la zanahoria, la bufanda y el muñeco antes y después.
+Flota en la bañera, bajo la espuma. Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón. Por dibujar: el regalo morado, el bastón y la bañera con el regalo y vacía.
 
 ## Después (orden por decidir)
 
-- **Resto del guion:** el regalo morado y el final. Por dibujar: un regalo, el bastón y las posturas que se quieran.
+- **El final:** huellas hasta la cabaña, confesión del Pelusón y comida con los once. Por dibujar: las posturas que se quieran.
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
 - **Sonido:** efectos y música originales, con su ajuste de volumen.

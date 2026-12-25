@@ -19,10 +19,12 @@ function dice(seed: number) {
 /** Lo que cuenta como avanzar: no dónde se está ni cuántas veces se ha hablado. */
 const signature = ({ pos: _, facing: __, talks, ...rest }: GameState) => JSON.stringify([Object.keys(talks).sort(), rest]);
 
+interface Option { name: string; target: Target }
+
 /** Todo lo que podría cambiar algo si se tocara ahora. */
-function options(s: Session): { name: string; target: Target }[] {
+function options(s: Session): Option[] {
   const { state, world: { map, characters } } = s;
-  const out: { name: string; target: Target }[] = [];
+  const out: Option[] = [];
   const useful = (scene?: Scene) => !!scene && (!state.seen.includes(scene.id) || scene.effects.length > 0);
   const add = (name: string, target: Target, always = false) => {
     if (always || useful(s.sceneAt(target))) out.push({ name, target });
@@ -42,23 +44,28 @@ function options(s: Session): { name: string; target: Target }[] {
 export interface Playthrough { finished: boolean; seen: string[]; steps: string[]; missing: string }
 
 /**
- * Cómo elige. En las partidas impares, al azar en cada paso. En las pares, con preferencias fijas:
- * siempre lo que más le gusta, y así hay cosas que deja para el final, como haría una persona.
+ * Cómo elige, según la partida:
+ * - Al azar en cada paso.
+ * - Con preferencias fijas, y así hay cosas que deja para el final.
+ * - Acabando un capítulo del guion antes de empezar otro, y contándoselo todo a su acompañante.
  */
-function chooser(seed: number) {
+function chooser(seed: number, s: Session, companion: string) {
   const pick = dice(seed);
-  if (seed % 2) return <T>(left: T[]) => left[pick(left.length)];
+  const style = seed % 3;
+  if (style === 1) return (left: Option[]) => left[pick(left.length)];
   const taste = new Map<string, number>();
-  const like = ({ name }: { name: string }) => {
-    if (!taste.has(name)) taste.set(name, pick(1e6));
-    return taste.get(name)!;
+  const like = ({ name, target }: Option) => {
+    const what = style === 2 ? name : s.sceneAt(target)?.id.split('.')[0] ?? '';
+    if (style === 0 && target.kind === 'character' && target.id === companion) return Infinity;
+    if (!taste.has(what)) taste.set(what, pick(1e6));
+    return taste.get(what)!;
   };
-  return <T extends { name: string }>(left: T[]) => left.reduce((best, o) => (like(o) > like(best) ? o : best));
+  return (left: Option[]) => left.reduce((best, o) => (like(o) > like(best) ? o : best));
 }
 
 export function play(game: Game, hero: string, seed: number): Playthrough {
-  const choose = chooser(seed);
   const s = start(hero, game);
+  const choose = chooser(seed, s, game.companionOf(hero));
   const steps: string[] = [];
   /** Lo ya probado sin que cambiara nada desde entonces. */
   let tried = new Set<string>();
@@ -97,7 +104,7 @@ export function play(game: Game, hero: string, seed: number): Playthrough {
 export function explore(game: Game, min = 4, max = 120): string[] {
   const unseen = new Set(game.content.story.scenes.map((s) => s.id));
   for (let seed = 1; seed <= max && (seed <= min || unseen.size > 0); seed++) {
-    const hero = game.heroes[(seed >> 1) % game.heroes.length];
+    const hero = game.heroes[Math.floor(seed / 3) % game.heroes.length];
     const { finished, seen, steps, missing } = play(game, hero, seed);
     for (const id of seen) unseen.delete(id);
     if (!finished) return [`Partida ${seed}, con ${hero}: se queda atascada (${missing}).\nLo que ha hecho: ${steps.join(' → ')}`];

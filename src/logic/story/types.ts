@@ -9,10 +9,13 @@ export const ANY = 'cualquiera';
 
 export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar';
 /**
- * `id` es el personaje, objeto, estancia o mueble. En `usar`, `id` es el objeto y `with`, sobre
- * quién o qué. `room` distingue muebles iguales en estancias distintas.
+ * Lo que provoca una escena. `id` es el personaje, objeto, estancia o mueble. En `usar`, `id` es
+ * el objeto y `with`, sobre quién o qué: vale cualquiera de la lista. `room` distingue muebles
+ * iguales en estancias distintas.
  */
-export interface Trigger { on: TriggerKind; id: string; with?: string; room?: string }
+export interface Trigger { on: TriggerKind; id: string; with?: string[]; room?: string }
+/** Lo que ha pasado en la partida, con un solo destinatario. */
+export type Happening = Omit<Trigger, 'with'> & { with?: string };
 /** Una condición o un efecto: su nombre y a qué se refiere. */
 export interface Clause {
   op: string;

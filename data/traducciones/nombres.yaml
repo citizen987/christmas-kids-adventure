@@ -60,13 +60,13 @@
   ca: Fa olor de canyella. Li falta un peu, però somriu igual.
   en: It smells of cinnamon. It's missing a foot, but it's still smiling.
 
-- es: ¡Dos regalos a salvo!
-  ca: Dos regals fora de perill!
-  en: Two presents are safe!
+- es: ¡Tres regalos a salvo!
+  ca: Tres regals fora de perill!
+  en: Three presents are safe!
 
-- es: Has recorrido toda la casa y has saludado a todo el mundo. Los otros dos regalos llegarán en las próximas versiones.
-  ca: Has recorregut tota la casa i has saludat tothom. Els altres dos regals arribaran en les properes versions.
-  en: You've explored the whole house and said hello to everyone. The other two presents are coming in future versions.
+- es: Has recorrido toda la casa y has saludado a todo el mundo. El último regalo llegará en las próximas versiones.
+  ca: Has recorregut tota la casa i has saludat tothom. L'últim regal arribarà en les properes versions.
+  en: You've explored the whole house and said hello to everyone. The last present is coming in a future version.
 
 - es: Seguir paseando
   ca: Continua passejant
@@ -99,3 +99,27 @@
 - es: Está frío y tiene marcas de patas. Es de los que se abrazan.
   ca: Està fred i té marques de potes. És dels que s'abracen.
   en: It's cold and covered in paw prints. It's the huggable kind.
+
+- es: Zanahoria
+  ca: Pastanaga
+  en: Carrot
+
+- es: Sirve de nariz. En casos extremos, de comida.
+  ca: Serveix de nas. En casos extrems, de menjar.
+  en: It works as a nose. In extreme cases, as food.
+
+- es: Bufanda de Sira
+  ca: Bufanda de la Sira
+  en: Sira's scarf
+
+- es: Abriga tanto que da calor solo mirarla.
+  ca: Abriga tant que fa calor només de mirar-la.
+  en: So warm that you get hot just looking at it.
+
+- es: Regalo dorado
+  ca: Regal daurat
+  en: Golden present
+
+- es: Todavía tiene un poco de nieve. Ha sido un gran sombrero.
+  ca: Encara té una mica de neu. Ha estat un gran barret.
+  en: There's still some snow on it. It made a great hat.

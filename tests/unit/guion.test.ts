@@ -66,6 +66,10 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   rules.final = { ...rules.final, si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
   const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;
   for (const p of Object.values(people)) delete p.estados;
+  for (const [f, source] of Object.entries(sources)) {
+    if (!f.startsWith('estancias/')) continue;
+    for (const placed of (source as { muebles?: Record<string, { estados?: unknown }>[] }).muebles ?? []) for (const p of Object.values(placed)) delete p.estados;
+  }
   sources['objetos.yaml'] = { galleta: { nombre: 'Galleta', descripcion: 'Rica.', lugar: [460, 438] } };
   // Las traducciones se prueban aparte.
   for (const f of Object.keys(sources)) if (f.startsWith('traducciones/')) delete sources[f];
@@ -76,6 +80,20 @@ const problems = (...args: Parameters<typeof build>) => {
   try { build(...args); } catch (e) { return (e as Error).message; }
   return '';
 };
+
+it('`con` admite varios: vale cualquiera, y habla quien juega si no se dice otra cosa', () => {
+  const scene = (extra = '') => `coge:\n  cuando: {coger: galleta}\n  hace: [{dar: galleta}]\ndonde_sea:\n  cuando: {usar: galleta, con: [zuco, banera]}\n  repite: true\n  dice: [Vale]\n${extra}`;
+  const game = new Game(build(scene()));
+  const found = (id: string) => game.storyFor('nora').on({ on: 'usar', id: 'galleta', with: id }).map((s) => [s.id, s.lines[0].who])[0];
+  expect(found('zuco')).toEqual(['puzle.donde_sea', 'nora']);
+  expect(found('banera')).toEqual(['puzle.donde_sea', 'nora']);
+  expect(found('elisa')[0]).toBe('respuestas.no_sirve');
+  // Una escena posterior sobra solo si están cubiertos todos sus destinatarios.
+  const later = (ids: string) => problems(scene(`otra:\n  cuando: {usar: galleta, con: [${ids}]}\n  dice: [Hola]\n`));
+  expect(later('zuco, banera')).toContain('no saldrá nunca');
+  expect(later('zuco, elisa')).toBe('');
+  expect(later('zuco, nadie')).toContain('«nadie»');
+});
 
 describe('un puzle escrito solo con datos', () => {
   const game = new Game(build(PUZZLE));

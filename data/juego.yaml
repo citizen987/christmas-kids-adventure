@@ -12,12 +12,12 @@ acompanante: [140, 152]
 colecciones: {regalos: Regalos}
 
 # Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
-capitulos: [inicio, regalo_rojo, regalo_azul, pistas, saludos, muebles, respuestas]
+capitulos: [inicio, regalo_rojo, regalo_azul, regalo_dorado, pistas, saludos, muebles, respuestas]
 
 # Cuándo se acaba y qué se dice.
 final:
   si: [{visitada: todas}, {saludado: todos}, {coleccion: regalos}]
   imagen: peluson
-  titulo: ¡Dos regalos a salvo!
-  texto: Has recorrido toda la casa y has saludado a todo el mundo. Los otros dos regalos llegarán en las próximas versiones.
+  titulo: ¡Tres regalos a salvo!
+  texto: Has recorrido toda la casa y has saludado a todo el mundo. El último regalo llegará en las próximas versiones.
   boton: Seguir paseando

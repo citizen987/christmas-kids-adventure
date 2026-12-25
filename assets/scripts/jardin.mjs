@@ -1,4 +1,5 @@
 /** Muebles y decoración del jardín y la cabaña. */
+import { regaloDorado } from './efectos.mjs';
 import { azar, manchas, ruido } from './lienzo.mjs';
 import { fuego } from './muebles/piezas.mjs';
 import { M, cilindro, cojin, dibujo, esfera, frente, mueble, tapa, tono } from './volumen.mjs';
@@ -40,6 +41,28 @@ const hojas = (c, cx, cy, rx, ry, semilla, extra = 0) => {
 const bayas = (c, sitios) => { for (const [x, y] of sitios) c.rect(x, y, 2, 2, M.rojo[4]).px(x + 1, y + 1, M.rojo[1]).px(x, y, '#ffd0c0'); };
 /** Piedra tallada: silueta irregular con luz propia. */
 const sillar = (c, x, y, w, h, extra = 0) => { c.suave(x, y, w, h, 2, M.piedra[1]); cojin(c, x, y, w - 1, h - 1, 2, M.piedra, 2, extra); };
+
+/** El muñeco de nieve, a medio vestir o terminado. De sombrero lleva la chistera o el regalo dorado. */
+const muneco = ({ nariz, bufanda, regalo: tieneRegalo }) => dibujo(34, 50, (c) => {
+  const y = 4;
+  for (let t = 0; t <= 1; t += 0.05) c.px(9 - 7 * t, y + 26 - 6 * t, M.oscura[2]).px(24 + 7 * t, y + 26 - 7 * t, M.oscura[2]);
+  esfera(c, 16.5, y + 34, 11, 10.5, M.nieve, 0.1); esfera(c, 16.5, y + 23, 8.2, 7.8, M.nieve, 0.12); esfera(c, 16.5, y + 14, 6.8, 6.4, M.nieve, 0.16);
+  if (!tieneRegalo) { cilindro(c, 11, y + 1, 11, 9, M.carbon); c.rect(8, y + 9, 17, 2, M.carbon[4]).rect(8, y + 10, 17, 1, M.carbon[1]).rect(11, y + 6, 11, 2, M.rojo[3]); }
+  c.rect(13, y + 13, 2, 2, '#21112b').rect(19, y + 13, 2, 2, '#21112b');
+  if (nariz) c.rect(16, y + 15, 6, 2, '#ff9a4a').rect(16, y + 16, 5, 1, '#c4602c');
+  // Contento cuando ya no le falta nada.
+  c.rect(14, y + 18, 5, 1, '#21112b');
+  if (nariz && bufanda) c.px(13, y + 17, '#21112b').px(19, y + 17, '#21112b');
+  if (bufanda) { cojin(c, 10, y + 19, 14, 4, 2, M.rojo, 2); cojin(c, 20, y + 21, 5, 10, 2, M.rojo, 2); }
+  for (const b of [27, 32, 37]) c.rect(15, y + b, 2, 2, '#21112b');
+  if (tieneRegalo) {
+    const r = regaloDorado();
+    for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) {
+      const o = (j * r.w + i) * 4;
+      if (r.data[o + 3]) c.data.set(r.data.subarray(o, o + 4), (j * c.w + i + 9) * 4);
+    }
+  }
+});
 
 export const jardin = () => ({
   abeto_grande: abeto(66, 100, 5, 3),
@@ -107,13 +130,10 @@ export const jardin = () => ({
     for (const [x, y, a] of [[13, 60, 9], [68, 76, 9], [58, 36, 7], [30, 18, 4]]) esfera(c, x, y, a, 3, M.nieve, 0.15);
   }),
   escalerilla: dibujo(24, 34, (c) => { for (const x of [3, 18]) cilindro(c, x, 2, 3, 30, M.metal); for (const y of [13, 20, 27]) c.rect(6, y, 12, 1, M.metal[5]).rect(6, y + 1, 12, 2, M.metal[1]); }),
-  muneco_nieve: dibujo(34, 46, (c) => {
-    for (let t = 0; t <= 1; t += 0.05) c.px(9 - 7 * t, 26 - 6 * t, M.oscura[2]).px(24 + 7 * t, 26 - 7 * t, M.oscura[2]);
-    esfera(c, 16.5, 34, 11, 10.5, M.nieve, 0.1); esfera(c, 16.5, 23, 8.2, 7.8, M.nieve, 0.12); esfera(c, 16.5, 14, 6.8, 6.4, M.nieve, 0.16);
-    cilindro(c, 11, 1, 11, 9, M.carbon); c.rect(8, 9, 17, 2, M.carbon[4]).rect(8, 10, 17, 1, M.carbon[1]).rect(11, 6, 11, 2, M.rojo[3]);
-    c.rect(13, 13, 2, 2, '#21112b').rect(19, 13, 2, 2, '#21112b').rect(16, 15, 6, 2, '#ff9a4a').rect(16, 16, 5, 1, '#c4602c').rect(14, 18, 5, 1, '#21112b');
-    cojin(c, 10, 19, 14, 4, 2, M.rojo, 2); cojin(c, 20, 21, 5, 10, 2, M.rojo, 2); for (const y of [27, 32, 37]) c.rect(15, y, 2, 2, '#21112b');
-  }),
+  muneco_nieve: muneco({ nariz: true, bufanda: true }),
+  muneco_sin_nada: muneco({ regalo: true }),
+  muneco_con_nariz: muneco({ nariz: true, regalo: true }),
+  muneco_con_bufanda: muneco({ bufanda: true, regalo: true }),
   trineo: dibujo(44, 28, (c) => { for (const y of [22, 25]) { c.rect(3, y, 36, 1, M.oro[4]).rect(3, y + 1, 36, 1, M.oro[1]); } c.rect(39, 15, 2, 10, M.oro[3]).rect(37, 14, 3, 2, M.oro[4]); for (const x of [8, 30]) cilindro(c, x, 15, 3, 9, M.oscura); mueble(c, 2, 5, 36, 9, 7, M.rojo); for (const y of [8, 11]) c.rect(3, y, 33, 1, M.rojo[2]); esfera(c, 12, 6, 7, 3, M.nieve, 0.15); }),
   farola: dibujo(20, 60, (c) => { esfera(c, 9.5, 56, 6, 3, M.hierro); cilindro(c, 6, 50, 8, 5, M.hierro); cilindro(c, 8, 20, 4, 31, M.hierro); cilindro(c, 5, 18, 10, 3, M.hierro); c.rect(5, 7, 10, 12, '#ffc65a').rect(6, 8, 6, 9, '#ffe39a').rect(7, 9, 3, 6, '#fffbe0').rect(9, 7, 1, 12, M.hierro[2]); frente(c, 3, 5, 14, 3, M.hierro); cojin(c, 3, 1, 14, 5, 3, M.nieve, 2, 0.15); cojin(c, 4, 26, 6, 5, 2, M.rojo, 2); cojin(c, 10, 26, 6, 5, 2, M.rojo, 2); c.rect(6, 31, 2, 6, M.rojo[2]).rect(12, 31, 2, 5, M.rojo[2]); }),
   porton: dibujo(92, 76, (c) => {
