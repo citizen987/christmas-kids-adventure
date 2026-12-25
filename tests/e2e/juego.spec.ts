@@ -121,6 +121,9 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await boton(page, 'Volver').tap();
   await suena(['campana', 'volver']);
   await boton(page, 'Nueva partida').tap();
+  await suena(['volver', 'principal']);
+  // Dos sonidos iguales casi a la vez suenan como uno, y ningún dedo es tan rápido como esta prueba.
+  await page.waitForTimeout(100);
   await boton(page, '¡A jugar!').tap();
   await suena(['principal', 'principal']);
   await expect(page.getByTestId('room')).not.toBeEmpty();
