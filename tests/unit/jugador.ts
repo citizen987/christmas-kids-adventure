@@ -41,8 +41,23 @@ function options(s: Session): { name: string; target: Target }[] {
 
 export interface Playthrough { finished: boolean; seen: string[]; steps: string[]; missing: string }
 
-export function play(game: Game, hero: string, seed: number): Playthrough {
+/**
+ * Cómo elige. En las partidas impares, al azar en cada paso. En las pares, con preferencias fijas:
+ * siempre lo que más le gusta, y así hay cosas que deja para el final, como haría una persona.
+ */
+function chooser(seed: number) {
   const pick = dice(seed);
+  if (seed % 2) return <T>(left: T[]) => left[pick(left.length)];
+  const taste = new Map<string, number>();
+  const like = ({ name }: { name: string }) => {
+    if (!taste.has(name)) taste.set(name, pick(1e6));
+    return taste.get(name)!;
+  };
+  return <T extends { name: string }>(left: T[]) => left.reduce((best, o) => (like(o) > like(best) ? o : best));
+}
+
+export function play(game: Game, hero: string, seed: number): Playthrough {
+  const choose = chooser(seed);
   const s = start(hero, game);
   const steps: string[] = [];
   /** Lo ya probado sin que cambiara nada desde entonces. */
@@ -50,7 +65,7 @@ export function play(game: Game, hero: string, seed: number): Playthrough {
   while (steps.length < 1000) {
     const left = options(s).filter((o) => !tried.has(o.name));
     if (left.length === 0) break;
-    const { name, target } = left[pick(left.length)];
+    const { name, target } = choose(left);
     const before = signature(s.state);
     const walk = (to: Target) => {
       s.tap(to);
@@ -79,10 +94,10 @@ export function play(game: Game, hero: string, seed: number): Playthrough {
  * Juega varias partidas distintas. Se para cuando ya han salido todas las escenas, y como
  * poco juega `min`. Devuelve los fallos, explicados.
  */
-export function explore(game: Game, min = 4, max = 30): string[] {
+export function explore(game: Game, min = 4, max = 120): string[] {
   const unseen = new Set(game.content.story.scenes.map((s) => s.id));
   for (let seed = 1; seed <= max && (seed <= min || unseen.size > 0); seed++) {
-    const hero = game.heroes[seed % game.heroes.length];
+    const hero = game.heroes[(seed >> 1) % game.heroes.length];
     const { finished, seen, steps, missing } = play(game, hero, seed);
     for (const id of seen) unseen.delete(id);
     if (!finished) return [`Partida ${seed}, con ${hero}: se queda atascada (${missing}).\nLo que ha hecho: ${steps.join(' → ')}`];

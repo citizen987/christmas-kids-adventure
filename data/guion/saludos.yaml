@@ -105,7 +105,7 @@ siro_despues:
   cuando: {hablar: siro}
   repite: true
   dice:
-    - Zzz… (Siro se ha dormido sobre el hielo. Ronca en círculos).
+    - ¡Guau! (Siro te ofrece la pelota. Vas a cogerla y la esconde).
 
 peluson_saludo:
   cuando: {hablar: peluson}

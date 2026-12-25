@@ -31,5 +31,4 @@ export const suelo = () => ({
     c.rect(12, 12, 2, 1, M.hoja[3]);
     esfera(c, 6, 15, 2.2, 1.6, M.hoja, 0.35); c.px(1, 9, M.hoja[4]).px(19, 9, M.hoja[4]).px(20, 13, M.hoja[3]);
   }),
-  pelota: dibujo(12, 12, (c) => esfera(c, 5.5, 5.5, 4.6, 4.6, M.oro).rect(2, 5, 8, 1, M.rojo[4]).rect(3, 6, 7, 1, M.rojo[2])),
 });

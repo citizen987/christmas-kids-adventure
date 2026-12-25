@@ -16,5 +16,13 @@ zuco:
       dibujo: zuco_sentado
     - si: [{marca: zuco_se_aparta}]
       lugar: [470, 468]
-siro: {nombre: Siro, lugar: [424, 680]}
+siro:
+  nombre: Siro
+  lugar: [424, 680]
+  estados:
+    - si: [{no: {marca: siro_se_despierta}}]
+      dibujo: siro_dormido
+    - si: [{marca: siro_se_despierta}]
+      lugar: [466, 728]
+      dibujo: siro_con_pelota
 peluson: {nombre: Pelusón, lugar: [118, 644]}

@@ -7,12 +7,12 @@ test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 const foto = (page: Page, name: string) => page.screenshot({ path: `docs/capturas/${name}.png` });
 
 /** Coloca la partida guardada en un punto del mapa para retratarlo. */
-async function en(page: Page, x: number, y: number, facing = 'down') {
+async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta']) {
   await page.goto('./?debug');
-  await page.evaluate(([x, y, facing]) => {
+  await page.evaluate(([x, y, facing, inventory]) => {
     const key = 'christmas-kids-adventure:partida';
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory: ['galleta'] }));
-  }, [x, y, facing]);
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory }));
+  }, [x, y, facing, inventory] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
@@ -71,12 +71,20 @@ test('capturas', async ({ page }) => {
   await leerDialogo(page);
   await page.waitForTimeout(1500);
   await foto(page, '18-zuco-se-aparta');
-  const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items()[0])!);
+  const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items().find((i) => i.id === 'regalo_rojo')!)!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
   await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await expect(page.getByTestId('collections')).toContainText('1/2');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');
+  await en(page, 392, 690, 'right', ['pelota']);
+  await foto(page, '21-siro-dormido');
+  await page.getByTestId('inventory').getByRole('button').tap();
+  const siro = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'siro')!)!);
+  await page.touchscreen.tap(siro.x, siro.y - 12);
+  await leerDialogo(page);
+  await page.waitForTimeout(1500);
+  await foto(page, '22-siro-patina');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');

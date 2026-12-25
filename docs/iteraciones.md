@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 11 — El regalo azul (0.11.0)
+
+**Entregado**
+
+- El regalo azul de principio a fin: Siro duerme abrazado a él sobre el hielo, y se va patinando tras su pelota, que está en el salón.
+- Los dos regalos se consiguen en cualquier orden. El otro niño da la pista de lo que esté a medias y, si no hay nada, de por dónde seguir.
+- Respuestas propias al ofrecer la pelota a Zuco, Damián o el Pelusón.
+- El final provisional pide los dos regalos. Quien ya lo había visto puede seguir su partida y volver a verlo.
+
+**Para probar**
+
+- ¿Se entiende que Siro sueña con su pelota y dónde está?
+- Empezar por el azul o dejar uno a medias. ¿Las pistas siguen teniendo sentido?
+
 ## Iteración 10 — El regalo rojo (0.10.0)
 
 **Entregado**

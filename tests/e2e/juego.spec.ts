@@ -168,21 +168,22 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   // Con quien sí sirve cambia el escenario: se aparta y aparece lo que tapaba.
   const zuco = async () => (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'zuco')!;
   const before = await zuco();
-  expect(await page.evaluate(() => window.__juego.items())).toEqual([]);
+  const inWorld = async (id: string) => (await page.evaluate(() => window.__juego.items())).find((i) => i.id === id);
+  expect(await inWorld('regalo_rojo')).toBeUndefined();
   await slot.tap();
   await hablar(page, 'zuco');
   expect(await zuco()).not.toMatchObject({ x: before.x });
   await expect(slot).toHaveCount(0);
   await page.waitForTimeout(1200);
-  const [gift] = await page.evaluate(() => window.__juego.items());
+  const gift = (await inWorld('regalo_rojo'))!;
   await tocar(page, { x: gift.x, y: gift.y - 8 });
   await leerDialogo(page);
   await expect(toast).toContainText('Regalo rojo');
   await expect(slot).toHaveCount(0);
-  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await expect(page.getByTestId('collections')).toContainText('1/2');
   await page.reload();
   await boton(page, 'Continuar').tap();
-  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await expect(page.getByTestId('collections')).toContainText('1/2');
   await hablar(page, 'zuco');
 });
 
@@ -288,6 +289,10 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   const [note] = await page.evaluate(() => window.__juego.furniture('nota'));
   await tocar(page, note);
   await leerDialogo(page);
+  const coger = async (id: string) => {
+    await tocar(page, await page.evaluate((id) => { const i = window.__juego.items().find((i) => i.id === id)!; return { x: i.x, y: i.y - 8 }; }, id));
+    await leerDialogo(page);
+  };
   await hablar(page, 'damian');
   await hablar(page, 'elisa');
   // Sin permiso, la galleta se queda en la mesa.
@@ -303,14 +308,20 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await page.getByTestId('inventory').getByRole('button').tap();
   await hablar(page, 'zuco');
   await page.waitForTimeout(1200);
-  await tocar(page, await page.evaluate(() => { const [g] = window.__juego.items(); return { x: g.x, y: g.y - 8 }; }));
-  await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await coger('regalo_rojo');
+  await expect(page.getByTestId('collections')).toContainText('1/2');
   await hablar(page, 'siro');
+  await coger('pelota');
+  await tocar(page, { x: 392, y: 690 });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await hablar(page, 'siro');
+  await page.waitForTimeout(1500);
+  await coger('regalo_azul');
+  await expect(page.getByTestId('collections')).toContainText('2/2');
   await hablar(page, 'bruno');
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
-  await expect(page.getByTestId('message')).toContainText('¡El regalo rojo está a salvo!');
+  await expect(page.getByTestId('message')).toContainText('¡Dos regalos a salvo!');
   await cabe(page, 'message');
   await boton(page, 'Seguir paseando').tap();
   await quieto(page);

@@ -12,8 +12,17 @@ export const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
   c.rect(7, 2, 2, 2, lazo[1]);
 });
 
+/** La pelota de Siro, amarilla con una franja roja. */
+export const pelota = (c, cx, cy, r) => {
+  esfera(c, cx, cy, r, r, M.oro);
+  const w = Math.floor(r - 0.6);
+  return c.rect(cx - w, cy, w * 2 + 1, 1, M.rojo[4]).rect(cx - w, cy + 1, w * 2 + 1, 1, M.rojo[2]);
+};
+
 export const objetos = () => ({
   regalo_rojo: regalo(M.rojo, M.oro),
+  regalo_azul: regalo(M.azul, M.blanco),
+  pelota: dibujo(16, 16, (c) => pelota(c, 7, 8, 5.2)),
   galleta: dibujo(16, 16, (c) => {
     esfera(c, 4.5, 12, 2, 2.6, M.pino); esfera(c, 10.5, 12, 2, 2.6, M.pino); esfera(c, 3.5, 8, 2.6, 1.7, M.pino); esfera(c, 11.5, 8, 2.6, 1.7, M.pino);
     esfera(c, 7.5, 9, 3.6, 3.6, M.pino, 0.1); esfera(c, 7.5, 4.5, 3.5, 3.5, M.pino, 0.12);

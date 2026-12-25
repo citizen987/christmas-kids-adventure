@@ -60,13 +60,28 @@ describe('partida guardada', () => {
     const { seen, flags, ...rest } = newState(game, 'nora', 'Copo');
     const old = { ...rest, version: 4, pos: { x: 140, y: 176 }, talks: { elisa: 3 }, finished: true };
     const loaded = manager(JSON.stringify(old)).load();
-    expect(loaded).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, seen: greeted('elisa'), flags } });
+    expect(loaded).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, seen: greeted('elisa'), flags, finished: false } });
     expect(seen).toEqual([]);
     const fresh = start();
     const first = said(go(fresh, { kind: 'character', id: 'elisa' }));
     const again = start();
     if (loaded.status === 'ok') Object.assign(again.state, loaded.state);
     expect(said(go(again, { kind: 'character', id: 'elisa' }))).not.toEqual(first);
+  });
+
+  it('una partida terminada lo sigue estando, salvo que el final pida ahora algo más', () => {
+    const base = newState(game, 'nora', 'Copo');
+    const gifts = game.content.collections.flatMap((c) => c.items);
+    const done = {
+      ...base, finished: true, visitedRooms: game.content.map.rooms.map((r) => r.id),
+      talks: Object.fromEntries(game.peopleFor('nora').map((id) => [id, 1])), inventory: gifts, taken: gifts,
+    };
+    const finished = (raw: object) => {
+      const loaded = manager(JSON.stringify(raw)).load();
+      return loaded.status === 'ok' && loaded.state.finished;
+    };
+    expect(finished(done)).toBe(true);
+    expect(finished({ ...done, inventory: gifts.slice(1), taken: gifts.slice(1) })).toBe(false);
   });
 
   it('sigue funcionando si el navegador bloquea el guardado', () => {

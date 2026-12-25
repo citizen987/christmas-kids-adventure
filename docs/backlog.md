@@ -1,12 +1,12 @@
 # Backlog
 
-## Siguiente: iteración 11 — Regalo azul
+## Siguiente: iteración 12 — Regalo dorado
 
-Siro duerme en la piscina abrazado al regalo. Su pelota está en el salón, junto a la cama de los perros. Por dibujar: el regalo azul, la pelota como objeto y Siro dormido con el regalo.
+El muñeco de nieve lo lleva de sombrero y Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda está en el cuarto de los tíos y Sira da permiso. Por dibujar: el regalo dorado, la zanahoria, la bufanda y el muñeco antes y después.
 
 ## Después (orden por decidir)
 
-- **Resto del guion:** el regalo dorado, el morado y el final. Por dibujar: dos regalos, zanahoria, bufanda, bastón y las posturas que se quieran.
+- **Resto del guion:** el regalo morado y el final. Por dibujar: un regalo, el bastón y las posturas que se quieran.
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
 - **Sonido:** efectos y música originales, con su ajuste de volumen.

@@ -1,16 +1,18 @@
-# Lo que dice el otro niño después de saludar: siempre el siguiente paso. De lo último a lo primero.
+# Lo que dice el otro niño después de saludar: siempre el siguiente paso.
+# Primero lo que esté a medias, de lo último a lo primero; luego, por dónde empezar otro regalo.
 
-regalo_rojo_conseguido:
+regalos_conseguidos:
   cuando: {hablar: acompanante}
-  si: [{saludado: acompanante}, {tiene: regalo_rojo}]
+  si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}]
   repite: true
   dice:
-    - ¡Un regalo a salvo! Zuco lo ha incubado como si fuera un huevo.
+    - ¡Dos regalos a salvo! Uno huele a Zuco y el otro, a Siro.
     - Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
 
+# Regalo rojo.
 coger_regalo_rojo:
   cuando: {hablar: acompanante}
-  si: [{saludado: acompanante}, {marca: zuco_se_aparta}]
+  si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: zuco_se_aparta}]
   repite: true
   dice:
     - ¿Zuco se ha levantado? ¡Corre, coge el regalo rojo antes de que vuelva a sentarse!
@@ -24,17 +26,48 @@ dar_galleta:
 
 coger_galleta:
   cuando: {hablar: acompanante}
-  si: [{saludado: acompanante}, {marca: galleta_permiso}]
+  si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: galleta_permiso}]
   repite: true
   dice:
     - ¿La abuela te deja? ¡Pues coge la galleta de la cocina, antes de que lo haga yo!
 
 pedir_galleta:
   cuando: {hablar: acompanante}
-  si: [{saludado: acompanante}, {marca: quiere_galleta}]
+  si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: quiere_galleta}]
   repite: true
   dice:
     - Zuco solo se mueve por comida. Pídele la galleta a la abuela Elisa.
+
+# Regalo azul.
+coger_regalo_azul:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {no: {tiene: regalo_azul}}, {marca: siro_se_despierta}]
+  repite: true
+  dice:
+    - ¿Siro ya tiene su pelota? ¡Pues el regalo azul está solo en el hielo! Ve a por él.
+
+lanzar_pelota:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: pelota}]
+  repite: true
+  dice:
+    - Siro duerme en la piscina. Toca la pelota y luego toca a Siro. Y aparta los pies.
+
+buscar_pelota:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {no: {tiene: regalo_azul}}, {marca: quiere_pelota}]
+  repite: true
+  dice:
+    - La pelota de Siro está en el salón, junto a la cama de los perros. La que brilla de babas.
+
+# Por dónde empezar.
+mirar_a_siro:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: regalo_rojo}]
+  repite: true
+  dice:
+    - ¡Un regalo a salvo! Zuco lo ha incubado como si fuera un huevo.
+    - Siro duerme en la piscina abrazado a algo azul. Y las mantas no llevan lazo.
 
 mirar_a_zuco:
   cuando: {hablar: acompanante}

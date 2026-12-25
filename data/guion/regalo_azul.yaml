@@ -1,0 +1,67 @@
+# El regalo azul: Siro duerme en el hielo abrazado a él. Al lanzarle su pelota, se despierta y va a por ella.
+#   quiere_pelota       ya sabe que le hace falta
+#   siro_se_despierta   Siro se ha ido con la pelota y el regalo está libre
+
+siro_dormido:
+  cuando: {hablar: siro}
+  si: [{no: {marca: siro_se_despierta}}, {no: {tiene: pelota}}]
+  dice:
+    - Zzz… (Siro duerme abrazado a un regalo azul).
+    - yo: Siro, ¿me lo das?
+    - Zzz… pelota… zzz… (Siro habla en sueños. Mejor no darle vueltas).
+    - yo: ¿Su pelota? Estará junto a su cama, en el salón.
+  hace: [{marcar: quiere_pelota}]
+
+siro_huele_pelota:
+  cuando: {hablar: siro}
+  si: [{no: {marca: siro_se_despierta}}, {tiene: pelota}]
+  repite: true
+  dice:
+    - Zzz… ¿snif? (Siro ha olido la pelota. Mueve las cuatro patas sin despertarse).
+
+siro_ronca:
+  cuando: {hablar: siro}
+  si: [{no: {marca: siro_se_despierta}}]
+  repite: true
+  dice:
+    - Zzz… (Siro ronca en círculos y abraza el regalo todavía más fuerte).
+
+coge_pelota:
+  cuando: {coger: pelota}
+  dice:
+    - La pelota de Siro. Tiene más babas que goma.
+  hace: [{dar: pelota}]
+
+pelota_con_siro:
+  cuando: {usar: pelota, con: siro}
+  dice:
+    - yo: ¡Siro, la pelota!
+    - ¡Guau! (Siro sale disparado. Las patas van por un lado y Siro, por otro).
+    - (La atrapa patinando de culo y saluda al público. No hay público).
+  hace: [{quitar: pelota}, {marcar: siro_se_despierta}]
+
+# Lanzársela a quien no es.
+pelota_con_zuco:
+  cuando: {usar: pelota, con: zuco}
+  repite: true
+  dice:
+    - (Zuco mira la pelota. Si no se come, no es asunto suyo).
+
+pelota_con_damian:
+  cuando: {usar: pelota, con: damian}
+  repite: true
+  dice:
+    - En casa no se juega a la pelota. Lo digo mirando la vajilla.
+
+pelota_con_peluson:
+  cuando: {usar: pelota, con: peluson}
+  repite: true
+  dice:
+    - No me lances eso. Los cojines rebotamos.
+
+coge_regalo_azul:
+  cuando: {coger: regalo_azul}
+  dice:
+    - ¡El regalo azul! Está congelado por un lado y babeado por el otro.
+    - En el lazo hay un pelo verde. Alguien necesita un peine.
+  hace: [{dar: regalo_azul}]

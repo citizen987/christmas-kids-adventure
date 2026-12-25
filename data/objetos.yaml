@@ -12,3 +12,15 @@ regalo_rojo:
   estados:
     - si: [{marca: zuco_se_aparta}]
       lugar: [402, 466]
+pelota:
+  nombre: Pelota de Siro
+  descripcion: Bota, rueda y gotea.
+  lugar: [246, 344]
+# Hasta que Siro se despierta, el regalo va en su dibujo: personaje/siro_dormido.
+regalo_azul:
+  nombre: Regalo azul
+  descripcion: Está frío y tiene marcas de patas. Es de los que se abrazan.
+  coleccion: regalos
+  estados:
+    - si: [{marca: siro_se_despierta}]
+      lugar: [424, 682]

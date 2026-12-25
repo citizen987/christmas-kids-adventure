@@ -53,6 +53,7 @@ export function parseState(raw: unknown, game: Game): GameState | null {
     const { x, y } = raw.pos as unknown as Point;
     if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y }) && world.roomAt({ x, y })) state.pos = { x, y };
   }
-  state.finished = sameHouse && raw.finished === true;
+  // Si el final pide ahora algo más, como un regalo nuevo, la partida vuelve a estar por terminar.
+  state.finished = sameHouse && raw.finished === true && story.isOver(game.contextFor(state));
   return state;
 }

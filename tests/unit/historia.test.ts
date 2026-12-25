@@ -5,4 +5,4 @@ import { explore } from './jugador.ts';
 
 it('en cualquier orden se llega al final, nadie se queda atascado y salen todas las escenas', () => {
   expect(explore(game)).toEqual([]);
-}, 60_000);
+}, 120_000);

@@ -66,6 +66,13 @@ galleta_con_elisa:
   dice:
     - Guárdala para tu emergencia. Yo ya he probado doce, por si acaso.
 
+galleta_con_siro_dormido:
+  cuando: {usar: galleta, con: siro}
+  si: [{no: {marca: siro_se_despierta}}]
+  repite: true
+  dice:
+    - Zzz… (Siro la huele sin despertarse y estornuda. Sueña con otra cosa).
+
 galleta_con_siro:
   cuando: {usar: galleta, con: siro}
   repite: true

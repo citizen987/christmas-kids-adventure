@@ -1,6 +1,6 @@
 /** Personajes: 3 vistas (de frente, de espaldas, de lado) × 4 fotogramas (quieto, paso, paso, parpadeo). */
 import { Lienzo, azar } from './lienzo.mjs';
-import { regalo } from './efectos.mjs';
+import { pelota, regalo } from './efectos.mjs';
 import { P } from './paleta.mjs';
 import { M, iluminar } from './volumen.mjs';
 
@@ -262,6 +262,30 @@ function zucoSentado(dir, n) {
   return c;
 }
 
+/** Siro dormido de lado, con el regalo azul entre las patas. Igual desde cualquier lado. */
+function siroDormido() {
+  const o = PERROS.siro;
+  const c = new Lienzo(36, 26);
+  c.paste(regalo(M.azul, M.blanco), 16, 1);
+  c.ellipse(20, 19, 12.5, 5.4, o.pelo).ellipse(29, 17.5, 4.5, 5, o.pelo).rect(33, 13, 2, 3, o.pelo).rect(12, 23, 17, 1, o.sombra);
+  c.rect(3, 8, 3, 6, o.pelo).rect(4, 9, 1, 4, P.rosa).rect(13, 8, 3, 6, o.pelo).rect(14, 9, 1, 4, P.rosa);
+  c.round(2, 11, 15, 11, o.pelo).round(5, 15, 8, 6, o.claro).rect(7, 15, 4, 2, P.linea).rect(6, 19, 6, 1, o.sombra);
+  c.rect(4, 14, 3, 1, P.linea).rect(12, 14, 3, 1, P.linea).rect(5, 22, 9, 1, o.collar);
+  c.round(17, 12, 9, 4, o.pelo).rect(18, 15, 7, 1, o.sombra).round(24, 19, 8, 4, o.claro);
+  return c.outline(P.linea);
+}
+
+/** Siro con la pelota delante. El dibujo va centrado en Siro. */
+function siroConPelota(dir, n) {
+  const c = new Lienzo(42, 22);
+  c.paste(perro(PERROS.siro, dir, n), 9, 0);
+  const bola = new Lienzo(42, 22);
+  pelota(bola, 36, 16, 3.6);
+  bola.outline(P.linea);
+  for (let i = 0; i < c.data.length; i += 4) if (bola.data[i + 3]) c.data.set(bola.data.subarray(i, i + 4), i);
+  return c;
+}
+
 /** Una hoja por personaje: filas de frente, de espaldas y de lado; cuatro fotogramas por fila. */
 function hoja(dibujos) {
   const { w, h } = dibujos[0];
@@ -278,6 +302,8 @@ export function personajes() {
       for (const [id, o] of Object.entries(GENTE)) (out[id] ??= []).push(persona(o, dir, n));
       for (const [id, o] of Object.entries(PERROS)) (out[id] ??= []).push(perro(o, dir, n));
       (out.zuco_sentado ??= []).push(zucoSentado(dir, n));
+      (out.siro_dormido ??= []).push(siroDormido());
+      (out.siro_con_pelota ??= []).push(siroConPelota(dir, n));
       (out.peluson ??= []).push(peluson(dir, n));
     }
   }

@@ -60,13 +60,13 @@
   ca: Fa olor de canyella. Li falta un peu, però somriu igual.
   en: It smells of cinnamon. It's missing a foot, but it's still smiling.
 
-- es: ¡El regalo rojo está a salvo!
-  ca: El regal vermell està fora de perill!
-  en: The red present is safe!
+- es: ¡Dos regalos a salvo!
+  ca: Dos regals fora de perill!
+  en: Two presents are safe!
 
-- es: Has recorrido toda la casa y has saludado a todo el mundo. Los otros tres regalos llegarán en las próximas versiones.
-  ca: Has recorregut tota la casa i has saludat tothom. Els altres tres regals arribaran en les properes versions.
-  en: You've explored the whole house and said hello to everyone. The other three presents are coming in future versions.
+- es: Has recorrido toda la casa y has saludado a todo el mundo. Los otros dos regalos llegarán en las próximas versiones.
+  ca: Has recorregut tota la casa i has saludat tothom. Els altres dos regals arribaran en les properes versions.
+  en: You've explored the whole house and said hello to everyone. The other two presents are coming in future versions.
 
 - es: Seguir paseando
   ca: Continua passejant
@@ -83,3 +83,19 @@
 - es: No suena al agitarlo. Pero huele un poco a perro.
   ca: No fa soroll quan el sacseges. Però fa una mica d'olor de gos.
   en: It doesn't rattle when you shake it. But it smells a bit of dog.
+
+- es: Pelota de Siro
+  ca: Pilota d'en Siro
+  en: Siro's ball
+
+- es: Bota, rueda y gotea.
+  ca: Bota, roda i degota.
+  en: It bounces, rolls and drips.
+
+- es: Regalo azul
+  ca: Regal blau
+  en: Blue present
+
+- es: Está frío y tiene marcas de patas. Es de los que se abrazan.
+  ca: Està fred i té marques de potes. És dels que s'abracen.
+  en: It's cold and covered in paw prints. It's the huggable kind.
