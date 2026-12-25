@@ -1,0 +1,20 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const { viewport, ...phone } = devices['Pixel 7'];
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: true,
+  timeout: 90_000,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  use: { ...phone, baseURL: 'http://localhost:4173/', screenshot: 'only-on-failure' },
+  projects: [
+    { name: 'vertical', use: { viewport } },
+    { name: 'horizontal', use: { viewport: { width: viewport.height, height: viewport.width } } },
+  ],
+  // Se prueba la versión compilada, la misma que se publica.
+  webServer: { command: 'npm run build && npm run preview', url: 'http://localhost:4173/', reuseExistingServer: !process.env.CI },
+});

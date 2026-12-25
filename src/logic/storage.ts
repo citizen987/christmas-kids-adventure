@@ -1,0 +1,90 @@
+import type { GameState } from './state';
+import { parseState } from './state';
+import type { HeroId } from './types';
+import type { World } from './world';
+
+export const SAVE_KEY = 'christmas-kids-adventure:partida';
+export const SETTINGS_KEY = 'christmas-kids-adventure:ajustes';
+
+export interface Settings {
+  text: 'normal' | 'grande';
+  speed: 'normal' | 'rapida';
+}
+
+type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+/** Almacén de reserva para cuando el navegador no deja guardar. */
+export function memoryStore(): Store {
+  const data = new Map<string, string>();
+  return {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => void data.set(k, v),
+    removeItem: (k) => void data.delete(k),
+  };
+}
+
+/** Usa localStorage solo si de verdad funciona (hay navegadores que lo bloquean). */
+export function openStore(getStorage: () => Store): { store: Store; persistent: boolean } {
+  try {
+    const store = getStorage();
+    const probe = `${SAVE_KEY}:prueba`;
+    store.setItem(probe, '1');
+    store.removeItem(probe);
+    return { store, persistent: true };
+  } catch {
+    return { store: memoryStore(), persistent: false };
+  }
+}
+
+export type LoadResult = { status: 'empty' | 'damaged' } | { status: 'ok'; state: GameState };
+
+export class SaveManager {
+  constructor(private readonly store: Store, private readonly worldFor: (hero: HeroId) => World) {}
+
+  private read(key: string): unknown {
+    const text = this.store.getItem(key);
+    if (text === null || text.trim() === '') return undefined;
+    try {
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  }
+
+  load(): LoadResult {
+    const raw = this.read(SAVE_KEY);
+    if (raw === undefined) return { status: 'empty' };
+    const state = parseState(raw, this.worldFor);
+    return state ? { status: 'ok', state } : { status: 'damaged' };
+  }
+
+  /** Devuelve `false` si no se pudo escribir (por ejemplo, sin espacio). */
+  save(state: GameState): boolean {
+    try {
+      this.store.setItem(SAVE_KEY, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  clear(): void {
+    this.store.removeItem(SAVE_KEY);
+  }
+
+  loadSettings(): Settings {
+    const raw = this.read(SETTINGS_KEY) as Partial<Settings> | null | undefined;
+    return {
+      text: raw?.text === 'grande' ? 'grande' : 'normal',
+      speed: raw?.speed === 'rapida' ? 'rapida' : 'normal',
+    };
+  }
+
+  saveSettings(settings: Settings): void {
+    try {
+      this.store.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch {
+      // Sin espacio: los ajustes siguen valiendo hasta cerrar.
+    }
+  }
+}
