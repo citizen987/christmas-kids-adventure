@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 24 — Dejar el dedo quieto (0.24.0)
+
+**Entregado**
+
+- Con el dedo quieto medio segundo, una ola de estrellas señala a las personas, los objetos y los muebles que contestan, en lo ya visitado. Funciona de cerca y de lejos.
+- La primera vez que se juega, tres pistas con una manopla enseñan a arrastrar, pellizcar y dejar el dedo quieto. Las que ya se han descubierto no salen.
+- De lejos y tumbado, la nieve de los lados llega hasta el borde en los móviles muy alargados.
+
+**Para probar**
+
+- ¿Salen las estrellas sin querer al tocar despacio? Es más probable con los pequeños.
+- Las pistas, con alguien que no conozca el juego: ¿ayudan o estorban? En un móvil donde ya se ha jugado salen una vez, salvo las de los gestos que se hagan antes.
+- ¿Se ven bien las estrellas de lejos?
+
+**Resultado de la 23:** pellizcar funciona en el navegador de Samsung.
+
 ## Iteración 23 — Pellizcar (0.23.0)
 
 **Entregado**

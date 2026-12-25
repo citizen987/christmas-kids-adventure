@@ -16,7 +16,8 @@ import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
 import { Snow } from './snow.ts';
 import { Soundscape } from './soundscape.ts';
-import { targetAt } from './targets.ts';
+import { Sparks } from './sparks.ts';
+import { targetAt, touchables } from './targets.ts';
 import { listenTouches } from './touch.ts';
 
 /** Hasta esta distancia, un personaje que cambia de sitio va andando. */
@@ -35,6 +36,7 @@ export class WorldScene extends Phaser.Scene {
   private snow!: Snow;
   private breath!: Breath;
   private dust!: Dust;
+  sparks!: Sparks;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
@@ -52,7 +54,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { session, parent, frozen, onFar } = this.options;
+    const { session, parent, frozen, onFar, onGesture } = this.options;
     if (!this.textures.exists('atlas') || !this.textures.exists('background')) return;
     this.cameras.main.setBackgroundColor('#1c2440');
     this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
@@ -73,13 +75,15 @@ export class WorldScene extends Phaser.Scene {
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.dust = new Dust(this, session.world);
+    this.sparks = new Sparks(this);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
     const release = listenTouches(parent, {
       onTap: (at) => { if (!frozen()) this.tap(at); },
-      onDrag: (by) => { if (!frozen()) this.lens.drag(by); },
+      onHold: (at) => { if (!frozen()) { this.point(at); onGesture('hold'); } },
+      onDrag: (by) => { if (!frozen()) { this.lens.drag(by); onGesture('drag'); } },
       onRelease: (velocity) => { if (!frozen()) this.lens.fling(velocity); },
-      onPinch: (pinch) => { if (!frozen()) this.lens.pinch(pinch); },
+      onPinch: (pinch) => { if (!frozen()) { this.lens.pinch(pinch); onGesture('pinch'); } },
       // Aunque haya empezado una conversación: la vista no puede quedarse a medias.
       onPinchEnd: () => this.lens.pinchEnd(),
     });
@@ -89,7 +93,13 @@ export class WorldScene extends Phaser.Scene {
     this.onReady();
   }
 
+  /** Señala todo lo que se puede tocar. */
+  private point(finger: Point): void {
+    this.sparks.show(touchables({ session: this.options.session, actors: this.actors, furniture: this.furniture }), this.lens.worldAt(finger), this.lens.zoom);
+  }
+
   private tap(finger: Point): void {
+    this.sparks.clear();
     const { session, using } = this.options;
     const { lens, actors, furniture } = this;
     const point = lens.worldAt(finger);
@@ -167,6 +177,7 @@ export class WorldScene extends Phaser.Scene {
     this.snow.update(seconds, view);
     this.breath.update(this.clock, this.hero, this.actors.values());
     this.dust.update(seconds);
+    this.sparks.update(seconds);
   }
 
   /** Se entra por primera vez en una estancia: aparece quien está en ella y lo que se puede coger. */

@@ -24,6 +24,9 @@ test('capturas', async ({ page }) => {
   // Lo que queda libre en un móvil corriente con las barras del navegador.
   await page.setViewportSize({ width: 360, height: 603 });
   await page.goto('./');
+  // Sin pistas de gestos por medio.
+  await page.evaluate(() => localStorage.setItem('christmas-kids-adventure:ajustes', JSON.stringify({ gestures: ['drag', 'pinch', 'hold'] })));
+  await page.reload();
   await page.waitForTimeout(300);
   await foto(page, '01-menu');
   await boton(page, 'Nueva partida').tap();

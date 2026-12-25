@@ -6,6 +6,7 @@ import { el } from '../dom.ts';
 import { dialogBox, type Speech } from './dialog.ts';
 import { collectionList, type CollectionCount } from './collections.ts';
 import { bump, fly } from './flight.ts';
+import { gestureHint, type HintedGesture } from './hint.ts';
 import { Inventory } from './inventory.ts';
 import { Magnifier } from './magnifier.ts';
 
@@ -21,6 +22,7 @@ export class Hud {
   private dialog: HTMLElement | null = null;
   private toastTimer = 0;
   private message: string | null = null;
+  private hint: HintedGesture | null = null;
 
   constructor({ onPause, onLook }: { onPause: () => void; onLook: () => void }) {
     this.magnifier = new Magnifier(onLook);
@@ -30,6 +32,11 @@ export class Hud {
 
   get talking(): boolean {
     return this.dialog !== null;
+  }
+
+  /** Hay algo que leer: no es momento de pistas. */
+  get busy(): boolean {
+    return this.talking || !!this.message || !!this.using;
   }
 
   /** Objeto del inventario elegido para usarlo. */
@@ -82,6 +89,13 @@ export class Hud {
     });
   }
 
+  /** Enseña un gesto, o deja de hacerlo. */
+  setHint(hint: HintedGesture | null): void {
+    if (hint === this.hint) return;
+    this.hint = hint;
+    this.paintToast();
+  }
+
   toast(text: string): void {
     this.message = text;
     clearTimeout(this.toastTimer);
@@ -89,12 +103,13 @@ export class Hud {
     this.paintToast();
   }
 
-  /** Un aviso dura un momento; mientras hay un objeto elegido, se lee qué es y cómo se usa. */
+  /** Un aviso dura un momento; mientras hay un objeto elegido, se lee qué es y cómo se usa. Las pistas, lo último. */
   private paintToast(): void {
-    const { message, using } = this;
-    this.toastBox.classList.toggle('visible', !!message || !!using);
+    const { message, using, hint } = this;
+    this.toastBox.classList.toggle('visible', !!message || !!using || !!hint);
     if (message) this.toastBox.replaceChildren(message);
     else if (using) this.toastBox.replaceChildren(t(`item.${using}.desc`), el('small', {}, t('game.using')));
+    else if (hint) this.toastBox.replaceChildren(gestureHint(hint));
   }
 
   /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */

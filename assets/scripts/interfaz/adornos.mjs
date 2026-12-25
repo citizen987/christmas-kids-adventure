@@ -81,6 +81,15 @@ export const adornos = () => ({
     c.rect(5, 11, 2, 3, '#ffe3d0').rect(7, 9, 2, 2, '#ffe3d0');
   }),
 
+  /** Manopla roja con el dedo estirado, para enseñar los gestos. */
+  manopla: dibujo(18, 22, (c) => {
+    cojin(c, 7, 1, 5, 12, 2, M.rojo, 2);
+    cojin(c, 4, 8, 12, 9, 3, M.rojo, 2);
+    cojin(c, 1, 9, 5, 5, 2, M.rojo, 2);
+    cojin(c, 4, 16, 12, 5, 1, M.blanco, 2);
+    for (const x of [7, 10, 13]) c.rect(x, 17, 1, 3, M.blanco[2]);
+  }),
+
   lupa_menos: lupa(false),
   lupa_mas: lupa(true),
 

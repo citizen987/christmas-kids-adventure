@@ -28,7 +28,7 @@ Tres reglas mantienen las piezas separadas:
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); qué se oye y qué se pisa (`soundscape`) |
-| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`) y a qué distancias (`scales`). No saben nada de este juego |
+| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game` | Arrancar y parar Phaser |
@@ -55,7 +55,7 @@ Tres reglas mantienen las piezas separadas:
 
 ## Cómo fluye un toque
 
-1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban.
+1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, mantener, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban; mantener enciende las estrellas de `engine/sparks.ts`.
 2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 3. `Session.tap()` calcula el camino.
 4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.

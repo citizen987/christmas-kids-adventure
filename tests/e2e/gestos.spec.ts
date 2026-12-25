@@ -11,6 +11,14 @@ const pellizcar = async (page: Page, desde = 30, hasta = 130) => {
   const { x, y } = centro(page);
   await deslizar(page, [[x - desde, y], [x - hasta, y]], [[x + desde, y], [x + hasta, y]]);
 };
+/** Deja un dedo quieto en el centro más de lo que dura un toque. */
+const mantener = async (page: Page) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [centro(page)] });
+  await page.waitForTimeout(800);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+};
 /** Lo que miden en pantalla cien píxeles del escenario. */
 const ancho = (page: Page) => page.evaluate(() => Math.round(window.__juego.screenOf({ x: 100, y: 0 })!.x - window.__juego.screenOf({ x: 0, y: 0 })!.x));
 
@@ -102,4 +110,39 @@ test('tocar el suelo pegado a un botón no pulsa el botón', async ({ page }) =>
     await page.waitForTimeout(100);
     await expect(lupa, `a ${lejos} px`).not.toHaveClass(/lejos/, { timeout: 500 });
   }
+});
+
+test('dejar el dedo quieto señala lo que se puede tocar, sin andar', async ({ page }) => {
+  await empezar(page);
+  const { pos } = await estado(page);
+  await mantener(page);
+  const cuantas = await page.evaluate(() => window.__juego.sparks());
+  // En el cuarto: el otro niño, la pelusa, y los muebles que contestan. Nada de las zonas sin visitar.
+  expect(cuantas).toBeGreaterThanOrEqual(3);
+  expect(cuantas).toBeLessThan(8);
+  expect(await page.evaluate(() => window.__juego.sounds())).toContain('destello');
+  expect((await estado(page)).pos).toEqual(pos);
+  await expect.poll(() => page.evaluate(() => window.__juego.sparks())).toBe(0);
+  // Después se sigue tocando como siempre.
+  await tocar(page, { x: 140, y: 176 });
+  expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
+});
+
+test('las pistas enseñan los gestos una sola vez', async ({ page }) => {
+  await empezar(page);
+  await expect(page.getByTestId('hint-drag')).toBeVisible({ timeout: 10_000 });
+  // Caben en la pantalla.
+  const caja = (await page.getByTestId('toast').boundingBox())!;
+  expect(caja.x).toBeGreaterThanOrEqual(0);
+  expect(caja.x + caja.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  const { x, y } = centro(page);
+  await deslizar(page, [[x, y + 60], [x, y - 60]]);
+  await expect(page.getByTestId('hint-drag')).toBeHidden();
+  await pellizcar(page);
+  await mantener(page);
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('room')).not.toBeEmpty();
+  await page.waitForTimeout(6000);
+  await expect(page.getByTestId('toast')).not.toBeVisible();
 });

@@ -57,6 +57,8 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Arrastrar con un dedo: mirar alrededor.** La vista se desliza un poco al soltarla. Vuelve al protagonista al tocar para ir a otro sitio o cuando alguien habla.
 - **Lupa, bajo la bola de pausa:** se ve casi toda la casa y, al tocarla otra vez, se vuelve. Desde lejos, tocar un sitio solo lleva hasta allí y acerca la vista: todo es demasiado pequeño para acertar.
 - **Pellizcar: acercar y alejar.** Lo que hay entre los dedos no se mueve de sitio. Al soltar, se ajusta a la distancia nítida más próxima, y esa se conserva al andar. Del todo lejos es lo mismo que la lupa. La página del navegador nunca se amplía.
+- **Dejar el dedo quieto medio segundo:** una ola de estrellas señala lo que se puede tocar en las zonas ya visitadas: personas, objetos y muebles que contestan. No hace andar. No depende del objeto elegido, para no chivar la solución de un puzle.
+- **Pistas de los gestos:** la primera vez que se juega en un móvil, una etiqueta con una manopla enseña a arrastrar, pellizcar y dejar el dedo quieto. De una en una, solo cuando no hay nada más que leer. Cada una se va al hacer el gesto o a los nueve segundos, y no vuelve. Lo que ya se ha descubierto no se enseña.
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.

@@ -1,10 +1,11 @@
 /** La partida en pantalla: une la sesión, el motor gráfico y los indicadores, y guarda. */
 import { sounds } from '../audio/sounds.ts';
 import { game, t } from '../content.ts';
-import type { GameView } from '../engine/game.ts';
+import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
 import type { Line } from '../logic/story/types.ts';
+import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
 import { pausePanel } from '../ui/screens/pause.ts';
@@ -17,10 +18,16 @@ const SPEED = { normal: 95, rapida: 150 };
 /** Altura a la que asoma sobre el protagonista lo que acaba de conseguir. */
 const HEAD = 44;
 
+/** Los gestos que se enseñan, por orden. */
+const GESTURES: readonly LookGesture[] = ['drag', 'pinch', 'hold'];
+/** Cada cuánto se mira si toca enseñar alguno. */
+const COACH_SECONDS = 0.25;
+
 export class Play {
   session: Session | null = null;
   view: GameView | null = null;
   private hud: Hud | null = null;
+  private coachTimer = 0;
 
   constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
 
@@ -38,6 +45,7 @@ export class Play {
       // Phaser pesa: se descarga al jugar, no al abrir el menú.
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
+      const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
       this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar() });
       this.showBelongings(this.hud, state);
       this.view = await startGame({
@@ -49,9 +57,17 @@ export class Play {
         paused: () => this.paused,
         onEvents: (events) => this.handle(events),
         onFar: (far) => this.hud?.setFar(far),
+        onGesture: (gesture) => {
+          if (gesture === 'hold') sounds.play('destello');
+          coach.learn(gesture);
+        },
       });
       this.session = session;
       layer.replaceChildren(this.hud.root);
+      this.coachTimer = window.setInterval(() => {
+        const { hud } = this;
+        hud?.setHint(coach.update(COACH_SECONDS, !this.paused && !hud.busy));
+      }, COACH_SECONDS * 1000);
       if (document.hidden) this.pause();
     } catch (error) {
       console.error(error);
@@ -103,6 +119,7 @@ export class Play {
 
   private stop(): void {
     this.save();
+    clearInterval(this.coachTimer);
     this.view?.destroy();
     this.view = null;
     this.session = null;

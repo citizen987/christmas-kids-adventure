@@ -3,6 +3,7 @@ import { game } from '../../src/content.ts';
 import { newState } from '../../src/logic/save/state.ts';
 import { Session } from '../../src/logic/session.ts';
 import { Camera } from '../../src/logic/view/camera.ts';
+import { Coach } from '../../src/logic/view/coach.ts';
 import { Gestures } from '../../src/logic/view/gestures.ts';
 import { scalesFor, settled } from '../../src/logic/view/scales.ts';
 
@@ -11,6 +12,7 @@ describe('gestos', () => {
     const log: string[] = [];
     const g = new Gestures({
       onTap: (p) => log.push(`toque ${p.x},${p.y}`),
+      onHold: (p) => log.push(`quieto ${p.x},${p.y}`),
       onDrag: (p) => log.push(`arrastre ${p.x},${p.y}`),
       onRelease: (v) => log.push(`suelta ${Math.round(v.x)},${Math.round(v.y)}`),
       onPinch: ({ factor, at, by }) => log.push(`pellizco ×${factor} en ${at.x},${at.y} mueve ${by.x},${by.y}`),
@@ -59,6 +61,32 @@ describe('gestos', () => {
     g.down(3, { x: 1, y: 1 }, 40);
     g.up(3, { x: 1, y: 1 }, 50);
     expect(log).toEqual(['toque 1,1']);
+  });
+
+  test('un dedo quieto avisa una vez y al levantarlo no toca', () => {
+    const { g, log } = probar();
+    g.down(1, { x: 50, y: 50 }, 0);
+    g.wait(300);
+    expect(log).toEqual([]);
+    g.wait(510);
+    g.wait(900);
+    g.up(1, { x: 50, y: 50 }, 1000);
+    expect(log).toEqual(['quieto 50,50']);
+    // El aviso del primer dedo no vale para un toque que ha empezado después.
+    g.down(2, { x: 10, y: 10 }, 1100);
+    g.wait(1200);
+    g.up(2, { x: 10, y: 10 }, 1250);
+    expect(log).toEqual(['quieto 50,50', 'toque 10,10']);
+  });
+
+  test('tras mantener el dedo se puede arrastrar, y arrastrando no se avisa', () => {
+    const { g, log } = probar();
+    g.down(1, { x: 0, y: 0 }, 0);
+    g.wait(510);
+    g.move(1, { x: 20, y: 0 }, 600);
+    g.move(1, { x: 30, y: 0 }, 610);
+    g.wait(1200);
+    expect(log).toEqual(['quieto 0,0', 'arrastre 10,0']);
   });
 
   test('se puede volver a pellizcar sin levantar el primer dedo, y la palma no cuenta', () => {
@@ -205,5 +233,42 @@ describe('estancias sin visitar', () => {
     session.state.visitedRooms.push('salon');
     expect(session.discovered(place('damian'))).toBe(true);
     expect(session.discovered(place('peluson'))).toBe(false);
+  });
+});
+
+describe('pistas de los gestos', () => {
+  const nuevo = (known: ('a' | 'b')[] = []) => {
+    const learned: string[][] = [];
+    const coach = new Coach<'a' | 'b'>(['a', 'b'], known, (k) => learned.push(k));
+    /** Pasa el tiempo y devuelve la pista que queda. */
+    const pasa = (seconds: number, free = true) => { let hint = null; for (let t = 0; t < seconds; t++) hint = coach.update(1, free); return hint; };
+    return { coach, learned, pasa };
+  };
+
+  test('salen de una en una, con descanso, y al hacer el gesto se van', () => {
+    const { coach, learned, pasa } = nuevo();
+    expect(pasa(3)).toBeNull();
+    expect(pasa(1)).toBe('a');
+    coach.learn('a');
+    expect(pasa(11)).toBeNull();
+    expect(pasa(1)).toBe('b');
+    // Si no se hace, se va sola y no insiste.
+    expect(pasa(9)).toBeNull();
+    expect(pasa(60)).toBeNull();
+    expect(learned).toEqual([['a'], ['a', 'b']]);
+  });
+
+  test('lo ya descubierto no se enseña', () => {
+    const { coach, pasa } = nuevo(['a']);
+    coach.learn('b');
+    expect(pasa(60)).toBeNull();
+  });
+
+  test('mientras hay algo que leer, se esconden y el tiempo no cuenta', () => {
+    const { pasa } = nuevo();
+    expect(pasa(60, false)).toBeNull();
+    expect(pasa(4)).toBe('a');
+    expect(pasa(60, false)).toBeNull();
+    expect(pasa(5)).toBe('a');
   });
 });

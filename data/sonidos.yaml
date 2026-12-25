@@ -125,6 +125,14 @@ sonidos:
     notas:
       - {con: madera, nota: do6, fuerza: 0.6}
       - {con: campanilla, nota: mi6, en: 25, fuerza: 0.35}
+  destello: # Al mantener el dedo: la ola de estrellas.
+    volumen: 0.28
+    variacion: 1
+    notas:
+      - {con: campanilla, nota: sol5, fuerza: 0.6}
+      - {con: campanilla, nota: do6, en: 70, fuerza: 0.5}
+      - {con: campanilla, nota: mi6, en: 140, fuerza: 0.4}
+      - {con: campanilla, nota: sol6, en: 210, fuerza: 0.3}
   peligro:
     volumen: 0.32
     notas:

@@ -13,9 +13,14 @@ export interface GameView {
   screenOf(p: Point): Point;
   /** Centro de los muebles de un tipo que ahora responden al tocarlos. */
   touchable(type: string): Point[];
+  /** Estrellas que señalan ahora lo que se puede tocar. */
+  sparks(): number;
   /** Dibujo en el que está un mueble que se mueve solo. */
   frameOf(type: string): number | undefined;
 }
+
+/** Gestos que no son tocar. */
+export type LookGesture = 'drag' | 'pinch' | 'hold';
 
 export interface GameOptions {
   parent: HTMLElement;
@@ -30,6 +35,8 @@ export interface GameOptions {
   onEvents: (events: GameEvent[]) => void;
   /** La vista se ha alejado o acercado, a petición o por su cuenta. */
   onFar: (far: boolean) => void;
+  /** Se está haciendo un gesto. */
+  onGesture: (gesture: LookGesture) => void;
 }
 
 export function startGame(options: GameOptions): Promise<GameView> {
@@ -38,7 +45,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type) }),
+      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), sparks: () => scene.sparks.count }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

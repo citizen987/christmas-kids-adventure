@@ -180,6 +180,18 @@
   ca: Toca algú o alguna cosa per fer-ho servir.
   en: Tap someone or something to use it.
 
+- es: Arrastra para mirar alrededor.
+  ca: Arrossega per mirar al voltant.
+  en: Drag to look around.
+
+- es: Pellizca para acercar o alejar.
+  ca: Pessiga per apropar o allunyar.
+  en: Pinch to zoom in or out.
+
+- es: Deja el dedo quieto para ver qué se toca.
+  ca: Deixa el dit quiet per veure què es toca.
+  en: Hold still to see what you can tap.
+
 - es: Toca para seguir
   ca: Toca per continuar
   en: Tap to continue

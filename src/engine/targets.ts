@@ -9,6 +9,15 @@ const MIN_TOUCH = 44;
 
 interface Touchables { session: Session; actors: ReadonlyMap<string, Actor>; furniture: FurnitureSprites; using?: string }
 
+/** El centro de todo lo que ahora responde al tocarlo. No tiene en cuenta el objeto elegido: sería chivar la solución. */
+export function touchables({ session, actors, furniture }: Touchables): Point[] {
+  return [
+    ...[...actors.values()].filter((a) => a.visible).map(({ sprite, tall }) => ({ x: sprite.x, y: sprite.y - tall / 2 })),
+    ...session.itemsInSight.map(({ x, y }) => ({ x, y: y - 8 })),
+    ...furniture.responsive,
+  ];
+}
+
 /** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. `zoom`: píxeles CSS por píxel del escenario. */
 export function targetAt({ x, y }: Point, zoom: number, { session, actors, furniture, using }: Touchables): Target {
   const min = MIN_TOUCH / zoom / 2;

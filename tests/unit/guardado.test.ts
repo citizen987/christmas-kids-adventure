@@ -97,13 +97,13 @@ describe('partida guardada', () => {
 it('ajustes dañados vuelven a los normales', () => {
   const store = memoryStore();
   const m = new SaveManager(store, game);
-  for (const text of ['{mal', 'null', '{"text":"enorme","sound":"atronador"}']) {
+  for (const text of ['{mal', 'null', '{"text":"enorme","sound":"atronador","gestures":"todos"}']) {
     store.setItem(SETTINGS_KEY, text);
-    expect(m.loadSettings()).toEqual({ text: 'normal', speed: 'normal', sound: 'normal' });
+    expect(m.loadSettings()).toEqual({ text: 'normal', speed: 'normal', sound: 'normal', gestures: [] });
   }
-  m.saveSettings({ text: 'grande', speed: 'rapida', sound: 'no' });
-  expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida', sound: 'no' });
-  m.saveSettings({ text: 'normal', speed: 'normal', sound: 'suave', language: 'ca' });
+  m.saveSettings({ text: 'grande', speed: 'rapida', sound: 'no', gestures: ['drag'] });
+  expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida', sound: 'no', gestures: ['drag'] });
+  m.saveSettings({ text: 'normal', speed: 'normal', sound: 'suave', gestures: [], language: 'ca' });
   expect(m.loadSettings().language).toBe('ca');
   store.setItem(SETTINGS_KEY, '{"language":"klingon"}');
   expect(m.loadSettings()).not.toHaveProperty('language');

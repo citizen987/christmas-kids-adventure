@@ -3,7 +3,7 @@ import { Lienzo } from '../lienzo.mjs';
 import { nieve } from './exterior.mjs';
 import { W, H } from './plano.mjs';
 
-const MARGEN = [240, 200];
+const MARGEN = [400, 200];
 
 /** El hueco del centro es el escenario y queda transparente. */
 export function alrededores() {

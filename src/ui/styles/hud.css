@@ -139,4 +139,34 @@
   background: url('../../../assets/interfaz/ojal.png') 0 0 / 100% 100%;
 }
 .globo-aviso small { display: block; font-size: inherit; color: var(--rojo-o); }
+/* Pista de un gesto: la manopla lo repite */
+.pista { display: flex; align-items: center; gap: 12px; }
+.gesto { position: relative; flex: none; width: calc(36 * var(--px)); height: calc(22 * var(--px)); }
+.gesto i {
+  position: absolute;
+  top: 0;
+  left: calc(9 * var(--px));
+  width: calc(18 * var(--px));
+  height: calc(22 * var(--px));
+  background: url('../../../assets/interfaz/manopla.png') 0 0 / 100% 100%;
+}
+@keyframes arrastrar { 0%, 15% { transform: translateX(-60%); } 55%, 75% { transform: translateX(50%); } }
+@keyframes separar { 0%, 15% { transform: translateX(0); } 55%, 80% { transform: translateX(-50%); } }
+@keyframes separar_reflejo { 0%, 15% { transform: scaleX(-1); } 55%, 80% { transform: translateX(50%) scaleX(-1); } }
+@keyframes apretar { 0%, 10% { transform: translateY(-14%); } 25%, 80% { transform: translateY(6%) scale(0.92); } }
+@keyframes lucir { 0%, 35% { opacity: 0; } 45%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
+.gesto.drag i { animation: arrastrar 1.8s ease-in-out infinite; }
+.gesto.pinch i { transform: translateX(-50%); animation: separar 1.8s ease-in-out infinite; }
+.gesto.pinch i + i { transform: translateX(50%) scaleX(-1); animation-name: separar_reflejo; }
+.gesto.hold i { animation: apretar 2.2s ease-in-out infinite; }
+.gesto.hold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(15 * var(--px));
+  height: calc(15 * var(--px));
+  background: url('../../../assets/interfaz/estrella.png') 0 0 / 100% 100%;
+  animation: lucir 2.2s infinite;
+}
 .globo-aviso.visible { opacity: 1; visibility: visible; }

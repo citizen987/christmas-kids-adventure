@@ -71,5 +71,10 @@ game:
   lookFar: Ver la casa desde lejos
   lookNear: Ver de cerca
   using: Toca a alguien o algo para usarlo.
+# Pistas de los gestos, solo la primera vez.
+hint:
+  drag: Arrastra para mirar alrededor.
+  pinch: Pellizca para acercar o alejar.
+  hold: Deja el dedo quieto para ver qué se toca.
 dialog:
   next: Toca para seguir

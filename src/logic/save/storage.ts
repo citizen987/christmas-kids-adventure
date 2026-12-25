@@ -10,6 +10,8 @@ export interface Settings {
   text: 'normal' | 'grande';
   speed: 'normal' | 'rapida';
   sound: Level;
+  /** Gestos que ya no hay que enseñar. Es del móvil y no de la partida. */
+  gestures: string[];
   /** Sin elegir, se usa el del móvil. */
   language?: string;
 }
@@ -81,6 +83,7 @@ export class SaveManager {
       text: raw?.text === 'grande' ? 'grande' : 'normal',
       speed: raw?.speed === 'rapida' ? 'rapida' : 'normal',
       sound: LEVELS.find((l) => l === raw?.sound) ?? 'normal',
+      gestures: Array.isArray(raw?.gestures) ? raw.gestures.filter((g) => typeof g === 'string') : [],
       ...(this.game.languages.includes(raw?.language ?? '') && { language: raw!.language }),
     };
   }

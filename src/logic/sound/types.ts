@@ -2,7 +2,7 @@
 
 /** Momentos de la interfaz que suenan. Los del mundo no están aquí: los nombran los datos. Cada uno necesita su sonido, con el mismo nombre, en los datos. */
 export const CUES = [
-  'boton', 'principal', 'volver', 'elegir', 'peligro', 'pausa', 'campana',
+  'boton', 'principal', 'volver', 'elegir', 'destello', 'peligro', 'pausa', 'campana',
   'sacar', 'guardar', 'carta', 'pasar',
   'objeto', 'tesoro', 'final',
 ] as const;

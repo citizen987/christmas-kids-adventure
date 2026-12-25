@@ -40,6 +40,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | `boton`, `principal`, `peligro` | Botón verde, rojo o de papel |
 | `volver` | Volver, cancelar o salir |
 | `elegir` | Protagonista y opciones de Ajustes |
+| `destello` | Se deja el dedo quieto y salen las estrellas |
 | `pausa` | La bola del árbol |
 | `campana` | Cambiar el volumen; suena ya con el nuevo |
 | `sacar`, `guardar` | Elegir o soltar un objeto del inventario |

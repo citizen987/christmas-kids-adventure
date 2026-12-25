@@ -95,5 +95,13 @@ export const efectos = () => ({
   ].map((filas, i) => [`${nombre}_${i + 1}`, new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, color)]))),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
+  /** Estrella que señala lo que se puede tocar, en tres tamaños. */
+  ...Object.fromEntries([3, 6, 8].map((r, i) => [`destello_${i + 1}`, plano(r * 2 + 3, r * 2 + 3, (c) => {
+    const m = r + 1;
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+      const d = Math.sqrt(Math.abs(x) / r) + Math.sqrt(Math.abs(y) / r);
+      if (d <= 1.25 && Math.max(Math.abs(x), Math.abs(y)) <= r) c.px(m + x, m + y, d < 0.8 ? P.blanco : x + y < 0 ? '#ffe9a8' : P.oro);
+    }
+  })])),
   brillo: plano(9, 9, (c) => c.rect(4, 0, 1, 9, P.blanco).rect(0, 4, 9, 1, P.blanco).rect(3, 3, 3, 3, '#ffe9a8'), false),
 });

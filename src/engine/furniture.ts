@@ -74,7 +74,7 @@ export class FurnitureSprites {
   /** Vuelve a mirar cuáles brillan. Basta con hacerlo cuando pasa algo. */
   refresh(): void {
     this.session.world.map.furniture.forEach((f, index) => {
-      const isNew = this.session.furnitureReaction(index) === 'new' && this.session.discovered({ x: f.x, y: f.y - 1 });
+      const isNew = this.session.furnitureReaction(index) === 'new' && this.isDiscovered(f);
       const shine = this.shines.get(index);
       if (isNew && !shine) {
         const { w, h } = sizeOf(f);
@@ -135,6 +135,17 @@ export class FurnitureSprites {
     const top = Math.round(y - f.y + h);
     return [-MARGIN, 0, MARGIN].some((i) => [-MARGIN, 0, MARGIN].some((j) =>
       (this.scene.textures.getPixelAlpha(left + i, top + j, 'atlas', picture(f)) ?? 0) > 0));
+  }
+
+  /** Centro de los que tienen algo que decir, ya visto o no, en lo que se ha visitado. */
+  get responsive(): Point[] {
+    return this.session.world.map.furniture
+      .filter((f, index) => this.session.furnitureReaction(index) && this.isDiscovered(f))
+      .map((f) => ({ x: f.x, y: f.y - sizeOf(f).h / 2 }));
+  }
+
+  private isDiscovered(f: FurniturePlacement): boolean {
+    return this.session.discovered({ x: f.x, y: f.y - 1 });
   }
 
   touchable(type: string): Point[] {

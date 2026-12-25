@@ -1,11 +1,13 @@
 /**
- * Convierte lo que hacen los dedos en gestos: tocar, arrastrar o pellizcar. No sabe qué hay debajo
+ * Convierte lo que hacen los dedos en gestos: tocar, mantener, arrastrar o pellizcar. No sabe qué hay debajo
  * ni de dónde vienen los dedos, así que vale para cualquier juego. Medidas en píxeles CSS.
  */
 import type { Point } from '../types.ts';
 
 /** Lo que puede temblar un dedo sin que deje de ser un toque. Holgado: juegan niños. */
 export const SLOP = 12;
+/** A partir de aquí, un dedo quieto no es un toque lento. */
+export const HOLD_MS = 500;
 /** La velocidad al soltar se mide en estos últimos milisegundos. */
 const FLICK_MS = 80;
 
@@ -14,6 +16,8 @@ export interface Pinch { factor: number; at: Point; by: Point }
 export interface GestureHandlers {
   /** Se levanta el dedo sin haberlo movido. */
   onTap(at: Point): void;
+  /** El dedo lleva un rato quieto. Al levantarlo no cuenta como toque. */
+  onHold(at: Point): void;
   /** El dedo se ha movido `by` desde la última vez. */
   onDrag(by: Point): void;
   /** Se suelta tras arrastrar. `velocity`, en píxeles por segundo. */
@@ -24,7 +28,7 @@ export interface GestureHandlers {
   onPinchEnd(): void;
 }
 
-type Mode = 'idle' | 'press' | 'drag' | 'pinch' | 'ignore';
+type Mode = 'idle' | 'press' | 'hold' | 'drag' | 'pinch' | 'ignore';
 
 /** Por debajo de esta separación, dos dedos se tocan y la medida baila. */
 const CLOSEST = 20;
@@ -55,8 +59,8 @@ export class Gestures {
     if (!this.fingers.has(id)) return;
     if (this.mode === 'pinch') return this.pinch(id, at);
     this.fingers.set(id, at);
-    if (this.mode !== 'press' && this.mode !== 'drag') return;
-    if (this.mode === 'press') {
+    if (this.mode !== 'press' && this.mode !== 'hold' && this.mode !== 'drag') return;
+    if (this.mode !== 'drag') {
       if (Math.hypot(at.x - this.start.x, at.y - this.start.y) <= SLOP) return;
       // Se cuenta desde aquí: si no, la vista pegaría un salto al arrancar.
       this.mode = 'drag';
@@ -67,6 +71,13 @@ export class Gestures {
     this.trail.push({ ...at, time });
     this.trail = this.trail.filter((p) => time - p.time <= FLICK_MS);
     this.handlers.onDrag({ x: at.x - last.x, y: at.y - last.y });
+  }
+
+  /** Hay que llamarlo cuando pasen `HOLD_MS` desde que baja un dedo: quieto, no avisa de nada. */
+  wait(time: number): void {
+    if (this.mode !== 'press' || time - this.trail[0].time < HOLD_MS) return;
+    this.mode = 'hold';
+    this.handlers.onHold(this.start);
   }
 
   up(id: number, at: Point, time: number): void {

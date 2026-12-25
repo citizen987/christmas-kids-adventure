@@ -1,10 +1,6 @@
 # Backlog
 
-## Siguiente: gestos, última parte
-
-**Mantener el dedo** para que destelle lo que se puede tocar, y una pista breve de los gestos la primera vez.
-
-## Después: por decidir
+## Siguiente: por decidir
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
