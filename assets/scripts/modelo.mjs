@@ -9,10 +9,8 @@
 import { Lienzo, ruido } from './lienzo.mjs';
 import { M, contorno, tono } from './volumen.mjs';
 
-const ALTURA = (43 * Math.PI) / 180;
-const S = Math.sin(ALTURA);
-const C = Math.cos(ALTURA);
-const LUZ = [-0.5, 0.36, 0.79];
+/** Cámara de los muebles: grados de altura, píxeles por unidad y de dónde viene la luz. */
+const CAMARA = { altura: 43, escala: 1, luz: [-0.5, 0.36, 0.79] };
 const LEJOS = 120;
 
 const { hypot, max, min, abs } = Math;
@@ -96,8 +94,10 @@ export const reclinar = (piezas, grados, y0, z0) => {
   return piezas.map((p) => mover(p, (x, y, z) => [x, y0 + (y - y0) * c + (z - z0) * s, z0 - (y - y0) * s + (z - z0) * c]));
 };
 
-/** Pinta el modelo en `lienzo`, con el centro de su base en `cx, cy`. */
-export function pintar(lienzo, piezas, cx, cy) {
+/** Pinta el modelo en `lienzo`, con el centro de su base en `cx, cy`. `camara` cambia lo que haga falta de `CAMARA`. */
+export function pintar(lienzo, piezas, cx, cy, camara = {}) {
+  const { altura, escala, luz: LUZ } = { ...CAMARA, ...camara };
+  const [S, C] = [Math.sin((altura * Math.PI) / 180), Math.cos((altura * Math.PI) / 180)];
   const { w, h } = lienzo;
   const cerca = (x, y, z) => {
     let mejor = null;
@@ -111,8 +111,8 @@ export function pintar(lienzo, piezas, cx, cy) {
   const lejos = (x, y, z) => { let d = Infinity; for (const p of masa) d = min(d, p.d(x, y, z)); return d; };
   const vistos = Array(w * h);
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const s = j + 0.5 - cy;
-    const x = i + 0.5 - cx;
+    const s = (j + 0.5 - cy) / escala;
+    const x = (i + 0.5 - cx) / escala;
     let t = 0;
     for (let n = 0; n < 160 && t < LEJOS * 2; n++) {
       const [y, z] = [s * S + (LEJOS - t) * C, -s * C + (LEJOS - t) * S];

@@ -9,7 +9,7 @@ import { objetos, efectos } from './efectos.mjs';
 import { escenario } from './escenario/index.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
-import { personajes } from './personajes.mjs';
+import { personajes, retratos } from './personajes/index.mjs';
 import { muebles } from './muebles/index.mjs';
 
 const pedidos = process.argv.slice(2);
@@ -28,7 +28,7 @@ const guardar = (ruta, dibujo, siempre = false) => {
 const colocables = compile().furniture;
 const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
 
-const grupos = { personaje: personajes(), mueble: enUso({ ...muebles(), ...jardin() }), objeto: objetos(), efecto: efectos() };
+const grupos = { personaje: personajes(), retrato: retratos(), mueble: enUso({ ...muebles(), ...jardin() }), objeto: objetos(), efecto: efectos() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }
@@ -39,9 +39,9 @@ guardar('assets/graficos/escenario.png', escenario(), true);
 const icono = new Lienzo(192, 192).rect(0, 0, 192, 192, '#c8323c');
 const hoja = grupos.personaje.peluson;
 const [w, h] = [hoja.w / 4, hoja.h / 3];
-for (let j = 0; j < h * 6; j++) for (let i = 0; i < w * 6; i++) {
-  const o = (Math.floor(j / 6) * hoja.w + Math.floor(i / 6)) * 4;
-  if (hoja.data[o + 3]) icono.data.set(hoja.data.subarray(o, o + 4), ((j + 12) * 192 + i + 18) * 4);
+for (let j = 0; j < h * 5; j++) for (let i = 0; i < w * 5; i++) {
+  const o = (Math.floor(j / 5) * hoja.w + Math.floor(i / 5)) * 4;
+  if (hoja.data[o + 3]) icono.data.set(hoja.data.subarray(o, o + 4), ((j + 6) * 192 + i + 16) * 4);
 }
 guardar('public/icono.png', icono);
 

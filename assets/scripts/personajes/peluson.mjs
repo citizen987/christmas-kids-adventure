@@ -1,0 +1,78 @@
+/** El Pelusón: una bola de pelo con patitas, dos mechones, ojos saltones y bufanda a rayas. */
+import { Lienzo, ruido } from '../lienzo.mjs';
+import { barra, bola, girar, pintar } from '../modelo.mjs';
+import { P } from '../paleta.mjs';
+import { M, contorno, rampa } from '../volumen.mjs';
+import { CAMARA, GRADOS, proyectar } from './camara.mjs';
+
+const PELO = rampa('#6cc04a', '#123c40', '#eaff9a');
+const PATA = rampa('#e2933a');
+const { atan2, hypot, max, abs, sin } = Math;
+const [W, H] = [32, 36];
+const Z = 13.4;
+const OJOS = [-1, 1].map((i) => [i * 3.9, 7.4, Z + 3.4]);
+const R = 11;
+
+/** Mechones que caen: puntas en la silueta y vetas claras y oscuras. */
+const pelaje = {
+  m: PELO,
+  d: (x, y, z) => {
+    const l = hypot(x, y, z - Z);
+    const a = atan2(x, y);
+    const b = (z - Z) / R;
+    const punta = abs(sin(a * 6.5 + b * 3)) * abs(sin(b * 7 + a * 2));
+    return (l - R * 0.92 - punta * 1.7) * 0.55;
+  },
+  tono: (x, y, z) => (ruido(Math.round(atan2(x, y) * 7), Math.round((z + abs(x) * 0.25) / 2.4), 9) - 0.5) * 0.42 + 0.05,
+};
+
+const modelo = (a, b, cerrados = false) => [
+  pelaje,
+  ...[[-1, a], [1, b]].flatMap(([i, d]) => [barra(PATA, [i * 4.2, d, 4], [i * 4.4, d, 1.4], 1.5), bola(PATA, [i * 4.6, d + 1.4, 1.2], [2.6, 3, 1.4])]),
+  ...[[-1, b], [1, a]].map(([i, d]) => bola(PELO, [i * 11, d + 2.4, 9.6], [2, 2.2, 3], { tono: () => 0.08 })),
+  // Mechones de la coronilla
+  barra(PELO, [-1, 0, Z + R - 1], [-3.4, 0, Z + R + 6], 0.9), bola(PELO, [-3.8, 0, Z + R + 6.4], 1.5, { tono: () => 0.2 }), barra(PELO, [1, 0, Z + R - 1], [3, 0, Z + R + 3.6], 0.9), bola(PELO, [3.6, 0, Z + R + 4], 1.4, { tono: () => 0.2 }),
+  ...OJOS.map((s) => bola(cerrados ? PELO : M.blanco, s, [3.5, 3.4, 3.9], { tono: () => 0.12 })),
+  // Bufanda
+  { m: M.morado, d: (x, y, z) => (hypot(max(0, abs(hypot(x, y) - 10.7) - 0.6), max(0, abs(z - 8.6 + 0.08 * y) - 0.7)) - 0.8) * 0.8, color: (x, y) => (((Math.round(atan2(x, y) * 4.4) % 2) + 2) % 2 ? M.oro : null) },
+  barra(M.morado, [5.6, 10, 8], [7, 11, 2.6], 1.7, { color: (x, y, z) => (((Math.round(z / 1.6) % 2) + 2) % 2 ? M.oro : null) }),
+];
+
+/** Boca con dos colmillos, a la escala `k`. */
+const boca = (c, x, y, k) => {
+  c.rect(x - 4 * k, y, 8 * k, k, P.linea).rect(x - 5 * k, y - k, k, k, P.linea).rect(x + 4 * k, y - k, k, k, P.linea).rect(x - 3 * k, y + k, 6 * k, k, P.rojoO).rect(x - 3 * k, y + k, k, k, '#ffffff').rect(x + 2 * k, y + k, k, k, '#ffffff');
+};
+
+export function peluson(dir, n) {
+  const c = new Lienzo(W, H);
+  const [a, b] = [[0, 0], [2.6, -2.6], [-2.6, 2.6], [0, 0]][n];
+  const pie = [W / 2, H - 4];
+  pintar(c, girar(modelo(a, b, n === 3), GRADOS[dir]), ...pie, CAMARA);
+  if (dir === 'down') {
+    for (const [x, y, z] of OJOS) {
+      const [i, j] = proyectar([x * 0.82, y + 3.4, z], pie).map(Math.round);
+      if (n === 3) c.rect(i - 2, j + 1, 4, 1, P.linea).px(i - 3, j, P.linea).px(i + 2, j, P.linea);
+      else c.rect(i - 1, j - 1, 2, 3, P.linea).px(i - 1, j - 1, '#ffffff');
+    }
+    const [i, j] = proyectar([0, 10.4, Z - 1.2], pie).map(Math.round);
+    boca(c, i, j, 1);
+  } else if (dir === 'side') {
+    const [i, j] = proyectar([10.4, 0, Z + 3.4], pie).map(Math.round);
+    if (n === 3) c.rect(i - 3, j + 1, 3, 1, P.linea); else c.rect(i - 2, j - 1, 2, 3, P.linea);
+    c.rect(i - 3, j + 6, 4, 1, P.linea).px(i - 1, j + 7, '#ffffff');
+  }
+  return contorno(c);
+}
+
+/** Cara de los diálogos. */
+export function retratoPeluson() {
+  const c = new Lienzo(44, 44);
+  const k = 1.6;
+  pintar(c, modelo(0, 0), 22, 47, { ...CAMARA, altura: 8, escala: k });
+  for (const [x, , z] of OJOS) {
+    const [i, j] = [Math.round(22 + x * k * 0.84), Math.round(47 + 1.6 * k - z * k * 0.99)];
+    c.round(i - 2, j - 2, 5, 6, P.linea).rect(i - 1, j - 1, 2, 2, '#ffffff').px(i + 1, j + 2, '#7a6a90');
+  }
+  boca(c, 22, 29, 2);
+  return contorno(c);
+}
