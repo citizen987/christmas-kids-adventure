@@ -68,7 +68,7 @@ Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del P
 1. Al coger el cuarto regalo, aparecen en la nieve unas huellas redondas con pelos verdes, de la fuente a la cabaña.
 2. El Pelusón se hace pasar por un cojín. No cuela: «Los cojines no sudan». «Soy un cojín nervioso».
 3. Confiesa: quería saber qué se siente al tener un regalo. No ha abierto ninguno. «Bueno, uno lo he olido».
-4. Se le invita a comer. La banqueta verde es suya: la dejó hace tres años, por si algún día le invitaban.
+4. Se le invita a comer. La banqueta verde es suya: la dejó hace tres años, por si algún día le invitaban. Quien juega lo manda al comedor, que ya están sirviendo.
 5. En el comedor están todos sentados, y Damián por fin cuadra las sillas: once para once. Los regalos vuelven bajo el árbol.
 6. En el plato de quien juega hay un paquete: «Para el Pelusón». Al dárselo, sale un peine. «¡Es lo más bonito que me han regalado! Y lo único».
 7. Foto de grupo con los once, el Pelusón ya peinado. Después se puede seguir hablando con todos en la mesa.

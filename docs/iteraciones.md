@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 14.1 — Repaso del final (0.14.1)
+
+**Corregido**
+
+- El Pelusón ya no tapa a Damián en la mesa.
+- Tras la confesión se dice adónde ir: «¡Pues corre al comedor, que la abuela ya está sirviendo!».
+- El otro niño da las pistas del final aunque no se le haya saludado antes. Decía que no había regalos, con los cuatro ya encontrados.
+- Si el juego falla al cargar, el aviso ya no enseña la foto del final.
+
+**Para probar**
+
+- La confesión en la cabaña y la llegada al comedor.
+
 ## Iteración 14 — El final (0.14.0)
 
 **Entregado**

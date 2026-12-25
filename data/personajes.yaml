@@ -23,7 +23,7 @@ damian:
   lugar: [324, 276]
   estados:
     - si: [{marca: invitado}] # En la mesa.
-      lugar: [467, 307]
+      lugar: [467, 302]
       mira: izquierda
       dibujo: damian_sentado
 livia:
@@ -80,10 +80,10 @@ peluson:
   lugar: [118, 644]
   estados:
     - si: [{marca: fin}]
-      lugar: [460, 325]
+      lugar: [461, 329]
       mira: abajo
       dibujo: peluson_peinado
     - si: [{marca: invitado}] # En la mesa.
-      lugar: [460, 325]
+      lugar: [461, 329]
       mira: abajo
       dibujo: peluson_sentado

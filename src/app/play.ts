@@ -51,7 +51,7 @@ export class Play {
       console.error(error);
       this.stop();
       this.onExit();
-      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), characters: game.content.ending.art });
+      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), characters: game.content.cover });
     }
   }
 

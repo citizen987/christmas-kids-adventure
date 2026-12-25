@@ -20,6 +20,7 @@ confesion:
     - Quería saber qué se siente al tener un regalo. No he abierto ninguno. Bueno, uno lo he olido.
     - yo: ¿Y si vienes a comer? En la mesa sobra una banqueta verde.
     - ¡Es la mía! La dejé hace tres años, por si algún día me invitabais.
+    - yo: ¡Pues corre al comedor, que la abuela ya está sirviendo!
   hace: [{marcar: invitado}]
 
 # En el comedor.
