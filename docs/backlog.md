@@ -1,8 +1,8 @@
 # Backlog
 
-## Siguiente: iteración 4 — Primer regalo
+## Siguiente: iteración 5 — Primer regalo
 
-Pendiente de aprobar el guion.
+El guion general está aprobado.
 
 - Usar objetos del inventario sobre personajes y muebles.
 - Nota del Pelusón y un regalo completo, de principio a fin.
@@ -20,7 +20,7 @@ Pendiente de aprobar el guion.
 ## Ideas sin compromiso
 
 - Lista en la pausa con las estancias y personajes que faltan.
-- Un cuadro distinto en cada pared, con retratos de la familia.
+- Más cuadros, con retratos de la familia.
 - Botón Atrás de Android para abrir la pausa.
 - Segundo idioma.
 

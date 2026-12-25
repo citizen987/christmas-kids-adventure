@@ -32,11 +32,11 @@ test('el nombre elegido sale en los diálogos y el otro niño es un personaje', 
 
 test('pausa: congela, reanuda, sale y continúa donde estaba', async ({ page }) => {
   await empezar(page);
-  await tocar(page, { x: 120, y: 270 });
+  await tocar(page, { x: 140, y: 176 });
   await boton(page, 'Pausar').tap();
-  await expect(page.getByTestId('pause')).toContainText('1 / 18');
+  await expect(page.getByTestId('pause')).toContainText('1 / 13');
   await page.touchscreen.tap(30, 300);
-  await expect.poll(async () => (await estado(page)).pos).toEqual({ x: 120, y: 270 });
+  await expect.poll(async () => (await estado(page)).pos).toEqual({ x: 140, y: 176 });
   await boton(page, 'Reanudar').tap();
   await expect(page.getByTestId('pause')).toHaveCount(0);
 
@@ -44,35 +44,35 @@ test('pausa: congela, reanuda, sale y continúa donde estaba', async ({ page }) 
   await boton(page, 'Salir').tap();
   await expect(page.locator('canvas:not(.dibujo)')).toHaveCount(0);
   await page.reload();
-  await expect(page.getByTestId('menu')).toContainText('Nora · Estancias: 1 de 18');
+  await expect(page.getByTestId('menu')).toContainText('Nora · Estancias: 1 de 13');
   await boton(page, 'Continuar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
-  expect((await estado(page)).pos).toEqual({ x: 120, y: 270 });
+  expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
 });
 
 test('reiniciar pide confirmación y conserva protagonista y nombre', async ({ page }) => {
   await empezar(page, 'nora', 'Copo');
-  await tocar(page, { x: 120, y: 270 });
+  await tocar(page, { x: 140, y: 176 });
   await boton(page, 'Pausar').tap();
   await boton(page, 'Reiniciar').tap();
   await boton(page, 'Cancelar').tap();
   await expect(page.getByTestId('pause')).toBeVisible();
-  expect((await estado(page)).pos).toEqual({ x: 120, y: 270 });
+  expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
   await boton(page, 'Reiniciar').tap();
   await boton(page, 'Sí, reiniciar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
-  expect(await estado(page)).toMatchObject({ hero: 'nora', heroName: 'Copo', pos: { x: 160, y: 266 } });
+  expect(await estado(page)).toMatchObject({ hero: 'nora', heroName: 'Copo', pos: { x: 100, y: 166 } });
 });
 
 test('al cambiar de aplicación se pausa y se guarda', async ({ page }) => {
   await empezar(page);
-  await tocar(page, { x: 120, y: 270 });
+  await tocar(page, { x: 140, y: 176 });
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { value: true, configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(page.getByTestId('pause')).toBeVisible();
-  expect(JSON.parse((await guardada(page))!).pos).toEqual({ x: 120, y: 270 });
+  expect(JSON.parse((await guardada(page))!).pos).toEqual({ x: 140, y: 176 });
 });
 
 test('borrar o sustituir una partida pide confirmación', async ({ page }) => {
@@ -125,10 +125,10 @@ test('una partida de la versión anterior se puede continuar', async ({ page }) 
     visitedRooms: ['dorm_ninos', 'salon'], talks: { zuco: 1 }, taken: ['galleta'], inventory: ['galleta'], finished: false,
   })), SAVE);
   await page.reload();
-  await expect(page.getByTestId('menu')).toContainText('Copo · Estancias: 2 de 18');
+  await expect(page.getByTestId('menu')).toContainText('Copo · Estancias: 2 de 13');
   await boton(page, 'Continuar').tap();
   await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
-  expect(await estado(page)).toMatchObject({ pos: { x: 160, y: 266 }, talks: { zuco: 1 } });
+  expect(await estado(page)).toMatchObject({ pos: { x: 100, y: 166 }, talks: { zuco: 1 } });
 });
 
 test('girar el móvil no rompe el juego', async ({ page }) => {
@@ -139,8 +139,8 @@ test('girar el móvil no rompe el juego', async ({ page }) => {
     const box = (await page.locator('.escenario canvas').boundingBox())!;
     return box.width >= height && box.height >= width && box.width < height + 8 && box.height < width + 8;
   }).toBe(true);
-  await tocar(page, { x: 120, y: 270 });
-  expect((await estado(page)).pos).toEqual({ x: 120, y: 270 });
+  await tocar(page, { x: 140, y: 176 });
+  expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
 });
 
 test('partida completa solo con toques: todo el escenario y todos los personajes', async ({ page }) => {
@@ -151,20 +151,19 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await empezar(page);
   await hablar(page, 'aleix');
   await hablar(page, 'livia');
-  const paseo = { dorm_abuelos: [600, 250], dorm_tios: [740, 285], cuarto_perros: [150, 405], aseo: [170, 540], bano: [350, 530], despacho: [540, 520] };
+  const paseo = { dorm_abuelos: [330, 176], dorm_tios: [430, 180], bano: [112, 430] };
   for (const [x, y] of Object.values(paseo)) await tocar(page, { x, y });
   expect((await estado(page)).visitedRooms).toEqual(expect.arrayContaining(Object.keys(paseo)));
   await hablar(page, 'sira');
   await hablar(page, 'roman');
   await hablar(page, 'damian');
   await hablar(page, 'elisa');
-  await tocar(page, { x: 770, y: 700 });
+  await tocar(page, { x: 460, y: 430 });
   await expect(page.getByTestId('toast')).toContainText('Galleta de jengibre');
   await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
   await hablar(page, 'zuco');
   await hablar(page, 'siro');
   await hablar(page, 'bruno');
-  await tocar(page, { x: 320, y: 1400 });
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
   await expect(page.getByTestId('message')).toContainText('¡Lo has recorrido todo!');
@@ -172,6 +171,6 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await quieto(page);
   const state = await estado(page);
   expect(state.finished).toBe(true);
-  expect(state.visitedRooms).toHaveLength(18);
+  expect(state.visitedRooms).toHaveLength(13);
   expect(Object.keys(state.talks)).toHaveLength(10);
 });

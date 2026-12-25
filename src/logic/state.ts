@@ -2,7 +2,7 @@ import type { Facing, HeroId, Point } from './types';
 import { HEROES } from './types';
 import type { World } from './world';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 export const MAX_NAME_LENGTH = 12;
 export const DEFAULT_NAMES: Record<HeroId, string> = { aleix: 'Aleix', nora: 'Nora' };
 const FACINGS: readonly Facing[] = ['down', 'up', 'left', 'right'];
@@ -61,9 +61,9 @@ export function parseState(raw: unknown, worldFor: (hero: HeroId) => World): Gam
   const world = worldFor(hero);
   const state = newGame(world, hero, cleanName(raw.heroName, hero));
 
-  // Versiones 1 y 2: la casa era otra. Se conserva todo menos la posición y el final,
-  // porque ahora hay más estancias por visitar.
-  const sameHouse = raw.version >= 3;
+  // Versiones 1 a 3: la casa era otra. Se conserva todo menos la posición y el final,
+  // porque las estancias por visitar han cambiado.
+  const sameHouse = raw.version >= 4;
   if (sameHouse && isRecord(raw.pos)) {
     const { x, y } = raw.pos as unknown as Point;
     if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y })) state.pos = { x, y };

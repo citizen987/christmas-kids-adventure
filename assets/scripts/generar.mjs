@@ -4,17 +4,18 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Lienzo } from './lienzo.mjs';
-import { decorado } from './decorado.mjs';
+import { objetos, efectos } from './efectos.mjs';
 import { escenario } from './escenario.mjs';
+import { jardin } from './jardin.mjs';
 import { personajes } from './personajes.mjs';
-import { muebles, objetos, efectos } from './muebles.mjs';
+import { muebles } from './muebles.mjs';
 
 const pedidos = process.argv.slice(2);
 const raiz = new URL('../../', import.meta.url);
 let total = 0;
-const guardar = (ruta, dibujo) => {
+const guardar = (ruta, dibujo, siempre = false) => {
   const id = ruta.split('/').at(-1).replace('.png', '');
-  if (pedidos.length && !pedidos.includes(id)) return;
+  if (!siempre && pedidos.length && !pedidos.includes(id)) return;
   const destino = new URL(ruta, raiz);
   mkdirSync(new URL('.', destino), { recursive: true });
   writeFileSync(destino, dibujo.png());
@@ -25,11 +26,12 @@ const guardar = (ruta, dibujo) => {
 const colocables = JSON.parse(readFileSync(new URL('data/mobiliario.json', raiz), 'utf8'));
 const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
 
-const grupos = { personaje: personajes(), mueble: enUso({ ...muebles(), ...decorado() }), objeto: objetos(), efecto: efectos() };
+const grupos = { personaje: personajes(), mueble: enUso({ ...muebles(), ...jardin() }), objeto: objetos(), efecto: efectos() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }
-if (!pedidos.length || pedidos.includes('escenario')) guardar('assets/graficos/escenario.png', escenario());
+// Siempre, porque lleva pintadas las alfombras, los cuadros y la sombra de cada mueble.
+guardar('assets/graficos/escenario.png', escenario(), true);
 
 // Icono de la página: el Pelusón ampliado sobre fondo rojo.
 const icono = new Lienzo(192, 192).rect(0, 0, 192, 192, '#c8323c');

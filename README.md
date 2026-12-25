@@ -22,7 +22,7 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Escenarios
 
-- Casa grande de una planta, con dormitorios, despacho y sala de juegos
+- Casa de una planta, con dormitorios, salón, cocina y sala de juegos
 - Jardín con verja, fuente helada y cabaña
 - Piscina congelada, convertida en pista de hielo
 
@@ -53,4 +53,4 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Estado
 
-Iteración 3: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 4: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

@@ -115,9 +115,10 @@ class WorldScene extends Phaser.Scene {
   private addFurniture(): void {
     const { world } = this.options.session;
     for (const f of world.map.furniture) {
-      // Lo plano (alfombras, cuadros) queda siempre por debajo; el resto se ordena por su base.
+      // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
       const { flat, h } = world.furnitureDefs[f.type];
-      this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(flat ? -1 : f.y - h / 2);
+      if (flat) continue;
+      this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(f.y - h / 2);
     }
   }
 

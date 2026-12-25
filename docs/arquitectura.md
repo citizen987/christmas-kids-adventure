@@ -35,15 +35,16 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 - `parseState` no se fía de nada: lo que falta o no encaja vuelve a su valor inicial. Si no se reconoce la versión o el protagonista, el menú avisa y permite empezar otra.
 - Versión 2: la posición va en píxeles. Las partidas de la versión 1 conservan el progreso y vuelven al punto de inicio.
 - Versión 3: casa nueva con más estancias. Las partidas anteriores conservan nombre, visitas, charlas e inventario, y vuelven al punto de inicio.
+- Versión 4: casa más pequeña. Igual que antes: se conserva el progreso de las estancias que siguen existiendo.
 - Si el navegador bloquea el guardado, se juega en memoria y el menú lo dice.
 
 ## Gráficos
 
 - En el repositorio, cada dibujo es un PNG en `assets/graficos/`. Los personajes son hojas de 4 fotogramas (quieto, dos pasos, parpadeo) × 3 vistas (frente, espalda, lado).
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
-- `escenario.png` es el fondo entero (suelos, muros, camino, piscina), pintado a partir de `data/mapa.json`. Un test avisa si no coinciden.
+- `escenario.png` es el fondo entero, pintado a partir de `data/mapa.json`: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble. Lee los PNG ya guardados, así que respeta los retoques a mano. Un test avisa si no coinciden.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería.
-- Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros van siempre debajo.
+- Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros ya van pintados en el fondo.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.
 
 ## Pruebas

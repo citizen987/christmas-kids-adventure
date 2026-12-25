@@ -10,7 +10,7 @@ export interface RoomDef { id: string; shapes: Shape[] }
 export interface Placement extends Point { id: string }
 export interface FurniturePlacement extends Point { type: string }
 /** Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base). */
-export interface FurnitureDef { shape: string; w: number; h: number; flat?: boolean }
+export interface FurnitureDef { shape: string; w: number; h: number; flat?: string }
 
 /** Todas las medidas van en píxeles del escenario, sin cuadrícula. */
 export interface MapData {

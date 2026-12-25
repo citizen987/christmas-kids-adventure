@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 4 — Más compacto y con volumen (0.4.0)
+
+**Análisis:** los muebles ocupaban el 1 % del pasillo, el 6 % del salón y el 3 % del jardín. Recorrerlo todo llevaba 66 segundos de caminata.
+
+**Entregado**
+
+- Escenario a un tercio de su superficie y mitad de caminata: 33 segundos.
+- Fuera pasillo, despacho, aseo y cuarto de los perros, cuya cama pasa al salón. La fuente es parte del jardín. Quedan 13 estancias.
+- Todos los muebles, muros, suelos y el jardín redibujados con luz, volumen y sombras.
+- Personajes con el mismo tamaño y un sombreado suave.
+- Guion general aprobado y adaptado a la casa nueva.
+
+**Para probar**
+
+- ¿Se llega rápido a todas partes? ¿Falta o sobra algo?
+- ¿Se distinguen bien los personajes sobre los muebles?
+
 ## Iteración 3 — La casa del dibujo (0.3.0)
 
 **Entregado**
@@ -16,7 +33,7 @@
 - ¿El tamaño del jardín es cómodo o se hace largo?
 - ¿Los personajes se ven a buen tamaño?
 
-**Pendiente de respuesta:** las decisiones del final de `docs/guion.md`.
+**Resultado:** los personajes se ven a buen tamaño, pero todo es demasiado grande y vacío, y los gráficos, planos. Guion general aprobado.
 
 ## Iteración 2 — Casa de una planta y borrador de guion (0.2.0)
 

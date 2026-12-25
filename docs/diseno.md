@@ -16,14 +16,18 @@ Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha esc
 
 | Zona | Estancias |
 |---|---|
-| Dormitorios, al norte | Cuarto de los niños (inicio), de los padres, de los abuelos, de los tíos y de los perros |
-| Centro | Pasillo, baño grande, aseo, despacho, sala de juegos |
-| Sur | Salón y comedor abiertos entre sí, cocina, recibidor |
-| Jardín | Jardín con verja, cabaña con chimenea, piscina helada, fuente helada |
+| Dormitorios, al norte | Cuarto de los niños (inicio), de los padres, de los abuelos y de los tíos |
+| Centro | Salón y comedor, un solo espacio al que dan todas las puertas |
+| Sur | Baño, sala de juegos, recibidor, cocina |
+| Jardín | Jardín con verja y fuente, cabaña con chimenea, piscina helada |
 
-Son 18 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve sin techo y se recorre andando, sin cortes. El pasillo reparte a todas las habitaciones, el recibidor es la única salida al jardín y la verja está cerrada.
+Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve sin techo y se recorre andando, sin cortes. No hay pasillos: el salón hace de centro y el recibidor es la única salida al jardín.
 
-Recorrerlo todo sin pararse, y hablando con todo el mundo, lleva algo más de un minuto de caminata a velocidad normal.
+### Escala
+
+- **Una estancia cabe en una pantalla**, con sus muebles pegados a las paredes y un protagonista claro: la litera, la chimenea, el billar…
+- **Se camina poco:** desde el recibidor se llega a cualquier personaje en menos de 6 segundos. Recorrerlo todo lleva unos 33 segundos.
+- Si una estancia nueva no aporta una escena, no se añade.
 
 ## Personajes y dónde están ahora
 
@@ -55,6 +59,12 @@ Recorrerlo todo sin pararse, y hablando con todo el mundo, lleva algo más de un
 
 ## Estilo
 
-Casa de madera, cálida, en contraste con la nieve. Pixel art propio sin cuadrícula: muros finos, muebles y alfombras redondeados, camino y piscina de forma libre. Vista cenital inclinada, contorno oscuro y paleta navideña común (`assets/scripts/paleta.mjs`). 
+Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, cálida, en contraste con la nieve.
+
+- **Una sola luz**, arriba a la izquierda. Cada mueble tiene tapa clara, frente medio y lado derecho oscuro.
+- **Rampas de seis tonos** por material (`assets/scripts/volumen.mjs`): las sombras tiran a violeta y los brillos a amarillo.
+- **Contorno teñido** del color de cada objeto, no negro.
+- **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
+- El suelo tiene poco contraste para que destaquen muebles y personajes.
 
 Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, algo más baja que Aleix.

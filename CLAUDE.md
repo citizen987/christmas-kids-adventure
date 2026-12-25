@@ -13,7 +13,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm run check` | Todo: tipos, tests, compilación y pruebas en móvil |
 | `npm test` | Tests de la lógica (menos de un segundo) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
-| `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cambiar muros, suelos o caminos en `data/mapa.json` |
+| `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/mapa.json`, porque el fondo lleva las sombras de los muebles |
 | `npm run assets -- roman sofa` | Redibujar solo esos |
 | `npm run capturas` | Rehacer `docs/capturas/` |
 
@@ -28,6 +28,8 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Nada de terceros** en arte, sonido o textos. El pixel art se dibuja en `assets/scripts/`, un PNG por dibujo. Si alguno se retoca a mano, quita antes su dibujo del script para que no lo pise.
 - **Público:** niños de 7 años acompañados de sus padres. Textos cortos, con guiños para adultos. Partida de 15 minutos como máximo, sin contar lo opcional.
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
+- **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos.
+- **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
 - **`src/logic/` no importa Phaser ni toca el DOM.** Las reglas del juego van ahí, con test.
 - **Todo texto visible** va en `data/i18n/es.json`, también las etiquetas de accesibilidad.

@@ -1,6 +1,7 @@
 /** Personajes: 3 vistas (de frente, de espaldas, de lado) × 4 fotogramas (quieto, paso, paso, parpadeo). */
 import { Lienzo, azar } from './lienzo.mjs';
 import { P } from './paleta.mjs';
+import { iluminar } from './volumen.mjs';
 
 const W = 34;
 const H = 46;
@@ -252,6 +253,7 @@ function peluson(dir, n) {
 function hoja(dibujos) {
   const { w, h } = dibujos[0];
   const c = new Lienzo(w * 4, h * 3);
+  for (const d of dibujos) iluminar(d, [0, 0, w, h], P.linea);
   dibujos.forEach((d, i) => c.paste(d, (i % 4) * w, Math.floor(i / 4) * h));
   return c;
 }

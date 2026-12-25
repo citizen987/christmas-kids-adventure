@@ -53,3 +53,15 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué:** la casa se rehace con muros, suelos y muebles propios, siguiendo la distribución del dibujo. Así cada mueble se puede mover, tapar al personaje o accionar.
 **Alternativa:** usar la imagen como fondo: las habitaciones son pequeñas para jugar, los muebles quedarían pegados y no encajaría con los personajes.
 **Cambios respecto al dibujo:** puertas más anchas, menos muebles en medio, un solo camino al jardín y un cuarto para los perros donde había otro infantil.
+
+## 10. Casa sin pasillos, con el salón como centro
+
+**Por qué:** en la versión anterior se caminaba mucho por sitios vacíos. Con todas las puertas dando al salón, cada trayecto es corto y siempre se pasa por donde está la familia.
+**Se quitan** las estancias sin papel en el guion: pasillo, despacho, aseo y cuarto de los perros.
+**Alternativas:** caminar más rápido o alejar la cámara. Lo primero no quita el vacío y lo segundo empequeñece a los personajes, que gustan como están.
+
+## 11. Volumen calculado, no pintado a mano
+
+**Por qué:** una sola función de luz para todos los dibujos asegura que combinen y permite añadir muebles nuevos sin repintar sombras.
+**Alfombras, cuadros y sombras van en el fondo:** el móvil dibuja menos piezas. A cambio, mover un mueble obliga a ejecutar `npm run assets`.
+**Referencias:** guías generales de luz y sombra en pixel art y de interiores en juegos cenitales; no se ha usado ningún gráfico ajeno.

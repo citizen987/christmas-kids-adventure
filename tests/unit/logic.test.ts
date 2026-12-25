@@ -27,7 +27,8 @@ describe('datos', () => {
     for (const f of map.furniture) {
       const def = furniture[f.type];
       expect(def, f.type).toBeDefined();
-      if (def.flat) continue;
+      // Los abetos también forman el bosque de alrededor, donde no se llega.
+      if (def.flat || f.type.startsWith('abeto')) continue;
       const rooms = [f.x - def.w / 2 + 1, f.x, f.x + def.w / 2 - 1].map((x) => world.roomAt({ x, y: f.y - def.h / 2 })?.id);
       expect(rooms[1], `${f.type} en ${f.x},${f.y}`).toBeDefined();
       expect(new Set(rooms).size, `${f.type} en ${f.x},${f.y}: ${rooms}`).toBe(1);
@@ -104,7 +105,7 @@ describe.each(HEROES)('recorrido con %s', (hero) => {
 
 describe('caminar', () => {
   it('el camino va en líneas rectas y sin atravesar nada', () => {
-    const path = new Reach(world, map.spawn).pathTo({ x: 250, y: 1160 });
+    const path = new Reach(world, map.spawn).pathTo({ x: 118, y: 662 });
     expect(path.length).toBeGreaterThan(4);
     // Una malla sin estirar daría un punto cada 8 píxeles.
     expect(path.length).toBeLessThan(60);
@@ -116,12 +117,12 @@ describe('caminar', () => {
   });
 
   it('sin obstáculos va directo al punto tocado', () => {
-    expect(new Reach(world, { x: 150, y: 690 }).pathTo({ x: 270, y: 700 })).toEqual([{ x: 270, y: 700 }]);
+    expect(new Reach(world, { x: 190, y: 290 }).pathTo({ x: 290, y: 300 })).toEqual([{ x: 290, y: 300 }]);
   });
 
   it('al tocar un muro va al suelo más cercano, sin salir de la casa', () => {
     const s = start();
-    go(s, { kind: 'floor', x: 81, y: 250 });
+    go(s, { kind: 'floor', x: 39, y: 172 });
     expect(world.isFree(s.state.pos)).toBe(true);
     expect(world.roomAt(s.state.pos)?.id).toBe('dorm_ninos');
   });
@@ -135,18 +136,18 @@ describe('caminar', () => {
 
   it('se puede cambiar de destino a mitad de camino', () => {
     const s = start();
-    s.tap({ kind: 'floor', x: 800, y: 360 });
+    s.tap({ kind: 'floor', x: 480, y: 350 });
     for (let i = 0; i < 40; i++) s.update(1 / 60, 80);
-    go(s, { kind: 'floor', x: 120, y: 270 });
-    expect(s.state.pos).toEqual({ x: 120, y: 270 });
-    expect(s.position).toEqual({ x: 120, y: 270 });
+    go(s, { kind: 'floor', x: 140, y: 176 });
+    expect(s.state.pos).toEqual({ x: 140, y: 176 });
+    expect(s.position).toEqual({ x: 140, y: 176 });
   });
 
   it('cambiar de destino cancela la conversación pendiente', () => {
     const s = start();
     s.tap({ kind: 'character', id: 'livia' });
     s.update(0.1, 80);
-    const events = go(s, { kind: 'floor', x: 120, y: 270 });
+    const events = go(s, { kind: 'floor', x: 140, y: 176 });
     expect(events.some((e) => e.type === 'talk')).toBe(false);
   });
 });
@@ -215,8 +216,8 @@ describe('guardado', () => {
 
   it('una partida terminada en la casa antigua se puede seguir en la nueva', () => {
     const w = worldFor('nora');
-    const old = { ...newGame(w, 'nora', 'Copo'), version: 2, pos: { x: 300, y: 186 }, visitedRooms: ['salon', 'cocina'], finished: true };
-    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: map.spawn, finished: false } });
+    const old = { ...newGame(w, 'nora', 'Copo'), version: 3, pos: { x: 300, y: 1386 }, visitedRooms: ['salon', 'cocina', 'despacho'], finished: true };
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, visitedRooms: ['salon', 'cocina'], pos: map.spawn, finished: false } });
   });
 
   it('sigue funcionando si el navegador bloquea el guardado', () => {
