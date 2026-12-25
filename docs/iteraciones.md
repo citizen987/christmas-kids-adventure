@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 8.1 — Medidas de la interfaz (0.8.1)
+
+**Análisis:** se había probado con la pantalla entera (412 × 839), pero con las barras del navegador quedan unos 360 × 603. El menú pedía 812 de alto; Ajustes, 675; elegir protagonista, 628. Los botones medían entre 52 y 58, más de lo que recomiendan las guías (44 a 48), y los marcos de Aleix y Nora salían de distinto ancho.
+
+**Entregado**
+
+- Todas las pantallas caben sin desplazarlas, de pie y tumbado, también con texto grande. Una prueba lo comprueba en cuatro tamaños.
+- Botones de 44 a 48; bola de pausa, cartel e inventario, algo menores.
+- Diálogos como en los RPG japoneses: cara a la izquierda, nombre en una placa y texto que se va escribiendo. Un toque lo completa; otro lo pasa.
+- Aleix y Nora, con marcos iguales y la misma estatura, también en la partida.
+
+**Para probar**
+
+- Que ninguna pantalla se corta, tampoco al girar el móvil.
+- ¿Va bien la velocidad a la que se escribe el texto?
+
 ## Iteración 8 — Interfaz de cuento de Navidad (0.8.0)
 
 **Análisis:** el escenario tenía luz, volumen y materiales, y encima había rectángulos planos con la letra del móvil. En los juegos pixel art con interfaces cuidadas se repiten tres ideas: los menús son objetos del mundo (libros, cartas, carteles), los marcos se estiran sin deformar las esquinas y todo comparte tamaño de píxel, también la letra.
@@ -18,6 +34,8 @@
 - ¿Se lee bien la letra nueva en los diálogos, también quien está empezando a leer? En Ajustes está el tamaño grande.
 - ¿Se reconoce la bola como botón de pausa?
 - Girar el móvil en el menú y en Ajustes.
+
+**Resultado:** gusta el estilo. Se piden botones menores, diálogos con la cara a la izquierda, protagonistas iguales y que todo quepa sin desplazar.
 
 ## Iteración 7 — Usar, tocar y tres idiomas (0.7.0)
 

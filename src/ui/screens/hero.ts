@@ -15,7 +15,7 @@ export function heroScreen(o: {
   input.value = selected.name;
   const options = o.heroes.map((hero) =>
     el('button', { type: 'button', class: 'protagonista', 'data-testid': `hero-${hero.id}`, onClick: () => select(hero) },
-      picture(portrait(hero.id), 5), hero.name));
+      picture(portrait(hero.id), 4), hero.name));
   const select = (hero: typeof selected) => {
     // Un nombre ya escrito a mano se conserva al cambiar de personaje.
     if (input.value.trim() === '' || input.value === selected.name) input.value = hero.name;

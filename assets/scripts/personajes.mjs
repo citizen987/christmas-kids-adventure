@@ -13,7 +13,7 @@ const PASO = { 0: [0, 0], 1: [2, 0], 2: [0, 2], 3: [0, 0] };
  */
 const GENTE = {
   aleix: { pierna: 4, cuerpo: 8, hombros: 9, barriga: 9, cabeza: [13, 12], pelo: '#6b3f26', peloC: '#8a5634', corte: 'corto', ropa: P.rojo, ropaO: P.rojoO, franja: P.blanco, pantalon: P.azulO },
-  nora: { pierna: 3, cuerpo: 7, hombros: 8, barriga: 9, cabeza: [13, 12], pelo: '#a35a2a', peloC: '#c67a3e', corte: 'coletas', ropa: P.verde, ropaO: P.verdeO, franja: P.oro, pantalon: P.rojoO },
+  nora: { pierna: 4, cuerpo: 8, hombros: 8, barriga: 9, cabeza: [13, 12], pelo: '#a35a2a', peloC: '#c67a3e', corte: 'coletas', ropa: P.verde, ropaO: P.verdeO, franja: P.oro, pantalon: P.rojoO },
   roman: { pierna: 4, cuerpo: 13, hombros: 15, barriga: 23, cabeza: [14, 13], pelo: '#d9d9e0', peloC: '#ffffff', corte: 'calvo', bigote: true, gafas: true, ropa: P.oroO, ropaO: '#95601f', chaleco: P.verdeO, pantalon: P.carbon },
   elisa: { pierna: 2, cuerpo: 10, hombros: 10, barriga: 14, cabeza: [12, 12], pelo: '#cfcbd8', peloC: '#f1eef6', corte: 'mono', gafas: true, ropa: P.morado, ropaO: P.moradoO, delantal: P.blanco, pantalon: P.moradoO },
   damian: { pierna: 9, cuerpo: 12, hombros: 13, barriga: 11, cabeza: [12, 13], pelo: '#3a2a2a', peloC: '#5d4545', corte: 'corto', barba: 3, ropa: P.azul, ropaO: P.azulO, franja: P.blanco, pantalon: '#5a4636' },

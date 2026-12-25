@@ -152,16 +152,21 @@ export const marcos = () => ({
   }),
 
   /** Hueco del inventario: cajita de madera forrada; dorada, cuando el objeto está elegido. */
-  ...Object.fromEntries([['hueco', M.madera, M.clara, PAPEL[3], PAPEL[2]], ['hueco_elegido', M.oro, M.oro, '#ffffff', '#fff3c4']].map(([id, m, canto, fondo, orilla]) => [id, dibujo(32, 32, (c) => {
-    c.suave(1, 1, 30, 30, 4, m[3]);
-    for (let j = 1; j < 31; j++) for (let i = 1; i < 31; i++) {
+  ...Object.fromEntries([['hueco', M.madera, M.clara, PAPEL[3], PAPEL[2]], ['hueco_elegido', M.oro, M.oro, '#ffffff', '#fff3c4']].map(([id, m, canto, fondo, orilla]) => [id, dibujo(30, 30, (c) => {
+    c.suave(1, 1, 28, 28, 4, m[3]);
+    for (let j = 1; j < 29; j++) for (let i = 1; i < 29; i++) {
       if (!c.alpha(i, j)) continue;
-      const { d, luz } = borde(i - 1, j - 1, 30, 30);
-      if (d < 4) c.px(i, j, d === 0 ? canto[luz ? 5 : 1] : d === 3 ? M.oscura[0] : m[luz ? 4 : 2]);
-      else c.px(i, j, d === 4 && luz ? PAPEL[1] : d < 6 ? orilla : fondo);
+      const { d, luz } = borde(i - 1, j - 1, 28, 28);
+      if (d < 3) c.px(i, j, d === 0 ? canto[luz ? 5 : 1] : d === 2 ? M.oscura[0] : m[luz ? 4 : 2]);
+      else c.px(i, j, d === 3 && luz ? PAPEL[1] : d < 5 ? orilla : fondo);
     }
-    for (const [x, y] of [[1, 1], [29, 1], [1, 29], [29, 29]]) esfera(c, x + 0.5, y + 0.5, 2, 2, M.oro);
+    for (const [x, y] of [[1, 1], [27, 1], [1, 27], [27, 27]]) esfera(c, x + 0.5, y + 0.5, 2, 2, M.oro);
   })])),
+
+  /** Placa con el nombre de quien habla. */
+  placa: dibujo(20, 20, (c) => {
+    c.suave(1, 1, 18, 18, 3, M.oro[2]).rect(3, 1, 14, 1, M.oro[5]).rect(1, 3, 1, 14, M.oro[4]).suave(2, 2, 16, 16, 2, M.rojo[1]).suave(2, 2, 16, 15, 2, M.rojo[3]).rect(4, 2, 12, 1, M.rojo[4]);
+  }),
 
   /** Marco de cuadro: de madera, o dorado cuando está elegido. */
   ...Object.fromEntries([['marco_madera', M.madera, PAPEL[2]], ['marco_oro', M.oro, '#fffaf0']].map(([id, m, fondo]) => [id, dibujo(32, 32, (c) => {

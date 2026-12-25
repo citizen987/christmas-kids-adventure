@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { boton, empezar, estado, expect, hablar, leerDialogo, quieto, test, tocar } from './ayudas';
+import { boton, cabe, empezar, estado, expect, hablar, leerDialogo, quieto, test, tocar } from './ayudas';
 
 const SAVE = 'christmas-kids-adventure:partida';
 const guardada = (page: Page) => page.evaluate((k) => localStorage.getItem(k), SAVE);
@@ -199,6 +199,35 @@ for (const [locale, language, start, room, change] of [
   });
 }
 
+// Lo que dejan libre las barras del navegador, de un móvil corriente a uno muy pequeño, de pie y tumbado.
+for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) {
+  for (const texto of ['Normal', 'Grande']) {
+    test(`todas las pantallas caben en ${width}×${height} con texto ${texto.toLowerCase()}`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'vertical', 'el tamaño lo pone la prueba');
+      await page.setViewportSize({ width, height });
+      await page.goto('./');
+      await boton(page, 'Ajustes').tap();
+      await boton(page, texto).first().tap();
+      await empezar(page);
+      await boton(page, 'Pausar').tap();
+      await cabe(page, 'pause');
+      await boton(page, 'Reiniciar').tap();
+      await cabe(page, 'confirm');
+      await page.goto('./');
+      await cabe(page, 'menu');
+      await boton(page, 'Ajustes').tap();
+      await cabe(page, 'settings');
+      await boton(page, 'Volver').tap();
+      await boton(page, 'Nueva partida').tap();
+      await boton(page, 'Sí, partida nueva').tap();
+      await cabe(page, 'hero');
+      const [aleix, nora] = await Promise.all(['aleix', 'nora'].map((id) => page.getByTestId(`hero-${id}`).boundingBox()));
+      expect(Math.abs(aleix!.width - nora!.width)).toBeLessThan(1);
+      expect(aleix!.height).toBe(nora!.height);
+    });
+  }
+}
+
 test('partida completa solo con toques: todo el escenario y todos los personajes', async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto('./');
@@ -223,6 +252,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
   await expect(page.getByTestId('message')).toContainText('¡Lo has recorrido todo!');
+  await cabe(page, 'message');
   await boton(page, 'Seguir paseando').tap();
   await quieto(page);
   const state = await estado(page);

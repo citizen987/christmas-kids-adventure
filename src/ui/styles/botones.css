@@ -5,15 +5,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .boton {
   --relleno: #37894f;
   position: relative;
-  min-height: 52px;
-  padding: 8px 20px 14px;
+  min-height: 44px;
+  padding: 6px 14px 11px;
   font-weight: 700;
   color: var(--crema);
   text-shadow: 0 var(--px) 0 #123a2c;
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/boton_verde.png') 9 fill / calc(9 * var(--px)) round;
 }
-.boton.principal { padding-top: 14px; min-height: 58px; margin-top: 4px; --relleno: #c43a40; border-image-source: url('../../../assets/interfaz/boton_rojo.png'); text-shadow: 0 var(--px) 0 var(--rojo-o); }
+.boton.principal { padding-top: 11px; min-height: 48px; margin-top: 6px; --relleno: #c43a40; border-image-source: url('../../../assets/interfaz/boton_rojo.png'); text-shadow: 0 var(--px) 0 var(--rojo-o); }
 .boton.peligro { --relleno: #f8e9c6; border-image-source: url('../../../assets/interfaz/boton_papel.png'); color: var(--rojo); text-shadow: none; }
 .boton.principal::before {
   content: '';

@@ -4,7 +4,7 @@
   inset: 0;
   display: flex;
   overflow-y: auto;
-  padding: max(44px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(30px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 .velo { background: #141a3acc; }
 .pantalla { z-index: 1; }
@@ -36,13 +36,13 @@
 @keyframes bombillas { 50% { background-position-y: calc(-28 * var(--px)); } }
 
 /* Menú principal: la tapa del cuento y sus botones */
-.menu { flex-direction: column; align-items: center; gap: 26px; }
+.menu { flex-direction: column; align-items: center; gap: 12px; }
 .portada {
   --relleno: #a73343;
   position: relative;
   width: min(100%, 370px);
   margin-bottom: 0;
-  padding: 44px 34px 38px 54px;
+  padding: 30px 30px 28px 50px;
   text-align: center;
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/portada.png') 19 20 19 29 fill / calc(19 * var(--px)) calc(20 * var(--px)) calc(19 * var(--px)) calc(29 * var(--px)) round;
@@ -53,41 +53,67 @@
   display: block;
   width: calc(30 * var(--px));
   height: calc(16 * var(--px));
-  margin: -18px auto 6px;
+  margin: -10px auto 2px;
   background: url('../../../assets/interfaz/acebo.png') 0 0 / 100% 100%;
 }
 h1 {
-  font-size: calc(20 * var(--px));
+  font-size: calc(15 * var(--px));
   line-height: 1;
   color: var(--oro);
   text-shadow: 0 2px 0 #c9802c, 0 4px 0 var(--rojo-o), 2px 4px 0 var(--rojo-o), -2px 2px 0 var(--rojo-o), 2px 0 0 var(--rojo-o), 0 -2px 0 var(--rojo-o);
 }
-.lema { margin-top: 12px; text-shadow: 0 var(--px) 0 var(--rojo-o); }
+.lema { margin-top: 8px; text-shadow: 0 var(--px) 0 var(--rojo-o); }
 .reparto {
   display: flex;
   justify-content: center;
   align-items: flex-end;
   gap: 2px;
-  margin: 12px -8px 0;
-  padding: 14px 4px 10px;
+  margin: 8px -4px 0;
+  padding: 10px 4px 8px;
   background: #26346a url('../../../assets/interfaz/paisaje.png') 0 100% / calc(256 * var(--px)) auto padding-box;
   border: calc(2 * var(--px)) solid transparent;
   border-image: url('../../../assets/interfaz/marco_oro.png') 5 / calc(5 * var(--px)) round;
 }
-.opciones { width: min(100%, 17rem); margin-top: 0; display: flex; flex-direction: column; gap: 14px; }
+.opciones { width: min(100%, 14em); margin-top: 0; display: flex; flex-direction: column; gap: 8px; }
 /* Letra suelta sobre el paisaje: con fondo, para que se lea también en la nieve. */
-.detalle, .cargando { align-self: center; padding: 3px 10px; text-align: center; background: #141a3ab8; }
+.detalle, .cargando { align-self: center; padding: 0 8px; text-align: center; background: #141a3ab8; }
 .aviso {
-  padding: 14px 18px;
+  padding: 10px 14px;
   color: var(--tinta);
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/carta.png') 13 fill / calc(13 * var(--px)) round;
 }
 
-@media (max-width: 359px) { h1 { font-size: calc(15 * var(--px)); } .portada { padding-left: 46px; padding-right: 24px; } .reparto .dibujo { zoom: 0.75; } }
+.reparto .dibujo { zoom: 0.75; }
+
+/* Con sitio de sobra, la portada crece. */
+@media (min-height: 760px) and (min-width: 380px) {
+  .menu { gap: 24px; }
+  .portada { padding: 42px 34px 38px 54px; }
+  .portada::before { margin: -16px auto 6px; }
+  h1 { font-size: calc(20 * var(--px)); }
+  .lema, .reparto { margin-top: 12px; }
+  .reparto .dibujo { zoom: 1; }
+  .opciones { gap: 12px; }
+}
+/* Pantallas bajas: sin acebo y con los dos botones secundarios en la misma fila. */
+@media (max-height: 580px) {
+  .pantalla { padding-top: max(16px, env(safe-area-inset-top)); }
+  .portada { padding-top: 26px; padding-bottom: 24px; }
+  .portada::before { display: none; }
+  .opciones { width: min(100%, 17em); display: grid; grid-template-columns: 1.5fr 1fr; }
+  .opciones > * { grid-column: 1 / -1; justify-self: stretch; }
+  .opciones > .detalle { justify-self: center; }
+  .opciones > .boton:not(.principal) { grid-column: auto; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+}
+@media (max-height: 520px) and (orientation: portrait) {
+  .pantalla { padding-bottom: 4px; }
+  .lema { display: none; }
+}
 @media (orientation: landscape) and (max-height: 520px) {
-  .menu { flex-direction: row; padding-top: 16px; padding-bottom: 16px; }
-  .portada { width: 400px; padding-top: 38px; padding-bottom: 32px; }
-  h1 { font-size: calc(15 * var(--px)); }
+  .pantalla { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 6px; }
+  .pantalla:not(.menu), .velo { padding-top: 18px; padding-bottom: 4px; }
+  .menu > .opciones { flex: none; width: 15em; }
+  .menu { flex-direction: row; }
   .menu > .portada, .menu > .opciones { margin: auto; }
 }

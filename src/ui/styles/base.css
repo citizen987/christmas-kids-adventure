@@ -11,10 +11,12 @@
   --oro: #ffd45c;
   --px: 2px;
   --relleno: #f8e9c6;
-  --base: calc(10 * var(--px));
-  font-size: var(--base);
+  /* Píxeles de letra por cuerpo. */
+  --cuerpo: 10;
 }
-:root[data-text='grande'] { --base: calc(12.5 * var(--px)); }
+:root[data-text='grande'] { --cuerpo: 12.5; }
+/* Las pantallas también: `scale.ts` puede encoger su --px para que quepan. */
+:root, .pantalla, .velo { font-size: calc(var(--cuerpo) * var(--px)); }
 
 * { box-sizing: border-box; margin: 0; }
 
