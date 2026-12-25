@@ -4,7 +4,7 @@
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
-- **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
+- **Más muebles que contestan.** Hay dos: la nevera y el reloj.
 - **Animaciones**, en este orden. La casa encendida ya está.
   1. Jardín vivo: nieve cayendo, agua de la fuente, brillos en el hielo, farolas, humo de la cabaña y vaho.
   2. Todo responde: muebles que dan un saltito, objetos que vuelan al inventario, polvo o nieve al andar, confeti al final.

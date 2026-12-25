@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 16 — El Pelusín (0.16.0)
+
+**Entregado**
+
+- Diez pelusas verdes repartidas por la casa y el jardín. Son opcionales, se cuentan aparte y se pueden coger desde el principio.
+- Después del final, el Pelusón las pide. Con las diez hace un Pelusín, que se queda dando saltitos a su lado en el comedor y contesta al tocarlo.
+- Damián y Elisa tienen frase nueva para el Pelusín.
+- Después del final, el otro niño dice en qué estancia queda alguna.
+- En el guion: `{reunir: [pelusas, 5]}`, para decir algo a mitad de una colección.
+
+**Para probar**
+
+- ¿Se ven las pelusas sin estorbar para jugar a lo principal?
+- ¿Apetece buscarlas después del final? ¿Bastan las pistas del otro niño?
+- ¿Hace gracia el Pelusín?
+
 ## Iteración 15 — Casa encendida (0.15.0)
 
 **Entregado**

@@ -66,15 +66,22 @@ export class ClauseReader {
     }
     const { arg: kind, all, counts } = CONDITIONS[op];
     if (counts && Array.isArray(arg.value)) {
-      const [name, amount] = arg.list();
-      const id = name ? this.ref(name, kind) : '';
-      const count = amount?.number() ?? 0;
-      const total = this.known.collections.find((c) => c.id === id)?.items.length ?? Infinity;
-      if (!Number.isInteger(count) || count < 1 || count > total) arg.fail(`se esperaba [nombre, cuántos], entre 1 y ${total}`);
+      const { id, count } = this.collection(arg);
       return [{ op, arg: id, count, ...negated }];
     }
     if (kind === 'marca') this.readMarks.push(arg);
     return [{ op, arg: this.ref(arg, kind, all), ...negated }];
+  }
+
+  /** `nombre`, que son todos los de la colección, o `[nombre, cuántos]`. */
+  collection(node: Node): { id: string; count: number } {
+    const [name, amount] = Array.isArray(node.value) ? node.list() : [node];
+    const id = name ? this.ref(name, 'coleccion') : '';
+    const total = this.known.collections.find((c) => c.id === id)?.items.length ?? Infinity;
+    if (name === node) return { id, count: total };
+    const count = amount?.number() ?? 0;
+    if (!Number.isInteger(count) || count < 1 || count > total) node.fail(`se esperaba [nombre, cuántos], entre 1 y ${total}`);
+    return { id, count };
   }
 
   effects(node: Node): Clause[] {

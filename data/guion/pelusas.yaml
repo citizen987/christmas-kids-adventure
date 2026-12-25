@@ -1,0 +1,168 @@
+# Opcional: diez pelusas verdes escondidas. Si se le devuelven al Pelusón después del final, hace un Pelusín.
+#   pelusin   ya está en el comedor, al lado del Pelusón
+
+# La primera, a mitad y la última.
+primera:
+  cuando: {reunir: [pelusas, 1]}
+  dice:
+    - ¡Una pelusa verde! Está calentita y hace cosquillas. Seguro que hay más.
+
+mitad:
+  cuando: {reunir: [pelusas, 5]}
+  dice:
+    - ¡Cinco pelusas! O el Pelusón se está quedando calvo, o en esta casa nadie barre.
+
+todas:
+  cuando: {reunir: pelusas}
+  dice:
+    - ¡Diez pelusas! Con todo esto casi sale otro Pelusón. A ver qué dice él.
+
+# El Pelusón: antes de confesar, después del final y cuando ya las tiene todas.
+guardamelas:
+  cuando: {hablar: peluson}
+  si: [{coleccion: pelusas}, {no: {coleccion: regalos}}]
+  dice:
+    - ¿Pelusas verdes? No son mías. Pero guárdamelas, que las echo de menos.
+
+encargo:
+  cuando: {hablar: peluson}
+  si: [{marca: fin}, {no: {coleccion: pelusas}}]
+  dice:
+    - ¡Qué ligero me siento! Se me han caído pelusas por toda la casa. Diez, las tengo contadas.
+    - Si me las traes todas, te enseño un truco. No es magia. Es higiene.
+
+nace_pelusin:
+  cuando: {hablar: peluson}
+  si: [{marca: fin}, {coleccion: pelusas}, {no: {marca: pelusin}}]
+  dice:
+    - ¡Mis diez pelusas! Trae, trae. Se juntan, se amasan, se peinan un poco…
+    - (Sopla. La bola verde estornuda. Abre un ojo. Luego, el otro).
+    - ¡Es un Pelusín! Igual que yo, pero cabe en una taza.
+    - yo: ¡Hola, Pelusín! ¿Qué come?
+    - Calcetines. Por eso siempre os falta uno.
+    - damian: ¡¿Doce?! ¡Pero si por fin me cuadraban las sillas!
+  hace: [{marcar: pelusin}]
+
+
+peluson_con_pelusin:
+  cuando: {hablar: peluson}
+  si: [{marca: pelusin}]
+  repite: true
+  dice:
+    - Ahora somos dos. El año que viene escondemos el turrón en equipo.
+
+# El Pelusín y lo que cuentan de él.
+pelusin:
+  cuando: {tocar: pelusin}
+  repite: true
+  dice:
+    - (El Pelusín dice «guay». Muy bajito, porque está ensayando).
+
+damian_doce:
+  cuando: {hablar: damian}
+  si: [{marca: pelusin}]
+  repite: true
+  dice:
+    - Doce comensales y once sillas. El pequeño dice que no se sienta, que rueda.
+
+elisa_y_el_pequeno:
+  cuando: {hablar: elisa}
+  si: [{marca: pelusin}]
+  repite: true
+  dice:
+    - ¿El pequeñín no come? Está en los huesos. Bueno, en los pelos. Le pongo un poquito.
+
+# El otro niño, después del final: primero cuenta qué pasa y luego dice dónde queda alguna.
+pista_pelusin:
+  cuando: {hablar: acompanante}
+  si: [{marca: pelusin}]
+  repite: true
+  dice:
+    - ¡Me pido enseñarle a decir «yo no he sido»!
+
+
+pista_todas:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {coleccion: pelusas}]
+  repite: true
+  dice:
+    - ¡Las tienes todas! Habla con el Pelusón. ¡Corre, que quiero ver el truco!
+
+
+pista_empezar:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}]
+  dice:
+    - ¡Once en la mesa! Y a ti te toca la silla de la pieza que sobró.
+    - El Pelusón ha soltado diez pelusas por la casa y el jardín. ¿Jugamos a encontrarlas?
+
+
+queda_ninos:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_1}}]
+  repite: true
+  dice:
+    - Debajo de mi litera hay algo verde. No es un monstruo. Bueno, es un trozo.
+
+queda_padres:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_2}}]
+  repite: true
+  dice:
+    - Falta la del cuarto de papá y mamá. Entra sin ruido, que igual hay alguien durmiendo la siesta de otro.
+
+queda_abuelos:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_3}}]
+  repite: true
+  dice:
+    - En el cuarto de los abuelos hay una pelusa. La abuela dice que en su casa no hay pelusas. No se lo cuentes.
+
+queda_tios:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_4}}]
+  repite: true
+  dice:
+    - Mira en el cuarto de los tíos, detrás de los abrigos. Hay más abrigos que tíos.
+
+queda_juegos:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_5}}]
+  repite: true
+  dice:
+    - En la sala de juegos queda una. Si está dentro de una caja, no la abras, que faltarán piezas.
+
+queda_recibidor:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_6}}]
+  repite: true
+  dice:
+    - Queda una en el recibidor, donde todos buscan las llaves.
+
+queda_salon:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_7}}]
+  repite: true
+  dice:
+    - En el salón hay otra, al lado del sofá. Los sofás se comen de todo.
+
+queda_jardin:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_8}}]
+  repite: true
+  dice:
+    - Busca en el jardín, al lado de la piscina. Es verde, como los árboles. Qué lista es.
+
+queda_piscina:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_9}}]
+  repite: true
+  dice:
+    - Hay una en la piscina helada. Lleva todo el día patinando sin caerse.
+
+queda_cabana:
+  cuando: {hablar: acompanante}
+  si: [{marca: fin}, {no: {tiene: pelusa_10}}]
+  repite: true
+  dice:
+    - ¿Has mirado en la cabaña? Es la casa del Pelusón. Allí las pelusas son de la familia.

@@ -88,7 +88,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 
 ## Opcional, para alargar
 
-- **Diez pelusas verdes** escondidas. El premio está por decidir: el Pelusón ya sale peinado en el final.
+- **Diez pelusas verdes** por la casa y el jardín, en `pelusas.yaml`. Se pueden coger desde el principio. Después del final, el Pelusón las pide y con ellas hace un **Pelusín**, que se queda a su lado en el comedor. Damián se queda sin cuadrar las sillas otra vez: doce para once. El otro niño dice en qué estancia queda alguna.
 - **Muebles que contestan** al tocarlos.
 - **Acariciar a los perros** varias veces seguidas tiene premio.
 
@@ -110,5 +110,5 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 - El Pelusón roba los regalos porque nunca ha recibido uno.
 - Son cuatro regalos, en cualquier orden.
 - Al final se le invita a la mesa.
-- Opcional: diez pelusas escondidas y muebles que contestan, después del final.
+- Opcional: diez pelusas escondidas, con el Pelusín de premio, y muebles que contestan.
 - El tono de los guiños es el de la tabla.

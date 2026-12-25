@@ -5,5 +5,6 @@ export function matches(scene: Trigger, happened: Happening): boolean {
   return scene.on === happened.on
     && (scene.id === happened.id || scene.id === ANY)
     && (scene.with === undefined || scene.with.some((w) => w === happened.with))
-    && (scene.room === undefined || scene.room === happened.room);
+    && (scene.room === undefined || scene.room === happened.room)
+    && scene.count === happened.count;
 }
