@@ -39,9 +39,9 @@ puerta_cocina: {plano: dintel}
 puerta_casa: {plano: dintel}
 puerta_cabana: {plano: dintel}
 columna: {base: [ellipse, 12, 8]}
-litera: {base: [rect, 46, 44]}
-cama_doble: {base: [rect, 50, 44]}
-cama_abuelos: {base: [rect, 50, 44]}
+litera: {base: [rect, 48, 24]}
+cama_doble: {base: [rect, 50, 46]}
+cama_abuelos: {base: [rect, 50, 46]}
 cama_tios: {base: [rect, 50, 44]}
 juguetes: {base: [rect, 32, 12]}
 estanteria: {base: [rect, 32, 12]}

@@ -1,5 +1,17 @@
 # Registro de iteraciones
 
+## Iteración 10.2 — Camas y litera (0.10.2)
+
+**Entregado**
+
+- Camas con almohadas mullidas, sábana doblada, colcha que cae por los lados y patas. Cada pareja tiene la suya: copos sobre azul con cabecero de arco, retales con barrotes torneados y cuadros escoceses con tablones.
+- Litera con dos pisos de verdad: se ve la cama de abajo a la sombra de la de arriba, con barandilla y escalera. Ocupa menos suelo y deja más sitio para jugar.
+- Banderines del cuarto de los niños, junto a la ventana.
+
+**Para probar**
+
+- Entrar en los cuatro cuartos. ¿Pega cada cama con sus dueños?
+
 ## Iteración 10.1 — Asientos con buena perspectiva (0.10.1)
 
 **Análisis:** el sofá de espaldas era uno de frente con una tabla delante; las sillas de los lados, la de frente medio tapada; las de frente no tenían asiento.
@@ -14,6 +26,8 @@
 
 - Salón, comedor, cabaña y cuarto de los abuelos. ¿Se entiende cada mueble de un vistazo?
 - Pasear alrededor de la mesa y del sofá.
+
+**Resultado:** gusta. Se sigue con las camas y la litera.
 
 ## Iteración 10 — El regalo rojo (0.10.0)
 

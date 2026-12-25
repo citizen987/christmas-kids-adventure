@@ -8,9 +8,9 @@ suelo:
     - [42, 70, 121, 116]
     - [118, 184, 36, 40]
 muebles:
-  - litera: [68, 152]
+  - litera: [68, 134]
   - ventana_cortina: [122, 102]
-  - banderines: [70, 86]
+  - banderines: [122, 82]
   - estanteria: [144, 118]
   - juguetes: [108, 118]
   - alfombra_juegos: [112, 166]
