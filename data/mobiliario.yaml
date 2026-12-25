@@ -54,13 +54,14 @@ sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
 banco: {base: [rect, 38, 10]}
 trineo: {base: [rect, 38, 10]}
-mesa_comedor: {base: [rect, 112, 54]}
+mesa_comedor: {base: [rect, 128, 54]}
 isla_cocina: {base: [rect, 60, 20]}
 mesa_centro: {base: [rect, 40, 16]}
 billar: {base: [rect, 80, 36]}
 arbol: {base: [ellipse, 30, 16]}
-sillon: {base: [ellipse, 28, 16]}
-sillon_rojo: {base: [ellipse, 28, 16]}
+sillon: {base: [ellipse, 28, 18]}
+sillon_izquierda: {base: [ellipse, 28, 18]}
+sillon_rojo: {base: [ellipse, 28, 18]}
 nevera: {base: [rect, 20, 12]}
 encimera: {base: [rect, 16, 14]}
 horno: {base: [rect, 16, 14]}

@@ -11,6 +11,6 @@ muebles:
   - calcetines: [124, 600]
   - cajas: [154, 628]
   - alfombra_persa: [104, 662]
-  - sillon_rojo: [54, 662]
-  - sillon: [154, 664]
+  - sillon_rojo: [58, 664]
+  - sillon_izquierda: [150, 664]
   - puerta_cabana: [104, 718]
