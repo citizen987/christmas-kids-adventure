@@ -20,7 +20,8 @@ export function pausePanel(o: {
         row(t('pause.rooms'), o.rooms), row(t('pause.people'), o.people),
         ...o.collections.map((c) => row(t(`collection.${c.id}`), c))),
       button(t('pause.resume'), o.onResume, 'principal'),
-      ...(o.onPending ? [button(t('pause.pending'), o.onPending)] : []),
-      button(t('pause.restart'), o.onRestart),
-      button(t('pause.exit'), o.onExit)));
+      el('div', { class: 'secundarios' },
+        o.onPending && button(t('pause.pending'), o.onPending),
+        button(t('pause.restart'), o.onRestart),
+        button(t('pause.exit'), o.onExit))));
 }

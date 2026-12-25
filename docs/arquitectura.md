@@ -34,7 +34,7 @@ Tres reglas mantienen las piezas separadas:
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
-| | `scale` | Que cada píxel dibujado ocupe píxeles reales enteros |
+| | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
 | `src/app/` | `app`, `menus`, `play` | Arranque, menús y partida en pantalla con autoguardado |

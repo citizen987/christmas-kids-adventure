@@ -9,8 +9,8 @@
   top: var(--arriba);
   left: max(12px, env(safe-area-inset-left));
   max-width: calc(100% - 96px);
-  min-height: 48px;
-  padding: 11px 18px;
+  min-height: 40px;
+  padding: 7px 14px;
   font-weight: 700;
   text-shadow: 0 var(--px) 0 #2a1420;
   border: 0 solid transparent;
@@ -41,8 +41,8 @@
   position: absolute;
   top: calc(var(--arriba) - 6px);
   right: max(10px, env(safe-area-inset-right));
-  width: calc(30 * var(--px));
-  height: calc(36 * var(--px));
+  width: calc(26 * var(--px));
+  height: calc(31 * var(--px));
   background: url('../../../assets/interfaz/bola.png') 0 0 / 100% 100%;
   transform-origin: 50% 0;
 }
@@ -60,7 +60,7 @@
 /* Cartelitos bajo la bola: lo que se va reuniendo */
 .colecciones {
   position: absolute;
-  top: calc(var(--arriba) + 36 * var(--px));
+  top: calc(var(--arriba) + 31 * var(--px));
   right: max(8px, env(safe-area-inset-right));
   display: grid;
   gap: 4px;
@@ -84,10 +84,11 @@
   left: 0;
   right: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
-.hueco { position: relative; width: calc(32 * var(--px)); height: calc(32 * var(--px)); padding: 0; display: grid; place-items: center; background: url('../../../assets/interfaz/hueco.png') 0 0 / 100% 100%; }
+.hueco { position: relative; width: calc(30 * var(--px)); height: calc(30 * var(--px)); padding: 0; display: grid; place-items: center; background: url('../../../assets/interfaz/hueco.png') 0 0 / 100% 100%; }
 /* El elegido para usarlo se levanta, con marco dorado y estrella. */
 .hueco[aria-pressed='true'] { background-image: url('../../../assets/interfaz/hueco_elegido.png'); transform: translateY(-6px); }
 .hueco:active { transform: translateY(var(--px)); }
@@ -95,12 +96,12 @@
 /* Etiqueta de regalo con el aviso */
 .globo-aviso {
   position: absolute;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px);
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
   left: 50%;
   width: max-content;
   max-width: min(94%, 26rem);
-  min-height: 52px;
-  padding: 13px 20px 13px 42px;
+  min-height: 48px;
+  padding: 10px 18px 10px 40px;
   color: var(--tinta);
   transform: translateX(-50%);
   border: 0 solid transparent;

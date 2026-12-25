@@ -32,12 +32,12 @@ export const adornos = () => ({
   }),
 
   /** Bola del árbol con el signo de pausa. */
-  bola: dibujo(30, 36, (c) => {
-    c.rect(13, 1, 4, 1, M.oro[4]).rect(12, 2, 1, 3, M.oro[4]).rect(17, 2, 1, 3, M.oro[2]);
-    cilindro(c, 11, 5, 8, 4, M.oro);
-    esfera(c, 14.5, 21.5, 13.4, 13.2, M.rojo, 0.05);
-    for (const x of [10, 16]) c.rect(x, 16, 4, 12, M.rojo[1]).rect(x, 15, 4, 12, PAPEL[4]).rect(x + 3, 15, 1, 12, PAPEL[2]);
-    c.rect(6, 13, 2, 3, '#ffe3d0').rect(8, 11, 2, 2, '#ffe3d0');
+  bola: dibujo(26, 31, (c) => {
+    c.rect(11, 1, 4, 1, M.oro[4]).rect(10, 2, 1, 2, M.oro[4]).rect(15, 2, 1, 2, M.oro[2]);
+    cilindro(c, 9, 4, 8, 3, M.oro);
+    esfera(c, 12.5, 18.2, 11.5, 11.4, M.rojo, 0.05);
+    for (const x of [8, 14]) c.rect(x, 14, 4, 10, M.rojo[1]).rect(x, 13, 4, 10, PAPEL[4]).rect(x + 3, 13, 1, 10, PAPEL[2]);
+    c.rect(5, 11, 2, 3, '#ffe3d0').rect(7, 9, 2, 2, '#ffe3d0');
   }),
 
   /** Tira que se repite, con dos fotogramas: en cada uno brillan unas bombillas. */

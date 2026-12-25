@@ -21,6 +21,8 @@ async function en(page: Page, x: number, y: number, facing = 'down') {
 }
 
 test('capturas', async ({ page }) => {
+  // Lo que queda libre en un móvil corriente con las barras del navegador.
+  await page.setViewportSize({ width: 360, height: 603 });
   await page.goto('./');
   await page.waitForTimeout(300);
   await foto(page, '01-menu');
@@ -35,7 +37,7 @@ test('capturas', async ({ page }) => {
   const elisa = await page.evaluate(() => window.__juego.screenOf({ x: 394, y: 416 })!);
   await page.touchscreen.tap(elisa.x, elisa.y);
   await expect(page.getByTestId('dialog')).toBeVisible();
-  await page.waitForTimeout(400);
+  await expect(page.locator('.escribiendo')).toHaveCount(0);
   await foto(page, '05-dialogo');
   await en(page, 292, 640);
   await foto(page, '06-jardin');
@@ -74,7 +76,7 @@ test('capturas', async ({ page }) => {
   await page.goto('./');
   await boton(page, 'Configuració').tap();
   await boton(page, 'Castellano').tap();
-  await page.setViewportSize({ width: 839, height: 412 });
+  await page.setViewportSize({ width: 740, height: 300 });
   await en(page, 200, 800, 'left');
   await foto(page, '09-horizontal');
   await en(page, 270, 290);

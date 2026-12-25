@@ -1,56 +1,63 @@
-/* Conversaciones: cada frase llega en una carta, con el retrato en el sello. */
+/* Conversaciones, como en los RPG japoneses: carta abajo, retrato a la izquierda y nombre en una placa. */
 .dialogo {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 16px max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  padding: 16px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   text-align: left;
 }
 .caja {
+  --cara: calc(54 * var(--px));
   position: relative;
-  display: flow-root;
+  display: block;
   width: min(100%, 34rem);
-  min-height: 184px;
-  padding: 20px 20px 52px 24px;
+  /* Cuatro renglones: la caja no cambia de tamaño entre una frase y otra. */
+  min-height: calc(4 * 1.3rem + 48px);
+  padding: 26px 20px 22px calc(var(--cara) + 20px);
   color: var(--tinta);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/carta.png') 13 fill / calc(13 * var(--px)) round;
   animation: llegar 0.22s ease-out;
 }
 @keyframes llegar { from { transform: translateY(40px); } }
+/* El sello sobresale por arriba, para que la cara mande. */
 .retrato {
-  float: right;
+  position: absolute;
+  left: 12px;
+  bottom: 18px;
   display: grid;
   place-items: end center;
-  width: calc(54 * var(--px));
-  height: calc(54 * var(--px));
-  margin: -4px -2px 4px 12px;
+  width: var(--cara);
+  height: var(--cara);
   padding: calc(5 * var(--px));
   overflow: hidden;
   background: url('../../../assets/interfaz/sello.png') 0 0 / 100% 100%;
-  transform: rotate(2deg);
 }
-.caja strong { display: block; margin-bottom: 4px; color: var(--rojo); }
-.caja small {
+.caja strong {
   position: absolute;
-  right: 18px;
-  bottom: 14px;
-  padding-right: 34px;
-  font-size: inherit;
-  color: #7d5a5c;
+  left: calc(var(--cara) + 14px);
+  top: -18px;
+  min-height: 36px;
+  padding: 5px 14px;
+  line-height: 26px;
+  color: var(--crema);
+  text-shadow: 0 var(--px) 0 var(--rojo-o);
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/placa.png') 6 fill / calc(6 * var(--px)) round;
 }
-/* El lacre late para invitar a seguir. */
-.caja small::after {
-  content: '';
+.pendiente { visibility: hidden; }
+/* El lacre aparece cuando la frase está entera y late para invitar a seguir. */
+.seguir {
   position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 34px;
-  height: 34px;
+  right: 6px;
+  bottom: 4px;
+  width: calc(17 * var(--px));
+  height: calc(17 * var(--px));
   background: url('../../../assets/interfaz/lacre.png') 0 0 / 100% 100%;
   animation: latir 1s steps(2, jump-none) infinite alternate;
 }
+.escribiendo .seguir { visibility: hidden; }
 @keyframes latir { to { transform: translateY(-4px); } }

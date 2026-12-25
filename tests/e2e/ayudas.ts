@@ -39,6 +39,16 @@ export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?
   await expect(page.getByTestId('room')).toHaveText('Cuarto de los niños');
 }
 
+/** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien. */
+export async function cabe(page: Page, cual: string) {
+  await expect(page.getByTestId(cual)).toBeVisible();
+  await expect.poll(() => page.getByTestId(cual).evaluate((s) => ({
+    alto: Math.max(0, s.scrollHeight - s.clientHeight),
+    ancho: Math.max(0, s.scrollWidth - s.clientWidth),
+    pequenos: [...s.querySelectorAll('button')].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).map((b) => b.textContent),
+  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [] });
+}
+
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;
 export const quieto = (page: Page) => expect.poll(() => page.evaluate(() => window.__juego.moving()), { timeout: 30_000 }).toBe(false);
 

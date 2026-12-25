@@ -1,10 +1,10 @@
 /* Papeles sobre los que se lee: una página de libro o una carta. */
 .panel {
   position: relative;
-  width: min(100%, 23rem);
+  width: min(100%, 23em);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   color: var(--tinta);
   text-align: center;
   border: 0 solid transparent;
@@ -12,7 +12,7 @@
 .panel .dibujo { margin: 0 auto; }
 
 .libro {
-  padding: 34px 36px 42px 32px;
+  padding: 22px 32px 34px 28px;
   border-image: url('../../../assets/interfaz/pagina.png') 16 20 20 16 fill / calc(16 * var(--px)) calc(20 * var(--px)) calc(20 * var(--px)) calc(16 * var(--px)) round;
 }
 /* Marcapáginas */
@@ -21,6 +21,7 @@
   position: absolute;
   top: calc(100% - 3 * var(--px));
   right: 44px;
+  display: none;
   width: calc(14 * var(--px));
   height: calc(34 * var(--px));
   background: url('../../../assets/interfaz/marcapaginas.png') 0 0 / 100% 100%;
@@ -28,18 +29,18 @@
 /* El título va en un lazo que abraza el libro. */
 .libro h2 {
   --relleno: #c43a40;
-  margin: -56px -46px 0 -42px;
-  padding: 6px 36px 16px;
-  min-height: 52px;
+  margin: -40px -40px 0 -36px;
+  padding: 5px 34px 13px;
+  min-height: 44px;
   color: var(--crema);
   text-shadow: 0 var(--px) 0 var(--rojo-o);
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/cinta.png') 8 14 10 fill / calc(8 * var(--px)) calc(14 * var(--px)) calc(10 * var(--px)) round stretch;
 }
-h2 { font-size: 1.2rem; line-height: 1.2; }
+h2 { font-size: 1.2em; line-height: 1.2; }
 
 .carta {
-  padding: 40px 26px 26px;
+  padding: 34px 24px 24px;
   border-image: url('../../../assets/interfaz/carta.png') 13 fill / calc(13 * var(--px)) round;
 }
 .carta h2 { color: var(--rojo); }
@@ -55,32 +56,35 @@ h2 { font-size: 1.2rem; line-height: 1.2; }
 
 /* Elegir protagonista: dos cuadros. El elegido, con marco dorado y estrella. */
 .protagonistas, .grupo { display: flex; gap: 10px; }
-.protagonista { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 176px; }
+.protagonista { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 156px; }
 .protagonista, .opcion {
   position: relative;
-  flex: 1;
-  padding: 12px 8px;
+  /* Todas iguales; solo si no caben, cada una según su texto. */
+  flex: 1 1 0;
+  min-width: max-content;
+  padding: 8px;
   font-weight: 700;
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/marco_madera.png') 8 fill / calc(8 * var(--px)) round;
 }
-.opcion { flex: 1 1 auto; min-height: 52px; }
+.protagonista { min-width: 0; }
+.opcion { min-height: 44px; padding: 8px 14px; }
 .grupo { flex-wrap: wrap; }
 [aria-pressed='true'] { border-image-source: url('../../../assets/interfaz/marco_oro.png'); color: var(--rojo); }
 [aria-pressed='true']::after {
   content: '';
   position: absolute;
-  top: -10px;
-  right: -8px;
+  top: -7px;
+  right: -7px;
   width: calc(15 * var(--px));
   height: calc(15 * var(--px));
   background: url('../../../assets/interfaz/estrella.png') 0 0 / 100% 100%;
 }
-label { text-align: left; font-weight: 700; margin-bottom: -8px; }
+label { text-align: left; font-weight: 700; margin-bottom: -6px; }
 input {
   width: 100%;
-  min-height: 52px;
-  padding: 4px 14px;
+  min-height: 46px;
+  padding: 2px 14px;
   font: inherit;
   color: inherit;
   background: none;
@@ -90,12 +94,12 @@ input {
   user-select: text;
   -webkit-user-select: text;
 }
-.ajuste { text-align: left; display: grid; gap: 8px; font-weight: 700; }
+.ajuste { text-align: left; display: grid; gap: 4px; font-weight: 700; }
 
 /* Progreso: bastones de caramelo que se van llenando. */
-.progreso { display: grid; gap: 12px; text-align: left; }
-.progreso > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
-.progreso dd { font-weight: 700; }
+.progreso { display: grid; gap: 8px; text-align: left; }
+.progreso > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.progreso dd { font-weight: 700; white-space: nowrap; }
 .barra {
   grid-column: 1 / -1;
   height: calc(12 * var(--px));
@@ -112,9 +116,44 @@ input {
   background: url('../../../assets/interfaz/caramelo.png') 0 0 / calc(12 * var(--px)) 100%;
 }
 
-/* Lo que falta: caras con su nombre y lista de sitios. */
-h3 { font-size: 1rem; color: var(--rojo); text-align: left; }
-.caras, .sitios { list-style: none; padding: 0; display: grid; gap: 8px; text-align: left; }
-.caras { grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr)); text-align: center; }
-.caras .dibujo { margin: 0 auto 4px; }
-.sitios { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+/* Lo que falta: caras de quienes no se han saludado y nombres de los sitios. */
+h3 { font-size: 1em; color: var(--rojo); }
+.falta { display: grid; gap: 4px; align-self: start; text-align: left; }
+.falta ul { list-style: none; padding: 0; }
+.caras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px 2px; align-items: end; }
+.sitios li { display: inline; }
+.sitios li:not(:last-child)::after { content: ' · '; color: var(--rojo); }
+
+.secundarios { display: grid; gap: inherit; }
+@media (max-height: 520px) { .falta { gap: 0; line-height: 1.15; } .caras .dibujo { zoom: 0.75; } .caras { gap: 2px; } }
+
+/* Con el móvil tumbado, el papel se ensancha y el contenido va en dos columnas. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .panel { width: min(100%, 31em); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; align-items: end; }
+  .panel > :is(h2, p, .secundarios, .dibujo, .progreso, .ajuste:first-of-type, .boton:only-of-type) { grid-column: 1 / -1; }
+  .libro { padding: 14px 28px 26px 24px; }
+  .libro h2 { margin: -28px -36px 0 -32px; }
+  .ajuste { gap: 0; }
+  .progreso { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
+  .panel:has(.falta) { grid-template-columns: 2fr 3fr; }
+  .falta:nth-last-child(2):nth-child(2) { grid-column: 1 / -1; }
+  .secundarios { display: flex; gap: 10px; }
+  .secundarios > .boton { flex: 1 1 auto; }
+  form.panel { grid-template-rows: auto auto auto 1fr auto; }
+  form .protagonistas { grid-area: 2 / 1 / span 4; }
+  .velo .libro > .principal { grid-column: 1 / -1; }
+}
+/* Móviles muy bajos: menos aire, nunca menos de 44 px por botón. */
+@media (orientation: portrait) and (max-height: 520px) {
+  .panel { gap: 6px; }
+  .libro { padding: 14px 24px 22px 20px; }
+  .libro h2 { margin: -30px -32px 0 -28px; }
+  .ajuste { gap: 0; }
+  .progreso { gap: 4px; }
+  .secundarios { grid-template-columns: 1fr 1fr; }
+  .secundarios > .boton { padding-left: 4px; padding-right: 4px; }
+  .secundarios > .boton:nth-last-child(3) { grid-column: 1 / -1; }
+  .protagonista { min-height: 0; }
+  .protagonista .dibujo { zoom: 0.75; }
+}
+@media (min-height: 760px) { .libro::after { display: block; } .panel { gap: 14px; } }

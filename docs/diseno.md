@@ -87,7 +87,10 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 - El botón principal es rojo y tiene nieve; los demás son verdes. Los que borran algo son de papel, con letra roja.
 - Lo elegido lleva marco dorado y una estrella: no depende solo del color.
 - La letra, «Cuento», es propia. Debajo de un texto largo, siempre papel liso.
-- Si el móvil pide menos movimiento, no hay copos, luces ni balanceos.
+- **Todo cabe sin desplazar.** Se diseña para 360 × 603, lo que dejan las barras del navegador. Con más sitio, la portada crece; si falta, se encogen a la vez dibujos y letra.
+- **Botones:** entre 44 y 48 px de alto.
+- **Diálogos** como en los RPG japoneses: cara a la izquierda, nombre en una placa y texto que se escribe solo. El primer toque lo completa y el segundo lo pasa. El lacre late cuando se puede seguir.
+- Si el móvil pide menos movimiento, el texto sale entero y no hay copos, luces ni balanceos.
 
 ### Escenario
 
@@ -99,4 +102,4 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 
-Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, algo más baja que Aleix.
+Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, de la estatura de Aleix.

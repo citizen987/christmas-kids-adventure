@@ -31,6 +31,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos.
 - **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con letra propia. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
+- **Ninguna pantalla se desplaza:** todo cabe en 360 × 603 (móvil con las barras del navegador), también con texto grande y tumbado. Lo comprueba `cabe()` en las pruebas.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
 - **El contenido va en `data/`, nunca en el código:** ni nombres de personajes, objetos o estancias, ni frases, ni puzles. Si el guion necesita algo que no existe, se añade una condición o un efecto en `src/logic/story/`, no un caso especial. Lo que cambia de sitio o de aspecto se escribe con `estados`, no con código.
