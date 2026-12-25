@@ -11,6 +11,7 @@ interface Debug {
   sounds(): string[];
   around(): string[];
   frame(type: string): number | undefined;
+  facing(id: string): string | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
 }

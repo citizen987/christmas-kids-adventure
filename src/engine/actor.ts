@@ -1,12 +1,29 @@
-/** Un personaje en pantalla: dibujo, sombra, pasos, parpadeo y cambios de sitio. */
+/** Un personaje en pantalla: dibujo, sombra, pasos, respiración, gestos al hablar, paseos y cambios de sitio. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import { facingFor } from '../logic/session.ts';
 import type { Facing, Placement, Point } from '../logic/types.ts';
+import { Stroll } from '../logic/world/stroll.ts';
+import { calm } from '../motion.ts';
 
 const STEP_SECONDS = 0.14;
 const WALK_SPEED = 80;
 const FADE_SECONDS = 0.25;
+/** Fotogramas de cada vista. El orden lo pone `assets/scripts/personajes/posturas.mjs`. */
+const [STILL, STEP_A, STEP_B, BLINK, INHALE, TALK_A, TALK_B] = [0, 1, 2, 3, 4, 5, 6];
+/** Un ciclo tranquilo: parpadear, soltar el aire y volver a cogerlo. */
+const CYCLE = 3.4;
+const BLINK_SECONDS = 0.13;
+const INHALE_AT = [1.6, 3] as const;
+const TALK_SECONDS = 0.2;
+const WAG_SECONDS = 0.13;
+/** De cada tantos segundos, los que mueve la cola. */
+const WAG_BURST = [2.6, 1.7] as const;
+/** A esta distancia del protagonista, quien ha hablado con él vuelve a lo suyo. */
+const GONE = 46;
+/** A esta, un animal se alegra de verlo; y a la otra, deja de pasear y vuelve a su sitio. */
+const HAPPY = 60;
+const COMPANY = 85;
 
 export class Actor {
   readonly sprite: Phaser.GameObjects.Sprite;
@@ -18,16 +35,22 @@ export class Actor {
   /** Pie que está en el aire al andar. */
   private foot = 0;
   private look: string;
-  /** Hacia dónde mira cuando nadie le habla. */
-  private rest?: Facing;
+  /** Su sitio, cómo mira en él y si pasea. */
+  home: Placement;
+  /** Está vuelto hacia el protagonista, tras hablar con él. */
+  private attending = false;
+  private happy = false;
+  private stroll?: Stroll;
+  private strolling = false;
 
   private discovered: boolean;
 
-  /** `known`: ¿se ha estado ya donde está? Si no, no se enseña. */
-  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing, known = true) {
+  /** `known`: ¿se ha estado ya donde está? Si no, no se enseña. `clear`: ¿puede pasear de un punto a otro? */
+  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing, known = true, private readonly clear: (from: Point, to: Point) => boolean = () => false) {
     this.discovered = known;
     this.look = at.look ?? at.id;
-    this.rest = at.facing;
+    this.home = at;
+    this.roam();
     this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
     this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${this.look}/down/0`).setOrigin(0.5, 1);
     this.blinkOffset = at.x * 0.023 + at.y * 0.038;
@@ -56,24 +79,59 @@ export class Actor {
     this.sprite.setPosition(x, y + 3).setDepth(y);
   }
 
-  /** Vuelve a mirar hacia donde solía, tras una conversación. */
-  settle(): void {
-    if (this.rest) this.facing = this.rest;
+  /** Se vuelve hacia quien le habla, y así se queda hasta que se vaya. */
+  attend({ x, y }: Point): void {
+    this.facing = facingFor(x - this.sprite.x, y - this.sprite.y);
+    this.attending = true;
+  }
+
+  /** Vuelve a mirar hacia donde solía. */
+  private settle(): void {
+    this.facing = this.home.facing ?? 'down';
+    this.attending = false;
+  }
+
+  /** Hace su vida según lo cerca que ande el protagonista. Devuelve si va andando. */
+  live(seconds: number, hero: Point): boolean {
+    if (this.next) return this.advance(seconds);
+    this.brighten(seconds);
+    const gap = Math.hypot(hero.x - this.sprite.x, hero.y - this.sprite.y);
+    this.happy = !!this.home.wags && gap < HAPPY;
+    if (this.attending && gap > GONE) this.settle();
+    if (!this.stroll || calm.matches || !this.visible) return false;
+    const by = this.stroll.update(seconds, this.attending || gap < COMPANY);
+    if (by) {
+      this.place(this.stroll.at);
+      this.facing = facingFor(by.x, by.y);
+      this.strolling = true;
+    } else if (this.strolling) {
+      this.strolling = false;
+      this.settle();
+    }
+    return !!by;
+  }
+
+  private roam(): void {
+    const { x, y, roams } = this.home;
+    this.stroll = roams ? new Stroll({ x, y }, roams, (to) => this.clear({ x, y }, to)) : undefined;
   }
 
   /** Cambia de sitio: andando en línea recta o, si no puede, desvaneciéndose para aparecer allí. */
   goTo(next: Placement, walks: boolean): void {
+    const { home } = this;
+    this.home = next;
+    // Lo de casi todos cuando algo cambia: siguen donde estaban, y atentos a quien les hablaba.
+    if (!this.next && this.visible && !next.hidden && next.x === home.x && next.y === home.y && (next.look ?? next.id) === this.look && next.facing === home.facing && next.roams === home.roams) return;
     this.next = next;
-    this.rest = next.facing;
+    this.stroll = undefined;
     this.walks = walks;
     // Quien va andando cambia de postura al echar a andar, no al llegar.
     if (walks && this.visible && !next.hidden) this.look = next.look ?? next.id;
   }
 
-  /** Avanza hacia su nuevo sitio, si lo tiene. Devuelve si va andando. */
-  advance(seconds: number): boolean {
-    const { next } = this;
-    if (!next) return this.brighten(seconds);
+  /** Avanza hacia su nuevo sitio. Devuelve si va andando. */
+  private advance(seconds: number): boolean {
+    const next = this.next!;
     const at = { x: this.sprite.x, y: this.sprite.y - 3 };
     const [dx, dy] = [next.x - at.x, next.y - at.y];
     const gap = Math.hypot(dx, dy);
@@ -92,13 +150,13 @@ export class Actor {
     this.settle();
     if (!next.hidden) this.fade(Math.max(this.sprite.alpha, 0.01));
     this.next = null;
+    this.roam();
     return false;
   }
 
   /** Termina de aparecer, si estaba en ello. También mientras se habla. */
-  brighten(seconds: number): boolean {
+  brighten(seconds: number): void {
     if (!this.next && this.visible && this.sprite.alpha < 1) this.fade(this.sprite.alpha + seconds / FADE_SECONDS);
-    return false;
   }
 
   private fade(alpha: number): void {
@@ -107,14 +165,24 @@ export class Actor {
   }
 
   /** Devuelve si acaba de apoyar un pie. */
-  animate(time: number, walking: boolean): boolean {
-    let n = 0;
-    if (walking) n = [1, 0, 2, 0][Math.floor(time / STEP_SECONDS) % 4];
-    else if ((time + this.blinkOffset) % 3.4 < 0.13) n = 3;
+  animate(time: number, walking: boolean, talking = false): boolean {
+    const n = this.pose(time, walking, talking);
     const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
     this.sprite.setFrame(`personaje/${this.look}/${view}/${n}`).setFlipX(this.facing === 'left');
-    const step = walking && n > 0 && n !== this.foot;
+    const step = walking && n !== STILL && n !== this.foot;
     this.foot = walking ? n : 0;
     return step;
+  }
+
+  private pose(time: number, walking: boolean, talking: boolean): number {
+    if (walking) return [STEP_A, STILL, STEP_B, STILL][Math.floor(time / STEP_SECONDS) % 4];
+    const own = time + this.blinkOffset;
+    if (!calm.matches) {
+      if (talking) return Math.floor(time / TALK_SECONDS) % 2 ? TALK_B : TALK_A;
+      if (this.happy && own % WAG_BURST[0] < WAG_BURST[1]) return Math.floor(time / WAG_SECONDS) % 2 ? TALK_B : TALK_A;
+    }
+    const moment = own % CYCLE;
+    if (moment < BLINK_SECONDS) return BLINK;
+    return !calm.matches && moment > INHALE_AT[0] && moment < INHALE_AT[1] ? INHALE : STILL;
   }
 }

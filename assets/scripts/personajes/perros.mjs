@@ -4,7 +4,8 @@ import { Lienzo, ruido } from '../lienzo.mjs';
 import { barra, bola, girar, llevar, mullido, pintar } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, rampa } from '../volumen.mjs';
-import { CAMARA, GRADOS, proyectar } from './camara.mjs';
+import { CAMARA, GRADOS, UN_PIXEL, proyectar } from './camara.mjs';
+import { AIRE, HABLA_A, HABLA_B, PARPADEO, PASO_A, PASO_B } from './posturas.mjs';
 
 const { abs, hypot, max } = Math;
 const NEGRO = rampa('#3b3036', '#140c1a', '#a89a9c');
@@ -47,20 +48,23 @@ const pelaje = (o) => (x, y, z) => (y > 4 && abs(x) < 3.8 && z < 11 ? o.pechera 
 const pata = (o, x, y, z, d, m = o.pelo) => [barra(m, [x, y, z], [x * 1.05, y + d, 1.7], 2.1), bola(m, [x * 1.05, y + d + 0.7, 1.2], [2.3, 2.6, 1.3])];
 const collar = (o, [x, y, z]) => [mullido(o.collar, [x, y, z], [6.9, 5, 1.5], 2.6), bola(M.oro, [x, y + 5, z - 1.4], 1.3, { fino: true })];
 
+/** Lo que cambia de un fotograma a otro: patas, aire en el pecho, y cola, que en estos perros mueve medio cuerpo. */
+const momento = (n) => ({ a: 0, b: 0, aire: 0, cola: 0, ...{ [PASO_A]: { a: 2.4, b: -2.4 }, [PASO_B]: { a: -2.4, b: 2.4 }, [AIRE]: { aire: UN_PIXEL }, [HABLA_A]: { cola: -1 }, [HABLA_B]: { cola: 1 } }[n] });
+
 /** Postura: piezas y dónde queda el centro de la cabeza. */
-const dePie = (o, a = 0, b = 0) => ({ c: [0, 7.4, 14], piezas: [
-  mullido(o.pelo, [0, -2.4, 7.2], [6.4, 7.2, 5], 2.4, { color: pelaje(o) }), mullido(o.pelo, [0, 3.6, 7.4], [7.3, 4.8, 5.6], 2.4, { color: pelaje(o) }),
+const dePie = (o, { a, b, aire, cola } = momento(0)) => ({ c: [0, 7.4, 14 + aire], piezas: [
+  mullido(o.pelo, [cola * 1.3, -2.4, 7.2 + aire * 0.4], [6.4, 7.2, 5], 2.4, { color: pelaje(o) }), mullido(o.pelo, [0, 3.6, 7.4 + aire * 0.6], [7.3, 4.8, 5.6], 2.4, { color: pelaje(o) }),
   ...pata(o, -4.6, 4.6, 5, a), ...pata(o, 4.6, 4.6, 5, b), ...pata(o, -4.2, -6.6, 5, b), ...pata(o, 4.2, -6.6, 5, a),
-  bola(o.lomo, [0, -9.4, 9.4], [1.3, 1.4, 1.2]), ...collar(o, [0, 5, 10]), ...cabeza(o, [0, 7.4, 14]),
+  bola(o.lomo, [cola * 4, -9.4, 9.4 + abs(cola) * 1.2], [1.4, 1.5, 1.4]), ...collar(o, [0, 5, 10 + aire]), ...cabeza(o, [0, 7.4, 14 + aire]),
 ] });
-const sentado = (o) => ({ c: [0, 4.4, 16.4], piezas: [
-  mullido(o.pelo, [0, -2, 6.4], [7, 5.8, 6.6], 2.4, { color: (x, y, z) => (y > 2 && abs(x) < 3 ? o.pechera : y < -2 && z > 7 ? o.lomo : null) }), mullido(o.pelo, [0, 0.6, 9.6], [6.8, 4.6, 4], 2.3, { color: (x, y) => (y > 2 && abs(x) < 3 ? o.pechera : null) }),
+const sentado = (o, { aire, cola } = momento(0)) => ({ c: [0, 4.4, 16.4 + aire], piezas: [
+  mullido(o.pelo, [cola, -2, 6.4], [7, 5.8, 6.6], 2.4, { color: (x, y, z) => (y > 2 && abs(x) < 3 ? o.pechera : y < -2 && z > 7 ? o.lomo : null) }), mullido(o.pelo, [0, 0.6, 9.6 + aire * 0.7], [6.8, 4.6, 4], 2.3, { color: (x, y) => (y > 2 && abs(x) < 3 ? o.pechera : null) }),
   ...pata(o, -3.6, 4, 7, 0.6), ...pata(o, 3.6, 4, 7, 0.6), ...[-1, 1].flatMap((i) => [bola(o.pelo, [i * 6, 0, 3.4], [2.6, 4.4, 3.4]), bola(o.pelo, [i * 7, 4.6, 1.3], [1.9, 2.4, 1.3])]),
-  bola(o.lomo, [0, -7.4, 3], 1.4), ...collar(o, [0, 2.2, 12.4]), ...cabeza(o, [0, 4.4, 16.4]),
+  bola(o.lomo, [cola * 4, -7.4, 3 + abs(cola)], 1.5), ...collar(o, [0, 2.2, 12.4 + aire]), ...cabeza(o, [0, 4.4, 16.4 + aire]),
 ] });
 
 /** Ojos y boca, píxel a píxel. */
-function cara(c, o, [cx, cy, cz], dir, a, cerrados) {
+function cara(c, o, [cx, cy, cz], dir, a, cerrados, contento = false) {
   if (dir === 'up') return;
   const lado = dir === 'side';
   const en = (x, y, z) => { const [i, j] = proyectar(lado ? [cy + y, -cx - x, cz + z] : [cx + x, cy + y, cz + z], a); return [Math.round(i - 0.5), Math.round(j - 0.5)]; };
@@ -70,17 +74,18 @@ function cara(c, o, [cx, cy, cz], dir, a, cerrados) {
     if (cerrados) c.rect(X, y + 1, 2, 1, o.dientes ? P.linea : M.oro[5]);
     else c.rect(X, y - 1, 2, 3, '#1a1018').px(X, y - 1, '#ffffff').px(X + 1, y + 1, '#8a5a3c');
   }
+  // La lengua fuera, por debajo del morro
+  if (contento) { const [x, y] = lado ? en(-0.6, 5.6, -5) : en(0, 6, -5); c.rect(x - 1, y, 3, 2, '#f08a98').rect(x - 1, y + 2, 2, 1, '#d8607a').px(x, y, '#d8607a'); }
   if (o.dientes) { const [x, y] = lado ? en(-1, 6.4, -3.6) : en(0, 6, -3.7); if (lado) c.px(x - 1, y, '#fffaf0'); else c.px(x - 1, y, '#fffaf0').px(x + 1, y, '#fffaf0'); }
 }
 
 const [W, H] = [34, 30];
-const PASO = [[0, 0], [2.4, -2.4], [-2.4, 2.4], [0, 0]];
 
-function perro(o, dir, n, postura = dePie(o, ...PASO[n])) {
+function perro(o, dir, n, postura = dePie(o, momento(n))) {
   const c = new Lienzo(W, H);
   const a = [W / 2, dir === 'down' ? H - 6 : H - 4];
   pintar(c, girar(postura.piezas, GRADOS[dir]), ...a, CAMARA);
-  cara(c, o, postura.c, dir, a, n === 3);
+  cara(c, o, postura.c, dir, a, n === PARPADEO, n === HABLA_A || n === HABLA_B);
   return contorno(c);
 }
 
@@ -94,21 +99,22 @@ const encima = (a, b, dx, dy) => {
 function zucoSentado(dir, n) {
   const caja = regalo(M.rojo, M.oro);
   const c = encima(new Lienzo(W, 42), caja, Math.round((W - caja.w) / 2), 42 - caja.h);
-  return encima(c, perro(PERROS.zuco, dir, n, sentado(PERROS.zuco)), 0, 1);
+  return encima(c, perro(PERROS.zuco, dir, n, sentado(PERROS.zuco, momento(n))), 0, 1);
 }
 
 /** Sentado en una silla, con el lomo a la altura de los demás. */
-const enSilla = (o, dir, n) => encima(new Lienzo(W, 36), perro(o, dir, n, sentado(o)), 0, 1);
+const enSilla = (o, dir, n) => encima(new Lienzo(W, 36), perro(o, dir, n, sentado(o, momento(n))), 0, 1);
 
-/** Siro dormido de lado, abrazado al regalo azul. Igual desde cualquier lado. */
-function siroDormido() {
+/** Siro dormido de lado, abrazado al regalo azul. Igual desde cualquier lado; solo respira. */
+function siroDormido(n) {
+  const { aire } = momento(n);
   const o = PERROS.siro;
   const [w, h] = [44, 30];
   const perro = new Lienzo(w, h);
   const a = [22, 23];
   const c = [-9, 4, 6];
   pintar(perro, [
-    mullido(o.pelo, [5, -1, 4.8], [11, 6, 4.8], 2.4, { color: (x, y, z) => (z > 7.6 && x > 4 ? o.lomo : null) }), bola(o.pelo, [12.6, 1, 4.6], [5.4, 5.6, 4.8]), bola(o.lomo, [18, -1, 5], 1.4),
+    mullido(o.pelo, [5, -1, 4.8 + aire * 0.5], [11, 6, 4.8 + aire * 0.6], 2.4, { color: (x, y, z) => (z > 7.6 && x > 4 ? o.lomo : null) }), bola(o.pelo, [12.6, 1, 4.6 + aire * 0.4], [5.4, 5.6, 4.8 + aire * 0.4]), bola(o.lomo, [18, -1, 5], 1.4),
     barra(o.pelo, [0, 5, 3], [8, 8, 1.8], 1.8), bola(o.pelo, [9, 8, 1.8], [2.4, 1.9, 1.7]), barra(o.pelo, [13, 5, 2.4], [18, 6, 1.6], 1.8), ...collar(o, [-5, 2, 4]).slice(0, 1), ...cabeza(o, c),
   ], ...a, CAMARA);
   cara(perro, o, c, 'down', a, true);
@@ -127,7 +133,7 @@ function siroConPelota(dir, n) {
 export const perros = (dir, n) => ({
   zuco: perro(PERROS.zuco, dir, n), siro: perro(PERROS.siro, dir, n),
   zuco_en_silla: enSilla(PERROS.zuco, dir, n), siro_en_silla: enSilla(PERROS.siro, dir, n),
-  zuco_sentado: zucoSentado(dir, n), siro_dormido: siroDormido(), siro_con_pelota: siroConPelota(dir, n),
+  zuco_sentado: zucoSentado(dir, n), siro_dormido: siroDormido(n), siro_con_pelota: siroConPelota(dir, n),
 });
 
 /** Cara de los diálogos. */

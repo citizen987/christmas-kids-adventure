@@ -111,7 +111,8 @@ muebles:
 |---|---|
 | `lugar: [x, y]` | lo pone ahí. Si no estaba, aparece |
 | `oculto: true` | lo quita |
-| `mira: arriba` | hacia dónde mira un personaje si nadie le habla: `arriba`, `abajo`, `izquierda` o `derecha` |
+| `mira: arriba` | hacia dónde mira un personaje si nadie le habla: `arriba`, `abajo`, `izquierda` o `derecha`. Sin decirlo, de frente |
+| `pasea: 20` | un personaje da paseos cortos alrededor de su sitio, como mucho a esos píxeles. Vuelve al acercarse el protagonista |
 | `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura. Para quien acompaña, `acompanante_sentado` vale sea quien sea |
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.

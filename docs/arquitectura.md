@@ -27,7 +27,7 @@ Tres reglas mantienen las piezas separadas:
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
-| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); qué se oye y qué se pisa (`soundscape`) |
+| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`) y a qué distancias (`scales`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |

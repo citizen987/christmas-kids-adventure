@@ -23,6 +23,8 @@ export function exposeDebug(play: Play): void {
       furniture: (type: string) => play.view?.touchable(type) ?? [],
       /** Dibujo en el que está un mueble que se mueve solo. */
       frame: (type: string) => play.view?.frameOf(type),
+      /** Hacia dónde mira un personaje. */
+      facing: (id: string) => play.view?.facingOf(id),
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       /** ¿Se ve ya quién y qué hay en ese punto? */

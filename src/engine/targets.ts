@@ -23,7 +23,11 @@ export function targetAt({ x, y }: Point, zoom: number, { session, actors, furni
       bestGap = gap;
     }
   };
-  for (const [id, actor] of actors) if (actor.visible) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
+  for (const [id, { visible, sprite, tall, home }] of actors) {
+    if (!visible) continue;
+    // Quien pasea también vale donde estaba hace un momento, que es adonde va a volver.
+    for (const at of home.roams ? [sprite, home] : [sprite]) consider(at.x, at.y - tall / 2, tall, { kind: 'character', id, using });
+  }
   for (const item of session.itemsInSight) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
   if (best.kind !== 'floor') return best;
   return furniture.at(x, y, min) ?? best;

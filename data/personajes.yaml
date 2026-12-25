@@ -1,4 +1,5 @@
 # Quién sale en el juego y dónde está. El dibujo de cada uno está en assets/graficos/personaje/.
+# `cola: true`: la mueve cuando se acerca el protagonista. `pasea: 20`: da paseos cortos, como mucho a 20 píxeles.
 # Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
 aleix: {nombre: Aleix, protagonista: true}
 nora: {nombre: Nora, protagonista: true}
@@ -52,6 +53,7 @@ bruno:
       dibujo: bruno_sentado
 zuco:
   nombre: Zuco
+  cola: true
   lugar: [402, 467]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -62,8 +64,10 @@ zuco:
       dibujo: zuco_sentado
     - si: [{marca: zuco_se_aparta}]
       lugar: [470, 468]
+      pasea: 20
 siro:
   nombre: Siro
+  cola: true
   lugar: [424, 680]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -75,6 +79,7 @@ siro:
     - si: [{marca: siro_se_despierta}]
       lugar: [466, 728]
       dibujo: siro_con_pelota
+      pasea: 22
 peluson:
   nombre: Pelusón
   lugar: [118, 644]

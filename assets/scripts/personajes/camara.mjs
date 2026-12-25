@@ -4,5 +4,8 @@ export const GRADOS = { down: 0, up: 180, side: 90 };
 const A = (CAMARA.altura * Math.PI) / 180;
 export const [S, C] = [Math.sin(A), Math.cos(A)];
 
+/** Lo que hay que subir algo para que en pantalla suba un píxel justo, sin que cambie su dibujo. */
+export const UN_PIXEL = 1 / C;
+
 /** Píxel en el que cae un punto del modelo pintado con su base en `[cx, cy]`. */
 export const proyectar = ([x, y, z], [cx, cy]) => [cx + x, cy + y * S - z * C];

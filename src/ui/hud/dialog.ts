@@ -11,7 +11,8 @@ const LETTERS_PER_SECOND = 45;
 
 export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string }
 
-export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
+/** `onSpeak` dice quién habla mientras se escribe su frase, y `undefined` al terminarla. */
+export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => void, onEnd: () => void): HTMLElement {
   const instant = calm.matches;
   let index = 0;
   let shownAt = 0;
@@ -29,6 +30,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
     pending.textContent = all.slice(letters).join('');
     writing = letters < all.length;
     root.classList.toggle('escribiendo', writing);
+    onSpeak(writing ? speeches[index].character : undefined);
   };
   const tick = () => {
     if (!writing || !root.isConnected) return;

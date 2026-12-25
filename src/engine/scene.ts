@@ -3,8 +3,8 @@ import * as Phaser from 'phaser';
 import { frames, url as atlasUrl } from 'virtual:atlas';
 import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
-import { facingFor, type Target } from '../logic/session.ts';
-import type { Point } from '../logic/types.ts';
+import type { Target } from '../logic/session.ts';
+import type { Facing, Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
 import { Breath } from './breath.ts';
@@ -61,7 +61,7 @@ export class WorldScene extends Phaser.Scene {
     this.items = new ItemSprites(this, this.lighting);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient);
     for (const c of session.world.map.characters) {
-      const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c));
+      const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);
       this.lighting.add(actor.sprite, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
@@ -102,7 +102,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    const { session, speed, frozen, paused, onEvents } = this.options;
+    const { session, speed, frozen, paused, speaking, onEvents } = this.options;
     if (!this.hero) return;
     if (paused()) return this.soundscape.quiet();
     const seconds = Math.min(delta, 100) / 1000;
@@ -110,14 +110,17 @@ export class WorldScene extends Phaser.Scene {
     this.breathe(seconds);
     this.soundscape.listen(seconds, frozen());
     if (frozen()) {
-      for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
-      for (const actor of this.actors.values()) actor.brighten(seconds);
+      const speaker = speaking();
+      this.hero.animate(this.clock, false, speaker === session.state.hero);
+      for (const [id, actor] of this.actors) {
+        actor.animate(this.clock, false, speaker === id);
+        actor.brighten(seconds);
+      }
       this.lens.update(seconds, this.focus);
       return;
     }
     // Con el juego en marcha no hay ninguna conversación abierta.
     if (this.outdated) this.showChanges();
-    else for (const actor of this.actors.values()) actor.settle();
     const walking = session.moving;
     const events = session.update(seconds, speed());
     this.hero.place(session.position);
@@ -131,12 +134,9 @@ export class WorldScene extends Phaser.Scene {
       if (event.type === 'room' && event.first) this.discover();
       // Quien habla tiene que verse.
       if (event.type === 'scene') this.lens.comeBack(this.focus);
-      const actor = event.type === 'scene' && event.id && this.actors.get(event.id);
-      if (actor) {
-        actor.facing = facingFor(this.hero.sprite.x - actor.sprite.x, this.hero.sprite.y - actor.sprite.y);
-      }
+      if (event.type === 'scene' && event.id) this.actors.get(event.id)?.attend(this.hero.sprite);
     }
-    for (const actor of this.actors.values()) this.walk(actor, actor.advance(seconds));
+    for (const actor of this.actors.values()) this.walk(actor, actor.live(seconds, this.hero.sprite));
     if (events.length) this.furniture.refresh();
     this.lens.update(seconds, this.focus);
     if (events.length) onEvents(events);
@@ -186,6 +186,11 @@ export class WorldScene extends Phaser.Scene {
       actor.goTo(c, Math.hypot(c.x - at.x, c.y - at.y) <= WALK_MAX && session.world.clearLine(at, c, true));
       this.lighting.add(actor.sprite, c);
     }
+  }
+
+  /** Hacia dónde mira alguien. */
+  facingOf(id: string): Facing | undefined {
+    return this.actors.get(id)?.facing;
   }
 
   /** Lo que la cámara tiene que enseñar: el protagonista, a media altura. */

@@ -7,22 +7,24 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { FOTOGRAMAS } from './muebles/animado.mjs';
+import { POSTURAS } from './personajes/posturas.mjs';
 
 const ORIGEN = fileURLToPath(new URL('../graficos/', import.meta.url));
 const CACHE = fileURLToPath(new URL('../../node_modules/.cache/atlas/', import.meta.url));
-const ANCHO = 512;
+/** Ancho, para que el alto no pase de lo que admite cualquier móvil. */
+const ANCHO = 1024;
 const VISTAS = ['down', 'up', 'side'];
 
-/** Trozos de cada imagen. Los personajes son hojas de 4 fotogramas × 3 vistas; las animaciones, tiras de `FOTOGRAMAS`. */
+/** Trozos de cada imagen. Los personajes son hojas de `POSTURAS` × 3 vistas; las animaciones, tiras de `FOTOGRAMAS`. */
 function trozos(grupo, id, png) {
   if (grupo === 'animacion') {
     const w = png.width / FOTOGRAMAS;
     return Array.from({ length: FOTOGRAMAS }, (_, n) => ({ id: `${grupo}/${id}/${n}`, png, sx: n * w, sy: 0, w, h: png.height }));
   }
   if (grupo !== 'personaje') return [{ id: `${grupo}/${id}`, png, sx: 0, sy: 0, w: png.width, h: png.height }];
-  const w = png.width / 4;
+  const w = png.width / POSTURAS;
   const h = png.height / 3;
-  return VISTAS.flatMap((vista, fila) => [0, 1, 2, 3].map((n) => ({ id: `${grupo}/${id}/${vista}/${n}`, png, sx: n * w, sy: fila * h, w, h })));
+  return VISTAS.flatMap((vista, fila) => Array.from({ length: POSTURAS }, (_, n) => ({ id: `${grupo}/${id}/${vista}/${n}`, png, sx: n * w, sy: fila * h, w, h })));
 }
 
 /** Filas transparentes por encima del dibujo: dicen dónde tiene la cabeza cada personaje. */

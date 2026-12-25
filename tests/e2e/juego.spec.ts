@@ -315,6 +315,18 @@ test('si el móvil pide menos movimiento, el ambiente se queda quieto', async ({
   expect(await llamas(page)).toBe(1);
 });
 
+test('quien ha hablado se queda mirando al protagonista y, cuando se va, vuelve a mirar de frente', async ({ page }) => {
+  await empezar(page);
+  const facing = () => page.evaluate(() => window.__juego.facing('aleix'));
+  expect(await facing()).toBe('down');
+  await hablar(page, 'aleix');
+  expect(await facing()).not.toBe('down');
+  await page.waitForTimeout(500);
+  expect(await facing()).not.toBe('down');
+  await tocar(page, { x: 60, y: 200 });
+  await expect.poll(facing).toBe('down');
+});
+
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`lo que se coge llega a su hueco (movimiento: ${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });

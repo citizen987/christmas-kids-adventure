@@ -1,5 +1,23 @@
 # Registro de iteraciones
 
+## Iteración 24 — Personajes con vida (0.24.0)
+
+**Entregado**
+
+- Toda la familia respira, cada uno a su ritmo.
+- Al hablar mueven la boca y cada uno hace su gesto, también sentados a la mesa.
+- Los perros mueven la cola y sacan la lengua al acercarse el protagonista. Despiertos, dan paseos cortos; Siro, empujando su pelota.
+- Tras una conversación, cada uno vuelve a mirar de frente cuando el protagonista se va.
+- Con «menos movimiento» en el móvil, solo parpadean.
+
+**Para probar**
+
+- Hablar con cada uno: ¿se reconoce su gesto? ¿Alguno cansa?
+- Alejarse después de hablar: ¿vuelven a su postura en el momento justo?
+- Tocar a un perro mientras pasea: ¿es fácil acertar?
+
+**Resultado de la 21:** los saltitos, el vuelo y el confeti gustan.
+
 ## Iteración 22 — El mundo suena (0.22.0)
 
 **Entregado**

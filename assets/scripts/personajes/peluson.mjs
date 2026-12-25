@@ -1,9 +1,10 @@
 /** El Pelusón: una bola de pelo con patitas, dos mechones, ojos saltones y bufanda a rayas. */
 import { Lienzo, ruido } from '../lienzo.mjs';
-import { barra, bola, girar, pintar } from '../modelo.mjs';
+import { barra, bola, girar, llevar, pintar } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, esfera, rampa } from '../volumen.mjs';
-import { CAMARA, GRADOS, proyectar } from './camara.mjs';
+import { CAMARA, GRADOS, UN_PIXEL, proyectar } from './camara.mjs';
+import { AIRE, HABLA_A, HABLA_B, PARPADEO } from './posturas.mjs';
 
 const PELO = rampa('#6cc04a', '#123c40', '#eaff9a');
 const PATA = rampa('#e2933a');
@@ -36,14 +37,19 @@ const tupe = [bola(PELO, [2.6, 3.4, Z + R - 0.6], [6.4, 4.4, 2.8], { tono: (x) =
 /** Mechones de la coronilla. */
 const mechones = [barra(PELO, [-1, 0, Z + R - 1], [-3.4, 0, Z + R + 6], 0.9), bola(PELO, [-3.8, 0, Z + R + 6.4], 1.5, { tono: () => 0.2 }), barra(PELO, [1, 0, Z + R - 1], [3, 0, Z + R + 3.6], 0.9), bola(PELO, [3.6, 0, Z + R + 4], 1.4, { tono: () => 0.2 })];
 
-const modelo = (a, b, cerrados = false, liso = false) => [
+/** Sin las patas, que van aparte: así puede subir y bajar al respirar. `manos`: cuánto las levanta. */
+const tronco = (a, b, cerrados, liso, manos) => [
   ...(liso ? [peinado, ...tupe] : [pelaje, ...mechones]),
-  ...[[-1, a], [1, b]].flatMap(([i, d]) => [barra(PATA, [i * 4.2, d, 4], [i * 4.4, d, 1.4], 1.5), bola(PATA, [i * 4.6, d + 1.4, 1.2], [2.6, 3, 1.4])]),
-  ...[[-1, b], [1, a]].map(([i, d]) => bola(PELO, [i * 11, d + 2.4, 9.6], [2, 2.2, 3], { tono: () => 0.08 })),
+  ...[[-1, b], [1, a]].map(([i, d]) => bola(PELO, [i * (11 + manos * 0.25), d + 2.4 + manos * 0.3, 9.6 + manos], [2, 2.2, 3], { tono: () => 0.08 })),
   ...OJOS.map((s) => bola(cerrados ? PELO : M.blanco, s, [3.5, 3.4, 3.9], { tono: () => 0.12 })),
   // Bufanda
   { m: M.morado, d: (x, y, z) => (hypot(max(0, abs(hypot(x, y) - 10.7) - 0.6), max(0, abs(z - 8.6 + 0.08 * y) - 0.7)) - 0.8) * 0.8, color: (x, y) => (((Math.round(atan2(x, y) * 4.4) % 2) + 2) % 2 ? M.oro : null) },
   barra(M.morado, [5.6, 10, 8], [7, 11, 2.6], 1.7, { color: (x, y, z) => (((Math.round(z / 1.6) % 2) + 2) % 2 ? M.oro : null) }),
+];
+
+const modelo = (a, b, cerrados = false, liso = false, { aire = 0, manos = 0 } = {}) => [
+  ...llevar(tronco(a, b, cerrados, liso, manos), [0, 0, aire]),
+  ...[[-1, a], [1, b]].flatMap(([i, d]) => [barra(PATA, [i * 4.2, d, 4], [i * 4.4, d, 1.4], 1.5), bola(PATA, [i * 4.6, d + 1.4, 1.2], [2.6, 3, 1.4])]),
 ];
 
 /** Boca con dos colmillos, a la escala `k`. */
@@ -53,21 +59,26 @@ const boca = (c, x, y, k) => {
 
 export function peluson(dir, n, liso = false) {
   const c = new Lienzo(W, H);
-  const [a, b] = [[0, 0], [2.6, -2.6], [-2.6, 2.6], [0, 0]][n];
+  const [a, b] = [[0, 0], [2.6, -2.6], [-2.6, 2.6]][n] ?? [0, 0];
+  const aire = n === AIRE ? UN_PIXEL : 0;
+  const manos = { [HABLA_A]: 6, [HABLA_B]: 3.4 }[n] ?? 0;
+  const cerrados = n === PARPADEO;
   const pie = [W / 2, H - 4];
-  pintar(c, girar(modelo(a, b, n === 3, liso), GRADOS[dir]), ...pie, CAMARA);
+  pintar(c, girar(modelo(a, b, cerrados, liso, { aire, manos }), GRADOS[dir]), ...pie, CAMARA);
   if (dir === 'down') {
     for (const [x, y, z] of OJOS) {
-      const [i, j] = proyectar([x * 0.82, y + 3.4, z], pie).map(Math.round);
-      if (n === 3) c.rect(i - 2, j + 1, 4, 1, P.linea).px(i - 3, j, P.linea).px(i + 2, j, P.linea);
+      const [i, j] = proyectar([x * 0.82, y + 3.4, z + aire], pie).map(Math.round);
+      if (cerrados) c.rect(i - 2, j + 1, 4, 1, P.linea).px(i - 3, j, P.linea).px(i + 2, j, P.linea);
       else c.rect(i - 1, j - 1, 2, 3, P.linea).px(i - 1, j - 1, '#ffffff');
     }
-    const [i, j] = proyectar([0, 10.4, Z - 1.2], pie).map(Math.round);
+    const [i, j] = proyectar([0, 10.4, Z - 1.2 + aire], pie).map(Math.round);
     boca(c, i, j, 1);
+    if (n === HABLA_A) c.rect(i - 2, j + 1, 4, 3, '#5a1626').rect(i - 1, j + 3, 2, 1, '#e8788a').px(i - 3, j + 1, '#ffffff').px(i + 2, j + 1, '#ffffff');
   } else if (dir === 'side') {
-    const [i, j] = proyectar([10.4, 0, Z + 3.4], pie).map(Math.round);
-    if (n === 3) c.rect(i - 3, j + 1, 3, 1, P.linea); else c.rect(i - 2, j - 1, 2, 3, P.linea);
+    const [i, j] = proyectar([10.4, 0, Z + 3.4 + aire], pie).map(Math.round);
+    if (cerrados) c.rect(i - 3, j + 1, 3, 1, P.linea); else c.rect(i - 2, j - 1, 2, 3, P.linea);
     c.rect(i - 3, j + 6, 4, 1, P.linea).px(i - 1, j + 7, '#ffffff');
+    if (n === HABLA_A) c.rect(i - 2, j + 7, 3, 2, '#5a1626').px(i - 1, j + 8, '#e8788a');
   }
   return contorno(c);
 }
@@ -75,7 +86,7 @@ export function peluson(dir, n, liso = false) {
 /** En su banqueta, que le deja a la altura de la mesa. */
 export function pelusonSentado(dir, n, liso = false) {
   const c = new Lienzo(W, H + 3);
-  c.paste(peluson(dir, n === 3 ? 3 : 0, liso), 0, 0);
+  c.paste(peluson(dir, n < 3 ? 0 : n, liso), 0, 0);
   return c;
 }
 

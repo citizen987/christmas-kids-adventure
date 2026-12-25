@@ -6,7 +6,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 |---|---|
 | `juego.yaml` | Idiomas, portada, punto de inicio, colecciones, orden de los capítulos y final |
 | `guion/` | Un archivo por capítulo: diálogos, condiciones y efectos. [Guía para escribirlo](../docs/escribir-el-guion.md) |
-| `personajes.yaml` | Nombre, lugar y [estados](../docs/escribir-el-guion.md#que-las-cosas-cambien) de cada uno, y cuáles son protagonistas |
+| `personajes.yaml` | Nombre, lugar y [estados](../docs/escribir-el-guion.md#que-las-cosas-cambien) de cada uno, cuáles son protagonistas y quién mueve la cola |
 | `objetos.yaml` | Nombre, descripción, lugar, estados y colección de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |

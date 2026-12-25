@@ -33,10 +33,10 @@ export function compile(sources: Sources = readSources()): Content {
   const placedCharacters: Content['map']['characters'] = [{ id: COMPANION, ...things.read(companion.lugar, companion.estados) }];
   const people = file('personajes.yaml').fields();
   for (const [id, node] of Object.entries(people)) {
-    const c = node.fields(['nombre', 'lugar', 'protagonista', 'estados']);
+    const c = node.fields(['nombre', 'lugar', 'protagonista', 'cola', 'estados']);
     texts[`char.${id}`] = c.nombre.text();
     if (c.protagonista.flag()) heroes.push(id);
-    else placedCharacters.push({ id, ...things.read(c.lugar, c.estados) });
+    else placedCharacters.push({ id, ...(c.cola.flag() && { wags: true }), ...things.read(c.lugar, c.estados) });
   }
   if (heroes.length !== 2) file('personajes.yaml').fail(`hacen falta dos protagonistas y hay ${heroes.length}`);
   const characters = Object.keys(people);

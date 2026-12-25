@@ -1,7 +1,7 @@
 /** Arranca y detiene Phaser. Lo que se ve está en `scene.ts`. */
 import * as Phaser from 'phaser';
 import type { GameEvent, Session } from '../logic/session.ts';
-import type { Point } from '../logic/types.ts';
+import type { Facing, Point } from '../logic/types.ts';
 import { firstCanvas } from './lens.ts';
 import { WorldScene } from './scene.ts';
 
@@ -15,6 +15,8 @@ export interface GameView {
   touchable(type: string): Point[];
   /** Dibujo en el que está un mueble que se mueve solo. */
   frameOf(type: string): number | undefined;
+  /** Hacia dónde mira un personaje. */
+  facingOf(id: string): Facing | undefined;
 }
 
 export interface GameOptions {
@@ -23,6 +25,8 @@ export interface GameOptions {
   speed: () => number;
   /** Objeto del inventario elegido para usarlo. */
   using: () => string | undefined;
+  /** Quien está diciendo una frase en este momento. */
+  speaking: () => string | undefined;
   /** Mientras devuelva `true`, nadie anda ni se atienden toques, pero el ambiente sigue. */
   frozen: () => boolean;
   /** Mientras devuelva `true`, no se mueve nada. */
@@ -38,7 +42,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type) }),
+      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), facingOf: (id) => scene.facingOf(id) }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

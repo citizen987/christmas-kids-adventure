@@ -112,6 +112,8 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Contorno teñido** del color de cada objeto, no negro.
 - **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
 - **Ambiente vivo:** fuego, velas, vapor, luces del árbol, péndulo, agua de la fuente, farolas y humo se mueven en bucles cortos y lentos, también durante los diálogos. En pausa, todo quieto. Nada parpadea con fuerza: el destello blanco queda reservado para lo que se puede tocar. Fuera nieva y se ve el aliento. Si el móvil pide menos movimiento, no se mueve.
+- **Personajes con vida:** todos respiran, a destiempo. Mientras se escribe su frase, quien habla mueve la boca y hace su gesto: Aleix saluda, Nora y Elisa juntan las manos, Román explica con el brazo, Damián abre los dos, Livia se pone una mano en la cadera, Sira enseña las palmas, Bruno se ríe con las manos en la barriga y el Pelusón levanta las suyas. Los perros mueven la cola y sacan la lengua cuando el protagonista se acerca, y despiertos dan paseos cortos; vuelven a su sitio al verlo venir.
+- **Tras hablar,** cada uno se queda vuelto hacia el protagonista y, cuando este se va, mira otra vez de frente.
 - **Todo responde:** el mueble que se toca da un saltito, tenga o no algo que decir; los altos solo se estiran. Al andar se levanta polvo dentro de casa y nieve fuera. Lo que se consigue asoma sobre la cabeza del protagonista y vuela a su hueco o a su cartelito, cuando acaba el diálogo. En el final cae confeti unos segundos. No se dejan huellas: las únicas son las del Pelusón, que son una pista. Con «menos movimiento», nada de esto.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 
