@@ -1,7 +1,7 @@
 /** Nieve que cae al aire libre. Los copos se reparten por lo que se ve en pantalla y nunca entran en la casa. */
 import type * as Phaser from 'phaser';
 import type { World } from '../logic/world/world.ts';
-import { calm } from './ambient.ts';
+import { calm } from '../motion.ts';
 import type { Lighting } from './lighting.ts';
 
 /** Un copo por cada tantos píxeles de escenario a la vista. */

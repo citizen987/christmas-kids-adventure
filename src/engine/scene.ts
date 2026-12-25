@@ -3,11 +3,12 @@ import * as Phaser from 'phaser';
 import { frames, url as atlasUrl } from 'virtual:atlas';
 import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
-import { facingFor } from '../logic/session.ts';
+import { facingFor, type Target } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
 import { Breath } from './breath.ts';
+import { Dust } from './dust.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
@@ -33,6 +34,7 @@ export class WorldScene extends Phaser.Scene {
   soundscape!: Soundscape;
   private snow!: Snow;
   private breath!: Breath;
+  private dust!: Dust;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
@@ -70,6 +72,7 @@ export class WorldScene extends Phaser.Scene {
     this.soundscape = new Soundscape(session);
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
+    this.dust = new Dust(this, session.world);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
     const release = listenTouches(parent, {
@@ -88,7 +91,10 @@ export class WorldScene extends Phaser.Scene {
     const { lens, actors, furniture } = this;
     const point = lens.worldAt(finger);
     // Desde lejos todo es pequeño para el dedo: se va hasta allí y ya se tocará de cerca.
-    const at = session.tap(lens.far ? { kind: 'floor', ...point } : targetAt(point, lens.zoom, { session, actors, furniture, using: using() }));
+    const target: Target = lens.far ? { kind: 'floor', ...point } : targetAt(point, lens.zoom, { session, actors, furniture, using: using() });
+    const at = session.tap(target);
+    const touched = target.kind === 'furniture' ? target.index : target.kind === 'floor' && !lens.far ? furniture.drawnAt(point) : undefined;
+    if (touched !== undefined) furniture.bounce(touched);
     lens.comeBack(this.focus);
     this.tweens.killTweensOf(this.marker);
     this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
@@ -117,7 +123,7 @@ export class WorldScene extends Phaser.Scene {
     this.hero.place(session.position);
     this.lighting.update(session.state.pos, seconds);
     this.hero.facing = session.state.facing;
-    this.soundscape.move(this.hero.animate(this.clock, walking && session.moving));
+    this.soundscape.move(this.walk(this.hero, walking && session.moving));
 
     for (const event of events) {
       if (event.type === 'gained') this.items.keep(session.itemsInSight);
@@ -130,10 +136,17 @@ export class WorldScene extends Phaser.Scene {
         actor.facing = facingFor(this.hero.sprite.x - actor.sprite.x, this.hero.sprite.y - actor.sprite.y);
       }
     }
-    for (const actor of this.actors.values()) actor.animate(this.clock, actor.advance(seconds));
+    for (const actor of this.actors.values()) this.walk(actor, actor.advance(seconds));
     if (events.length) this.furniture.refresh();
     this.lens.update(seconds, this.focus);
     if (events.length) onEvents(events);
+  }
+
+  /** Devuelve si acaba de pisar. */
+  private walk(actor: Actor, walking: boolean): boolean {
+    const step = actor.animate(this.clock, walking);
+    if (walking) this.dust.follow(actor);
+    return step;
   }
 
   /** Lo que sigue en marcha aunque alguien esté hablando. */
@@ -150,6 +163,7 @@ export class WorldScene extends Phaser.Scene {
     this.ambient.animate(this.clock, view);
     this.snow.update(seconds, view);
     this.breath.update(this.clock, this.hero, this.actors.values());
+    this.dust.update(seconds);
   }
 
   /** Se entra por primera vez en una estancia: aparece quien está en ella y lo que se puede coger. */

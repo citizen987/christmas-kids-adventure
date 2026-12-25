@@ -39,9 +39,11 @@ Tres reglas mantienen las piezas separadas:
 | | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
+| | `hop`, `dust` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda |
 | `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
-| | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
+| | `hud/` | Indicadores, inventario, colecciones, caja de diálogo y vuelo de lo que se consigue (`flight`) |
+| | `confetti` | Confeti del final |
 | | `page` | Que el navegador no amplíe la página |
 | | `bell` | Campanita del volumen, en Ajustes y Pausa |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
@@ -49,6 +51,7 @@ Tres reglas mantienen las piezas separadas:
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
 | `src/app/` | `app`, `menus`, `play` | Arranque, menús y partida en pantalla con autoguardado |
 | | `debug` | Ayudas para las pruebas |
+| `src/motion.ts` | | Si el móvil pide menos movimiento. Todo lo que se mueve por adorno lo consulta |
 
 ## Cómo fluye un toque
 

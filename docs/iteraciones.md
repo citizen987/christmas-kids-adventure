@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 20 — El mundo suena (0.20.0)
+## Iteración 22 — El mundo suena (0.22.0)
 
 **Entregado**
 
@@ -18,6 +18,35 @@
 - ¿El viento molesta en un rato largo en el jardín?
 
 **Resultado de la 16:** los sonidos de la interfaz gustan.
+
+## Iteración 21 — Todo responde (0.21.0)
+
+**Entregado**
+
+- El mueble que se toca da un saltito. Los altos, como el reloj o el árbol, solo se estiran.
+- Al andar se levanta polvo dentro de casa y nieve fuera. También con la familia, cuando cambia de sitio.
+- Lo que se consigue asoma sobre la cabeza del protagonista y vuela al inventario o al contador de regalos o pelusas.
+- Confeti en el final.
+- Con «menos movimiento» en el móvil, nada de esto.
+
+**Para probar**
+
+- Tocar muebles por toda la casa. ¿Se entiende que los que brillan tienen algo que decir y los demás no?
+- Coger una pelusa y un objeto. ¿El vuelo gusta o se hace largo?
+- El final entero, por el confeti.
+
+## Iteración 20 — Muebles que contestan (0.20.0)
+
+**Entregado**
+
+- 18 muebles nuevos con frase, además de la nevera y el reloj. Hay al menos uno en cada estancia. Son opcionales y brillan hasta que se tocan.
+- Si hay dos muebles muy juntos, como la diana y el cuadro, contesta el que está justo bajo el dedo.
+- Un mueble grande solo contesta si se toca su dibujo. Antes, el árbol tapaba parte del suelo del cuarto de los padres.
+
+**Para probar**
+
+- ¿Apetece ir tocando lo que brilla, o hay demasiados brillos y despistan de los regalos?
+- ¿Qué frase hace más gracia a los niños? ¿Y a los mayores? ¿Sobra alguna?
 
 ## Iteración 19 — Mirar alrededor (0.19.0)
 

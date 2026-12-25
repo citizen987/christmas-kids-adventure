@@ -1,6 +1,7 @@
 /** Caja de diálogo: retrato a la izquierda, nombre en su placa y el texto, que se va escribiendo. */
 import { sounds } from '../../audio/sounds.ts';
 import { t } from '../../content.ts';
+import { calm } from '../../motion.ts';
 import { el } from '../dom.ts';
 import { face } from '../picture.ts';
 
@@ -11,7 +12,7 @@ const LETTERS_PER_SECOND = 45;
 export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string }
 
 export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
-  const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const instant = calm.matches;
   let index = 0;
   let shownAt = 0;
   let writing = false;

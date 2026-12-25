@@ -7,5 +7,5 @@ export interface CollectionCount { id: string; icon: string; done: number; total
 
 export function collectionList(counts: CollectionCount[]): HTMLElement[] {
   return counts.map(({ id, icon, done, total }) =>
-    el('p', { class: 'coleccion', role: 'img', 'aria-label': `${t(`collection.${id}`)}: ${done} / ${total}` }, picture(`objeto/${icon}`, 2), `${done}/${total}`));
+    el('p', { class: 'coleccion', 'data-collection': id, role: 'img', 'aria-label': `${t(`collection.${id}`)}: ${done} / ${total}` }, picture(`objeto/${icon}`, 2), `${done}/${total}`));
 }

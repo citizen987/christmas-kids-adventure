@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import type { World } from '../logic/world/world.ts';
 import type { Actor } from './actor.ts';
-import { calm } from './ambient.ts';
+import { calm } from '../motion.ts';
 
 const EVERY = 3.8;
 const LASTS = 1.3;

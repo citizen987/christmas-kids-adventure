@@ -281,6 +281,16 @@ test('tocar un mueble que tiene algo que decir', async ({ page }) => {
   expect(state.visitedRooms).toContain('salon');
 });
 
+test('si dos muebles están muy juntos, contesta el que se toca', async ({ page }) => {
+  await empezar(page);
+  for (const type of ['cuadro_perro', 'diana']) {
+    const near = (await page.evaluate((type) => window.__juego.furniture(type), type)).find((f) => f.y > 300)!;
+    await tocar(page, near);
+    await leerDialogo(page);
+    expect((await estado(page)).seen.at(-1)).toBe(`muebles.${type}`);
+  }
+});
+
 /** Cuántos dibujos distintos del fuego se ven en un segundo. */
 const llamas = (page: Page) => page.evaluate(async () => {
   const seen = new Set<number | undefined>();
@@ -304,6 +314,28 @@ test('si el móvil pide menos movimiento, el ambiente se queda quieto', async ({
   await tocar(page, { x: 140, y: 270 });
   expect(await llamas(page)).toBe(1);
 });
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`lo que se coge llega a su hueco (movimiento: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('./?debug=4');
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+      version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 316, y: 140 }, facing: 'up',
+      visitedRooms: ['dorm_abuelos'], talks: {}, taken: [], inventory: [], seen: [], flags: ['quiere_baston', 'baston_permiso'], finished: false,
+    })), SAVE);
+    await page.reload();
+    await boton(page, 'Continuar').tap();
+    await expect(page.getByTestId('room')).toHaveText('Cuarto de los abuelos');
+    const cane = await page.evaluate(() => window.__juego.items().find((i) => i.id === 'baston')!);
+    await tocar(page, { x: cane.x, y: cane.y - 8 });
+    const slot = page.getByTestId('inventory').getByRole('button');
+    await expect(slot).toHaveCount(1);
+    // Con menos movimiento no hay vuelo: el objeto está en su hueco desde el principio.
+    if (reducedMotion === 'reduce') await expect(page.getByTestId('flight')).toHaveCount(0, { timeout: 1 });
+    await expect(slot.locator('canvas')).toBeVisible();
+    await expect(page.getByTestId('flight')).toHaveCount(0);
+  });
+}
 
 for (const [locale, language, start, room, change] of [
   ['ca-ES', 'ca', 'Partida nova', 'Habitació dels nens', 'Configuració'],
@@ -342,7 +374,11 @@ test('la última pelusa: el Pelusón hace un Pelusín, que se queda en el comedo
   const last = await page.evaluate(() => window.__juego.items().find((i) => i.id === 'pelusa_1')!);
   await tocar(page, { x: last.x, y: last.y - 8 });
   await expect(page.getByTestId('dialog')).toContainText('¡Diez pelusas!');
+  await expect(page.getByTestId('flight')).toHaveCount(0);
   await leerDialogo(page);
+  // Tras el diálogo vuela a su cartelito, y desaparece al llegar.
+  await expect(page.getByTestId('flight')).toBeVisible();
+  await expect(page.getByTestId('flight')).toHaveCount(0);
   await expect(page.getByTestId('collections')).toContainText('10/10');
   await hablar(page, 'peluson');
   await expect.poll(() => page.evaluate(() => window.__juego.furniture('pelusin').length)).toBe(1);
@@ -477,6 +513,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await page.getByTestId('inventory').getByRole('button').tap();
   await hablar(page, 'peluson');
   await expect(page.getByTestId('message')).toContainText('¡Feliz Navidad!');
+  await expect(page.getByTestId('confetti')).toBeVisible();
   await cabe(page, 'message');
   await boton(page, 'Quedarse a la sobremesa').tap();
   await quieto(page);

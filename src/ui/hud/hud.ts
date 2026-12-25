@@ -1,8 +1,11 @@
 /** Lo que se ve encima del juego: estancia, pausa, avisos, inventario y diálogos. */
 import { t } from '../../content.ts';
+import type { Point } from '../../logic/types.ts';
+import { calm } from '../../motion.ts';
 import { el } from '../dom.ts';
 import { dialogBox, type Speech } from './dialog.ts';
 import { collectionList, type CollectionCount } from './collections.ts';
+import { bump, fly } from './flight.ts';
 import { Inventory } from './inventory.ts';
 import { Magnifier } from './magnifier.ts';
 
@@ -57,6 +60,26 @@ export class Hud {
 
   setCollections(counts: CollectionCount[]): void {
     this.collections.replaceChildren(...collectionList(counts));
+  }
+
+  /** Un objeto va a llegar volando: hasta entonces no se ve en su hueco. Se dice antes de `setInventory`. */
+  expect(id: string): void {
+    if (!calm.matches) this.inventory.expect(id);
+  }
+
+  /** Vuela de un punto de la pantalla a su hueco, o al cartelito de su colección. */
+  receive({ id, look, collection }: { id: string; look: string; collection?: string }, from: Point): void {
+    const place = () => this.inventory.slot(id) ?? this.collections.querySelector<HTMLElement>(`[data-collection="${collection}"]`);
+    const goal = place();
+    if (!goal || calm.matches) return this.inventory.arrive(id);
+    const layer = this.root.getBoundingClientRect();
+    const { x, y, width, height } = goal.getBoundingClientRect();
+    const inLayer = (p: Point) => ({ x: p.x - layer.x, y: p.y - layer.y });
+    fly(this.root, look, inLayer(from), inLayer({ x: x + width / 2, y: y + height / 2 }), () => {
+      this.inventory.arrive(id);
+      const landed = place();
+      if (landed) bump(landed);
+    });
   }
 
   toast(text: string): void {

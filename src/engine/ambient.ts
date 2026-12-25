@@ -1,14 +1,12 @@
 /** Lo que se mueve solo: fuego, velas, vapor, luces y péndulo. Sigue en marcha durante las conversaciones. */
 import type * as Phaser from 'phaser';
 import type { FurnitureDef } from '../logic/types.ts';
+import { calm } from '../motion.ts';
 
 /** Dibujos de cada tira. Los hace `assets/scripts/muebles/animado.mjs`. */
 const FRAMES = 8;
 /** Fuerza de la luz del fuego en cada dibujo. Cambia poco: alumbra, no parpadea. */
 const GLOW = [0.86, 0.9, 0.95, 1, 0.96, 0.9, 0.85, 0.83];
-
-/** El móvil pide menos movimiento. */
-export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 interface Moving { image: Phaser.GameObjects.Image; glow?: Phaser.GameObjects.Image; id: string; fps: number; offset: number; frame: number }
 

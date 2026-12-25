@@ -3,7 +3,7 @@ import type * as Phaser from 'phaser';
 import type { Point } from '../logic/types.ts';
 import { Camera, type Size } from '../logic/view/camera.ts';
 import { scalesFor, type Scales } from '../logic/view/scales.ts';
-import { calm } from './ambient.ts';
+import { calm } from '../motion.ts';
 
 const density = () => window.devicePixelRatio || 1;
 const physical = (): Size => ({ w: window.innerWidth * density(), h: window.innerHeight * density() });

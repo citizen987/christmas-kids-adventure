@@ -14,6 +14,9 @@ import type { AppContext } from './context.ts';
 /** Píxeles del escenario por segundo. */
 const SPEED = { normal: 95, rapida: 150 };
 
+/** Altura a la que asoma sobre el protagonista lo que acaba de conseguir. */
+const HEAD = 44;
+
 export class Play {
   session: Session | null = null;
   view: GameView | null = null;
@@ -117,8 +120,12 @@ export class Play {
       if (event.type === 'used') hud.stopUsing();
       if (event.type === 'scene') scenes.push(event.lines);
       if (event.type === 'gained') {
-        const treasure = game.content.collections.some((c) => c.items.includes(event.id));
+        const treasure = game.content.collections.find((c) => c.items.includes(event.id));
+        const look = session.world.map.items.find((i) => i.id === event.id)?.look ?? event.id;
+        hud.expect(event.id);
         after.push(() => {
+          const { x, y } = session.position;
+          if (this.view) hud.receive({ id: event.id, look, collection: treasure?.id }, this.view.screenOf({ x, y: y - HEAD }));
           hud.toast(t('game.picked', { item: t(`item.${event.id}`) }));
           // Si con esto se acaba, ya suena el final.
           if (!events.some((e) => e.type === 'finished')) sounds.play(treasure ? 'tesoro' : 'objeto');
@@ -143,6 +150,6 @@ export class Play {
 
   private showEnding(): void {
     sounds.play('final');
-    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art });
+    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art, party: true });
   }
 }
