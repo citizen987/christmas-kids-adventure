@@ -42,6 +42,7 @@ paquete_con_peluson:
   cuando: {usar: paquete, con: peluson}
   dice:
     - ¿Para mí? ¿Seguro que no es para otro cojín?
+    - {suena: envoltorio}
     - (Lo abre muy despacio y guarda el papel. La abuela asiente, orgullosa).
     - ¡Un peine! ¡Es lo más bonito que me han regalado! Y lo único.
     - yo: ¡Feliz Navidad, Pelusón!

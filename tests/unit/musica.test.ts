@@ -17,7 +17,7 @@ function write(change: object = {}) {
     ...change,
   };
   const reader = new SoundReader(new Node(readSources()['sonidos.yaml'], 'sonidos.yaml', problems));
-  const tunes = compileMusic(new Node({ menu: piece, casa: piece }, 'musica.yaml', problems), reader);
+  const tunes = compileMusic(new Node({ menu: piece, casa: piece, fiesta: piece }, 'musica.yaml', problems), reader);
   return { tune: tunes.menu, said: problems.join('\n') };
 }
 
@@ -36,6 +36,7 @@ describe('la partitura', () => {
     ['una parte que no suena', { orden: ['a'] }, 'falta la parte «b»'],
     ['una línea que no encaja', { orden: ['a'], partes: { a: [{ con: 'cajita', notas: '| - - - - | - - - - | do5 - - - |' }, { con: 'arpa', notas: '| do3 - - - | do3 - - - |' }] } }, 'no caben un número justo de veces'],
     ['un instrumento sin notas', { orden: ['a'], partes: { a: [{ con: 'papel', notas: '| do5 - - - |' }] } }, 'no existe el instrumento que da notas «papel»'],
+    ['una pieza que no existe', { luego: 'verbena' }, 'no existe la pieza «verbena»'],
     ['demasiado fuerte', { volumen: 0.8 }, 'la música va de fondo'],
   ])('avisa de %s', (_, change, message) => expect(write(change).said).toContain(message));
 });
@@ -46,7 +47,6 @@ describe.each(TUNES)('la pieza %s', (id) => {
   it('va en orden, cabe en su vuelta y descansa al final', () => {
     notes.slice(1).forEach((n, i) => expect(n.at).toBeGreaterThanOrEqual(notes[i].at));
     expect(length - notes.at(-1)!.at).toBeGreaterThan(3);
-    expect(length).toBeGreaterThan(60);
   });
 
   it('queda por debajo de las voces y los botones', () => {

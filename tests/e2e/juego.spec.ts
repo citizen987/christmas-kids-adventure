@@ -599,6 +599,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'peluson');
   await expect(page.getByTestId('message')).toContainText('¡Feliz Navidad!');
   await expect(page.getByTestId('confetti')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.__juego.music())).toBe('fiesta');
   await cabe(page, 'message');
   await boton(page, 'Quedarse a la sobremesa').tap();
   await quieto(page);

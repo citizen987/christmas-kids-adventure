@@ -11,6 +11,7 @@ const RATE = 22050;
 const EVERY_MS = 200;
 /** Con cuánto adelanto se preparan. Aguanta los tirones del juego al cargar. */
 const AHEAD = 1.2;
+const LEAD = 0.3;
 const FADE_SECONDS = 0.5;
 /** Lo que tarda en irse una pieza, en milésimas. */
 const GONE_MS = 3000;
@@ -21,6 +22,8 @@ export class Music {
   private wanted: TuneId | null = null;
   private chosen: Level = 'normal';
   private closeness = 1;
+  /** Segundos que espera la próxima pieza antes de empezar. */
+  private delay = LEAD;
   private now: Playing | null = null;
   private timer = 0;
   private readonly notes = new Map<string, AudioBuffer>();
@@ -37,9 +40,10 @@ export class Music {
     this.refresh();
   }
 
-  /** Cambia de pieza. Si ya suena esa, sigue. */
-  play(id: TuneId): void {
+  /** Cambia de pieza. Si ya suena esa, sigue. `delay`: segundos de silencio antes. */
+  play(id: TuneId, delay = LEAD): void {
     this.wanted = id;
+    this.delay = delay;
     this.closeness = 1;
     this.refresh();
   }
@@ -67,7 +71,8 @@ export class Music {
       const gain = context.createGain();
       gain.gain.value = 0;
       gain.connect(context.destination);
-      this.now = { id, gain, start: context.currentTime + 0.3, next: 0 };
+      this.now = { id, gain, start: context.currentTime + this.delay, next: 0 };
+      this.delay = LEAD;
       this.timer = window.setInterval(() => this.prepare(), EVERY_MS);
       this.prepare();
     }
@@ -90,13 +95,17 @@ export class Music {
   private prepare(): void {
     const { now, device: { context } } = this;
     if (!now || context?.state !== 'running') return;
-    const { notes, length, volume } = this.tunes[now.id];
+    const { notes, length, volume, then } = this.tunes[now.id];
     const time = context.currentTime;
     // Tras un parón largo sigue donde estaba, en vez de soltar de golpe lo atrasado.
     const late = time - (now.start + (notes[now.next]?.at ?? length));
     if (late > 0) now.start += late;
     for (;;) {
       if (now.next >= notes.length) {
+        if (then) {
+          if (now.start + length <= time) this.play(then);
+          return;
+        }
         if (now.start + length > time + AHEAD) return;
         now.start += length;
         now.next = 0;

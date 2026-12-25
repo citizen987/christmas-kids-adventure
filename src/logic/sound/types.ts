@@ -59,7 +59,7 @@ export interface Voice {
 export interface Syllable { at: number; vowel: Vowel; /** Respecto al tono de la voz. */ pitch: number }
 
 /** Las piezas de música. Cada una necesita la suya, con el mismo nombre, en `data/musica.yaml`. */
-export const TUNES = ['menu', 'casa'] as const;
+export const TUNES = ['menu', 'casa', 'fiesta'] as const;
 export type TuneId = (typeof TUNES)[number];
 export interface Tune {
   /** Pico de una nota con toda su fuerza, de 0 a 1. */
@@ -68,6 +68,8 @@ export interface Tune {
   length: number;
   /** De la primera a la última. */
   notes: Note[];
+  /** La que suena después. Sin ella, se repite. */
+  then?: TuneId;
 }
 
 export interface SoundData {

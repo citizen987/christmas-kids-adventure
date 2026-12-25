@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 30 — Música del final y muebles que suenan (0.30.0)
+
+**Entregado**
+
+- Una pieza alegre para el final. Entra detrás del «¡Feliz Navidad!», dura unos 50 segundos y da paso a la de la casa.
+- Los 20 muebles que contestan suenan al tocarlos: la puerta de la nevera, las campanadas del reloj, los muelles de las camas, la cisterna, las monedas del sofá…
+- El papel del paquete del Pelusón.
+
+**Para probar**
+
+- El final entero: ¿se nota que es una fiesta? ¿Se hace corta?
+- Tocar muebles por la casa. ¿Se reconoce cada uno? ¿Cuál no pega?
+
+**Por decidir:** la frase de la fuente dice que el agua está quieta, pero en el dibujo corre desde la iteración 18.
+
+**Resultado de la 28:** la música gusta.
+
 ## Iteración 29 — El caso de los regalos (0.29.0)
 
 **Entregado**
