@@ -3,11 +3,11 @@
  * cualquier lado y se pueden girar los grados que haga falta.
  *
  * Medidas en píxeles: `x` a la derecha, `y` hacia quien mira, `z` hacia arriba. Una pieza es
- * `{ d, m, tono?, color? }`: distancia a su superficie, material y, si hace falta, retoque de la luz
- * (costuras, botones) u otro material según el punto (franjas).
+ * `{ d, m, tono?, color?, fino? }`: distancia a su superficie, material y, si hace falta, retoque de la luz
+ * (costuras, botones), otro material según el punto (franjas) o `fino`, si no debe dar sombra.
  */
-import { contorno, tono } from './volumen.mjs';
-import { Lienzo } from './lienzo.mjs';
+import { Lienzo, ruido } from './lienzo.mjs';
+import { M, contorno, tono } from './volumen.mjs';
 
 const ALTURA = (43 * Math.PI) / 180;
 const S = Math.sin(ALTURA);
@@ -47,6 +47,37 @@ export const mullido = (m, [x, y, z], [w, f, h], forma = 3.4, extra = {}) => ({
   },
 });
 
+export const bola = (m, sitio, r, extra = {}) => mullido(m, sitio, typeof r === 'number' ? [r, r, r] : r, 2, extra);
+
+/** Pieza torneada: `radio` es un número o una función de la altura (0 abajo, 1 arriba). `achata` la hace ovalada. */
+export const torno = (m, [x, y, z], h, radio, extra = {}, achata = 1) => {
+  const r = typeof radio === 'function' ? radio : () => radio;
+  return { m, ...extra, d: (a, b, c) => {
+    const i = hypot(a - x, (b - y) / achata) - r(max(0, min(1, (c - z) / h)));
+    const j = abs(c - z - h / 2) - h / 2;
+    return (min(max(i, j), 0) + hypot(max(i, 0), max(j, 0))) * 0.72;
+  } };
+};
+
+/** Vacía `hueco` dentro de `pieza`. El interior se ve del material `dentro`. */
+export const vaciar = (pieza, hueco, dentro = pieza.m) => ({
+  ...pieza,
+  d: (a, b, c) => max(pieza.d(a, b, c), -hueco.d(a, b, c)),
+  color: (a, b, c) => (-hueco.d(a, b, c) > pieza.d(a, b, c) - 0.06 ? dentro : pieza.color?.(a, b, c)),
+});
+
+/** Veta de la madera, para `tono`. */
+export const veta = (x, y, z) => (ruido(Math.floor(x / 8), Math.round(y * 0.7 + z * 0.7), 41) > 0.76 ? -0.13 : 0);
+
+/** Puerta o frente de cajón en relieve, con moldura y tirador. `x, y, z` es el centro de su base. */
+export const puerta = (m, [x, y, z], [w, h], tirador = [0, h / 2]) => [
+  bloque(m, [x, y, z], [w, 1.8, h], 0.5, { tono: (a, _, c) => {
+    const borde = min(w / 2 - abs(a - x), h / 2 - abs(c - z - h / 2));
+    return w > 7 && h > 7 && borde > 1.7 && borde < 2.8 ? -0.2 : 0.06;
+  } }),
+  ...(tirador ? [bola(M.oro, [x + tirador[0], y + 1.4, z + tirador[1]], 1.15, { fino: true })] : []),
+];
+
 const mover = (pieza, f) => {
   const movida = { ...pieza };
   for (const k of ['d', 'tono', 'color']) if (pieza[k]) movida[k] = (a, b, c) => pieza[k](...f(a, b, c));
@@ -75,6 +106,9 @@ export function pintar(lienzo, piezas, cx, cy) {
     return [d, mejor];
   };
   const dist = (x, y, z) => { let d = Infinity; for (const p of piezas) d = min(d, p.d(x, y, z)); return d; };
+  // Los tiradores y otros detalles `fino` no dan sombra: mancharían lo que tienen al lado.
+  const masa = piezas.filter((p) => !p.fino);
+  const lejos = (x, y, z) => { let d = Infinity; for (const p of masa) d = min(d, p.d(x, y, z)); return d; };
   const vistos = Array(w * h);
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const s = j + 0.5 - cy;
@@ -96,9 +130,9 @@ export function pintar(lienzo, piezas, cx, cy) {
     const l = hypot(...n) || 1;
     // Rincones: cuanto más cerca queda otra superficie, menos luz llega.
     let rincon = 0;
-    for (const k of [1.5, 3.5, 6]) rincon += max(0, k - dist(x + (n[0] / l) * k, y + (n[1] / l) * k, z + (n[2] / l) * k)) / k;
+    for (const k of [1.5, 3.5, 6]) rincon += max(0, k - lejos(x + (n[0] / l) * k, y + (n[1] / l) * k, z + (n[2] / l) * k)) / k;
     let sol = 1;
-    for (let k = 1.6; k < 26; k += 1.2) sol = min(sol, max(0, dist(x + LUZ[0] * k, y + LUZ[1] * k, z + LUZ[2] * k) * 5 / k + 0.15));
+    for (let k = 1.6; k < 26; k += 1.2) sol = min(sol, max(0, lejos(x + LUZ[0] * k, y + LUZ[1] * k, z + LUZ[2] * k) * 5 / k + 0.15));
     const directa = max(0, (n[0] * LUZ[0] + n[1] * LUZ[1] + n[2] * LUZ[2]) / l);
     let luz = 0.2 + 0.68 * directa * (0.45 + 0.55 * min(1, sol)) - rincon * 0.09 + (p.tono?.(x, y, z) ?? 0);
     // Línea fina donde una pieza queda por detrás de otra.
@@ -111,5 +145,12 @@ export function pintar(lienzo, piezas, cx, cy) {
   return lienzo;
 }
 
-/** Dibujo de un modelo, con su contorno. La base se centra a `pie` píxeles del borde inferior. */
-export const retrato = (w, h, piezas, pie, cx = w / 2) => contorno(pintar(new Lienzo(w, h), piezas, cx, h - pie));
+/** Mueve un grupo de piezas. */
+export const llevar = (piezas, [i, j, k]) => piezas.map((p) => mover(p, (x, y, z) => [x - i, y - j, z - k]));
+
+/** Dibujo de un modelo, con su contorno. La base se centra a `pie` píxeles del borde inferior. `encima` pinta detalles planos. */
+export const retrato = (w, h, piezas, pie, encima = null) => {
+  const c = pintar(new Lienzo(w, h), piezas, w / 2, h - pie);
+  encima?.(c);
+  return contorno(c);
+};

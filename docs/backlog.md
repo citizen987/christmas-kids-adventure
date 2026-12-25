@@ -10,8 +10,7 @@ El muñeco de nieve lo lleva de sombrero y Bruno lo cambia por una nariz y una b
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
 - **Sonido:** efectos y música originales, con su ajuste de volumen.
-- **Muebles restantes:** pasar al modelado en volumen el billar, la mesita y la isla de la cocina; después, bañera, armarios y demás.
-- **Arte final:** animaciones y retratos con expresión.
+- **Arte final:** personajes con más volumen, animaciones y retratos con expresión.
 - **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
 
 ## Ideas sin compromiso

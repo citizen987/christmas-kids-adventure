@@ -1,15 +1,35 @@
 /** Muebles: sala de juegos. */
-import { M, cilindro, dibujo, esfera, frente, mueble, tapa } from '../volumen.mjs';
+import { barra, bloque, bola, girar, llevar, retrato, torno, vaciar, veta } from '../modelo.mjs';
+import { M } from '../volumen.mjs';
+
+const TRONERAS = [-37, 0, 37].flatMap((x) => [-19, 19].map((y) => [x, y]));
+
+const billar = () => {
+  const [z, marco] = [16, bloque(M.madera, [0, 0, 16], [82, 46, 11], 2, { tono: veta })];
+  const tablero = vaciar(marco, bloque(M.verde, [0, 0, 24], [71, 35, 9], 1), M.verde);
+  const agujero = (x, y) => TRONERAS.some(([a, b]) => Math.hypot(x - a, y - b) < 3.6);
+  const rombo = (x, y) => (Math.abs(Math.abs(y) - 20.6) < 0.6 && Math.abs(((x + 60) % 12) - 6) < 0.7);
+  return [
+    { ...tablero, color: (x, y, h) => (h > 22 && agujero(x, y) ? M.carbon.map(() => '#1a0f1c') : h > 26 && rombo(x, y) ? M.crema : tablero.color(x, y, h)) },
+    bloque(M.oscura, [0, 0, z - 3], [74, 38, 4], 1),
+    ...[-33, 33].flatMap((x) => [-16, 16].map((y) => torno(M.madera, [x, y, 0], 14, (t) => 2.6 + 1.6 * Math.abs(Math.sin(t * 5)) + t))),
+    // Bolas a medio romper y taco apoyado en la banda
+    ...[[-22, 0], [-17.6, -2.6], [-17.6, 2.6], [-13.2, -5.2], [-13.2, 0], [-12.6, 5.6], [-3, -9]].map(([x, y], i) => bola([M.oro, M.azul, M.rojo, M.morado, M.naranja, M.verde.map((_, k) => M.agua[k]), M.rosa][i], [x, y, 26.4], 2.5)),
+    bola(M.blanco, [14, 5, 26.4], 2.5),
+    barra(M.crema, [18, 7, 27], [40, 17, 29], 0.8), barra(M.oscura, [40, 17, 29], [52, 22.6, 30], 1.2),
+  ];
+};
+
+/** Montón de juegos de mesa, cada caja girada a su aire. */
+const cajas = () => {
+  const caja = (z, w, m, g, n) => llevar(girar([
+    bloque(m, [0, 0, 0], [w, 18, 6.6], 0.8, { color: (x, y, h) => (y > 8 && Math.abs(h - 3.4) < 1.3 && Math.abs(x) < w / 2 - 5 ? M.crema : h > 6 && Math.abs(x) + Math.abs(y) < n ? M.crema : null) }),
+    bloque(m, [0, 0, 5.2], [w + 1, 19, 2], 0.6),
+  ], g), [0, 0, z]);
+  return [...caja(0, 27, M.azul, 4, 0), ...caja(7.6, 25, M.oro, -7, 0), ...caja(15.2, 21, M.rojo, 9, 5)];
+};
 
 export const juegos = () => ({
-  billar: dibujo(86, 60, (c) => {
-    c.rect(8, 40, 70, 12, M.oscura[0]); for (const x of [6, 72]) cilindro(c, x, 42, 8, 17, M.madera);
-    frente(c, 2, 36, 82, 12, M.madera); tapa(c, 1, 2, 84, 36, M.madera, 5);
-    c.suave(7, 7, 72, 26, 2, M.verde[0]).suave(8, 9, 71, 24, 2, M.verde[3]).rect(8, 7, 71, 2, M.verde[1]);
-    for (let x = 10; x < 77; x++) for (let y = 10; y < 32; y++) if (x + y * 1.6 < 62) c.px(x, y, (x + y) % 2 ? M.verde[4] : M.verde[3]);
-    for (const [x, y] of [[7, 8], [42, 6], [78, 8], [7, 33], [42, 35], [78, 33]]) c.ellipse(x, y, 3.4, 2.8, M.oro[2]).ellipse(x, y, 2.6, 2.2, '#1a0f1c');
-    for (const [x, y, m] of [[22, 17, M.oro], [27, 20, M.rojo], [22, 23, M.azul], [17, 20, M.morado], [32, 24, M.naranja], [56, 23, M.blanco]]) { c.ellipse(x + 1.5, y + 2, 2.4, 1.6, M.verde[1]); esfera(c, x, y, 2.5, 2.5, m, 0.15); }
-    for (let i = 0; i < 28; i++) c.px(48 + i, 30 - Math.floor(i / 2.3), i > 20 ? M.madera[4] : M.crema[5]).px(48 + i, 31 - Math.floor(i / 2.3), i > 20 ? M.madera[1] : M.crema[2]).px(49 + i, 32 - Math.floor(i / 2.3), M.verde[1]);
-  }),
-  cajas_juegos: dibujo(34, 36, (c) => { const k = (x, y, w, m) => { mueble(c, x, y, w, 5, 7, m); c.rect(x + 5, y + 7, w - 10, 3, m[5]); }; k(2, 23, 30, M.azul); k(4, 15, 25, M.oro); k(3, 8, 26, M.verde); k(8, 1, 19, M.rojo); }),
+  billar: retrato(88, 60, billar(), 18),
+  cajas_juegos: retrato(36, 36, cajas(), 11),
 });
