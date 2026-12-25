@@ -60,9 +60,11 @@ test('capturas', async ({ page }) => {
   await foto(page, '07-cabana');
   await boton(page, 'Pausar').tap();
   await foto(page, '08-pausa');
-  await boton(page, '¿Qué me falta?').tap();
-  await foto(page, '17-que-me-falta');
-  await en(page, 256, 450);
+  await en(page, 94, 652, 'right', ['regalo_rojo'], { flags: ['quiere_arreglar'], seen: ['inicio.nota', 'regalo_azul.siro_dormido'] });
+  await page.getByTestId('collections').getByRole('button').tap();
+  await foto(page, '17-el-caso');
+  // Como antes de la foto: el regalo rojo, otra vez sin encontrar.
+  await en(page, 256, 450, 'down', ['galleta'], { flags: [], seen: ['inicio.nota'], taken: ['galleta'] });
   await foto(page, '11-sala-juegos');
   await en(page, 336, 300, 'right');
   await foto(page, '12-comedor');

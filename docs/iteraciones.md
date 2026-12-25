@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 29 — El botón Atrás (0.29.0)
+## Iteración 30 — El botón Atrás (0.30.0)
 
 **Entregado**
 
@@ -14,6 +14,20 @@
 - En iPhone, deslizar desde el borde izquierdo hace lo mismo.
 
 **Resultado de la 27:** dejar el dedo quieto funciona bien.
+
+## Iteración 29 — El caso de los regalos (0.29.0)
+
+**Entregado**
+
+- Una hoja de detective con los cuatro regalos: qué se sabe de cada uno, la cara de quien lo tiene y un lacre al recuperarlo. Al pie, el sospechoso.
+- Se abre desde la pausa o tocando el cartelito de los regalos, que ahora sale al leer la nota.
+- Sustituye a «¿Qué me falta?». La pausa sigue contando estancias y personajes, sin decir cuáles faltan.
+
+**Para probar**
+
+- ¿Descubren que el cartelito se puede tocar?
+- ¿Les ayuda a decidir a por qué regalo ir?
+- ¿Alguien echa de menos la lista de a quién le falta saludar?
 
 ## Iteración 28 — La música (0.28.0)
 
