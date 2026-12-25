@@ -4,8 +4,9 @@ import type { ConditionContext } from './story/conditions.ts';
 import { EFFECTS, type StoryEvent } from './story/effects.ts';
 import type { Story } from './story/story.ts';
 import type { Line, Scene } from './story/types.ts';
-import type { Facing, FurniturePlacement, Placement, Point } from './types.ts';
+import type { Facing, Placement, Point } from './types.ts';
 import { Reach } from './world/pathfinding.ts';
+import { defOf } from './world/things.ts';
 import type { World } from './world/world.ts';
 
 /** `using`: objeto del inventario que se quiere usar sobre eso. `index`: posición del mueble en el mapa. */
@@ -23,6 +24,8 @@ export type GameEvent =
   | StoryEvent
   /** Se ha probado a usar un objeto, haya servido o no. */
   | { type: 'used'; id: string }
+  /** Algo del escenario ha cambiado de sitio o de aspecto, ha aparecido o ya no está. */
+  | { type: 'changed' }
   | { type: 'finished' };
 
 /**
@@ -32,7 +35,8 @@ export type GameEvent =
 export class Session {
   /** Posición exacta; `state.pos` es la misma, redondeada, y es la que se guarda. */
   readonly position: Point;
-  readonly world: World;
+  /** Se sustituye por otro cuando algo cambia de sitio. */
+  world: World;
   private readonly story: Story;
   private path: Point[] = [];
   private goal: Target | null = null;
@@ -42,7 +46,7 @@ export class Session {
     readonly game: Game,
     readonly state: GameState,
   ) {
-    this.world = game.worldFor(state.hero);
+    this.world = game.worldFor(state);
     this.story = game.storyFor(state.hero);
     this.position = { ...state.pos };
   }
@@ -52,7 +56,7 @@ export class Session {
   }
 
   get itemsInWorld(): Placement[] {
-    return this.world.map.items.filter((i) => !this.state.taken.includes(i.id));
+    return this.world.map.items.filter((i) => !i.hidden && !this.state.taken.includes(i.id));
   }
 
   /**
@@ -61,23 +65,19 @@ export class Session {
    */
   furnitureReaction(index: number, using?: string): 'new' | 'seen' | undefined {
     const f = this.world.map.furniture[index];
-    if (!f.room) return undefined;
-    const scene = this.sceneFor(f, using);
+    if (!f.room || f.hidden) return undefined;
+    const scene = this.sceneAt({ kind: 'furniture', index, using });
     if (!scene) return undefined;
-    const { flat } = this.world.furnitureDefs[f.type];
+    const { flat } = defOf(f, this.world.furnitureDefs);
     if (scene.trigger.on === 'usar' && !scene.trigger.with && (flat === 'suelo' || flat === 'dintel')) return undefined;
     return this.state.seen.includes(scene.id) ? 'seen' : 'new';
-  }
-
-  private sceneFor({ type, room }: FurniturePlacement, using?: string): Scene | undefined {
-    const place = { ...(room && { room }) };
-    return this.story.find(using ? { on: 'usar', id: using, with: type, ...place } : { on: 'tocar', id: type, ...place }, this.context);
   }
 
   /** Tramos que se caminarían al tocar `target`. No cambia nada. */
   route(target: Target): Point[] {
     const reach = new Reach(this.world, this.state.pos);
     const thing = this.locate(target);
+    if (!thing && target.kind !== 'floor') return [];
     const destination = target.kind === 'furniture' ? reach.nextTo(this.world.map.furniture[target.index])
       : thing ? reach.besides(thing) : reach.nearestTo(target as Point);
     if (!destination) return [];
@@ -124,6 +124,7 @@ export class Session {
         this.act(events);
       }
     }
+    if (events.length) this.settle(events);
     return events;
   }
 
@@ -131,42 +132,67 @@ export class Session {
     if (target.kind === 'floor') return undefined;
     if (target.kind === 'furniture') {
       const f = this.world.map.furniture[target.index];
-      return { x: f.x, y: f.y - this.world.furnitureDefs[f.type].h / 2 };
+      return f.hidden ? undefined : { x: f.x, y: f.y - defOf(f, this.world.furnitureDefs).h / 2 };
     }
     const list = target.kind === 'character' ? this.world.characters : this.itemsInWorld;
     return list.find((p) => p.id === target.id);
   }
 
+  /** La escena que saldría ahora al llegar junto a `target`. */
+  sceneAt(target: Target): Scene | undefined {
+    if (target.kind === 'floor') return undefined;
+    const { using } = target;
+    if (target.kind === 'furniture') {
+      const { type, room } = this.world.map.furniture[target.index];
+      const place = { ...(room && { room }) };
+      return this.story.find(using ? { on: 'usar', id: using, with: type, ...place } : { on: 'tocar', id: type, ...place }, this.context);
+    }
+    const { id } = target;
+    if (using) return this.story.find({ on: 'usar', id: using, with: id }, this.context);
+    return this.story.find({ on: target.kind === 'item' ? 'coger' : 'hablar', id }, this.context);
+  }
+
+  /** La que saldría ahora al entrar en una estancia. */
+  sceneOnEntering(room: string): Scene | undefined {
+    return this.story.find({ on: 'entrar', id: room }, this.context);
+  }
+
   private act(events: GameEvent[]): void {
-    const goal = this.goal;
+    let goal = this.goal;
     this.goal = null;
     if (!goal || goal.kind === 'floor') return;
     const thing = this.locate(goal);
     if (!thing) return;
     this.state.facing = facingFor(thing.x - this.state.pos.x, thing.y - this.state.pos.y);
-    const using = goal.using && this.state.inventory.includes(goal.using) ? goal.using : undefined;
-    if (using) events.push({ type: 'used', id: using });
-    if (goal.kind === 'furniture') {
-      this.play(this.sceneFor(this.world.map.furniture[goal.index], using), events);
-      return;
-    }
-    if (using) {
-      this.play(this.story.find({ on: 'usar', id: using, with: goal.id }, this.context), events, goal);
-      return;
-    }
-    if (goal.kind === 'item') {
-      // Si el guion no dice otra cosa, tocar un objeto es cogerlo.
-      if (!this.play(this.story.find({ on: 'coger', id: goal.id }, this.context), events)) events.push(...EFFECTS.dar.run(this.state, goal.id));
-      return;
-    }
-    this.state.talks[goal.id] = (this.state.talks[goal.id] ?? 0) + 1;
-    this.play(this.story.find({ on: 'hablar', id: goal.id }, this.context), events, goal);
+    if (goal.using && !this.state.inventory.includes(goal.using)) goal = { ...goal, using: undefined };
+    if (goal.using) events.push({ type: 'used', id: goal.using });
+    else if (goal.kind === 'character') this.state.talks[goal.id] = (this.state.talks[goal.id] ?? 0) + 1;
+    const played = this.play(this.sceneAt(goal), events, goal);
+    // Si el guion no dice otra cosa, tocar un objeto es cogerlo.
+    if (!played && goal.kind === 'item' && !goal.using) events.push(...EFFECTS.dar.run(this.state, goal.id));
     this.checkFinished(events);
   }
 
   private get context(): ConditionContext {
-    const { rooms } = this.world.map;
-    return { state: this.state, rooms: rooms.map((r) => r.id), people: this.world.characters.map((c) => c.id) };
+    return this.game.contextFor(this.state);
+  }
+
+  /** Pone el escenario al día con lo que acaba de pasar. */
+  private settle(events: GameEvent[]): void {
+    const world = this.game.worldFor(this.state);
+    if (world === this.world) return;
+    this.world = world;
+    events.push({ type: 'changed' });
+    const path: Point[] = [];
+    // Alguien o algo se ha puesto donde estaba el protagonista: se aparta.
+    const spot = world.isFree(this.state.pos) ? undefined : world.freeNear(this.state.pos);
+    if (spot) {
+      this.state.pos = spot;
+      path.push({ ...spot });
+    }
+    if (this.goal) path.push(...this.route(this.goal));
+    this.path = path;
+    if (path.length === 0) this.goal = null;
   }
 
   /** Pone en marcha una escena, si la hay. */
@@ -186,7 +212,7 @@ export class Session {
     const first = !this.state.visitedRooms.includes(room);
     if (first) this.state.visitedRooms.push(room);
     events.push({ type: 'room', id: room, first });
-    this.play(this.story.find({ on: 'entrar', id: room }, this.context), events);
+    this.play(this.sceneOnEntering(room), events);
     this.checkFinished(events);
   }
 

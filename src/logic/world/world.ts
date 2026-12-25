@@ -1,3 +1,4 @@
+import { defOf } from './things.ts';
 import type { FurnitureDef, MapData, Placement, Point, RoomDef, Shape } from '../types.ts';
 
 /** Medio cuerpo del protagonista: lo que se separa de muros y muebles. */
@@ -14,6 +15,7 @@ export function contains([kind, a, b, c, d]: Shape, p: Point): boolean {
 export class World {
   readonly width: number;
   readonly height: number;
+  /** Los que se ven ahora. */
   readonly characters: Placement[];
   /** Un valor por píxel. Los obstáculos ya incluyen el cuerpo del protagonista. */
   private readonly solid: Uint8Array;
@@ -25,14 +27,14 @@ export class World {
   ) {
     this.width = map.size.w;
     this.height = map.size.h;
-    this.characters = map.characters;
+    this.characters = map.characters.filter((c) => !c.hidden);
     this.walls = new Uint8Array(this.width * this.height);
     for (const { rect: [x, y, w, h] } of map.walls) this.fill(this.walls, ['rect', x, y, w, h + map.wallFace]);
     for (const [x, y, w, h] of map.fences) this.fill(this.walls, ['rect', x, y, w, h]);
     this.solid = this.walls.slice();
     for (const f of map.furniture) {
-      const { shape, w, h, flat } = furnitureDefs[f.type];
-      if (flat) continue;
+      const { shape, w, h, flat } = defOf(f, furnitureDefs);
+      if (flat || f.hidden) continue;
       this.fill(this.solid, shape === 'rect' ? ['rect', f.x - w / 2, f.y - h, w, h] : ['ellipse', f.x, f.y - h / 2, w / 2, h / 2]);
     }
     for (const c of this.characters) this.fill(this.solid, ['ellipse', c.x, c.y, CHARACTER.x, CHARACTER.y]);
@@ -59,6 +61,18 @@ export class World {
 
   isFree(p: Point): boolean {
     return this.open(this.solid, p.x, p.y);
+  }
+
+  /** El sitio libre más cercano, sin cruzar muros. */
+  freeNear(p: Point): Point | undefined {
+    for (let r = 1; r < 60; r++) {
+      for (let k = 0; k < 24; k++) {
+        const angle = (k / 24) * Math.PI * 2;
+        const q = { x: Math.round(p.x + Math.cos(angle) * r), y: Math.round(p.y + Math.sin(angle) * r) };
+        if (this.isFree(q) && this.clearLine(p, q, true)) return q;
+      }
+    }
+    return undefined;
   }
 
   /** ¿Se puede ir en línea recta? Con `wallsOnly`, los muebles y personajes no estorban. */

@@ -1,6 +1,7 @@
 /** Escenario: `escenario.yaml`, `mobiliario.yaml` y un archivo por estancia. */
 import type { FurnitureDef, FurniturePlacement, MapData, RoomDef, Shape, ZoneDef } from '../../src/logic/types.ts';
 import type { Node } from './check.ts';
+import type { ThingReader } from './things.ts';
 
 const SHAPES = ['rect', 'ellipse'];
 
@@ -22,19 +23,22 @@ export function compileFurniture(node: Node): Record<string, FurnitureDef> {
   }));
 }
 
-function placements(node: Node, types: string[], room?: string): FurniturePlacement[] {
+/** `tipo: [x, y]`, o `tipo: {lugar: [x, y], estados: […]}` si cambia durante la partida. */
+function placements(node: Node, types: string[], things: ThingReader, room?: string): FurniturePlacement[] {
   return node.list().flatMap((f) => {
     const pair = f.pair();
     if (!pair) return [];
     const [type, at] = pair;
     if (!types.includes(type)) f.fail(`no existe el mueble «${type}» en mobiliario.yaml`);
-    return [{ type, ...at.point(), ...(room && { room }) }];
+    if (Array.isArray(at.value)) return [{ type, ...at.point(), ...(room && { room }) }];
+    const { lugar, estados } = at.fields(['lugar', 'estados']);
+    return [{ type, ...things.read(lugar, estados, types), ...(room && { room }) }];
   });
 }
 
 type Scenery = Omit<MapData, 'spawn' | 'characters' | 'items'>;
 
-export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture: Record<string, FurnitureDef>, texts: Record<string, string>): Scenery {
+export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture: Record<string, FurnitureDef>, things: ThingReader, texts: Record<string, string>): Scenery {
   const s = scenery.fields(['tamano', 'cara_muro', 'suelos', 'muros', 'vallas', 'camino', 'losas', 'piscina', 'alrededores']);
   const types = Object.keys(furniture);
   const floor = (n: Node) => {
@@ -52,7 +56,7 @@ export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture
     if (r.luz.missing === r.luz_de.missing) node.fail('hace falta «luz» o «luz_de», una de las dos');
     if (!r.luz.missing) zones.push({ id, rects: r.luz.list().map((z) => z.rect()) });
     if (!r.suelo.missing) floors.push(floor(r.suelo));
-    placed.push(...placements(r.muebles, types, id));
+    placed.push(...placements(r.muebles, types, things, id));
     return { id, zone: r.luz_de.missing ? id : r.luz_de.one(Object.keys(rooms), 'la estancia'), shapes: [shape(r.forma)] };
   });
   return {
@@ -66,6 +70,6 @@ export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture
     path: { width: path.ancho.number(), lines: path.lineas.list().map((l) => l.list().map((p) => p.numbers(2) as [number, number])) },
     decks: s.losas.list().map((n) => n.rect()),
     pool: s.piscina.rect(),
-    furniture: [...placements(s.alrededores, types), ...placed],
+    furniture: [...placements(s.alrededores, types, things), ...placed],
   };
 }

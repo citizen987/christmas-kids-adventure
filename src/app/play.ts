@@ -1,12 +1,13 @@
 /** La partida en pantalla: une la sesión, el motor gráfico y los indicadores, y guarda. */
 import { game, t } from '../content.ts';
 import type { GameView } from '../engine/game.ts';
-import { newState, progress, type GameState } from '../logic/save/state.ts';
+import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
 import type { Line } from '../logic/story/types.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
 import { pausePanel } from '../ui/screens/pause.ts';
+import { pendingPanel } from '../ui/screens/pending.ts';
 import type { AppContext } from './context.ts';
 
 /** Píxeles del escenario por segundo. */
@@ -34,7 +35,7 @@ export class Play {
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
       this.hud = new Hud(() => this.pause());
-      this.hud.setInventory(state.inventory);
+      this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
         session,
@@ -60,10 +61,15 @@ export class Play {
     if (!session) return;
     this.save();
     if (overlay.isOpen) return;
-    const p = progress(session.world, session.state);
+    const { rooms, people, collections, missingRooms, missingPeople } = progress(game, session.state);
+    const showPending = () => overlay.show(pendingPanel({
+      people: missingPeople.map((id) => ({ id, name: t(`char.${id}`) })),
+      rooms: missingRooms.map((id) => t(`room.${id}`)),
+      onBack: () => { overlay.close(); this.pause(); },
+    }));
     overlay.show(pausePanel({
-      rooms: { done: p.rooms, total: p.totalRooms },
-      people: { done: p.people, total: p.totalPeople },
+      rooms, people, collections,
+      ...(missingRooms.length + missingPeople.length > 0 && { onPending: showPending }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
         const { hero, heroName } = session.state;
@@ -72,6 +78,12 @@ export class Play {
       }, () => this.pause()),
       onExit: () => { this.stop(); this.onExit(); },
     }));
+  }
+
+  /** Lo que se lleva encima y lo que se va reuniendo. */
+  private showBelongings(hud: Hud, state: GameState): void {
+    hud.setInventory(usable(game, state));
+    hud.setCollections(progress(game, state).collections);
   }
 
   private get frozen(): boolean {
@@ -101,7 +113,7 @@ export class Play {
       if (event.type === 'used') hud.stopUsing();
       if (event.type === 'scene') scenes.push(event.lines);
       if (event.type === 'gained') after.push(() => hud.toast(t('game.picked', { item: t(`item.${event.id}`) })));
-      if (event.type === 'gained' || event.type === 'lost') hud.setInventory(session.state.inventory);
+      if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
     const next = () => {

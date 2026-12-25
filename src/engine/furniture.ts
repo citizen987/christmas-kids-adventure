@@ -2,28 +2,58 @@
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import type { Session, Target } from '../logic/session.ts';
-import type { Point } from '../logic/types.ts';
+import type { FurniturePlacement, Point } from '../logic/types.ts';
+import { defOf, isFixed } from '../logic/world/things.ts';
 import type { Lighting } from './lighting.ts';
+
+/** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
+const FLAT_DEPTH = -1.5;
+
+/** Dibujo de un mueble y el hueco que ocupa en el atlas. */
+const picture = (f: FurniturePlacement) => `mueble/${f.look ?? f.type}`;
+const sizeOf = (f: FurniturePlacement) => frames[picture(f)].frame;
 
 export class FurnitureSprites {
   private readonly shines = new Map<number, Phaser.GameObjects.Image>();
+  private readonly shown = new Map<number, { key: string; images: Phaser.GameObjects.Image[] }>();
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly session: Session,
     private readonly using: () => string | undefined,
-    lighting: Lighting,
+    private readonly lighting: Lighting,
   ) {
-    const { map, furnitureDefs } = session.world;
-    for (const f of map.furniture) {
-      // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
-      const { flat, h } = furnitureDefs[f.type];
-      if (flat === 'suelo' || flat === 'pared') continue;
-      const image = scene.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(f.y - h / 2);
-      // Los marcos de las puertas nunca se atenúan: señalan las salidas.
-      if (flat !== 'dintel') lighting.add(image, { x: f.x, y: f.y - 1 });
-    }
+    this.sync();
+  }
+
+  /** Pone cada mueble como esté ahora. Los que no han cambiado no se tocan. */
+  sync(): void {
+    const { map } = this.session.world;
+    map.furniture.forEach((f, index) => {
+      const key = f.hidden ? '' : `${f.x},${f.y},${picture(f)}`;
+      const before = this.shown.get(index);
+      if (before?.key === key) return;
+      before?.images.forEach((image) => image.destroy());
+      this.shines.get(index)?.destroy();
+      this.shines.delete(index);
+      this.shown.set(index, { key, images: f.hidden ? [] : this.draw(f, index) });
+    });
     this.refresh();
+  }
+
+  private draw(f: FurniturePlacement, index: number): Phaser.GameObjects.Image[] {
+    const { game, world: { furnitureDefs } } = this.session;
+    const { flat, w, h } = defOf(f, furnitureDefs);
+    const fixed = isFixed(game.content.map.furniture[index], furnitureDefs);
+    const image = (depth: number) => this.scene.add.image(f.x, f.y, 'atlas', picture(f)).setOrigin(0.5, 1).setDepth(depth);
+    // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
+    if (flat === 'suelo' || flat === 'pared') return fixed ? [] : [image(FLAT_DEPTH)];
+    const sprite = image(f.y - h / 2);
+    // Los marcos de las puertas nunca se atenúan: señalan las salidas.
+    if (flat) return [sprite];
+    this.lighting.add(sprite, { x: f.x, y: f.y - 1 });
+    if (fixed) return [sprite];
+    return [sprite, this.scene.add.image(f.x + 3, f.y - h / 2 + 1, 'atlas', 'efecto/sombra').setDisplaySize(w + 12, h + 6).setDepth(FLAT_DEPTH)];
   }
 
   /** Vuelve a mirar cuáles brillan. Basta con hacerlo cuando pasa algo. */
@@ -32,7 +62,7 @@ export class FurnitureSprites {
       const isNew = this.session.furnitureReaction(index) === 'new';
       const shine = this.shines.get(index);
       if (isNew && !shine) {
-        const { w, h } = frames[`mueble/${f.type}`].frame;
+        const { w, h } = sizeOf(f);
         this.shines.set(index, this.scene.add.image(f.x + w / 2 - 5, f.y - h + 7, 'atlas', 'efecto/brillo').setDepth(f.y + 1));
       } else if (!isNew && shine) {
         shine.destroy();
@@ -51,7 +81,7 @@ export class FurnitureSprites {
     let best: number | undefined;
     const { furniture } = this.session.world.map;
     furniture.forEach((f, index) => {
-      const { w, h } = frames[`mueble/${f.type}`].frame;
+      const { w, h } = sizeOf(f);
       if (Math.abs(x - f.x) > Math.max(w / 2, min) || Math.abs(y - (f.y - h / 2)) > Math.max(h / 2, min)) return;
       if (!this.session.furnitureReaction(index, using)) return;
       if (best === undefined || f.y > furniture[best].y) best = index;
@@ -62,6 +92,6 @@ export class FurnitureSprites {
   touchable(type: string): Point[] {
     return this.session.world.map.furniture
       .filter((f, index) => f.type === type && this.session.furnitureReaction(index, this.using()))
-      .map((f) => ({ x: f.x, y: f.y - frames[`mueble/${type}`].frame.h / 2 }));
+      .map((f) => ({ x: f.x, y: f.y - sizeOf(f).h / 2 }));
   }
 }

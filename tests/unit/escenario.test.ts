@@ -1,13 +1,24 @@
 import { frames as atlasFrames } from 'virtual:atlas';
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
+import { newState } from '../../src/logic/save/state.ts';
 import { Reach } from '../../src/logic/world/pathfinding.ts';
+import type { Thing } from '../../src/logic/types.ts';
 import { center, go, start } from './ayudas.ts';
 
 const { map, furniture, items, characters } = game.content;
-const world = game.worldFor('nora');
+const world = game.worldFor(newState(game, 'nora', ''));
+
+/** Dibujos con los que puede salir algo. */
+const looks = (t: Thing, name?: string) => [t.look ?? name, ...(t.states ?? []).map((s) => s.look)].filter((l) => l !== undefined);
 
 describe('datos del escenario', () => {
+  it('todo lo que cambia de sitio va a parar a una estancia', () => {
+    for (const t of [...map.characters, ...map.items]) for (const s of t.states ?? []) {
+      if (s.x !== undefined) expect(world.roomAt({ x: s.x, y: s.y! }), `${t.id} en ${s.x},${s.y}`).toBeDefined();
+    }
+  });
+
   it('los muebles están dentro de una estancia y no atraviesan muros', () => {
     for (const f of map.furniture) {
       const def = furniture[f.type];
@@ -40,13 +51,15 @@ describe('datos del escenario', () => {
   it('todo lo que se dibuja tiene gráfico', () => {
     const frames = Object.keys(atlasFrames);
     for (const f of Object.keys(furniture)) expect(frames).toContain(`mueble/${f}`);
-    for (const i of items) expect(frames).toContain(`objeto/${i}`);
-    for (const c of characters) for (const dir of ['down', 'up', 'side']) for (const n of [0, 1, 2, 3]) expect(frames).toContain(`personaje/${c}/${dir}/${n}`);
+    for (const i of map.items) for (const look of looks(i, i.id)) expect(frames).toContain(`objeto/${look}`);
+    for (const i of items) if (!map.items.some((p) => p.id === i)) expect(frames).toContain(`objeto/${i}`);
+    const people = new Set([...characters, ...map.characters.flatMap((c) => looks(c))]);
+    for (const c of people) for (const dir of ['down', 'up', 'side']) for (const n of [0, 1, 2, 3]) expect(frames).toContain(`personaje/${c}/${dir}/${n}`);
   });
 });
 
 describe.each(game.heroes)('recorrido con %s', (hero) => {
-  const w = game.worldFor(hero);
+  const w = game.worldFor(newState(game, hero, ''));
 
   it('todas las estancias, personajes y objetos son alcanzables', () => {
     const reach = new Reach(w, map.spawn);
@@ -54,7 +67,7 @@ describe.each(game.heroes)('recorrido con %s', (hero) => {
       const target = reach.nearestTo(center(room.shapes[0]));
       expect(w.roomAt(target)?.id, room.id).toBe(room.id);
     }
-    for (const thing of [...w.characters, ...map.items]) expect(reach.besides(thing), thing.id).toBeDefined();
+    for (const thing of [...w.characters, ...map.items.filter((i) => !i.hidden)]) expect(reach.besides(thing), thing.id).toBeDefined();
   });
 
   it('se llega junto a todos los muebles de los que habla el guion', () => {

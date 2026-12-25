@@ -1,25 +1,38 @@
-/** Un personaje en pantalla: dibujo, sombra, pasos y parpadeo. */
+/** Un personaje en pantalla: dibujo, sombra, pasos, parpadeo y cambios de sitio. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
-import type { Facing, Point } from '../logic/types.ts';
+import { facingFor } from '../logic/session.ts';
+import type { Facing, Placement, Point } from '../logic/types.ts';
 
 const STEP_SECONDS = 0.14;
+const WALK_SPEED = 80;
+const FADE_SECONDS = 0.25;
 
 export class Actor {
   readonly sprite: Phaser.GameObjects.Sprite;
   private readonly shadow: Phaser.GameObjects.Image;
   private readonly blinkOffset: number;
+  /** Cómo tiene que acabar, si está cambiando. */
+  private next: Placement | null = null;
+  private walks = false;
+  private look: string;
 
-  constructor(scene: Phaser.Scene, readonly id: string, at: Point, public facing: Facing) {
+  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing) {
+    this.look = at.look ?? at.id;
     this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
-    this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${id}/down/0`).setOrigin(0.5, 1);
+    this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${this.look}/down/0`).setOrigin(0.5, 1);
     this.blinkOffset = at.x * 0.023 + at.y * 0.038;
     this.place(at);
+    this.fade(at.hidden ? 0 : 1);
   }
 
   /** Altura real del personaje, sin el margen vacío de su dibujo. */
   get tall(): number {
-    return this.sprite.height - frames[`personaje/${this.id}/down/0`].top;
+    return this.sprite.height - frames[`personaje/${this.look}/down/0`].top;
+  }
+
+  get visible(): boolean {
+    return this.sprite.visible;
   }
 
   place({ x, y }: Point): void {
@@ -27,11 +40,51 @@ export class Actor {
     this.sprite.setPosition(x, y + 3).setDepth(y);
   }
 
+  /** Cambia de sitio: andando en línea recta o, si no puede, desvaneciéndose para aparecer allí. */
+  goTo(next: Placement, walks: boolean): void {
+    this.next = next;
+    this.walks = walks;
+  }
+
+  /** Avanza hacia su nuevo sitio, si lo tiene. Devuelve si va andando. */
+  advance(seconds: number): boolean {
+    const { next } = this;
+    if (!next) return this.appear(seconds);
+    const at = { x: this.sprite.x, y: this.sprite.y - 3 };
+    const [dx, dy] = [next.x - at.x, next.y - at.y];
+    const gap = Math.hypot(dx, dy);
+    if (this.visible && (next.hidden || (gap > 0 && !this.walks))) {
+      this.fade(this.sprite.alpha - seconds / FADE_SECONDS);
+      return false;
+    }
+    const step = WALK_SPEED * seconds;
+    if (this.visible && gap > step) {
+      this.facing = facingFor(dx, dy);
+      this.place({ x: at.x + (dx / gap) * step, y: at.y + (dy / gap) * step });
+      return true;
+    }
+    this.look = next.look ?? next.id;
+    this.place(next);
+    if (!next.hidden) this.fade(Math.max(this.sprite.alpha, 0.01));
+    this.next = null;
+    return false;
+  }
+
+  private appear(seconds: number): boolean {
+    if (this.visible && this.sprite.alpha < 1) this.fade(this.sprite.alpha + seconds / FADE_SECONDS);
+    return false;
+  }
+
+  private fade(alpha: number): void {
+    const value = Math.min(1, Math.max(0, alpha));
+    for (const image of [this.sprite, this.shadow]) image.setAlpha(value).setVisible(value > 0);
+  }
+
   animate(time: number, walking: boolean): void {
     let n = 0;
     if (walking) n = [1, 0, 2, 0][Math.floor(time / STEP_SECONDS) % 4];
     else if ((time + this.blinkOffset) % 3.4 < 0.13) n = 3;
     const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
-    this.sprite.setFrame(`personaje/${this.id}/${view}/${n}`).setFlipX(this.facing === 'left');
+    this.sprite.setFrame(`personaje/${this.look}/${view}/${n}`).setFlipX(this.facing === 'left');
   }
 }

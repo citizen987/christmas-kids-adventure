@@ -4,3 +4,11 @@ galleta:
   nombre: Galleta de jengibre
   descripcion: Huele a canela. Le falta un pie, pero sonríe igual.
   lugar: [460, 438]
+# De muestra, hasta que esté el guion: aparece cuando Zuco se aparta.
+regalo_rojo:
+  nombre: Regalo rojo
+  descripcion: No suena al agitarlo. Pero huele un poco a perro.
+  coleccion: regalos
+  estados:
+    - si: [{marca: zuco_se_aparta}]
+      lugar: [402, 466]

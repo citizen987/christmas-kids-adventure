@@ -8,8 +8,11 @@ portada: [aleix, peluson, nora]
 inicio: [100, 166]
 acompanante: [140, 152]
 
+# Objetos que se cuentan juntos y no ocupan inventario. Cada uno dice de cuál es en objetos.yaml.
+colecciones: {regalos: Regalos}
+
 # Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
-capitulos: [saludos, muebles, respuestas]
+capitulos: [muestra, saludos, muebles, respuestas]
 
 # Cuándo se acaba y qué se dice.
 final:

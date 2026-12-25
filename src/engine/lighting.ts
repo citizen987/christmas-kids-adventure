@@ -25,9 +25,12 @@ export class Lighting {
     }
   }
 
-  /** `thing` se atenúa con la zona en la que está `at`. */
+  /** `thing` se atenúa con la zona en la que está `at`. Si estaba en otra, se cambia. */
   add(thing: Thing, at: Point): void {
-    this.zones.get(this.world.zoneAt(at) ?? '')?.things.push(thing);
+    for (const zone of this.zones.values()) zone.things = zone.things.filter((t) => t !== thing && t.active);
+    const zone = this.zones.get(this.world.zoneAt(at) ?? '');
+    zone?.things.push(thing);
+    thing.setTint(tint(zone?.dim ?? 0));
   }
 
   /** Fundido hacia la zona en la que está `at`. Con `Infinity`, de golpe. */
@@ -39,10 +42,15 @@ export class Lighting {
       const target = id === here ? 0 : 1;
       if (zone.dim === target && seconds !== Infinity) continue;
       zone.dim = target > zone.dim ? Math.min(target, zone.dim + step) : Math.max(target, zone.dim - step);
-      const dim = zone.dim * DIM;
-      zone.veil.setAlpha(dim);
-      const [r, g, b] = TINT.map((dark) => Math.round(255 * (1 - dim) + dark * dim));
-      for (const thing of zone.things) if (thing.active) thing.setTint((r << 16) | (g << 8) | b);
+      zone.veil.setAlpha(zone.dim * DIM);
+      for (const thing of zone.things) if (thing.active) thing.setTint(tint(zone.dim));
     }
   }
+}
+
+/** Color con el que se tiñe un dibujo en una zona así de atenuada. */
+function tint(zoneDim: number): number {
+  const dim = zoneDim * DIM;
+  const [r, g, b] = TINT.map((dark) => Math.round(255 * (1 - dim) + dark * dim));
+  return (r << 16) | (g << 8) | b;
 }

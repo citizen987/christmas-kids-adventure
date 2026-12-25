@@ -103,3 +103,16 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Sigue siendo HTML:** los textos se adaptan al tamaño elegido, los lee un lector de pantalla y las pruebas los encuentran. Los dibujos solo visten.
 **Letra propia:** las fuentes gratuitas son de terceros, y la del móvil rompe el dibujo. Coste: un idioma con signos nuevos obliga a dibujarlos.
 **Alternativas:** imágenes completas por pantalla (no se adaptan a cada móvil ni al texto grande); interfaz dentro de Phaser (obliga a cargarlo ya en el menú y pierde accesibilidad).
+
+## 18. El escenario se calcula a partir de lo que ha pasado
+
+**Por qué:** cada cosa dice cómo está según las condiciones que ya usa el guion. Una sola pieza sirve para mover, esconder, hacer aparecer y cambiar de dibujo, en personajes, objetos y muebles.
+**No se guarda dónde está cada cosa:** no hay posiciones que se contradigan con la historia, el formato de la partida no cambia y, si se reescribe el guion, las partidas empezadas se adaptan.
+**Alternativa:** efectos como `{mover: zuco}`. Habría que guardar cada posición, deshacer a mano lo hecho y añadir un efecto por cada cosa que pueda cambiar.
+**Coste:** rehacer los obstáculos al cambiar algo, unas centésimas de segundo mientras se lee un diálogo.
+
+## 19. Una partida que juega sola
+
+**Por qué:** con regalos en cualquier orden hay demasiadas combinaciones para probarlas a mano, y un atasco es lo peor que le puede pasar a un niño de 7 años.
+**Cómo:** partidas al azar que siempre son las mismas, hasta que han salido todas las escenas. Si falla, se puede repetir.
+**Límite:** no prueba todas las combinaciones; un atasco muy raro podría escaparse.

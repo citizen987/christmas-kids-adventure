@@ -1,0 +1,7 @@
+# Provisional, para probar en el móvil que las cosas cambian de sitio. Se borra al escribir el regalo rojo.
+galleta_con_zuco:
+  cuando: {usar: galleta, con: zuco}
+  dice:
+    - ¡Ñam! (Zuco se la come de un bocado y va a buscar migas).
+    - yo: ¡Estaba sentado encima de un regalo!
+  hace: [{quitar: galleta}, {marcar: zuco_se_aparta}]

@@ -5,6 +5,7 @@ interface Debug {
   state(): GameState | null;
   moving(): boolean;
   characters(): { id: string; x: number; y: number }[];
+  items(): { id: string; x: number; y: number }[];
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;

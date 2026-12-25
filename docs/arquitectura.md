@@ -20,19 +20,20 @@ Tres reglas mantienen las piezas separadas:
 | Carpeta | Archivo | Responsabilidad |
 |---|---|---|
 | `tools/content/` | `read`, `check` | Leer los YAML y explicar los errores con archivo y lugar |
+| | `clauses`, `things` | Condiciones y efectos; lugar y estados de lo que se coloca |
 | | `map`, `story`, `translations`, `compile` | Convertirlos en un solo `Content` |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
-| `src/logic/` | `game` | El contenido listo para uno u otro protagonista |
+| `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
-| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`) |
+| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
-| `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, avisos |
-| | `hud/` | Indicadores, inventario y caja de diálogo |
+| `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
+| | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
 | | `scale` | Que cada píxel dibujado ocupe píxeles reales enteros |
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
@@ -44,8 +45,14 @@ Tres reglas mantienen las piezas separadas:
 1. `engine/scene.ts` decide qué hay bajo el dedo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 2. `Session.tap()` calcula el camino.
 3. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, o al entrar en una estancia, pregunta a `Story` qué escena toca y aplica sus efectos.
-4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `finished`.
+4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
 5. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
+
+## Cómo cambia el escenario
+
+La partida no guarda dónde está cada cosa: se calcula. Tras cada evento, `Session` pide el escenario a `Game.worldFor(estado)`, que mira qué `estados` se cumplen. Si es el mismo, no hace nada. Si ha cambiado, hay un `World` nuevo, con sus obstáculos, y un evento `changed`; el motor mueve los dibujos cuando se cierra el diálogo. Si algo ocupa el sitio del protagonista, este se aparta.
+
+Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuja el motor, con su sombra.
 
 ## Guardado
 
@@ -76,6 +83,7 @@ Tres reglas mantienen las piezas separadas:
 - **Datos** (`npm run datos`): nombres que no existen, frases largas, escenas que no saldrían nunca, objetos imposibles de conseguir.
 - **Lógica** (`tests/unit/`): escenario, partida, guion y guardado. El sistema de escenas se prueba con un guion inventado, así que reescribir los diálogos no rompe tests.
 - **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Una prueba completa la partida entera solo con toques.
+- **Historia** (`historia.test.ts` y `jugador.ts`): partidas al azar, siempre las mismas, hasta que todas las escenas han salido. Usan la sesión real, caminando.
 - Con `?debug` en la dirección, `window.__juego` deja leer el estado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
 
 ## Publicación

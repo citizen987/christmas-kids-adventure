@@ -1,6 +1,6 @@
 /** Genera las capturas de `docs/capturas/`. Solo se ejecuta con `npm run capturas`. */
 import type { Page } from '@playwright/test';
-import { boton, empezar, expect, test } from './ayudas';
+import { boton, empezar, expect, leerDialogo, test } from './ayudas';
 
 test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 
@@ -43,6 +43,8 @@ test('capturas', async ({ page }) => {
   await foto(page, '07-cabana');
   await boton(page, 'Pausar').tap();
   await foto(page, '08-pausa');
+  await boton(page, '¿Qué me falta?').tap();
+  await foto(page, '17-que-me-falta');
   await en(page, 256, 450);
   await foto(page, '11-sala-juegos');
   await en(page, 336, 300, 'right');
@@ -53,6 +55,16 @@ test('capturas', async ({ page }) => {
   await page.getByTestId('inventory').getByRole('button').tap();
   await page.waitForTimeout(400);
   await foto(page, '14-usar-objeto');
+  const zuco = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'zuco')!)!);
+  await page.touchscreen.tap(zuco.x, zuco.y - 16);
+  await leerDialogo(page);
+  await page.waitForTimeout(1500);
+  await foto(page, '18-zuco-se-aparta');
+  const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items()[0])!);
+  await page.touchscreen.tap(gift.x, gift.y - 12);
+  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await page.waitForTimeout(400);
+  await foto(page, '19-regalos');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');

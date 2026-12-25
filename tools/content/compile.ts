@@ -2,9 +2,11 @@
 import { COMPANION } from '../../src/logic/story/types.ts';
 import type { Content } from '../../src/logic/types.ts';
 import { ContentError, Node, type Problems } from './check.ts';
+import { ClauseReader } from './clauses.ts';
 import { compileFurniture, compileMap } from './map.ts';
 import { readSources, type Sources } from './read.ts';
 import { compileStory } from './story.ts';
+import { ThingReader } from './things.ts';
 import { compileTranslations } from './translations.ts';
 
 /** `{menu: {new: "…"}}` → `{"menu.new": "…"}` */
@@ -22,34 +24,51 @@ export function compile(sources: Sources = readSources()): Content {
 
   const texts: Record<string, string> = {};
   flatten(file('interfaz.yaml'), '', texts);
-  const game = file('juego.yaml').fields(['idiomas', 'portada', 'inicio', 'acompanante', 'capitulos', 'final']);
+  const game = file('juego.yaml').fields(['idiomas', 'portada', 'inicio', 'acompanante', 'colecciones', 'capitulos', 'final']);
 
   const heroes: string[] = [];
-  const placedCharacters = [{ id: COMPANION, ...game.acompanante.point() }];
+  const things = new ThingReader();
+  const companion = Array.isArray(game.acompanante.value) ? { lugar: game.acompanante, estados: game.estados } : game.acompanante.fields(['lugar', 'estados']);
+  const placedCharacters: Content['map']['characters'] = [{ id: COMPANION, ...things.read(companion.lugar, companion.estados) }];
   const people = file('personajes.yaml').fields();
   for (const [id, node] of Object.entries(people)) {
-    const c = node.fields(['nombre', 'lugar', 'protagonista']);
+    const c = node.fields(['nombre', 'lugar', 'protagonista', 'estados']);
     texts[`char.${id}`] = c.nombre.text();
     if (c.protagonista.flag()) heroes.push(id);
-    else placedCharacters.push({ id, ...c.lugar.point() });
+    else placedCharacters.push({ id, ...things.read(c.lugar, c.estados) });
   }
   if (heroes.length !== 2) file('personajes.yaml').fail(`hacen falta dos protagonistas y hay ${heroes.length}`);
   const characters = Object.keys(people);
 
+  const collections = Object.entries(game.colecciones.missing ? {} : game.colecciones.fields()).map(([id, name]) => {
+    texts[`collection.${id}`] = name.text();
+    return { id, items: [] as string[] };
+  });
   const placedItems: Content['map']['items'] = [];
-  const itemNodes = file('objetos.yaml').fields();
-  for (const [id, node] of Object.entries(itemNodes)) {
-    const i = node.fields(['nombre', 'descripcion', 'lugar']);
-    texts[`item.${id}`] = i.nombre.text();
-    texts[`item.${id}.desc`] = i.descripcion.text();
-    if (!i.lugar.missing) placedItems.push({ id, ...i.lugar.point() });
+  const items: string[] = [];
+  const itemFile = file('objetos.yaml');
+  for (const [name, node] of Object.entries(itemFile.fields())) {
+    const i = node.fields(['nombre', 'descripcion', 'coleccion', 'lugar', 'lugares', 'estados']);
+    // Con «lugares» hay varios iguales: pelusa_1, pelusa_2…
+    const spots = i.lugares.list();
+    if (spots.length && !(i.lugar.missing && i.estados.missing)) node.fail('con «lugares» no puede llevar «lugar» ni «estados»');
+    const ids = spots.length ? spots.map((_, n) => `${name}_${n + 1}`) : [name];
+    const collection = i.coleccion.missing ? undefined : collections.find((c) => c.id === i.coleccion.one(collections.map((k) => k.id), 'la colección de juego.yaml'));
+    ids.forEach((id, n) => {
+      texts[`item.${id}`] = i.nombre.text();
+      texts[`item.${id}.desc`] = i.descripcion.text();
+      items.push(id);
+      collection?.items.push(id);
+      if (spots.length) placedItems.push({ id, look: name, ...spots[n].point() });
+      else if (!i.lugar.missing || !i.estados.missing) placedItems.push({ id, ...things.read(i.lugar, i.estados) });
+    });
   }
-  const items = Object.keys(itemNodes);
+  for (const c of collections) if (c.items.length === 0) game.colecciones.fail(`ningún objeto es de la colección «${c.id}»`);
 
   const furniture = compileFurniture(file('mobiliario.yaml'));
   const rooms = folder('estancias');
   const map: Content['map'] = {
-    ...compileMap(file('escenario.yaml'), rooms, furniture, texts),
+    ...compileMap(file('escenario.yaml'), rooms, furniture, things, texts),
     spawn: game.inicio.point(),
     characters: placedCharacters,
     items: placedItems,
@@ -62,17 +81,18 @@ export function compile(sources: Sources = readSources()): Content {
   texts['end.title'] = end.titulo.text();
   texts['end.text'] = end.texto.text();
   texts['end.ok'] = end.boton.text();
-  const story = compileStory(
-    order.filter((id) => id in chapters).map((id) => [id, chapters[id]]),
-    end.si,
-    { characters, heroes, items, placedItems: placedItems.map((i) => i.id), rooms: Object.keys(rooms), furniture: map.furniture },
-    texts,
-  );
+  const clauses = new ClauseReader({
+    characters, heroes, items, placedItems: placedItems.map((i) => i.id), collections, rooms: Object.keys(rooms), furniture: map.furniture,
+    scenes: Object.entries(chapters).flatMap(([chapter, node]) => Object.keys(node.fields()).map((id) => `${chapter}.${id}`)),
+  });
+  things.finish(clauses);
+  const story = compileStory(order.filter((id) => id in chapters).map((id) => [id, chapters[id]]), end.si, clauses, texts);
+  clauses.finish(itemFile);
   const languages = Object.entries(game.idiomas.fields()).map(([id, name]) => ({ id, name: name.text() }));
   if (languages.length === 0) game.idiomas.fail('hace falta al menos un idioma');
   const { texts: translated, missing } = compileTranslations(Object.values(folder('traducciones')), texts, languages.map((l) => l.id));
   const content: Content = {
-    languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items,
+    languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
     ending: { art: end.imagen.one(characters, 'el personaje') },

@@ -3,7 +3,17 @@ import { Lienzo } from './lienzo.mjs';
 import { P } from './paleta.mjs';
 import { M, dibujo, esfera } from './volumen.mjs';
 
+/** Paquete con lazo: tapa clara, frente medio y lado derecho oscuro. */
+const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
+  c.rect(2, 7, 12, 8, papel[3]).rect(11, 7, 3, 8, papel[2]).rect(2, 13, 12, 2, papel[1]);
+  c.rect(1, 4, 14, 4, papel[4]).rect(1, 4, 13, 1, papel[5]).rect(12, 5, 3, 3, papel[3]).rect(2, 8, 12, 1, papel[1]);
+  c.rect(6, 4, 3, 11, lazo[3]).rect(6, 4, 1, 11, lazo[5]).rect(8, 8, 1, 7, lazo[2]);
+  esfera(c, 4.8, 2.6, 2.3, 1.7, lazo); esfera(c, 10.2, 2.6, 2.3, 1.7, lazo);
+  c.rect(7, 2, 2, 2, lazo[1]);
+});
+
 export const objetos = () => ({
+  regalo_rojo: regalo(M.rojo, M.oro),
   galleta: dibujo(16, 16, (c) => {
     esfera(c, 4.5, 12, 2, 2.6, M.pino); esfera(c, 10.5, 12, 2, 2.6, M.pino); esfera(c, 3.5, 8, 2.6, 1.7, M.pino); esfera(c, 11.5, 8, 2.6, 1.7, M.pino);
     esfera(c, 7.5, 9, 3.6, 3.6, M.pino, 0.1); esfera(c, 7.5, 4.5, 3.5, 3.5, M.pino, 0.12);

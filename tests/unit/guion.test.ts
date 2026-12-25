@@ -4,7 +4,9 @@ import { compile } from '../../tools/content/compile.ts';
 import { parseSource, readSources } from '../../tools/content/read.ts';
 import { Game } from '../../src/logic/game.ts';
 import { parseState } from '../../src/logic/save/parse.ts';
+import { progress, usable } from '../../src/logic/save/state.ts';
 import { go, said, start } from './ayudas.ts';
+import { explore } from './jugador.ts';
 
 const PUZZLE = `
 sin_permiso:
@@ -57,7 +59,12 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   const sources = structuredClone(readSources());
   sources['guion/puzle.yaml'] = parseSource(chapter, 'guion/puzle.yaml', []);
   sources['juego.yaml'] = { ...(sources['juego.yaml'] as object), capitulos: ['puzle', 'saludos', 'respuestas'] };
-  delete sources['guion/muebles.yaml'];
+  // Fuera lo que depende del guion real: así reescribirlo no rompe estos tests.
+  for (const f of ['guion/muestra.yaml', 'guion/muebles.yaml']) delete sources[f];
+  delete (sources['juego.yaml'] as Record<string, unknown>).colecciones;
+  const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;
+  for (const p of Object.values(people)) delete p.estados;
+  sources['objetos.yaml'] = { galleta: { nombre: 'Galleta', descripcion: 'Rica.', lugar: [460, 438] } };
   // Las traducciones se prueban aparte.
   for (const f of Object.keys(sources)) if (f.startsWith('traducciones/')) delete sources[f];
   for (const [file, fn] of Object.entries(change)) sources[file] = fn(sources[file] as Record<string, unknown>);
@@ -128,6 +135,107 @@ describe('un puzle escrito solo con datos', () => {
     const state = parseState({ ...s.state, seen: ['puzle.zuco_come', 'puzle.borrada'], flags: ['permiso', 'antigua'] }, game)!;
     expect(state.seen).toEqual(['puzle.zuco_come']);
     expect(state.flags).toEqual(['permiso']);
+  });
+});
+
+describe('cosas que cambian durante la partida', () => {
+  const chapter = `
+aparta:
+  cuando: {usar: galleta, con: zuco}
+  dice: [Ñam]
+  hace: [{quitar: galleta}, {marcar: lejos}]
+celebra:
+  cuando: {hablar: elisa}
+  si: [{alguna: [{coleccion: [bolas, 2]}, {tiene: regalo}]}]
+  dice: [Qué bien]
+todas:
+  cuando: {hablar: elisa}
+  si: [{coleccion: bolas}]
+  dice: [Están todas]
+`;
+  const lejos = [{ marca: 'lejos' }];
+  const change = {
+    'juego.yaml': (j: object) => ({ ...j, colecciones: { bolas: 'Bolas' } }),
+    'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos, lugar: [470, 468] }] }, siro: { ...p.siro, estados: [{ si: lejos, oculto: true }] } }),
+    'objetos.yaml': (o: object) => ({
+      ...o,
+      regalo: { nombre: 'Regalo', descripcion: 'x', estados: [{ si: lejos, lugar: [402, 466] }] },
+      bola: { nombre: 'Bola', descripcion: 'x', coleccion: 'bolas', lugares: [[430, 470], [180, 300], [330, 176]] },
+    }),
+    'estancias/bano.yaml': (r: Record<string, unknown>) => ({ ...r, muebles: [...r.muebles as object[], { barril: { lugar: [112, 440], estados: [{ si: lejos, dibujo: 'planta' }] } }] }),
+  };
+  const game = new Game(build(chapter, change as never));
+  const zuco = (s: ReturnType<typeof start>) => s.world.characters.find((c) => c.id === 'zuco')!;
+
+  it('personajes, objetos y muebles cambian a la vez, y la partida guardada lo recuerda', () => {
+    const s = start('nora', game);
+    const basket = s.world.map.furniture.findIndex((f) => f.type === 'barril' && f.room === 'bano');
+    expect(s.itemsInWorld.map((i) => i.id)).not.toContain('regalo');
+    go(s, { kind: 'item', id: 'galleta' });
+    const before = s.world;
+    const events = go(s, { kind: 'character', id: 'zuco', using: 'galleta' });
+    expect(events).toContainEqual({ type: 'changed' });
+    expect(s.world).not.toBe(before);
+    expect(zuco(s)).toMatchObject({ x: 470, y: 468 });
+    expect(s.world.isFree({ x: 470, y: 468 })).toBe(false);
+    expect(s.world.characters.map((c) => c.id)).not.toContain('siro');
+    expect(s.itemsInWorld.map((i) => i.id)).toContain('regalo');
+    expect(s.world.map.furniture[basket]).toMatchObject({ type: 'barril', look: 'planta' });
+
+    const state = parseState(JSON.parse(JSON.stringify(s.state)), game)!;
+    expect(state).toEqual(s.state);
+    expect(zuco({ world: game.worldFor(state) } as never)).toMatchObject({ x: 470 });
+    // Lo que no cambia nada no rehace el escenario.
+    expect(go(s, { kind: 'floor', x: 440, y: 470 })).not.toContainEqual({ type: 'changed' });
+  });
+
+  it('si algo se pone donde está el protagonista, se aparta y sigue su camino', () => {
+    const s = start('nora', game);
+    s.state.pos = { x: 470, y: 466 };
+    Object.assign(s.position, s.state.pos);
+    s.state.flags.push('lejos');
+    s.state.visitedRooms = [];
+    go(s, { kind: 'floor', x: 471, y: 466 });
+    expect(s.world.isFree(s.state.pos)).toBe(true);
+    expect(s.world.roomAt(s.state.pos)?.id).toBe('cocina');
+    expect(s.position).toEqual(s.state.pos);
+  });
+
+  it('las colecciones se cuentan aparte del inventario', () => {
+    const s = start('nora', game);
+    for (const id of ['bola_1', 'bola_2', 'galleta']) go(s, { kind: 'item', id });
+    expect(usable(game, s.state)).toEqual(['galleta']);
+    expect(progress(game, s.state).collections).toEqual([{ id: 'bolas', icon: 'bola_1', done: 2, total: 3 }]);
+    expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).toEqual(['Qué bien']);
+    expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).not.toEqual(['Están todas']);
+    go(s, { kind: 'item', id: 'bola_3' });
+    expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).toEqual(['Están todas']);
+  });
+
+  it.each([
+    ['estado sin condición', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ lugar: [1, 1] }] } }) }, 'zuco › estados › 1: falta «si»'],
+    ['estado que no cambia nada', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos }] } }) }, 'no cambia nada'],
+    ['marca de un estado que nadie pone', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: [{ marca: 'magia' }], oculto: true }] } }) }, 'ninguna escena hace {marcar: magia}'],
+    ['mueble con un dibujo que no existe', { 'estancias/bano.yaml': (r: object) => ({ ...r, muebles: [{ banera: { lugar: [70, 470], estados: [{ si: lejos, dibujo: 'jacuzzi' }] } }] }) }, 'no existe el dibujo «jacuzzi»'],
+    ['colección vacía', { 'juego.yaml': (j: object) => ({ ...j, colecciones: { bolas: 'Bolas', cromos: 'Cromos' } }) }, 'ningún objeto es de la colección «cromos»'],
+  ])('%s', (_, more, message) => expect(problems(chapter, { ...change, ...more } as never)).toContain(message));
+
+  it('pedir más de los que hay en una colección', () => {
+    expect(problems(chapter.replace('[bolas, 2]', '[bolas, 9]'), change as never)).toContain('entre 1 y 3');
+  });
+
+  it('la partida que juega sola vuelve a una estancia ya visitada si allí pasa algo nuevo', () => {
+    const party = `${chapter}\nfiesta:\n  cuando: {entrar: comedor}\n  si: [{marca: lejos}, {visitada: todas}]\n  dice: [A comer]\n  hace: [{marcar: fin}]\n`;
+    const final = { ...change, 'juego.yaml': (j: Record<string, object>) => ({ ...j, colecciones: { bolas: 'Bolas' }, final: { ...j.final, si: [{ marca: 'fin' }] } }) };
+    expect(explore(new Game(build(party, final as never)), 4, 4).join()).not.toContain('atascada');
+  });
+
+  it('la partida que juega sola descubre un callejón sin salida', () => {
+    const ending = (si: object[]) => ({ ...change, 'juego.yaml': (j: Record<string, object>) => ({ ...j, colecciones: { bolas: 'Bolas' }, final: { ...j.final, si } }) }) as never;
+    expect(explore(new Game(build(chapter, ending([{ marca: 'lejos' }]))), 2, 2).join()).not.toContain('atascada');
+    // Si Elisa se come la galleta, Zuco se queda sin ella.
+    const trap = `${chapter}\nladrona:\n  cuando: {usar: galleta, con: elisa}\n  dice: [Gracias]\n  hace: [{quitar: galleta}]\n`;
+    expect(explore(new Game(build(trap, ending([{ marca: 'lejos' }]))), 12, 12).join()).toContain('usar galleta con elisa');
   });
 });
 

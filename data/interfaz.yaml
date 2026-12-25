@@ -34,10 +34,16 @@ pause:
   title: Pausa
   open: Pausar
   resume: Reanudar
+  pending: ¿Qué me falta?
   restart: Reiniciar
   exit: Salir
   rooms: Estancias
   people: Personajes
+pending:
+  title: ¿Qué me falta?
+  people: Por saludar
+  rooms: Por visitar
+  back: Volver
 confirm:
   new:
     title: ¿Empezar de cero?

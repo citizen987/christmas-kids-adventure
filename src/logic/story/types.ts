@@ -14,7 +14,15 @@ export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar';
  */
 export interface Trigger { on: TriggerKind; id: string; with?: string; room?: string }
 /** Una condición o un efecto: su nombre y a qué se refiere. */
-export interface Clause { op: string; arg: string; not?: boolean }
+export interface Clause {
+  op: string;
+  arg: string;
+  not?: boolean;
+  /** Cuántos hacen falta. Sin él, todos. */
+  count?: number;
+  /** En `alguna`: basta con que se cumpla una de estas. */
+  any?: Clause[];
+}
 /** `text` es una clave de texto. */
 export interface Line { who: string; text: string }
 
@@ -35,4 +43,4 @@ export interface StoryData {
 }
 
 /** A qué se puede referir una condición o un efecto. */
-export type ArgKind = 'personaje' | 'objeto' | 'estancia' | 'escena' | 'marca' | 'mueble';
+export type ArgKind = 'personaje' | 'objeto' | 'estancia' | 'escena' | 'marca' | 'mueble' | 'coleccion';

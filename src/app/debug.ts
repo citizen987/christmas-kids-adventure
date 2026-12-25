@@ -17,6 +17,7 @@ export function exposeDebug(play: Play): void {
       state: () => (play.session ? structuredClone(play.session.state) : null),
       moving: () => play.session?.moving ?? false,
       characters: () => play.session?.world.characters ?? [],
+      items: () => play.session?.itemsInWorld ?? [],
       /** Dibujo de los muebles de un tipo que responden al tocarlos: centro de cada uno. */
       furniture: (type: string) => play.view?.touchable(type) ?? [],
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */

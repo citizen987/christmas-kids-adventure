@@ -12,6 +12,8 @@ import { Lighting } from './lighting.ts';
 
 /** Tamaño mínimo de la zona táctil, en píxeles CSS. */
 const MIN_TOUCH = 44;
+/** Hasta esta distancia, un personaje que cambia de sitio va andando. */
+const WALK_MAX = 150;
 
 export class WorldScene extends Phaser.Scene {
   private hero!: Actor;
@@ -22,6 +24,8 @@ export class WorldScene extends Phaser.Scene {
   private lighting!: Lighting;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
+  /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
+  private outdated = false;
 
   constructor(private readonly options: GameOptions, private readonly onReady: () => void, private readonly onFail: () => void) {
     super('world');
@@ -39,17 +43,17 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#1c2440');
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
-    this.items = new ItemSprites(this);
+    this.items = new ItemSprites(this, this.lighting);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting);
-    for (const c of session.world.characters) {
-      const actor = new Actor(this, c.id, c, 'down');
+    for (const c of session.world.map.characters) {
+      const actor = new Actor(this, c, 'down');
       this.actors.set(c.id, actor);
       this.lighting.add(actor.sprite, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
       this.bubbles.set(c.id, bubble);
     }
-    for (const item of session.itemsInWorld) this.lighting.add(this.items.add(item), item);
-    this.hero = new Actor(this, session.state.hero, session.position, session.state.facing);
+    this.items.sync(session.itemsInWorld);
+    this.hero = new Actor(this, { id: session.state.hero, ...session.position }, session.state.facing);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.tap(pointer));
     this.lighting.update(session.state.pos, Infinity);
@@ -84,7 +88,7 @@ export class WorldScene extends Phaser.Scene {
         bestGap = gap;
       }
     };
-    for (const [id, actor] of this.actors) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
+    for (const [id, actor] of this.actors) if (actor.visible) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
     for (const item of session.itemsInWorld) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
     if (best.kind !== 'floor') return best;
     return this.furniture.at(x, y, min) ?? best;
@@ -95,6 +99,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.hero || frozen()) return;
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
+    if (this.outdated) this.showChanges();
     const walking = session.moving;
     const events = session.update(seconds, speed());
     this.hero.place(session.position);
@@ -103,23 +108,37 @@ export class WorldScene extends Phaser.Scene {
     this.hero.animate(this.clock, walking && session.moving);
 
     for (const event of events) {
-      if (event.type === 'gained') this.items.keep(session.itemsInWorld.map((i) => i.id));
+      if (event.type === 'gained') this.items.keep(session.itemsInWorld);
+      if (event.type === 'changed') this.outdated = true;
       const actor = event.type === 'scene' && event.id && this.actors.get(event.id);
       if (actor) {
         actor.facing = facingFor(this.hero.sprite.x - actor.sprite.x, this.hero.sprite.y - actor.sprite.y);
       }
     }
-    for (const actor of this.actors.values()) actor.animate(this.clock, false);
+    for (const actor of this.actors.values()) actor.animate(this.clock, actor.advance(seconds));
     const bob = Math.round(Math.sin(this.clock * 4));
     for (const [id, bubble] of this.bubbles) {
-      const { sprite, tall } = this.actors.get(id)!;
-      bubble.setVisible(!session.state.talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
+      const { sprite, tall, visible } = this.actors.get(id)!;
+      bubble.setVisible(visible && !session.state.talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
     }
     if (events.length) this.furniture.refresh();
     this.furniture.animate(this.clock);
     this.items.animate(this.clock);
     this.follow();
     if (events.length) onEvents(events);
+  }
+
+  private showChanges(): void {
+    const { session } = this.options;
+    this.outdated = false;
+    this.furniture.sync();
+    this.items.sync(session.itemsInWorld);
+    for (const c of session.world.map.characters) {
+      const actor = this.actors.get(c.id)!;
+      const at = { x: actor.sprite.x, y: actor.sprite.y - 3 };
+      actor.goTo(c, Math.hypot(c.x - at.x, c.y - at.y) <= WALK_MAX && session.world.clearLine(at, c, true));
+      this.lighting.add(actor.sprite, c);
+    }
   }
 
   private follow(): void {

@@ -1,12 +1,5 @@
 # Lo que se dice al usar un objeto donde no sirve. Va el último para que ganen los puzles.
 
-# De prueba, hasta que esté el regalo rojo.
-galleta_con_zuco:
-  cuando: {usar: galleta, con: zuco}
-  repite: true
-  dice:
-    - Snif, snif… (Zuco mira la galleta. Por primera vez, no parpadea).
-
 no_sirve:
   cuando: {usar: cualquiera}
   repite: true

@@ -1,4 +1,4 @@
-import { CONDITIONS, type ConditionContext } from './conditions.ts';
+import { castClauses, holds, type ConditionContext } from './conditions.ts';
 import { EFFECTS, type StoryEvent } from './effects.ts';
 import { matches } from './matches.ts';
 import { COMPANION, HERO, type Clause, type Scene, type StoryData, type Trigger } from './types.ts';
@@ -10,14 +10,13 @@ export class Story {
 
   constructor(data: StoryData, cast: { hero: string; companion: string }) {
     const name = (id: string) => (id === HERO ? cast.hero : id === COMPANION ? cast.companion : id);
-    const clauses = (list: Clause[]) => list.map((c) => (CONDITIONS[c.op].arg === 'personaje' ? { ...c, arg: name(c.arg) } : c));
     this.scenes = data.scenes.map((s) => ({
       ...s,
       trigger: { ...s.trigger, id: name(s.trigger.id), ...(s.trigger.with && { with: name(s.trigger.with) }) },
-      when: clauses(s.when),
+      when: castClauses(s.when, name),
       lines: s.lines.map((l) => ({ ...l, who: name(l.who) })),
     }));
-    this.ending = clauses(data.ending);
+    this.ending = castClauses(data.ending, name);
   }
 
   /** Escenas que responden a algo, se cumplan o no sus condiciones. */
@@ -39,8 +38,4 @@ export class Story {
   isOver(context: ConditionContext): boolean {
     return holds(this.ending, context);
   }
-}
-
-function holds(clauses: Clause[], context: ConditionContext): boolean {
-  return clauses.every(({ op, arg, not }) => CONDITIONS[op].test(context, arg) !== !!not);
 }

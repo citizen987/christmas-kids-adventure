@@ -57,6 +57,27 @@
 }
 .pausa:active { transform: rotate(8deg); }
 
+/* Cartelitos bajo la bola: lo que se va reuniendo */
+.colecciones {
+  position: absolute;
+  top: calc(var(--arriba) + 36 * var(--px));
+  right: max(8px, env(safe-area-inset-right));
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.coleccion {
+  --relleno: #6d3e2c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-weight: 700;
+  text-shadow: 0 var(--px) 0 #2a1420;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/cartel.png') 7 fill / calc(7 * var(--px)) round;
+}
+
 .inventario {
   position: absolute;
   bottom: max(12px, env(safe-area-inset-bottom));

@@ -1,5 +1,24 @@
 # Registro de iteraciones
 
+## Iteración 9 — Un escenario que cambia (0.9.0)
+
+**Análisis:** se escribió en borrador el guion aprobado y se pasó por el comprobador. Los puzles cabían, pero el escenario no podía cambiar: ni Zuco levantarse, ni aparecer huellas, ni reunirse todos al final.
+
+**Entregado**
+
+- `estados`: personajes, objetos y muebles cambian de sitio, aparecen, desaparecen o cambian de dibujo según lo que haya pasado. Se escribe en `data/`.
+- Colecciones: los regalos se cuentan aparte y no llenan el inventario. Sirven también para las pelusas.
+- «¿Qué me falta?» en la pausa: a quién no se ha saludado y dónde no se ha estado.
+- Condición `alguna`: basta con que se cumpla una.
+- Un test que juega partidas enteras en distinto orden y avisa si alguien puede quedarse atascado.
+- De muestra, provisional: Zuco se come la galleta, se aparta y deja ver un regalo.
+
+**Para probar**
+
+- Dar la galleta a Zuco, coger el regalo y salir y volver a entrar.
+- ¿Se entiende el cartelito de los regalos?
+- ¿Ayuda «¿Qué me falta?» o desvela demasiado?
+
 ## Iteración 8 — Interfaz de cuento de Navidad (0.8.0)
 
 **Análisis:** el escenario tenía luz, volumen y materiales, y encima había rectángulos planos con la letra del móvil. En los juegos pixel art con interfaces cuidadas se repiten tres ideas: los menús son objetos del mundo (libros, cartas, carteles), los marcos se estiran sin deformar las esquinas y todo comparte tamaño de píxel, también la letra.
@@ -18,6 +37,8 @@
 - ¿Se lee bien la letra nueva en los diálogos, también quien está empezando a leer? En Ajustes está el tamaño grande.
 - ¿Se reconoce la bola como botón de pausa?
 - Girar el móvil en el menú y en Ajustes.
+
+**Resultado:** aprobada: «Funciona todo bien». Se pide repasar qué falta para poder hacer todo lo pensado.
 
 ## Iteración 7 — Usar, tocar y tres idiomas (0.7.0)
 

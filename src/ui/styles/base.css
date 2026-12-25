@@ -38,7 +38,7 @@ html, body, #app {
 .escenario canvas { display: block; image-rendering: pixelated; }
 .capa { pointer-events: none; image-rendering: pixelated; }
 .capa > * { pointer-events: auto; }
-.boton, .panel, .libro h2, .portada, .caja, .estancia {
+.boton, .panel, .libro h2, .portada, .caja, .estancia, .coleccion {
   /* Color del centro del marco, por debajo: tapa la línea que asoma si el ancho no es exacto. */
   background: linear-gradient(var(--relleno), var(--relleno)) 50% 50% / calc(100% - 12 * var(--px)) calc(100% - 12 * var(--px)) no-repeat;
 }

@@ -62,7 +62,9 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, borrar partida.
-- **Pausa:** progreso, Reanudar, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Pausa:** progreso, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
+- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la bola de pausa. Sale al encontrar el primero.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
 
 ## Idiomas

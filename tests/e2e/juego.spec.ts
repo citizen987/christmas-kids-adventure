@@ -160,10 +160,44 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await expect(slot).toHaveAttribute('aria-pressed', 'false');
   await expect(toast).not.toHaveClass(/visible/);
   await slot.tap();
-  await hablar(page, 'zuco');
-  // Usar algo no es saludar, y al terminar el objeto vuelve a su sitio.
+  await hablar(page, 'elisa');
+  // Usar algo no es saludar; si no sirve, no se pierde y deja de estar elegido.
   await expect(slot).toHaveAttribute('aria-pressed', 'false');
-  expect(await estado(page)).toMatchObject({ talks: {}, inventory: ['galleta'], seen: ['respuestas.galleta_con_zuco'] });
+  expect(await estado(page)).toMatchObject({ talks: {}, inventory: ['galleta'], seen: ['respuestas.no_sirve'] });
+
+  // Con quien sí sirve cambia el escenario: se aparta y aparece lo que tapaba.
+  const zuco = async () => (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'zuco')!;
+  const before = await zuco();
+  expect(await page.evaluate(() => window.__juego.items())).toEqual([]);
+  await slot.tap();
+  await hablar(page, 'zuco');
+  expect(await zuco()).not.toMatchObject({ x: before.x });
+  await expect(slot).toHaveCount(0);
+  await page.waitForTimeout(1200);
+  const [gift] = await page.evaluate(() => window.__juego.items());
+  await tocar(page, { x: gift.x, y: gift.y - 8 });
+  await expect(toast).toContainText('Regalo rojo');
+  await expect(slot).toHaveCount(0);
+  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('collections')).toContainText('1/1');
+  await hablar(page, 'zuco');
+});
+
+test('la pausa dice quién y qué falta', async ({ page }) => {
+  await empezar(page);
+  await hablar(page, 'aleix');
+  await boton(page, 'Pausar').tap();
+  await boton(page, '¿Qué me falta?').tap();
+  const panel = page.getByTestId('pending');
+  await expect(panel).toContainText('Elisa');
+  await expect(panel).toContainText('Cocina');
+  await expect(panel).not.toContainText('Aleix');
+  await expect(panel).not.toContainText('Cuarto de los niños');
+  await boton(page, 'Volver').tap();
+  await boton(page, 'Reanudar').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
 });
 
 test('tocar un mueble que tiene algo que decir', async ({ page }) => {

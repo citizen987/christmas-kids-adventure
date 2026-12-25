@@ -38,7 +38,9 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{vista: saludos.elisa_saludo}` | ya salió esa escena (`capitulo.escena`) |
 | `{visitada: cocina}` | ha entrado alguna vez. También `todas` |
 | `{saludado: roman}` | ha hablado con él alguna vez. También `todos` |
+| `{coleccion: regalos}` | ha reunido toda la colección. `{coleccion: [pelusas, 3]}`, al menos tres |
 | `{no: {…}}` | no se cumple la de dentro |
+| `{alguna: [{…}, {…}]}` | se cumple al menos una de las de dentro |
 
 ### `hace`
 
@@ -46,7 +48,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 |---|---|
 | `{dar: galleta}` | la pone en el inventario y la quita del escenario |
 | `{quitar: galleta}` | la quita del inventario |
-| `{marcar: permiso}` | lo recuerda para después. El nombre se inventa |
+| `{marcar: permiso}` | lo recuerda para después. El nombre se inventa. Sirve para otras escenas y para que [algo cambie de sitio](#que-las-cosas-cambien) |
 
 ### Quién habla
 
@@ -63,6 +65,65 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 Por eso las escenas de un puzle van en un capítulo por delante de `saludos`, que tiene la frase de siempre de cada personaje. Esa frase (`repite: true` y sin `si`) es obligatoria: así nadie se queda callado. Por lo mismo, `respuestas` va el último, con lo que se dice al usar mal un objeto.
 
 Los muebles solo responden si alguna escena los nombra. Brillan mientras lo que dirían no se haya visto.
+
+## Que las cosas cambien
+
+Personajes, objetos y muebles pueden llevar `estados`: cómo están mientras se cumpla algo. Las condiciones son las mismas de `si`. Vale el primer estado que se cumpla y, si no hay ninguno, lo de siempre.
+
+```yaml
+# personajes.yaml: se aparta
+zuco:
+  nombre: Zuco
+  lugar: [402, 467]
+  estados:
+    - si: [{marca: zuco_se_aparta}]
+      lugar: [470, 468]
+
+# objetos.yaml: sin «lugar» propio, no aparece hasta entonces
+regalo_rojo:
+  nombre: Regalo rojo
+  descripcion: Huele un poco a perro.
+  estados:
+    - si: [{marca: zuco_se_aparta}]
+      lugar: [402, 466]
+
+# estancias/jardin.yaml: cambia de dibujo
+muebles:
+  - muneco_nieve:
+      lugar: [396, 836]
+      estados:
+        - si: [{tiene: regalo_dorado}]
+          dibujo: muneco_sin_sombrero
+```
+
+| Un estado puede llevar | Qué hace |
+|---|---|
+| `lugar: [x, y]` | lo pone ahí. Si no estaba, aparece |
+| `oculto: true` | lo quita |
+| `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura |
+
+- El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
+- No hace falta deshacer nada: si deja de cumplirse, vuelve a como estaba. La partida guardada no apunta posiciones, solo lo que ha pasado.
+- El otro niño también puede: en `juego.yaml`, `acompanante: {lugar: [140, 152], estados: […]}`.
+- Si a un mueble se le ponen o quitan `estados`, hay que repintar el fondo con `npm run assets`.
+
+## Colecciones
+
+Los objetos con `coleccion` no ocupan inventario: se cuentan en un cartelito («2/4») y en la pausa, desde que se tiene el primero. Los nombres están en `colecciones`, en `data/juego.yaml`.
+
+Para esconder muchos iguales basta una entrada con `lugares`; el juego los llama `pelusa_1`, `pelusa_2`…
+
+```yaml
+pelusa:
+  nombre: Pelusa verde
+  descripcion: Hace cosquillas.
+  coleccion: pelusas
+  lugares: [[80, 470], [330, 176], [462, 840]]
+```
+
+## Que nadie se quede atascado
+
+Un test juega partidas completas en órdenes distintos y falla si alguna no puede terminar o si una escena no sale nunca. El mensaje cuenta la partida paso a paso.
 
 ## Idiomas
 
@@ -86,6 +147,7 @@ Se escribe en castellano y se juega también en catalán y en inglés. Cada trad
 |---|---|
 | Un capítulo | Un archivo en `data/guion/` y su nombre en `capitulos` |
 | Un idioma | Su nombre en `idiomas`, en `data/juego.yaml`, y su línea en cada traducción |
+| Una colección | Su nombre en `colecciones`, en `data/juego.yaml`, y `coleccion` en sus objetos |
 | Un objeto | Una entrada en `data/objetos.yaml` y su dibujo en `assets/scripts/efectos.mjs` |
 | Un personaje | Una entrada en `data/personajes.yaml`, su dibujo y su frase de siempre |
 | Un mueble | Su tipo en `data/mobiliario.yaml`, su dibujo y colocarlo en la estancia |

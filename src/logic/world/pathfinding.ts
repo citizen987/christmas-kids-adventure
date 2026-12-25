@@ -1,4 +1,5 @@
 import type { FurniturePlacement, Point } from '../types.ts';
+import { defOf } from './things.ts';
 import type { World } from './world.ts';
 
 /** Separación de los puntos que se exploran. El recorrido final no se ajusta a ellos. */
@@ -168,7 +169,7 @@ export class Reach {
 
   /** Sitio de la misma estancia más cercano a un mueble, mejor por delante que por detrás. */
   nextTo(f: FurniturePlacement): Point | undefined {
-    const { w, h } = this.world.furnitureDefs[f.type];
+    const { w, h } = defOf(f, this.world.furnitureDefs);
     let best: Point | undefined;
     let bestCost = Infinity;
     for (let i = 0; i < this.dist.length; i++) {

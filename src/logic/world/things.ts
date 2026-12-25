@@ -1,0 +1,22 @@
+/** Lo que cambia en el escenario según lo que ha pasado en la partida: `estados` en `data/`. */
+import { holds, type ConditionContext } from '../story/conditions.ts';
+import type { FurnitureDef, FurniturePlacement, Thing } from '../types.ts';
+
+/** Posición del estado que toca, o -1 si está como al principio. */
+export const stateOf = (thing: Thing, context: ConditionContext): number =>
+  thing.states?.findIndex((s) => holds(s.when, context)) ?? -1;
+
+/** `thing` tal como queda en ese estado. Darle un lugar a algo escondido lo hace aparecer. */
+export function settle<T extends Thing>(thing: T, index: number): T {
+  const state = thing.states?.[index];
+  if (!state) return thing;
+  const { x = thing.x, y = thing.y, look = thing.look } = state;
+  return { ...thing, x, y, look, hidden: state.hidden ?? (state.x === undefined && thing.hidden) };
+}
+
+/** Lo que mide un mueble: lo que mida aquello con lo que se dibuja. */
+export const defOf = (f: FurniturePlacement, defs: Record<string, FurnitureDef>): FurnitureDef => defs[f.look ?? f.type];
+
+/** ¿Se queda siempre en su sitio? Entonces su sombra, y él mismo si es plano, van pintados en el fondo. */
+export const isFixed = (f: FurniturePlacement, defs: Record<string, FurnitureDef>): boolean =>
+  !f.hidden && !f.states?.some((s) => s.hidden || s.x !== undefined || (s.look && (defs[f.type].flat || defs[s.look].flat)));

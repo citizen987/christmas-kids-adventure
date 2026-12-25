@@ -21,21 +21,13 @@ export function parseState(raw: unknown, game: Game): GameState | null {
   if (typeof version !== 'number' || version < 1 || version > SAVE_VERSION) return null;
   const hero = game.heroes.find((h) => h === raw.hero);
   if (!hero) return null;
-  const world = game.worldFor(hero);
   const story = game.storyFor(hero);
   const state = newState(game, hero, raw.heroName);
 
-  // Versiones 1 a 3: la casa era otra. Se conserva todo menos la posición y el final,
-  // porque las estancias por visitar han cambiado.
-  const sameHouse = version >= 4;
-  if (sameHouse && isRecord(raw.pos)) {
-    const { x, y } = raw.pos as unknown as Point;
-    if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y }) && world.roomAt({ x, y })) state.pos = { x, y };
-  }
   state.facing = FACINGS.find((f) => f === raw.facing) ?? 'down';
-  state.visitedRooms = knownIds(raw.visitedRooms, world.map.rooms.map((r) => r.id));
+  state.visitedRooms = knownIds(raw.visitedRooms, game.content.map.rooms.map((r) => r.id));
   if (isRecord(raw.talks)) {
-    for (const { id } of world.characters) {
+    for (const id of game.peopleFor(hero)) {
       const n = raw.talks[id];
       if (typeof n === 'number' && Number.isInteger(n) && n > 0) state.talks[id] = n;
     }
@@ -50,6 +42,15 @@ export function parseState(raw: unknown, game: Game): GameState | null {
     for (const [id, times] of Object.entries(state.talks)) {
       state.seen.push(...story.on({ on: 'hablar', id }).filter((s) => !s.repeat).slice(0, times).map((s) => s.id));
     }
+  }
+  // Versiones 1 a 3: la casa era otra. Se conserva todo menos la posición y el final,
+  // porque las estancias por visitar han cambiado.
+  const sameHouse = version >= 4;
+  // La posición va al final: lo que hay en medio depende de todo lo demás.
+  if (sameHouse && isRecord(raw.pos)) {
+    const world = game.worldFor(state);
+    const { x, y } = raw.pos as unknown as Point;
+    if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y }) && world.roomAt({ x, y })) state.pos = { x, y };
   }
   state.finished = sameHouse && raw.finished === true;
   return state;

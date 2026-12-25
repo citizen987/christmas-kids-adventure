@@ -33,7 +33,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con letra propia. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
-- **El contenido va en `data/`, nunca en el código:** ni nombres de personajes, objetos o estancias, ni frases, ni puzles. Si el guion necesita algo que no existe, se añade una condición o un efecto en `src/logic/story/`, no un caso especial.
+- **El contenido va en `data/`, nunca en el código:** ni nombres de personajes, objetos o estancias, ni frases, ni puzles. Si el guion necesita algo que no existe, se añade una condición o un efecto en `src/logic/story/`, no un caso especial. Lo que cambia de sitio o de aspecto se escribe con `estados`, no con código.
 - **Un archivo, una tarea.** Si uno crece mezclando cosas, se parte.
 - **`src/logic/` no importa Phaser ni toca el DOM.** Las reglas del juego van ahí, con test.
 - **Todo texto visible** va en `data/`: los de la interfaz en `interfaz.yaml`, también las etiquetas de accesibilidad; los demás, junto a su personaje, objeto, estancia o escena.

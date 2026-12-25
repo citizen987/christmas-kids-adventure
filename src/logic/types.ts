@@ -1,5 +1,5 @@
 /** Forma de los datos ya compilados. Los escribe `tools/content/` a partir de `data/`. */
-import type { StoryData } from './story/types.ts';
+import type { Clause, StoryData } from './story/types.ts';
 
 export interface Point { x: number; y: number }
 export type Facing = 'down' | 'up' | 'left' | 'right';
@@ -12,8 +12,17 @@ export type Rect = [x: number, y: number, w: number, h: number];
 export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
 export interface ZoneDef { id: string; rects: Rect[] }
-export interface Placement extends Point { id: string }
-export interface FurniturePlacement extends Point { type: string; /** Sin ella está fuera de alcance. */ room?: string }
+/** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
+export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean }
+/** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
+export interface Thing extends Point {
+  /** Dibujo, si no es el que le toca por su nombre. */
+  look?: string;
+  hidden?: boolean;
+  states?: ThingState[];
+}
+export interface Placement extends Thing { id: string }
+export interface FurniturePlacement extends Thing { type: string; /** Sin ella está fuera de alcance. */ room?: string }
 /**
  * Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base).
  * `flat`: `suelo` y `pared` van pintados en el fondo; `dintel` es un marco por el que se pasa.
@@ -42,6 +51,9 @@ export interface MapData {
   pool: Rect;
 }
 
+/** Objetos que se cuentan juntos y no ocupan inventario. */
+export interface Collection { id: string; items: string[] }
+
 /** Todo el contenido del juego. */
 export interface Content {
   /** El primero es el original. */
@@ -55,6 +67,7 @@ export interface Content {
   heroes: string[];
   characters: string[];
   items: string[];
+  collections: Collection[];
   cover: string[];
   story: StoryData;
   ending: { art: string };

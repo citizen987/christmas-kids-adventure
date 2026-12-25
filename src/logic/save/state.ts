@@ -1,6 +1,5 @@
 import type { Game } from '../game.ts';
 import type { Facing, Point } from '../types.ts';
-import type { World } from '../world/world.ts';
 
 /** Al subirla, añade la migración en `parse.ts` y un test con una partida antigua. */
 export const SAVE_VERSION = 5;
@@ -48,11 +47,27 @@ export function newState(game: Game, hero: string, name: unknown): GameState {
   };
 }
 
-export function progress(world: World, state: GameState) {
+export interface Count { done: number; total: number }
+
+/** Lo que se lleva hecho y lo que queda. */
+export function progress(game: Game, state: GameState) {
+  const { map, collections } = game.content;
+  const people = game.peopleFor(state.hero);
+  const missingRooms = map.rooms.map((r) => r.id).filter((id) => !state.visitedRooms.includes(id));
+  const missingPeople = people.filter((id) => !state.talks[id]);
   return {
-    rooms: state.visitedRooms.length,
-    totalRooms: world.map.rooms.length,
-    people: world.characters.filter((c) => state.talks[c.id]).length,
-    totalPeople: world.characters.length,
+    rooms: { done: map.rooms.length - missingRooms.length, total: map.rooms.length },
+    people: { done: people.length - missingPeople.length, total: people.length },
+    missingRooms,
+    missingPeople,
+    /** Solo las empezadas, para no desvelar las demás. */
+    collections: collections
+      .map(({ id, items }) => ({ id, icon: items[0], done: items.filter((i) => state.inventory.includes(i)).length, total: items.length }))
+      .filter((c) => c.done > 0),
   };
+}
+
+/** Lo que se puede elegir para usarlo: lo de las colecciones solo se cuenta. */
+export function usable(game: Game, state: GameState): string[] {
+  return state.inventory.filter((id) => !game.content.collections.some((c) => c.items.includes(id)));
 }

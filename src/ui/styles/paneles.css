@@ -111,3 +111,10 @@ input {
   border-radius: var(--px);
   background: url('../../../assets/interfaz/caramelo.png') 0 0 / calc(12 * var(--px)) 100%;
 }
+
+/* Lo que falta: caras con su nombre y lista de sitios. */
+h3 { font-size: 1rem; color: var(--rojo); text-align: left; }
+.caras, .sitios { list-style: none; padding: 0; display: grid; gap: 8px; text-align: left; }
+.caras { grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr)); text-align: center; }
+.caras .dibujo { margin: 0 auto 4px; }
+.sitios { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }

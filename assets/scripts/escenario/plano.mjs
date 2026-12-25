@@ -2,9 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { compile } from '../../../tools/content/compile.ts';
+import { isFixed } from '../../../src/logic/world/things.ts';
 import { Lienzo } from '../lienzo.mjs';
 
-export const { map: mapa, furniture: huecos } = compile();
+const { map, furniture } = compile();
+export const huecos = furniture;
+/** Sin los muebles que se mueven o desaparecen durante la partida: esos los pinta el juego. */
+export const mapa = { ...map, furniture: map.furniture.filter((f) => isFixed(f, furniture)) };
 export const { w: W, h: H } = mapa.size;
 export const CARA = mapa.wallFace;
 
