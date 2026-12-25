@@ -122,7 +122,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await suena(['campana', 'volver']);
   await boton(page, 'Nueva partida').tap();
   await suena(['volver', 'principal']);
-  // Dos toques a menos de 50 ms suenan como uno, y ningún dedo va tan rápido de una pantalla a otra.
+  // Dos sonidos iguales casi a la vez suenan como uno, y ningún dedo es tan rápido como esta prueba.
   await page.waitForTimeout(100);
   await boton(page, '¡A jugar!').tap();
   await suena(['principal', 'principal']);
