@@ -1,4 +1,5 @@
 /** Caja de diálogo: retrato a la izquierda, nombre en su placa y el texto, que se va escribiendo. */
+import { sounds } from '../../audio/sounds.ts';
 import { t } from '../../content.ts';
 import { el } from '../dom.ts';
 import { face } from '../picture.ts';
@@ -44,6 +45,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   /** El primer toque termina de escribir la frase; el siguiente la pasa. */
   const next = () => {
     if (performance.now() - shownAt < GUARD_MS) return;
+    sounds.play('pasar');
     if (writing) return write(Infinity);
     index++;
     if (index < speeches.length) show();
@@ -52,5 +54,6 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   const root = el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next },
     el('span', { class: 'caja' }, stamp, name, text, el('span', { class: 'seguir', role: 'img', 'aria-label': t('dialog.next') })));
   show();
+  sounds.play('carta');
   return root;
 }

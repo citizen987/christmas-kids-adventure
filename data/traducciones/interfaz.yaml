@@ -76,6 +76,18 @@
   ca: Ràpida
   en: Fast
 
+- es: Sonidos
+  ca: Sons
+  en: Sounds
+
+- es: Suave
+  ca: Suau
+  en: Soft
+
+- es: "No"
+  ca: "No"
+  en: "Off"
+
 - es: Borrar partida
   ca: Esborra la partida
   en: Delete game
