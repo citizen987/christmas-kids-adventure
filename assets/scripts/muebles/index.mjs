@@ -6,6 +6,7 @@ import { camas } from './camas.mjs';
 import { cocina } from './cocina.mjs';
 import { comedor } from './comedor.mjs';
 import { dormitorios } from './dormitorios.mjs';
+import { exterior } from './exterior.mjs';
 import { juegos } from './juegos.mjs';
 import { paredes } from './paredes.mjs';
 import { pasos } from './pasos.mjs';
@@ -15,5 +16,5 @@ import { suelo } from './suelo.mjs';
 export function muebles() {
   // Azar compartido: cambiar el orden cambiaría los dibujos.
   const r = azar(11);
-  return { ...suelo(), ...paredes(r), ...pasos(), ...camas(), ...dormitorios(r), ...salon(r), ...bano(), ...juegos(), ...cocina(), ...asientos(), ...comedor() };
+  return { ...suelo(), ...paredes(r), ...pasos(), ...camas(), ...dormitorios(r), ...salon(), ...bano(), ...juegos(), ...cocina(), ...asientos(), ...comedor(), ...exterior() };
 }

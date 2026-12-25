@@ -69,7 +69,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - En el repositorio, cada dibujo es un PNG en `assets/graficos/`. Los personajes son hojas de 4 fotogramas (quieto, dos pasos, parpadeo) × 3 vistas (frente, espalda, lado).
 - El dibujo se busca por el nombre: el objeto `galleta` usa `objeto/galleta.png`.
 - `assets/scripts/` los dibuja: `muebles/` por estancia, `jardin`, `personajes`, `efectos` (y objetos) y `escenario/` por capas (suelos, muros, exterior, luces, vallas).
-- Los asientos y las camas (`muebles/asientos.mjs`, `muebles/camas.mjs`) se modelan en volumen con bloques, barras y cojines; `modelo.mjs` los proyecta a píxeles al generar los dibujos. El juego solo recibe el PNG.
+- Los muebles (`muebles/`, con `exterior.mjs` para el jardín y la cabaña) se modelan en volumen con bloques, barras, cojines, bolas y piezas torneadas; las plantas, puertas, paredes y alfombras se dibujan en plano. `modelo.mjs` proyecta los modelos a píxeles al generar los dibujos. El juego solo recibe el PNG.
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.

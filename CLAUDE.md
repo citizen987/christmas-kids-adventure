@@ -29,7 +29,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Nada de terceros** en arte, sonido o textos. Única excepción: la letra, Jersey 10 (decisión 20). El pixel art se dibuja en `assets/scripts/`, un PNG por dibujo. Si alguno se retoca a mano, quita antes su dibujo del script para que no lo pise.
 - **Público:** niños de 7 años acompañados de sus padres. Textos cortos, con guiños para adultos. Partida de 15 minutos como máximo, sin contar lo opcional.
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
-- **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos. Los muebles con patas, asiento o respaldo, o girados, se modelan con `modelo.mjs`, que da la perspectiva exacta.
+- **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos. Los muebles y objetos con cuerpo se modelan con `modelo.mjs`, que da la perspectiva exacta.
 - **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con una sola letra, pixel y gruesa. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
 - **Ninguna pantalla se desplaza:** todo cabe en 360 × 603 (móvil con las barras del navegador), también con texto grande y tumbado. Lo comprueba `cabe()` en las pruebas.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.

@@ -15,6 +15,18 @@
 - ¿Se entiende el trato de Bruno y a quién pedir cada cosa?
 - Poner la nariz y la bufanda en los dos órdenes.
 
+## Iteración 11.1 — Todos los muebles en volumen (0.11.1)
+
+**Entregado**
+
+- Casa: billar con troneras y bolas, chimenea de ladrillo con repisa, vitrina con platos, estantería de libros sueltos, baúl con su osito, isla de cocina con masa y rodillo, bañera con patas doradas y patito, y el resto de muebles.
+- Exterior: fuente helada de tres pisos con carámbanos, muñeco de nieve con chistera, leñera, trineo, farolas, tocón y rocas.
+- Mismo sitio y mismo hueco en el suelo que antes: los recorridos no cambian.
+
+**Para probar**
+
+- Una vuelta por toda la casa y el jardín. ¿Se reconoce cada mueble? ¿Alguno desentona?
+
 ## Iteración 11 — El regalo azul (0.11.0)
 
 **Entregado**
@@ -40,6 +52,8 @@
 **Para probar**
 
 - Entrar en los cuatro cuartos. ¿Pega cada cama con sus dueños?
+
+**Resultado:** gusta. Se pide seguir con todos los elementos de forma autónoma.
 
 ## Iteración 10.1 — Asientos con buena perspectiva (0.10.1)
 
