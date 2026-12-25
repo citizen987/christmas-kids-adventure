@@ -8,7 +8,7 @@ export const CUES = [
 ] as const;
 export type Cue = (typeof CUES)[number];
 
-/** Volumen de los sonidos. La música tendrá el suyo aparte. */
+/** Volumen. Los sonidos y la música tienen cada uno el suyo. */
 export const LEVELS = ['normal', 'suave', 'no'] as const;
 export type Level = (typeof LEVELS)[number];
 
@@ -57,6 +57,18 @@ export interface Voice {
   tune: number[];
 }
 export interface Syllable { at: number; vowel: Vowel; /** Respecto al tono de la voz. */ pitch: number }
+
+/** Las piezas de música. Cada una necesita la suya, con el mismo nombre, en `data/musica.yaml`. */
+export const TUNES = ['menu', 'casa'] as const;
+export type TuneId = (typeof TUNES)[number];
+export interface Tune {
+  /** Pico de una nota con toda su fuerza, de 0 a 1. */
+  volume: number;
+  /** Lo que dura una vuelta con su descanso, en segundos. */
+  length: number;
+  /** De la primera a la última. */
+  notes: Note[];
+}
 
 export interface SoundData {
   instruments: Record<string, Instrument>;

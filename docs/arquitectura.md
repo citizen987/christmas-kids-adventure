@@ -40,7 +40,9 @@ Tres reglas mantienen las piezas separadas:
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | | `hop`, `dust` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda |
-| `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
+| `src/audio/` | `player`, `music` | Hacer sonar una onda; tocar la música de fondo |
+| | `device`, `levels` | La salida del navegador y los volúmenes |
+| | `sounds` | Punto único para pedir un sonido o una pieza |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, el caso, avisos |
 | | `hud/` | Indicadores, inventario, colecciones, caja de diálogo, walkie-talkie y vuelo de lo que se consigue (`flight`) |
 | | `confetti` | Confeti del final |
@@ -104,7 +106,8 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `logic/world/soundscape` dice qué se pisa, qué puerta se cruza y qué ambientes se oyen en un punto; `engine/soundscape` lo pregunta al andar y se lo pide al reproductor.
 - Los ambientes son bucles que suben y bajan. Los que no se oyen se apagan del todo, para no gastar batería.
 - Las voces: `speech` pasa el texto a sílabas (vocal, momento y altura), `voice` fabrica cada vocal y el reproductor programa la frase entera de una vez. Así no depende de los fotogramas y se puede callar.
-- El audio se abre con el primer toque. Si no se puede, el juego sigue en silencio.
+- La música: `tools/content/music` convierte la partitura en notas con su segundo; `audio/music` programa las del próximo segundo y calcula cada nota distinta una sola vez. Una pieza entera calculada de golpe pararía el juego y ocuparía varios megas.
+- `audio/device` tiene la única salida de audio, que comparten sonidos y música. Se abre con el primer toque. Si no se puede, el juego sigue en silencio.
 
 ## Pruebas
 

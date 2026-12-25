@@ -26,7 +26,25 @@ const lupa = (acerca) => dibujo(24, 26, (c) => {
 
 const LUCES = [M.rojo, M.oro, M.azul, M.naranja];
 
-/** Campanita dorada: con dos ondas, con una o tachada. La forma dice el volumen, no el color. */
+/** Dos ondas, una o un aspa a los lados de un adorno. La forma dice el volumen, no el color. */
+const volumen = (c, ondas) => {
+  for (const [lejos, alto] of [[0, 3], [4, 7]].slice(0, ondas)) for (const s of [-1, 1]) {
+    const x = s < 0 ? 5 - lejos : 20 + lejos;
+    c.rect(x, 10 - Math.floor(alto / 2), 1, alto, PAPEL[4]).px(x - s, 9 - Math.floor(alto / 2), PAPEL[4]).px(x - s, 10 + Math.ceil(alto / 2), PAPEL[4]);
+  }
+  // El aspa, al lado, como en los mandos de volumen.
+  if (!ondas) for (let i = 0; i < 5; i++) c.px(20 + i, 8 + i, PAPEL[4]).px(24 - i, 8 + i, PAPEL[4]);
+};
+
+/** Dos corcheas doradas, como un adorno del árbol, con las cabezas de bola roja. */
+const nota = (ondas) => dibujo(26, 24, (c) => {
+  for (let x = 8; x < 19; x++) for (let j = 0; j < 4; j++) c.px(x, 3 + j - (x > 13 ? 1 : 0), M.oro[[5, 4, 3, 2][j]]);
+  for (const [x, y] of [[8, 5], [17, 4]]) for (let j = 0; j < 13; j++) c.px(x, y + j, M.oro[4]).px(x + 1, y + j, M.oro[2]);
+  for (const [x, y] of [[7, 18], [16, 17]]) { esfera(c, x, y, 3.2, 2.7, M.rojo, 0.05); c.px(x - 1, y - 1, '#ffe3d0'); }
+  volumen(c, ondas);
+});
+
+/** Campanita dorada. */
 const campana = (ondas) => dibujo(26, 24, (c) => {
   const medio = 12.5;
   c.rect(11, 1, 4, 1, M.oro[4]).rect(10, 2, 1, 2, M.oro[4]).rect(15, 2, 1, 2, M.oro[2]).rect(11, 4, 4, 1, M.oro[2]);
@@ -40,18 +58,16 @@ const campana = (ondas) => dibujo(26, 24, (c) => {
   });
   esfera(c, medio, 19.5, 2, 2, M.rojo, 0.1);
   c.rect(10, 8, 1, 5, '#fff6d6');
-  for (const [lejos, alto] of [[0, 3], [4, 7]].slice(0, ondas)) for (const s of [-1, 1]) {
-    const x = s < 0 ? 5 - lejos : 20 + lejos;
-    c.rect(x, 10 - Math.floor(alto / 2), 1, alto, PAPEL[4]).px(x - s, 9 - Math.floor(alto / 2), PAPEL[4]).px(x - s, 10 + Math.ceil(alto / 2), PAPEL[4]);
-  }
-  // El aspa, junto a la campana, como en los mandos de volumen.
-  if (!ondas) for (let i = 0; i < 5; i++) c.px(20 + i, 8 + i, PAPEL[4]).px(24 - i, 8 + i, PAPEL[4]);
+  volumen(c, ondas);
 });
 
 export const adornos = () => ({
   campana_normal: campana(2),
   campana_suave: campana(1),
   campana_no: campana(0),
+  nota_normal: nota(2),
+  nota_suave: nota(1),
+  nota_no: nota(0),
 
   acebo: dibujo(30, 16, (c) => {
     hoja(c, 1, 1, 1); hoja(c, 28, 1, -1);

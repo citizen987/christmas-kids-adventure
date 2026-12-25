@@ -13,6 +13,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |
 | `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan y si se mueven solos |
 | `interfaz.yaml` | Textos de menús y botones |
+| `musica.yaml` | Partituras de la música. [Guía](../docs/sonido.md#la-música) |
 | `sonidos.yaml` | Instrumentos, sonidos, pisadas y vocales de las voces. [Guía](../docs/sonido.md) |
 | `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |
 

@@ -1,7 +1,7 @@
 import { t } from '../../content.ts';
 import type { Count } from '../../logic/save/state.ts';
-import { soundBell, type BellOptions } from '../bell.ts';
 import { button, el } from '../dom.ts';
+import { volumes, type Volumes } from '../volume.ts';
 
 /** Un renglón con su cuenta y su barra. */
 const row = (label: string, { done, total }: Count) => el('div', {},
@@ -12,13 +12,13 @@ export function pausePanel(o: {
   rooms: Count; people: Count; collections: (Count & { id: string })[];
   /** Sin él, todavía no hay caso. */
   onCase?: () => void;
-  sound: BellOptions;
+  volumes: Volumes;
   onResume: () => void; onRestart: () => void; onExit: () => void;
 }): HTMLElement {
   return el('section', { class: 'velo', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('pause.title'), 'data-testid': 'pause' },
     el('div', { class: 'panel libro' },
       el('h2', {}, t('pause.title')),
-      soundBell(o.sound),
+      volumes(o.volumes),
       el('dl', { class: 'progreso' },
         row(t('pause.rooms'), o.rooms), row(t('pause.people'), o.people),
         ...o.collections.map((c) => row(t(`collection.${c.id}`), c))),

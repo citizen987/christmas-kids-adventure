@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 28 — El caso de los regalos (0.28.0)
+## Iteración 29 — El caso de los regalos (0.29.0)
 
 **Entregado**
 
@@ -13,6 +13,24 @@
 - ¿Descubren que el cartelito se puede tocar?
 - ¿Les ayuda a decidir a por qué regalo ir?
 - ¿Alguien echa de menos la lista de a quién le falta saludar?
+
+## Iteración 28 — La música (0.28.0)
+
+**Entregado**
+
+- Dos piezas compuestas para el juego: un vals de caja de música en la portada y un tema tranquilo, junto al fuego, durante la partida.
+- La de la casa dura dos minutos, tiene ratos casi vacíos y descansa antes de repetirse.
+- Baja cuando alguien habla y al salir al jardín.
+- Una nota dorada en la otra punta del lazo de Ajustes y Pausa cambia su volumen, aparte de los sonidos.
+
+**Para probar**
+
+- Una partida entera: ¿cansa? ¿Hay demasiado silencio entre vueltas?
+- ¿Tapa las voces o los pasos? ¿Se oye bien por el altavoz del móvil?
+- ¿Se entiende que la campana son los sonidos y la nota, la música?
+- En iPhone: que empiece con el primer toque y siga al volver de otra app.
+
+**Resultado de la 24:** las voces gustan.
 
 ## Iteración 27 — Dejar el dedo quieto (0.27.0)
 
