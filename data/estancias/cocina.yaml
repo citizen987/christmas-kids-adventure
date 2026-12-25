@@ -1,0 +1,21 @@
+nombre: Cocina
+forma: [rect, 354, 354, 146, 122]
+luz:
+  - [354, 358, 146, 118]
+suelo:
+  tipo: baldosa
+  zonas:
+    - [351, 356, 152, 122]
+    - [364, 352, 36, 40]
+muebles:
+  - nevera: [410, 404]
+  - encimera: [429, 404]
+  - encimera: [461, 404]
+  - encimera: [492, 404]
+  - horno: [445, 404]
+  - campana: [445, 384]
+  - fregadero: [477, 404]
+  - ventana: [477, 382]
+  - isla_cocina: [446, 452]
+  - barril: [368, 470]
+  - puerta_cocina: [382, 392]

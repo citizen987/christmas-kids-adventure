@@ -1,0 +1,91 @@
+# Tipos de mueble. Cada uno tiene su dibujo en assets/graficos/mueble/.
+#   base: hueco que ocupa en el suelo, [forma, ancho, alto], apoyado en su punto.
+#   plano: no estorba. "suelo" y "pared" van pintados en el fondo; "dintel" es un marco por el que se pasa.
+alfombra_grande: {plano: suelo}
+alfombra_comedor: {plano: suelo}
+alfombra_oro: {plano: suelo}
+alfombra_persa: {plano: suelo}
+alfombra_juegos: {plano: suelo}
+alfombrilla: {plano: suelo}
+pelota: {plano: suelo}
+huellas: {plano: suelo}
+ramas: {plano: suelo}
+escalerilla: {plano: suelo}
+porton: {plano: suelo}
+cuadro: {plano: pared}
+cuadro_perro: {plano: pared}
+espejo: {plano: pared}
+diana: {plano: pared}
+calcetines: {plano: pared}
+banderines: {plano: pared}
+aplique: {plano: pared}
+ventana_cortina: {plano: pared}
+ventana: {plano: pared}
+ventana_luz: {plano: pared}
+tacos: {plano: pared}
+campana: {plano: pared}
+corona: {plano: pared}
+puerta_izquierda: {plano: pared}
+puerta_derecha: {plano: pared}
+puerta_ninos: {plano: dintel}
+puerta_padres: {plano: dintel}
+puerta_abuelos: {plano: dintel}
+puerta_tios: {plano: dintel}
+puerta_bano: {plano: dintel}
+puerta_juegos: {plano: dintel}
+puerta_recibidor: {plano: dintel}
+puerta_cocina: {plano: dintel}
+puerta_casa: {plano: dintel}
+puerta_cabana: {plano: dintel}
+columna: {base: [ellipse, 12, 8]}
+litera: {base: [rect, 46, 44]}
+cama_doble: {base: [rect, 50, 44]}
+cama_abuelos: {base: [rect, 50, 44]}
+cama_tios: {base: [rect, 50, 44]}
+juguetes: {base: [rect, 32, 12]}
+estanteria: {base: [rect, 32, 12]}
+armario: {base: [rect, 32, 12]}
+aparador: {base: [rect, 32, 12]}
+vitrina: {base: [rect, 44, 12]}
+banera: {base: [rect, 48, 22]}
+chimenea: {base: [rect, 54, 14]}
+chimenea_piedra: {base: [rect, 54, 14]}
+sofa_espalda: {base: [rect, 68, 18]}
+cajas: {base: [rect, 36, 14]}
+banco: {base: [rect, 38, 10]}
+trineo: {base: [rect, 38, 10]}
+mesa_comedor: {base: [rect, 112, 54]}
+isla_cocina: {base: [rect, 60, 20]}
+mesa_centro: {base: [rect, 40, 16]}
+billar: {base: [rect, 80, 36]}
+arbol: {base: [ellipse, 30, 16]}
+sillon: {base: [ellipse, 28, 16]}
+sillon_rojo: {base: [ellipse, 28, 16]}
+nevera: {base: [rect, 20, 12]}
+encimera: {base: [rect, 16, 14]}
+horno: {base: [rect, 16, 14]}
+fregadero: {base: [rect, 16, 14]}
+mesilla: {base: [rect, 16, 11]}
+lavabo: {base: [rect, 16, 11]}
+vater: {base: [rect, 16, 11]}
+reloj: {base: [rect, 16, 11]}
+maletas: {base: [rect, 28, 12]}
+cajas_juegos: {base: [rect, 28, 12]}
+planta: {base: [ellipse, 16, 10]}
+barril: {base: [ellipse, 16, 10]}
+puf: {base: [ellipse, 16, 10]}
+cama_perro: {base: [ellipse, 36, 18]}
+perchero: {base: [ellipse, 10, 7]}
+lampara: {base: [ellipse, 10, 7]}
+farola: {base: [ellipse, 10, 7]}
+seto: {base: [rect, 56, 16]}
+lenera: {base: [rect, 62, 20]}
+fuente: {base: [ellipse, 80, 38]}
+abeto_grande: {base: [ellipse, 22, 12]}
+abeto: {base: [ellipse, 18, 10]}
+muneco_nieve: {base: [ellipse, 18, 10]}
+tocon: {base: [ellipse, 18, 10]}
+arbol_pelado: {base: [ellipse, 9, 7]}
+abeto_pequeno: {base: [ellipse, 16, 9]}
+piedra: {base: [ellipse, 16, 9]}
+arbusto: {base: [ellipse, 24, 12]}

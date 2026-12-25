@@ -1,0 +1,17 @@
+# Personajes que se ven en la portada.
+portada: [aleix, peluson, nora]
+
+# Dónde empieza el protagonista y dónde está el niño o la niña que no se ha elegido.
+inicio: [100, 166]
+acompanante: [140, 152]
+
+# Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
+capitulos: [saludos]
+
+# Cuándo se acaba y qué se dice.
+final:
+  si: [{visitada: todas}, {saludado: todos}]
+  imagen: peluson
+  titulo: ¡Lo has recorrido todo!
+  texto: Has visitado todas las estancias y has saludado a todo el mundo. El guion y los regalos llegarán en las próximas versiones.
+  boton: Seguir paseando

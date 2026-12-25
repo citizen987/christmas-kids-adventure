@@ -1,0 +1,16 @@
+/** Muebles y decoración de la casa, por estancia. Cada dibujo se apoya por el centro de su borde inferior. */
+import { azar } from '../lienzo.mjs';
+import { bano } from './bano.mjs';
+import { cocina } from './cocina.mjs';
+import { dormitorios } from './dormitorios.mjs';
+import { juegos } from './juegos.mjs';
+import { paredes } from './paredes.mjs';
+import { pasos } from './pasos.mjs';
+import { salon } from './salon.mjs';
+import { suelo } from './suelo.mjs';
+
+export function muebles() {
+  // Azar compartido: cambiar el orden cambiaría los dibujos.
+  const r = azar(11);
+  return { ...suelo(), ...paredes(r), ...pasos(), ...dormitorios(r), ...salon(r), ...bano(), ...juegos(), ...cocina() };
+}

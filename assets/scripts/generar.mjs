@@ -2,13 +2,14 @@
  * Dibuja los gráficos en `assets/graficos/`, un PNG por dibujo.
  * `npm run assets` los rehace todos; `npm run assets -- roman sofa`, solo esos.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { compile } from '../../tools/content/compile.ts';
 import { Lienzo } from './lienzo.mjs';
 import { objetos, efectos } from './efectos.mjs';
-import { escenario } from './escenario.mjs';
+import { escenario } from './escenario/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes } from './personajes.mjs';
-import { muebles } from './muebles.mjs';
+import { muebles } from './muebles/index.mjs';
 
 const pedidos = process.argv.slice(2);
 const raiz = new URL('../../', import.meta.url);
@@ -22,8 +23,8 @@ const guardar = (ruta, dibujo, siempre = false) => {
   total++;
 };
 
-/** Solo los muebles colocables: los que figuran en `data/mobiliario.json`. */
-const colocables = JSON.parse(readFileSync(new URL('data/mobiliario.json', raiz), 'utf8'));
+/** Solo los muebles colocables: los que figuran en `data/mobiliario.yaml`. */
+const colocables = compile().furniture;
 const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
 
 const grupos = { personaje: personajes(), mueble: enUso({ ...muebles(), ...jardin() }), objeto: objetos(), efecto: efectos() };

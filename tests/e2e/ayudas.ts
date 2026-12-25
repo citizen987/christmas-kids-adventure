@@ -1,5 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import type { GameState } from '../../src/logic/state';
+import type { GameState } from '../../src/logic/save/state.ts';
 
 interface Debug {
   state(): GameState | null;

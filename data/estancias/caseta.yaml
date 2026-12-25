@@ -1,0 +1,16 @@
+nombre: Cabaña
+forma: [rect, 36, 610, 136, 68]
+luz:
+  - [36, 576, 136, 102]
+suelo:
+  tipo: tablones
+  zonas:
+    - [30, 570, 148, 148]
+muebles:
+  - chimenea_piedra: [76, 622]
+  - calcetines: [124, 600]
+  - cajas: [154, 628]
+  - alfombra_persa: [104, 662]
+  - sillon_rojo: [54, 662]
+  - sillon: [154, 664]
+  - puerta_cabana: [104, 718]

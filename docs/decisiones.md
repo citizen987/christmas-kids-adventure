@@ -71,3 +71,16 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué las tres cosas:** el marco dice por dónde, el suelo dice dónde y la luz dice cuándo. Una sola no bastaba.
 **Alternativas:** ocultar del todo las demás estancias (se pierde de vista a la familia y no se puede tocar lejos); puertas que se abren y se cierran (más toques y más espera en cada paso).
 **Carteles con dibujo y no con texto:** se entienden de un vistazo y no hay que traducirlos.
+
+## 13. Contenido en YAML, comprobado al compilar
+
+**Por qué:** antes, cambiar una frase obligaba a tocar dos archivos JSON unidos por claves, y un puzle solo se podía escribir en código. Ahora cada frase está en su escena y el fallo se ve antes de publicar, no jugando.
+**Alternativas:** Ink y Yarn Spinner, pensados para diálogos con muchas ramas; aquí hay frases, condiciones sencillas y efectos, y añadirían un motor que descargar y otro lenguaje que aprender. JSON: sin comentarios y lleno de comillas.
+**Coste:** una dependencia más (`yaml`, licencia ISC), solo al compilar: no llega al móvil.
+**Textos junto a su contenido:** facilita reescribir. La traducción sigue siendo posible porque cada texto tiene su clave.
+
+## 14. Un vocabulario corto para el guion
+
+**Por qué:** cuatro desencadenantes, cinco condiciones y tres efectos cubren lo básico de los puzles y se aprenden en una tabla. Cada uno es una entrada en un archivo, así que se amplía cuando una escena lo pida, no antes.
+**Una sola regla:** sale la primera escena que encaje. Es fácil de razonar y permite detectar las que no saldrían nunca.
+**Alternativa:** guiones en TypeScript, con toda la libertad; cualquier cambio de historia sería un cambio de código.

@@ -1,0 +1,71 @@
+/** Escenario: `escenario.yaml`, `mobiliario.yaml` y un archivo por estancia. */
+import type { FurnitureDef, FurniturePlacement, MapData, RoomDef, Shape, ZoneDef } from '../../src/logic/types.ts';
+import type { Node } from './check.ts';
+
+const SHAPES = ['rect', 'ellipse'];
+
+function shape(node: Node): Shape {
+  const [kind, ...size] = Array.isArray(node.value) ? node.value : [];
+  if (SHAPES.includes(kind) && size.length === 4 && size.every((n) => Number.isFinite(n))) return [kind, ...size] as Shape;
+  node.fail('se esperaba [rect, x, y, ancho, alto] o [ellipse, centro x, centro y, radio x, radio y]');
+  return ['rect', 0, 0, 1, 1];
+}
+const area = ({ shapes }: RoomDef) => shapes.reduce((sum, [kind, , , c, d]) => sum + c * d * (kind === 'rect' ? 1 : Math.PI), 0);
+
+export function compileFurniture(node: Node): Record<string, FurnitureDef> {
+  return Object.fromEntries(Object.entries(node.fields()).map(([id, def]) => {
+    const { base, plano } = def.fields(['base', 'plano']);
+    if (!plano.missing) return [id, { shape: 'rect', w: 0, h: 0, flat: plano.one(['suelo', 'pared', 'dintel'], 'el tipo') }];
+    const [kind, w, h] = Array.isArray(base.value) ? base.value : [];
+    if (!SHAPES.includes(kind) || !Number.isFinite(w) || !Number.isFinite(h)) base.fail('se esperaba [rect o ellipse, ancho, alto]');
+    return [id, { shape: kind, w, h }];
+  }));
+}
+
+function placements(node: Node, types: string[]): FurniturePlacement[] {
+  return node.list().flatMap((f) => {
+    const pair = f.pair();
+    if (!pair) return [];
+    const [type, at] = pair;
+    if (!types.includes(type)) f.fail(`no existe el mueble «${type}» en mobiliario.yaml`);
+    return [{ type, ...at.point() }];
+  });
+}
+
+type Scenery = Omit<MapData, 'spawn' | 'characters' | 'items'>;
+
+export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture: Record<string, FurnitureDef>, texts: Record<string, string>): Scenery {
+  const s = scenery.fields(['tamano', 'cara_muro', 'suelos', 'muros', 'vallas', 'camino', 'losas', 'piscina', 'alrededores']);
+  const types = Object.keys(furniture);
+  const floor = (n: Node) => {
+    const { tipo, zonas } = n.fields(['tipo', 'zonas']);
+    return { type: tipo.text(), rects: zonas.list().map((z) => z.rect()) };
+  };
+  const [w, h] = s.tamano.numbers(2);
+  const path = s.camino.fields(['ancho', 'lineas']);
+  const zones: ZoneDef[] = [];
+  const floors = s.suelos.list().map(floor);
+  const placed: FurniturePlacement[] = [];
+  const defs: RoomDef[] = Object.entries(rooms).map(([id, node]) => {
+    const r = node.fields(['nombre', 'forma', 'luz', 'luz_de', 'suelo', 'muebles']);
+    texts[`room.${id}`] = r.nombre.text();
+    if (r.luz.missing === r.luz_de.missing) node.fail('hace falta «luz» o «luz_de», una de las dos');
+    if (!r.luz.missing) zones.push({ id, rects: r.luz.list().map((z) => z.rect()) });
+    if (!r.suelo.missing) floors.push(floor(r.suelo));
+    placed.push(...placements(r.muebles, types));
+    return { id, zone: r.luz_de.missing ? id : r.luz_de.one(Object.keys(rooms), 'la estancia'), shapes: [shape(r.forma)] };
+  });
+  return {
+    size: { w, h },
+    wallFace: s.cara_muro.number(),
+    rooms: defs.sort((a, b) => area(a) - area(b)),
+    zones,
+    floors,
+    walls: s.muros.list().flatMap((n) => { const p = n.pair(); return p ? [{ style: p[0], rect: p[1].rect() }] : []; }),
+    fences: s.vallas.list().map((n) => n.rect()),
+    path: { width: path.ancho.number(), lines: path.lineas.list().map((l) => l.list().map((p) => p.numbers(2) as [number, number])) },
+    decks: s.losas.list().map((n) => n.rect()),
+    pool: s.piscina.rect(),
+    furniture: [...placements(s.alrededores, types), ...placed],
+  };
+}

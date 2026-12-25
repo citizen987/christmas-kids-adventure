@@ -1,0 +1,6 @@
+# Lo que se puede llevar en el inventario. El dibujo de cada uno está en assets/graficos/objeto/.
+# "lugar" es dónde aparece. Sin "lugar", solo se consigue si una escena lo da.
+galleta:
+  nombre: Galleta de jengibre
+  descripcion: Huele a canela. Le falta un pie, pero sonríe igual.
+  lugar: [460, 438]

@@ -1,0 +1,59 @@
+# Textos de la interfaz. Los nombres y diálogos están junto a cada personaje, objeto, estancia y escena.
+# Lo que va entre {llaves} lo rellena el juego.
+app:
+  title: Christmas Kids Adventure
+  subtitle: ¡El Pelusón ha escondido los regalos!
+menu:
+  continue: Continuar
+  continueInfo: "{name} · Estancias: {rooms} de {total}"
+  new: Nueva partida
+  settings: Ajustes
+  damaged: La partida guardada estaba dañada y no se puede recuperar.
+  noStorage: Este navegador no permite guardar. Podrás jugar, pero la partida se perderá al cerrar.
+  version: Versión {version} · provisional
+hero:
+  title: ¿Quién eres?
+  name: Tu nombre
+  start: ¡A jugar!
+  back: Volver
+settings:
+  title: Ajustes
+  text:
+    label: Tamaño del texto
+    normal: Normal
+    grande: Grande
+  speed:
+    label: Velocidad al caminar
+    normal: Normal
+    rapida: Rápida
+  delete: Borrar partida
+  back: Volver
+pause:
+  title: Pausa
+  open: Pausar
+  resume: Reanudar
+  restart: Reiniciar
+  exit: Salir
+  rooms: Estancias
+  people: Personajes
+confirm:
+  new:
+    title: ¿Empezar de cero?
+    text: Ya hay una partida guardada. Se borrará al empezar la nueva.
+    ok: Sí, partida nueva
+  restart:
+    title: ¿Reiniciar la partida?
+    text: Volverás al principio y perderás todo lo conseguido.
+    ok: Sí, reiniciar
+  delete:
+    title: ¿Borrar la partida?
+    text: Se perderá todo lo conseguido. No se puede deshacer.
+    ok: Sí, borrar
+  cancel: Cancelar
+game:
+  loading: Cargando…
+  error: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
+  picked: "Has cogido: {item}"
+  inventory: Inventario
+dialog:
+  next: Toca para seguir

@@ -1,0 +1,56 @@
+:root {
+  --noche: #1c2440;
+  --tinta: #2b1d2e;
+  --crema: #fbf7ef;
+  --papel: #f0dfc0;
+  --rojo: #b92a36;
+  --rojo-o: #7c1a2c;
+  --verde: #22713f;
+  --verde-o: #174c33;
+  --oro: #f4c04a;
+  --base: 18px;
+  font-size: var(--base);
+}
+:root[data-text='grande'] { --base: 22px; }
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body, #app {
+  height: 100%;
+  overflow: hidden;
+  background: var(--noche);
+  color: var(--crema);
+  font-family: ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.35;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escenario, .capa { position: fixed; inset: 0; overflow: hidden; }
+.escenario { touch-action: none; }
+.escenario canvas { display: block; image-rendering: pixelated; }
+.capa { pointer-events: none; }
+.capa > * { pointer-events: auto; }
+.dibujo { image-rendering: pixelated; display: block; flex: none; }
+
+/* Botones */
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.boton {
+  min-height: 52px;
+  padding: 8px 16px;
+  font-weight: 700;
+  color: var(--crema);
+  background: var(--verde);
+  border: 3px solid var(--tinta);
+  box-shadow: inset 0 -5px 0 var(--verde-o);
+}
+.boton.principal { background: var(--rojo); box-shadow: inset 0 -5px 0 var(--rojo-o); }
+.boton.peligro { color: var(--rojo-o); background: var(--crema); border-color: var(--rojo-o); box-shadow: none; }
+.boton:active { transform: translateY(2px); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

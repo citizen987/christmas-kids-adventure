@@ -1,0 +1,55 @@
+/** Lo que se ve encima del juego: estancia, pausa, avisos, inventario y diálogos. */
+import { t } from '../../content.ts';
+import { button, el } from '../dom.ts';
+import { dialogBox, type Speech } from './dialog.ts';
+import { Inventory } from './inventory.ts';
+
+const TOAST_MS = 2200;
+
+export class Hud {
+  readonly root: HTMLElement;
+  private readonly room = el('p', { class: 'estancia', 'data-testid': 'room' });
+  private readonly toastBox = el('p', { class: 'globo-aviso', role: 'status', 'data-testid': 'toast' });
+  private readonly inventory = new Inventory((id) => this.toast(t(`item.${id}.desc`)));
+  private dialog: HTMLElement | null = null;
+  private toastTimer = 0;
+
+  constructor(onPause: () => void) {
+    const pause = button('', onPause, 'pausa');
+    pause.setAttribute('aria-label', t('pause.open'));
+    this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.toastBox, this.inventory.root);
+  }
+
+  get talking(): boolean {
+    return this.dialog !== null;
+  }
+
+  setRoom(name: string): void {
+    this.room.textContent = name;
+    // Reinicia la animación para que se note el cambio.
+    this.room.classList.remove('nueva');
+    void this.room.offsetWidth;
+    this.room.classList.add('nueva');
+  }
+
+  setInventory(ids: string[]): void {
+    this.inventory.set(ids);
+  }
+
+  toast(text: string): void {
+    this.toastBox.textContent = text;
+    this.toastBox.classList.add('visible');
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => this.toastBox.classList.remove('visible'), TOAST_MS);
+  }
+
+  /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */
+  talk(speeches: Speech[], onEnd: () => void): void {
+    this.dialog = dialogBox(speeches, () => {
+      this.dialog?.remove();
+      this.dialog = null;
+      onEnd();
+    });
+    this.root.append(this.dialog);
+  }
+}

@@ -1,6 +1,6 @@
 # Christmas Kids Adventure
 
-Aventura navideña point and click en 2D, para jugar en familia desde el móvil. Lee `docs/diseno.md` antes de cambiar el juego y `docs/backlog.md` para saber qué toca.
+Aventura navideña point and click en 2D, para jugar en familia desde el móvil. Lee `docs/diseno.md` antes de cambiar el juego y `docs/backlog.md` para saber qué toca. Para diálogos, objetos y puzles, `docs/escribir-el-guion.md`.
 
 La persona responsable trabaja solo desde la app de Claude en el móvil, sin ordenador. Habla en español, sin pedirle que ejecute nada en una terminal.
 
@@ -11,9 +11,10 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm ci` | Instalar |
 | `npm run dev` | Servidor de desarrollo |
 | `npm run check` | Todo: tipos, tests, compilación y pruebas en móvil |
+| `npm run datos` | Comprobar `data/` en un segundo. Dice archivo y lugar de cada fallo |
 | `npm test` | Tests de la lógica (menos de un segundo) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
-| `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/mapa.json`, porque el fondo lleva las sombras de los muebles |
+| `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/estancias/`, `data/escenario.yaml` o `data/mobiliario.yaml`, porque el fondo lleva las sombras de los muebles |
 | `npm run assets -- roman sofa` | Redibujar solo esos |
 | `npm run capturas` | Rehacer `docs/capturas/` |
 
@@ -31,10 +32,13 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
+- **El contenido va en `data/`, nunca en el código:** ni nombres de personajes, objetos o estancias, ni frases, ni puzles. Si el guion necesita algo que no existe, se añade una condición o un efecto en `src/logic/story/`, no un caso especial.
+- **Un archivo, una tarea.** Si uno crece mezclando cosas, se parte.
 - **`src/logic/` no importa Phaser ni toca el DOM.** Las reglas del juego van ahí, con test.
-- **Todo texto visible** va en `data/i18n/es.json`, también las etiquetas de accesibilidad.
+- **Todo texto visible** va en `data/`: los de la interfaz en `textos/es.yaml`, también las etiquetas de accesibilidad; los demás, junto a su personaje, objeto, estancia o escena.
 - **Sin controles de movimiento en pantalla.** Zonas táctiles de 44 px como mínimo.
-- Si cambia el formato de la partida, sube `SAVE_VERSION`, añade la migración en `parseState` y un test con una partida antigua.
+- Si cambia el formato de la partida, sube `SAVE_VERSION`, añade la migración en `src/logic/save/parse.ts` y un test con una partida antigua.
+- `tools/` y lo que importa de `src/logic/` lo ejecuta Node directamente: importaciones con `.ts` y sin propiedades en el constructor (`private readonly x` como parámetro).
 - Identificadores del código en inglés; datos, comentarios y documentación en español.
 
 ## Antes de entregar
@@ -47,6 +51,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 |---|---|
 | Reglas, controles o pantallas | `docs/diseno.md` |
 | Historia, diálogos o puzles | `docs/guion.md` |
+| Lo que se puede escribir en una escena | `docs/escribir-el-guion.md` |
 | Estructura del código o de los datos | `docs/arquitectura.md`, `data/README.md` |
 | Una decisión con alternativas | `docs/decisiones.md` |
 | Cualquier entrega | `docs/iteraciones.md`, `docs/backlog.md` y la versión de `package.json` |

@@ -1,0 +1,17 @@
+nombre: Sala de juegos
+forma: [rect, 152, 354, 128, 122]
+luz:
+  - [152, 358, 128, 118]
+suelo:
+  tipo: moqueta_juegos
+  zonas:
+    - [152, 356, 129, 122]
+    - [236, 352, 36, 40]
+muebles:
+  - billar: [198, 466]
+  - tacos: [166, 388]
+  - diana: [196, 384]
+  - cuadro_perro: [218, 382]
+  - cajas_juegos: [172, 404]
+  - puf: [264, 472]
+  - puerta_juegos: [254, 392]

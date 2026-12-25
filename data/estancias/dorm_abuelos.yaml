@@ -1,0 +1,17 @@
+nombre: Cuarto de los abuelos
+forma: [rect, 278, 88, 104, 102]
+luz:
+  - [278, 54, 104, 130]
+suelo:
+  tipo: moqueta_abuelos
+  zonas:
+    - [278, 54, 105, 132]
+    - [312, 184, 36, 40]
+muebles:
+  - cama_abuelos: [350, 146]
+  - mesilla: [319, 100]
+  - armario: [295, 102]
+  - ventana_cortina: [350, 86]
+  - alfombra_oro: [346, 166]
+  - sillon: [296, 166]
+  - puerta_abuelos: [330, 224]

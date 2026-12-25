@@ -1,0 +1,48 @@
+/** Ilumina la zona en la que se está y deja las demás en penumbra. */
+import type * as Phaser from 'phaser';
+import type { Point } from '../logic/types.ts';
+import type { World } from '../logic/world/world.ts';
+
+/** Cuánto se oscurecen las zonas en las que no se está, y lo que tarda el cambio. */
+const DIM = 0.33;
+const DIM_SECONDS = 0.3;
+const VEIL_COLOR = 0x170f30;
+/** Los dibujos se tiñen algo más azules que el velo, para que no se apaguen. */
+const TINT = [0x17, 0x0f, 0x60];
+
+type Thing = Phaser.GameObjects.Image | Phaser.GameObjects.Sprite;
+/** `dim`: cuánto está atenuada la zona, de 0 a 1. */
+interface Zone { veil: Phaser.GameObjects.Graphics; things: Thing[]; dim: number }
+
+export class Lighting {
+  private readonly zones = new Map<string, Zone>();
+
+  constructor(scene: Phaser.Scene, private readonly world: World) {
+    for (const { id, rects } of world.map.zones) {
+      const veil = scene.add.graphics().setDepth(-1).fillStyle(VEIL_COLOR, 1);
+      for (const [x, y, w, h] of rects) veil.fillRect(x, y, w, h);
+      this.zones.set(id, { veil, things: [], dim: 1 });
+    }
+  }
+
+  /** `thing` se atenúa con la zona en la que está `at`. */
+  add(thing: Thing, at: Point): void {
+    this.zones.get(this.world.zoneAt(at) ?? '')?.things.push(thing);
+  }
+
+  /** Fundido hacia la zona en la que está `at`. Con `Infinity`, de golpe. */
+  update(at: Point, seconds: number): void {
+    const here = this.world.roomAt(at)?.zone;
+    if (!here) return;
+    const step = seconds / DIM_SECONDS;
+    for (const [id, zone] of this.zones) {
+      const target = id === here ? 0 : 1;
+      if (zone.dim === target && seconds !== Infinity) continue;
+      zone.dim = target > zone.dim ? Math.min(target, zone.dim + step) : Math.max(target, zone.dim - step);
+      const dim = zone.dim * DIM;
+      zone.veil.setAlpha(dim);
+      const [r, g, b] = TINT.map((dark) => Math.round(255 * (1 - dim) + dark * dim));
+      for (const thing of zone.things) if (thing.active) thing.setTint((r << 16) | (g << 8) | b);
+    }
+  }
+}

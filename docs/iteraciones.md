@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 6 — Todo por piezas (0.6.0)
+
+**Análisis:** cambiar una frase tocaba dos archivos, un puzle solo cabía en el código, el mapa era un único JSON con 153 muebles y varios archivos mezclaban tareas.
+
+**Entregado**
+
+- `data/` en YAML: un archivo por estancia y por capítulo, con las frases dentro de cada escena.
+- Sistema de escenas con condiciones y efectos, para escribir puzles sin tocar código.
+- Comprobación de los datos con mensajes en español, también antes de publicar.
+- Código y scripts de dibujo repartidos por componentes.
+- Corregido: una partida dañada podía dejar al personaje encerrado en el bosque.
+- El juego se ve y se juega igual: los 106 gráficos son idénticos byte a byte.
+
+**Para probar**
+
+- Que todo sigue como estaba y la partida guardada continúa donde se dejó.
+
 ## Iteración 5 — Puertas y estancias que se distinguen (0.5.0)
 
 **Análisis:** casi toda la casa tenía el mismo suelo, los pasos eran huecos sin marco y todo estaba igual de iluminado.
@@ -16,6 +33,8 @@
 
 - ¿Queda claro por dónde se sale y a dónde lleva cada puerta?
 - ¿La penumbra tiene buena intensidad?
+
+**Resultado:** aprobada, mucho mejor. Se pide dejar el proyecto modular antes de seguir con el guion.
 
 ## Iteración 4 — Más compacto y con volumen (0.4.0)
 

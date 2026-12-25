@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion general aprobado, sin implementar todavía.** Los textos finales se afinan al hacer cada parte. Hasta entonces, los diálogos de `data/dialogos.json` son frases de prueba.
+**Estado: guion general aprobado, sin implementar todavía.** Los textos finales se afinan al hacer cada parte. Hasta entonces, los diálogos de `data/guion/saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 

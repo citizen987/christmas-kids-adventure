@@ -1,0 +1,56 @@
+import type { Game } from '../game.ts';
+import type { Facing, Point } from '../types.ts';
+import { newState, SAVE_VERSION, type GameState } from './state.ts';
+
+const FACINGS: readonly Facing[] = ['down', 'up', 'left', 'right'];
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Los nombres que siguen existiendo, sin repetir y en el orden en que se guardaron. */
+const knownIds = (v: unknown, known: string[]): string[] =>
+  Array.isArray(v) ? [...new Set(v)].filter((id) => known.includes(id)) : [];
+
+/**
+ * Convierte datos desconocidos en una partida válida. Lo que falta, no encaja o ya no
+ * existe en el guion se sustituye por su valor inicial. Devuelve `null` si no hay nada que salvar.
+ */
+export function parseState(raw: unknown, game: Game): GameState | null {
+  if (!isRecord(raw)) return null;
+  const { version } = raw;
+  if (typeof version !== 'number' || version < 1 || version > SAVE_VERSION) return null;
+  const hero = game.heroes.find((h) => h === raw.hero);
+  if (!hero) return null;
+  const world = game.worldFor(hero);
+  const story = game.storyFor(hero);
+  const state = newState(game, hero, raw.heroName);
+
+  // Versiones 1 a 3: la casa era otra. Se conserva todo menos la posición y el final,
+  // porque las estancias por visitar han cambiado.
+  const sameHouse = version >= 4;
+  if (sameHouse && isRecord(raw.pos)) {
+    const { x, y } = raw.pos as unknown as Point;
+    if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y }) && world.roomAt({ x, y })) state.pos = { x, y };
+  }
+  state.facing = FACINGS.find((f) => f === raw.facing) ?? 'down';
+  state.visitedRooms = knownIds(raw.visitedRooms, world.map.rooms.map((r) => r.id));
+  if (isRecord(raw.talks)) {
+    for (const { id } of world.characters) {
+      const n = raw.talks[id];
+      if (typeof n === 'number' && Number.isInteger(n) && n > 0) state.talks[id] = n;
+    }
+  }
+  const { items } = game.content;
+  state.inventory = knownIds(raw.inventory, items);
+  state.taken = items.filter((id) => state.inventory.includes(id) || knownIds(raw.taken, items).includes(id));
+  state.seen = knownIds(raw.seen, story.scenes.map((s) => s.id));
+  state.flags = knownIds(raw.flags, story.scenes.flatMap((s) => s.effects.filter((e) => e.op === 'marcar').map((e) => e.arg)));
+  // Hasta la versión 4 solo se contaban las charlas: cada una equivale a una escena vista.
+  if (version < 5) {
+    for (const [id, times] of Object.entries(state.talks)) {
+      state.seen.push(...story.on({ on: 'hablar', id }).filter((s) => !s.repeat).slice(0, times).map((s) => s.id));
+    }
+  }
+  state.finished = sameHouse && raw.finished === true;
+  return state;
+}

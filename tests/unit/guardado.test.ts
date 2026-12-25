@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import { game } from '../../src/content.ts';
+import { parseState } from '../../src/logic/save/parse.ts';
+import { newState, SAVE_VERSION } from '../../src/logic/save/state.ts';
+import { memoryStore, openStore, SAVE_KEY, SaveManager, SETTINGS_KEY } from '../../src/logic/save/storage.ts';
+import { go, said, start } from './ayudas.ts';
+
+const { spawn } = game.content.map;
+const manager = (text?: string) => {
+  const store = memoryStore();
+  if (text !== undefined) store.setItem(SAVE_KEY, text);
+  return new SaveManager(store, game);
+};
+/** Escenas que se dan por vistas tras haber saludado a alguien. */
+const greeted = (id: string, hero = 'nora') => game.storyFor(hero).on({ on: 'hablar', id }).filter((s) => !s.repeat).slice(0, 1).map((s) => s.id);
+
+describe('partida guardada', () => {
+  it('guarda y recupera', () => {
+    const s = start();
+    go(s, { kind: 'item', id: 'galleta' });
+    go(s, { kind: 'character', id: 'elisa' });
+    const m = manager();
+    expect(m.save(s.state)).toBe(true);
+    expect(m.load()).toEqual({ status: 'ok', state: s.state });
+    m.clear();
+    expect(m.load()).toEqual({ status: 'empty' });
+  });
+
+  it('sin datos o en blanco: vacío', () => {
+    expect(manager().load().status).toBe('empty');
+    expect(manager('  ').load().status).toBe('empty');
+  });
+
+  it.each(['{mal', 'null', '[]', '42', '"x"', '{}', '{"version":1}', '{"version":1,"hero":"otro"}', `{"version":${SAVE_VERSION + 1},"hero":"nora"}`])(
+    'irrecuperable: %s', (text) => expect(manager(text).load().status).toBe('damaged'));
+
+  it('repara lo que puede de una partida a medias', () => {
+    const state = parseState({
+      version: SAVE_VERSION, hero: 'nora', heroName: 7, pos: { x: 0, y: 0 }, facing: 'arriba',
+      visitedRooms: ['salon', 'salon', 'luna', 3], talks: { zuco: 2, nadie: 1, siro: 'x', roman: -1 },
+      inventory: ['galleta', 'dragón'], taken: null, seen: 'todo', flags: [4], finished: 'sí',
+    }, game)!;
+    expect(state).toEqual({ ...newState(game, 'nora', 'Nora'), visitedRooms: ['salon'], talks: { zuco: 2 }, inventory: ['galleta'], taken: ['galleta'] });
+  });
+
+  it('versión 1: conserva el progreso y vuelve al inicio', () => {
+    const old = {
+      version: 1, hero: 'aleix', heroName: 'Copo', pos: { x: 14, y: 33 }, facing: 'up',
+      visitedRooms: ['dorm_ninos', 'jardin'], talks: { bruno: 1 }, taken: ['galleta'], inventory: ['galleta'], finished: false,
+    };
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: spawn, seen: greeted('bruno', 'aleix'), flags: [] } });
+  });
+
+  it('versión 3: una partida terminada en la casa antigua se puede seguir en la nueva', () => {
+    const old = { ...newState(game, 'nora', 'Copo'), version: 3, pos: { x: 300, y: 1386 }, visitedRooms: ['cocina', 'despacho'], finished: true };
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, visitedRooms: ['cocina'], pos: spawn, finished: false } });
+  });
+
+  it('versión 4: sigue donde estaba y no repite los saludos', () => {
+    const { seen, flags, ...rest } = newState(game, 'nora', 'Copo');
+    const old = { ...rest, version: 4, pos: { x: 140, y: 176 }, talks: { elisa: 3 }, finished: true };
+    const loaded = manager(JSON.stringify(old)).load();
+    expect(loaded).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, seen: greeted('elisa'), flags } });
+    expect(seen).toEqual([]);
+    const fresh = start();
+    const first = said(go(fresh, { kind: 'character', id: 'elisa' }));
+    const again = start();
+    if (loaded.status === 'ok') Object.assign(again.state, loaded.state);
+    expect(said(go(again, { kind: 'character', id: 'elisa' }))).not.toEqual(first);
+  });
+
+  it('sigue funcionando si el navegador bloquea el guardado', () => {
+    const { store, persistent } = openStore(() => { throw new Error('bloqueado'); });
+    expect(persistent).toBe(false);
+    const full = new SaveManager({ ...store, setItem: () => { throw new Error('lleno'); } }, game);
+    expect(full.save(newState(game, 'nora', ''))).toBe(false);
+  });
+});
+
+it('ajustes dañados vuelven a los normales', () => {
+  const store = memoryStore();
+  const m = new SaveManager(store, game);
+  for (const text of ['{mal', 'null', '{"text":"enorme"}']) {
+    store.setItem(SETTINGS_KEY, text);
+    expect(m.loadSettings()).toEqual({ text: 'normal', speed: 'normal' });
+  }
+  m.saveSettings({ text: 'grande', speed: 'rapida' });
+  expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida' });
+});

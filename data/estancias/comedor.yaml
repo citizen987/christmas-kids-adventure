@@ -1,0 +1,15 @@
+nombre: Comedor
+forma: [rect, 290, 190, 210, 164]
+luz_de: salon # se iluminan a la vez
+suelo:
+  tipo: espiga
+  zonas:
+    - [290, 190, 212, 162]
+muebles:
+  - vitrina: [375, 236]
+  - aparador: [411, 234]
+  - planta: [488, 236]
+  - alfombra_comedor: [412, 346]
+  - mesa_comedor: [412, 336]
+  - columna: [290, 238]
+  - columna: [290, 351]

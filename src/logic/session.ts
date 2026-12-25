@@ -1,19 +1,25 @@
-import type { GameState } from './state';
-import { progress } from './state';
-import type { Facing, Placement, Point } from './types';
-import { Reach } from './pathfinding';
-import type { World } from './world';
+import type { Game } from './game.ts';
+import type { GameState } from './save/state.ts';
+import type { ConditionContext } from './story/conditions.ts';
+import { EFFECTS, type StoryEvent } from './story/effects.ts';
+import type { Story } from './story/story.ts';
+import type { Line, Trigger } from './story/types.ts';
+import type { Facing, Placement, Point } from './types.ts';
+import { Reach } from './world/pathfinding.ts';
+import type { World } from './world/world.ts';
 
+/** `using`: objeto del inventario que se quiere usar sobre el personaje u objeto. */
 export type Target =
   | { kind: 'floor'; x: number; y: number }
-  | { kind: 'character'; id: string }
-  | { kind: 'item'; id: string };
+  | { kind: 'character'; id: string; using?: string }
+  | { kind: 'item'; id: string; using?: string };
 
 export type GameEvent =
   | { type: 'room'; id: string; first: boolean }
   | { type: 'arrived' }
-  | { type: 'talk'; id: string; lines: string[] }
-  | { type: 'picked'; id: string }
+  /** Una escena del guion. `id` es el personaje al que se ha tocado, si lo hay. */
+  | { type: 'scene'; id?: string; lines: Line[] }
+  | StoryEvent
   | { type: 'finished' };
 
 /**
@@ -23,15 +29,18 @@ export type GameEvent =
 export class Session {
   /** Posición exacta; `state.pos` es la misma, redondeada, y es la que se guarda. */
   readonly position: Point;
+  readonly world: World;
+  private readonly story: Story;
   private path: Point[] = [];
   private goal: Target | null = null;
   private room: string | undefined;
 
   constructor(
-    readonly world: World,
+    readonly game: Game,
     readonly state: GameState,
-    private readonly dialogues: Record<string, string[][]>,
   ) {
+    this.world = game.worldFor(state.hero);
+    this.story = game.storyFor(state.hero);
     this.position = { ...state.pos };
   }
 
@@ -108,18 +117,31 @@ export class Session {
     const thing = this.locate(goal);
     if (!thing) return;
     this.state.facing = facingFor(thing.x - this.state.pos.x, thing.y - this.state.pos.y);
+    if (goal.using && this.play({ on: 'usar', id: goal.using, with: goal.id }, events, goal)) return;
     if (goal.kind === 'item') {
-      this.state.taken.push(goal.id);
-      this.state.inventory.push(goal.id);
-      events.push({ type: 'picked', id: goal.id });
+      // Si el guion no dice otra cosa, tocar un objeto es cogerlo.
+      if (!this.play({ on: 'coger', id: goal.id }, events)) events.push(...EFFECTS.dar.run(this.state, goal.id));
       return;
     }
-    const talks = this.state.talks[goal.id] ?? 0;
-    const conversations = this.dialogues[goal.id];
-    this.state.talks[goal.id] = talks + 1;
-    // Al agotar las conversaciones se repite la última.
-    events.push({ type: 'talk', id: goal.id, lines: conversations[Math.min(talks, conversations.length - 1)] });
+    this.state.talks[goal.id] = (this.state.talks[goal.id] ?? 0) + 1;
+    this.play({ on: 'hablar', id: goal.id }, events, goal);
     this.checkFinished(events);
+  }
+
+  private get context(): ConditionContext {
+    const { rooms } = this.world.map;
+    return { state: this.state, rooms: rooms.map((r) => r.id), people: this.world.characters.map((c) => c.id) };
+  }
+
+  /** Busca en el guion una escena que encaje y la pone en marcha. */
+  private play(trigger: Trigger, events: GameEvent[], target?: Target): boolean {
+    const scene = this.story.find(trigger, this.context);
+    if (!scene) return false;
+    const changes = this.story.run(scene, this.context);
+    if (scene.lines.length > 0) events.push({ type: 'scene', lines: scene.lines, ...(target?.kind === 'character' && { id: target.id }) });
+    events.push(...changes);
+    this.checkFinished(events);
+    return true;
   }
 
   private checkRoom(events: GameEvent[]): void {
@@ -129,11 +151,12 @@ export class Session {
     const first = !this.state.visitedRooms.includes(room);
     if (first) this.state.visitedRooms.push(room);
     events.push({ type: 'room', id: room, first });
+    this.play({ on: 'entrar', id: room }, events);
     this.checkFinished(events);
   }
 
   private checkFinished(events: GameEvent[]): void {
-    if (this.state.finished || !progress(this.world, this.state).complete) return;
+    if (this.state.finished || !this.story.isOver(this.context)) return;
     this.state.finished = true;
     events.push({ type: 'finished' });
   }

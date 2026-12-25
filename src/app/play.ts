@@ -1,0 +1,121 @@
+/** La partida en pantalla: une la sesión, el motor gráfico y los indicadores, y guarda. */
+import { game, t } from '../content.ts';
+import type { GameView } from '../engine/game.ts';
+import { newState, progress, type GameState } from '../logic/save/state.ts';
+import { Session, type GameEvent } from '../logic/session.ts';
+import type { Line } from '../logic/story/types.ts';
+import { el } from '../ui/dom.ts';
+import { Hud } from '../ui/hud/hud.ts';
+import { pausePanel } from '../ui/screens/pause.ts';
+import type { AppContext } from './context.ts';
+
+/** Píxeles del escenario por segundo. */
+const SPEED = { normal: 95, rapida: 150 };
+
+export class Play {
+  session: Session | null = null;
+  view: GameView | null = null;
+  private hud: Hud | null = null;
+
+  constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
+
+  startNew(hero: string, name: string): void {
+    const state = newState(game, hero, name);
+    this.app.saves.save(state);
+    void this.start(state);
+  }
+
+  async start(state: GameState): Promise<void> {
+    const { overlay, layer, stage, settings } = this.app;
+    overlay.close();
+    layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', {}, t('game.loading'))));
+    try {
+      // Phaser pesa: se descarga al jugar, no al abrir el menú.
+      const { startGame } = await import('../engine/game.ts');
+      const session = new Session(game, state);
+      this.hud = new Hud(() => this.pause());
+      this.hud.setInventory(state.inventory);
+      this.view = await startGame({
+        parent: stage,
+        session,
+        speed: () => SPEED[settings.current.speed] * this.haste,
+        frozen: () => this.frozen,
+        onEvents: (events) => this.handle(events),
+      });
+      this.session = session;
+      layer.replaceChildren(this.hud.root);
+      if (document.hidden) this.pause();
+    } catch (error) {
+      console.error(error);
+      this.stop();
+      this.onExit();
+      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), character: game.content.ending.art });
+    }
+  }
+
+  pause(): void {
+    const { session } = this;
+    const { overlay } = this.app;
+    if (!session) return;
+    this.save();
+    if (overlay.isOpen) return;
+    const p = progress(session.world, session.state);
+    overlay.show(pausePanel({
+      rooms: `${p.rooms} / ${p.totalRooms}`,
+      people: `${p.people} / ${p.totalPeople}`,
+      onResume: () => overlay.close(),
+      onRestart: () => overlay.confirm('restart', () => {
+        const { hero, heroName } = session.state;
+        this.stop();
+        this.startNew(hero, heroName);
+      }, () => this.pause()),
+      onExit: () => { this.stop(); this.onExit(); },
+    }));
+  }
+
+  private get frozen(): boolean {
+    return !this.session || !!this.hud?.talking || this.app.overlay.isOpen;
+  }
+
+  private save(): void {
+    if (this.session) this.app.saves.save(this.session.state);
+  }
+
+  private stop(): void {
+    this.save();
+    this.view?.destroy();
+    this.view = null;
+    this.session = null;
+    this.hud = null;
+  }
+
+  private handle(events: GameEvent[]): void {
+    const { session, hud } = this;
+    if (!session || !hud) return;
+    const scenes: Line[][] = [];
+    /** Lo que se enseña cuando acaban las conversaciones, para no taparlas. */
+    const after: (() => void)[] = [];
+    for (const event of events) {
+      if (event.type === 'room') hud.setRoom(t(`room.${event.id}`));
+      if (event.type === 'scene') scenes.push(event.lines);
+      if (event.type === 'gained') after.push(() => hud.toast(t('game.picked', { item: t(`item.${event.id}`) })));
+      if (event.type === 'gained' || event.type === 'lost') hud.setInventory(session.state.inventory);
+      if (event.type === 'finished') after.push(() => this.showEnding());
+    }
+    const next = () => {
+      const lines = scenes.shift();
+      if (!lines) return after.forEach((show) => show());
+      hud.talk(lines.map(({ who, text }) => ({
+        character: who,
+        name: who === session.state.hero ? session.state.heroName : t(`char.${who}`),
+        text: t(text, { hero: session.state.heroName }),
+      })), next);
+    };
+    next();
+    this.save();
+  }
+
+  private showEnding(): void {
+    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), character: game.content.ending.art });
+  }
+}

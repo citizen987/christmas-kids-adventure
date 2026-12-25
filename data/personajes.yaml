@@ -1,0 +1,13 @@
+# Quién sale en el juego y dónde está. El dibujo de cada uno está en assets/graficos/personaje/.
+# Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
+aleix: {nombre: Aleix, protagonista: true}
+nora: {nombre: Nora, protagonista: true}
+roman: {nombre: Román, lugar: [150, 272]}
+elisa: {nombre: Elisa, lugar: [394, 428]}
+damian: {nombre: Damián, lugar: [324, 276]}
+livia: {nombre: Livia, lugar: [250, 174]}
+sira: {nombre: Sira, lugar: [258, 424]}
+bruno: {nombre: Bruno, lugar: [362, 838]}
+zuco: {nombre: Zuco, lugar: [402, 467]}
+siro: {nombre: Siro, lugar: [424, 680]}
+peluson: {nombre: Pelusón, lugar: [118, 644]}

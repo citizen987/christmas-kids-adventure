@@ -1,0 +1,45 @@
+/** La partida real, con el guion de `data/`. No depende de lo que digan los diálogos. */
+import { describe, expect, it } from 'vitest';
+import { game } from '../../src/content.ts';
+import { createTranslate } from '../../src/logic/i18n.ts';
+import { cleanName } from '../../src/logic/save/state.ts';
+import type { GameEvent } from '../../src/logic/session.ts';
+import { center, go, said, start } from './ayudas.ts';
+
+const { map } = game.content;
+
+it.each(game.heroes)('con %s se completa visitándolo todo y hablando con todo el mundo', (hero) => {
+  const s = start(hero);
+  const events: GameEvent[] = [];
+  for (const c of s.world.characters) {
+    const now = go(s, { kind: 'character', id: c.id });
+    expect(said(now), c.id).toBeDefined();
+    events.push(...now);
+  }
+  for (const room of map.rooms) {
+    expect(s.state.finished).toBe(s.state.visitedRooms.length === map.rooms.length);
+    events.push(...go(s, { kind: 'floor', ...center(room.shapes[0]) }));
+  }
+  expect(s.state.finished).toBe(true);
+  expect(events.filter((e) => e.type === 'finished')).toHaveLength(1);
+});
+
+it.each(game.heroes)('con %s, todos siguen teniendo algo que decir por mucho que se insista', (hero) => {
+  const s = start(hero);
+  for (const c of s.world.characters) for (let i = 0; i < 4; i++) expect(said(go(s, { kind: 'character', id: c.id })), c.id).toBeDefined();
+});
+
+describe('nombre y textos', () => {
+  it('limpia el nombre', () => {
+    expect(cleanName('  Ana   Mar ', 'Nora')).toBe('Ana Mar');
+    expect(cleanName('   ', 'Aleix')).toBe('Aleix');
+    expect(cleanName('{hero}\n', 'Nora')).toBe('hero');
+    expect(Array.from(cleanName('🎄'.repeat(20), 'Nora'))).toHaveLength(12);
+  });
+
+  it('sustituye parámetros y muestra las claves que faltan', () => {
+    const t = createTranslate({ saludo: 'Hola, {hero}' });
+    expect(t('saludo', { hero: '$& X' })).toBe('Hola, $& X');
+    expect(t('no.existe')).toBe('no.existe');
+  });
+});

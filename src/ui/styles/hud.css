@@ -1,0 +1,52 @@
+/* Encima del juego */
+.hud { position: absolute; inset: 0; pointer-events: none; }
+.hud > button, .inventario > button { pointer-events: auto; }
+.estancia, .globo-aviso { background: var(--tinta); color: var(--crema); padding: 6px 12px; }
+.estancia {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  max-width: calc(100% - 96px);
+  font-weight: 700;
+}
+.estancia:empty { display: none; }
+.pausa {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 52px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.pausa::before { content: ''; width: 16px; height: 18px; border: solid var(--crema); border-width: 0 5px; }
+.inventario {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.hueco { width: 60px; height: 60px; display: grid; place-items: center; background: var(--papel); border: 3px solid var(--tinta); box-shadow: 0 0 0 3px var(--oro); }
+.globo-aviso {
+  position: absolute;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
+  left: 50%;
+  width: max-content;
+  max-width: min(90%, 26rem);
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.globo-aviso.visible { opacity: 1; visibility: visible; }
+
+@keyframes entrar {
+  from { transform: translateY(-120%); }
+  60% { transform: translateY(8%) scale(1.12); }
+}
+.estancia { transform-origin: left top; }
+.estancia.nueva { animation: entrar 0.45s ease-out; }

@@ -45,12 +45,13 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 | Carpeta | Contenido |
 |---|---|
-| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
-| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos) y `ui` (menús) |
-| [`data/`](data/) | Mapa, personajes, objetos, diálogos y textos |
+| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [cómo escribirlo](docs/escribir-el-guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
+| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos), `ui` (menús) y `app` (los une) |
+| [`data/`](data/) | Guion, personajes, objetos, estancias y textos, sin código |
+| [`tools/`](tools/) | Comprueba y compila `data/` |
 | [`assets/`](assets/) | Gráficos y los scripts que los dibujan |
 | [`tests/`](tests/) | Pruebas de la lógica y en Chrome con tamaño de móvil |
 
 ## Estado
 
-Iteración 5: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 6: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

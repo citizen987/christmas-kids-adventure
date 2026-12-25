@@ -1,0 +1,16 @@
+nombre: Salón
+forma: [rect, 42, 190, 248, 164]
+luz:
+  - [42, 190, 458, 162]
+muebles:
+  - chimenea: [78, 238]
+  - reloj: [178, 234]
+  - arbol: [265, 246]
+  - aplique: [196, 212]
+  - alfombra_grande: [112, 316]
+  - sofa_espalda: [112, 334]
+  - sillon_rojo: [62, 288]
+  - mesa_centro: [112, 296]
+  - cama_perro: [214, 344]
+  - pelota: [246, 342]
+  - lampara: [164, 334]

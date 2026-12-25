@@ -1,0 +1,17 @@
+nombre: Baño
+forma: [rect, 42, 354, 104, 122]
+luz:
+  - [42, 358, 104, 118]
+suelo:
+  tipo: azulejo
+  zonas:
+    - [42, 356, 107, 122]
+    - [94, 352, 36, 40]
+muebles:
+  - banera: [70, 470]
+  - vater: [56, 400]
+  - lavabo: [80, 398]
+  - espejo: [80, 378]
+  - alfombrilla: [116, 452]
+  - planta: [136, 472]
+  - puerta_bano: [112, 392]

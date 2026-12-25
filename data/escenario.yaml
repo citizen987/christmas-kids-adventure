@@ -1,0 +1,96 @@
+# Lo que comparten todas las estancias. Medidas en píxeles: [x, y, ancho, alto].
+tamano: [542, 918]
+# Altura de la cara frontal de los muros, por debajo de su remate.
+cara_muro: 34
+
+# Se pintan antes que el suelo de cada estancia.
+suelos:
+  - {tipo: parque, zonas: [[36, 64, 470, 418], [162, 48, 226, 20]]}
+  - {tipo: escalones, zonas: [[284, 516, 66, 20]]}
+
+# Por estilo de pared. El orden importa donde se cruzan: manda el último.
+muros:
+  - infantil: [36, 64, 132, 6]
+  - rosa: [162, 48, 113, 6]
+  - lila: [275, 48, 113, 6]
+  - salvia: [382, 64, 124, 6]
+  - casa: [36, 64, 6, 418]
+  - casa: [162, 48, 6, 142]
+  - casa: [272, 48, 6, 142]
+  - casa: [382, 48, 6, 142]
+  - casa: [500, 64, 6, 418]
+  - casa: [36, 184, 82, 6]
+  - casa: [154, 184, 48, 6]
+  - casa: [238, 184, 74, 6]
+  - casa: [348, 184, 86, 6]
+  - casa: [470, 184, 36, 6]
+  - azulejo: [42, 352, 52, 6]
+  - azulejo: [130, 352, 16, 6]
+  - verde: [146, 352, 90, 6]
+  - verde: [272, 352, 20, 6]
+  - azulejo_crema: [342, 352, 22, 6]
+  - azulejo_crema: [400, 352, 106, 6]
+  - casa: [146, 352, 6, 130]
+  - casa: [280, 352, 6, 130]
+  - casa: [348, 352, 6, 130]
+  - tronco: [36, 476, 258, 6]
+  - tronco: [340, 476, 166, 6]
+  - casa: [30, 570, 148, 6]
+  - casa: [30, 570, 6, 114]
+  - casa: [172, 570, 6, 114]
+  - tronco: [30, 678, 56, 6]
+  - tronco: [122, 678, 56, 6]
+
+vallas:
+  - [0, 484, 36, 32]
+  - [506, 484, 36, 32]
+  - [8, 500, 10, 396]
+  - [524, 500, 10, 396]
+  - [8, 864, 526, 32]
+
+# Camino de adoquines: cada línea pasa por sus puntos.
+camino:
+  ancho: 34
+  lineas:
+    - [[317, 530], [306, 590], [290, 650], [272, 710], [276, 780], [270, 840], [270, 880]]
+    - [[284, 672], [230, 712], [160, 716], [104, 700]]
+    - [[284, 668], [316, 680], [350, 682]]
+    - [[274, 792], [230, 808], [160, 816]]
+
+# Zonas de losas: [centro x, centro y, radio x, radio y].
+losas:
+  - [112, 818, 66, 46]
+  - [421, 679, 92, 96]
+piscina: [350, 602, 142, 154]
+
+# Bosque y fachada, donde no se camina.
+alrededores:
+  - corona: [278, 508]
+  - corona: [356, 508]
+  - ventana_luz: [84, 508]
+  - ventana_luz: [150, 508]
+  - ventana_luz: [216, 508]
+  - ventana_luz: [408, 508]
+  - ventana_luz: [470, 508]
+  - abeto_grande: [14, 560]
+  - abeto_grande: [536, 580]
+  - abeto: [24, 770]
+  - abeto: [520, 548]
+  - abeto_grande: [8, 150]
+  - abeto_grande: [4, 330]
+  - abeto_grande: [538, 160]
+  - abeto_grande: [540, 350]
+  - abeto: [14, 235]
+  - abeto: [10, 420]
+  - abeto: [530, 250]
+  - abeto: [534, 440]
+  - abeto: [12, 64]
+  - abeto: [530, 66]
+  - abeto_pequeno: [24, 480]
+  - abeto_pequeno: [520, 484]
+  - abeto_pequeno: [60, 54]
+  - abeto_pequeno: [484, 54]
+  - abeto_pequeno: [130, 56]
+  - abeto_pequeno: [420, 52]
+  - abeto_pequeno: [22, 300]
+  - abeto_pequeno: [522, 310]

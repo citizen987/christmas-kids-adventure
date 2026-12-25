@@ -1,0 +1,5 @@
+nombre: Piscina helada
+forma: [rect, 350, 602, 142, 154]
+luz_de: jardin # se iluminan a la vez
+muebles:
+  - escalerilla: [384, 630]

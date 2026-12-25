@@ -1,0 +1,16 @@
+nombre: Cuarto de los tíos
+forma: [rect, 388, 104, 112, 86]
+luz:
+  - [388, 70, 112, 114]
+suelo:
+  tipo: moqueta_tios
+  zonas:
+    - [388, 70, 113, 116]
+    - [434, 184, 36, 40]
+muebles:
+  - cama_tios: [464, 158]
+  - mesilla: [428, 116]
+  - ventana_cortina: [464, 102]
+  - maletas: [485, 184]
+  - cuadro_perro: [402, 92]
+  - puerta_tios: [452, 224]

@@ -1,6 +1,6 @@
 /** Muebles y decoración del jardín y la cabaña. */
 import { azar, manchas, ruido } from './lienzo.mjs';
-import { fuego } from './muebles.mjs';
+import { fuego } from './muebles/piezas.mjs';
 import { M, cilindro, cojin, dibujo, esfera, frente, mueble, tapa, tono } from './volumen.mjs';
 
 /** Abeto por pisos: cada uno da sombra al de abajo y guarda nieve por el lado de la luz. */

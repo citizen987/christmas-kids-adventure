@@ -1,0 +1,120 @@
+# Frases de prueba: un saludo la primera vez y otra frase a partir de entonces.
+# Cómo se escribe una escena: docs/escribir-el-guion.md
+
+acompanante_saludo:
+  cuando: {hablar: acompanante}
+  dice:
+    - ¡{hero}, despierta del todo! He mirado bajo el árbol y no hay ni un regalo.
+    - Solo había pelusa. Pelusa verde.
+
+acompanante_despues:
+  cuando: {hablar: acompanante}
+  repite: true
+  dice:
+    - Yo vigilo el cuarto. Vigilar tumbándose también es vigilar.
+
+roman_saludo:
+  cuando: {hablar: roman}
+  dice:
+    - Buenos días, {hero}. Estaba descansando los ojos.
+    - Llevo descansándolos desde las diez de anoche.
+
+roman_despues:
+  cuando: {hablar: roman}
+  repite: true
+  dice:
+    - Si ves mis gafas, avisa. Las llevo puestas, pero por si acaso.
+
+elisa_saludo:
+  cuando: {hablar: elisa}
+  dice:
+    - ¿Has desayunado, {hero}?
+    - ¿Y has vuelto a desayunar? Aquí se desayuna dos veces.
+
+elisa_despues:
+  cuando: {hablar: elisa}
+  repite: true
+  dice:
+    - En la mesa queda una galleta. La he contado, así que ojo, Pelusón.
+
+damian_saludo:
+  cuando: {hablar: damian}
+  dice:
+    - He puesto la mesa para diez. O para once. Me he perdido contando.
+    - Los perros no cuentan. Bueno, contar no saben.
+
+damian_despues:
+  cuando: {hablar: damian}
+  repite: true
+  dice:
+    - No toques el mantel, {hero}, que está recto por primera vez en su vida.
+
+livia_saludo:
+  cuando: {hablar: livia}
+  dice:
+    - Escondí los regalos tan bien que creí que los había perdido yo.
+    - Pero yo no suelto pelo verde. Creo.
+
+livia_despues:
+  cuando: {hablar: livia}
+  repite: true
+  dice:
+    - Busca con calma, {hero}. Y con zapatillas, que hace frío.
+
+sira_saludo:
+  cuando: {hablar: sira}
+  dice:
+    - ¡{hero}! He venido con tres abrigos y sigo teniendo frío.
+    - El cuarto abrigo se lo ha puesto el perchero.
+
+sira_despues:
+  cuando: {hablar: sira}
+  repite: true
+  dice:
+    - Estoy jugando al billar contra mí. De momento, pierdo.
+
+bruno_saludo:
+  cuando: {hablar: bruno}
+  dice:
+    - Este muñeco de nieve me ha ganado a estar quieto.
+    - Dos veces.
+
+bruno_despues:
+  cuando: {hablar: bruno}
+  repite: true
+  dice:
+    - He visto huellas redondas cerca de la cabaña. ¿Quién tiene los pies redondos?
+
+zuco_saludo:
+  cuando: {hablar: zuco}
+  dice:
+    - ¡Guau! (Zuco te mira. Luego mira la mesa. Luego te mira otra vez).
+
+zuco_despues:
+  cuando: {hablar: zuco}
+  repite: true
+  dice:
+    - Prrrf. (Ha sido Zuco. Zuco dice que no).
+
+siro_saludo:
+  cuando: {hablar: siro}
+  dice:
+    - ¡Guau, guau! (Siro patina de lado y finge que era a propósito).
+
+siro_despues:
+  cuando: {hablar: siro}
+  repite: true
+  dice:
+    - Zzz… (Siro se ha dormido sobre el hielo. Ronca en círculos).
+
+peluson_saludo:
+  cuando: {hablar: peluson}
+  dice:
+    - ¡Ji, ji, ji! Tú a mí no me has visto. Soy un cojín.
+    - Un cojín verde. Con ojos. Muy normal.
+
+peluson_despues:
+  cuando: {hablar: peluson}
+  repite: true
+  dice:
+    - Los cojines no contestamos preguntas.

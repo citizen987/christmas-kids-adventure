@@ -1,0 +1,25 @@
+/**
+ * Ayudas para las pruebas de extremo a extremo. Con `?debug` en la dirección se puede leer
+ * el estado, nunca cambiarlo; con `?debug=4` además se camina cuatro veces más rápido.
+ */
+import type { Point } from '../logic/types.ts';
+import type { Play } from './play.ts';
+
+/** `null` si no se ha pedido. */
+export function debugSpeed(): number | null {
+  const debug = new URLSearchParams(location.search).get('debug');
+  return debug === null ? null : Number(debug) || 1;
+}
+
+export function exposeDebug(play: Play): void {
+  Object.assign(window, {
+    __juego: {
+      state: () => (play.session ? structuredClone(play.session.state) : null),
+      moving: () => play.session?.moving ?? false,
+      characters: () => play.session?.world.characters ?? [],
+      /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
+      route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
+      screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
+    },
+  });
+}
