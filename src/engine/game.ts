@@ -114,15 +114,22 @@ class WorldScene extends Phaser.Scene {
   private drawGround(): void {
     const { world } = this.options.session;
     const texture = this.textures.createCanvas('ground', world.width * TILE, world.height * TILE)!;
+    // `texture.drawFrame` relee el lienzo entero en cada llamada: con 1650 casillas son segundos.
+    const draw = (id: string, x: number, y: number) => {
+      const f = this.textures.getFrame('atlas', id);
+      texture.context.drawImage(
+        f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight, x * TILE, y * TILE, f.cutWidth, f.cutHeight,
+      );
+    };
     for (let y = 0; y < world.height; y++) {
       for (let x = 0; x < world.width; x++) {
         const def = world.tileAt(x, y)!;
         const part = def.wall ? (world.tileAt(x, y + 1)?.wall ? '_remate' : '_cara') : '';
-        texture.drawFrame('atlas', `suelo/${def.tile}${part}`, x * TILE, y * TILE);
+        draw(`suelo/${def.tile}${part}`, x, y);
       }
     }
     for (const f of world.map.furniture) {
-      if (world.furnitureDefs[f.type].flat) texture.drawFrame('atlas', `mueble/${f.type}`, f.x * TILE, f.y * TILE);
+      if (world.furnitureDefs[f.type].flat) draw(`mueble/${f.type}`, f.x, f.y);
     }
     texture.refresh();
     texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
