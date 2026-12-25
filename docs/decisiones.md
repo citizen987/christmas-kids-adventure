@@ -146,3 +146,12 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** grabaciones o bancos de sonidos (de terceros); archivos generados al compilar (más descarga y dos formatos que mantener); el audio de Phaser (se descarga al jugar, y los menús suenan antes).
 **Volumen en una campanita** y no en un renglón de Ajustes: el renglón no cabía en móviles bajos y así también está en la pausa.
 **Coste:** una voz o un instrumento realista no se pueden hacer así. Si la música lo pidiera, se añadirían archivos solo para ella.
+
+## 24. Mirar con el dedo y tocar para andar
+
+**Por qué:** quien coge el juego intenta desplazar y ampliar, y antes cada intento hacía andar al protagonista o ampliaba la página del navegador, que tapaba los botones.
+**Cómo:** toda la interpretación de los dedos y de la cámara está en `src/logic/view/`, sin Phaser ni página, con sus tests. Se dejó de usar la entrada táctil de Phaser: solo daba el momento de apoyar el dedo.
+**La lupa** existe porque pellizcar cuesta a los más pequeños, y lo que se hace con dos dedos tiene que poder hacerse con uno.
+**Personas y objetos escondidos hasta entrar:** si no, desde lejos se verían los regalos y al Pelusón en el primer minuto.
+**Alternativas:** arrastrar para andar (tapa el camino con el dedo y no deja mirar); un mando en pantalla (descartado desde el principio).
+**Coste:** el navegador ya no puede ampliar la página. Para leer mejor está el texto grande de Ajustes.

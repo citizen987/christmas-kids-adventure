@@ -1,0 +1,30 @@
+/** Qué hay bajo el dedo. */
+import type { Session, Target } from '../logic/session.ts';
+import type { Point } from '../logic/types.ts';
+import type { Actor } from './actor.ts';
+import type { FurnitureSprites } from './furniture.ts';
+
+/** Tamaño mínimo de la zona táctil, en píxeles CSS. */
+const MIN_TOUCH = 44;
+
+interface Touchables { session: Session; actors: ReadonlyMap<string, Actor>; furniture: FurnitureSprites; using?: string }
+
+/** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. `zoom`: píxeles CSS por píxel del escenario. */
+export function targetAt({ x, y }: Point, zoom: number, { session, actors, furniture, using }: Touchables): Target {
+  const min = MIN_TOUCH / zoom / 2;
+  let best: Target = { kind: 'floor', x, y };
+  let bestGap = Infinity;
+  const consider = (cx: number, cy: number, height: number, target: Target) => {
+    const inX = Math.abs(x - cx) <= Math.max(10, min);
+    const inY = Math.abs(y - cy) <= Math.max(height / 2, min);
+    const gap = Math.hypot(x - cx, y - cy);
+    if (inX && inY && gap < bestGap) {
+      best = target;
+      bestGap = gap;
+    }
+  };
+  for (const [id, actor] of actors) if (actor.visible) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
+  for (const item of session.itemsInSight) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
+  if (best.kind !== 'floor') return best;
+  return furniture.at(x, y, min) ?? best;
+}

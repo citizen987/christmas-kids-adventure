@@ -19,7 +19,11 @@ export class Actor {
   /** Hacia dónde mira cuando nadie le habla. */
   private rest?: Facing;
 
-  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing) {
+  private discovered: boolean;
+
+  /** `known`: ¿se ha estado ya donde está? Si no, no se enseña. */
+  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing, known = true) {
+    this.discovered = known;
     this.look = at.look ?? at.id;
     this.rest = at.facing;
     this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
@@ -36,6 +40,13 @@ export class Actor {
 
   get visible(): boolean {
     return this.sprite.visible;
+  }
+
+  /** Al descubrirlo aparece poco a poco. */
+  set known(known: boolean) {
+    if (known === this.discovered) return;
+    this.discovered = known;
+    this.fade(Math.min(this.sprite.alpha, known ? 0.01 : 1));
   }
 
   place({ x, y }: Point): void {
@@ -60,7 +71,7 @@ export class Actor {
   /** Avanza hacia su nuevo sitio, si lo tiene. Devuelve si va andando. */
   advance(seconds: number): boolean {
     const { next } = this;
-    if (!next) return this.appear(seconds);
+    if (!next) return this.brighten(seconds);
     const at = { x: this.sprite.x, y: this.sprite.y - 3 };
     const [dx, dy] = [next.x - at.x, next.y - at.y];
     const gap = Math.hypot(dx, dy);
@@ -82,14 +93,15 @@ export class Actor {
     return false;
   }
 
-  private appear(seconds: number): boolean {
-    if (this.visible && this.sprite.alpha < 1) this.fade(this.sprite.alpha + seconds / FADE_SECONDS);
+  /** Termina de aparecer, si estaba en ello. También mientras se habla. */
+  brighten(seconds: number): boolean {
+    if (!this.next && this.visible && this.sprite.alpha < 1) this.fade(this.sprite.alpha + seconds / FADE_SECONDS);
     return false;
   }
 
   private fade(alpha: number): void {
     const value = Math.min(1, Math.max(0, alpha));
-    for (const image of [this.sprite, this.shadow]) image.setAlpha(value).setVisible(value > 0);
+    for (const image of [this.sprite, this.shadow]) image.setAlpha(value).setVisible(value > 0 && this.discovered);
   }
 
   animate(time: number, walking: boolean): void {

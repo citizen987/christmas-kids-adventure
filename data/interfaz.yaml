@@ -68,6 +68,8 @@ game:
   error: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
   picked: "Has cogido: {item}"
   inventory: Inventario
+  lookFar: Ver la casa desde lejos
+  lookNear: Ver de cerca
   using: Toca a alguien o algo para usarlo.
 dialog:
   next: Toca para seguir

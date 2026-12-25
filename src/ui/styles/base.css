@@ -37,7 +37,8 @@ html, body, #app {
   font-family: 'Jersey 10', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
   line-height: 1.3;
   overscroll-behavior: none;
-  touch-action: manipulation;
+  /* Los gestos son del juego: sin esto, pellizcar ampliaba la página y tapaba los botones. */
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -45,7 +46,6 @@ html, body, #app {
 }
 
 .escenario, .capa { position: fixed; inset: 0; overflow: hidden; }
-.escenario { touch-action: none; }
 .escenario canvas { display: block; image-rendering: pixelated; }
 .capa { pointer-events: none; image-rendering: pixelated; }
 .capa > * { pointer-events: auto; }

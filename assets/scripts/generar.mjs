@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { compile } from '../../tools/content/compile.ts';
 import { Lienzo } from './lienzo.mjs';
 import { objetos, efectos } from './efectos.mjs';
+import { alrededores } from './escenario/alrededores.mjs';
 import { escenario } from './escenario/index.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
@@ -38,6 +39,7 @@ for (const [grupo, dibujos] of Object.entries(grupos)) {
 }
 // Siempre, porque lleva pintadas las alfombras, los cuadros y la sombra de cada mueble.
 guardar('assets/graficos/escenario.png', escenario(), true);
+guardar('assets/graficos/alrededores.png', alrededores());
 
 // Icono de la página: el Pelusón ampliado sobre fondo rojo.
 const icono = new Lienzo(192, 192).rect(0, 0, 192, 192, '#c8323c');

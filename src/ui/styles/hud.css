@@ -57,10 +57,24 @@
 }
 .pausa:active { transform: rotate(8deg); }
 
-/* Cartelitos bajo la bola: lo que se va reuniendo */
+/* Lupa que cuelga de la bola: de lejos y de cerca */
+.lupa {
+  position: absolute;
+  top: calc(var(--arriba) - 6px + 32 * var(--px));
+  /* Centrada bajo la bola. */
+  right: calc(max(10px, env(safe-area-inset-right)) + 1 * var(--px));
+  width: calc(24 * var(--px));
+  height: calc(26 * var(--px));
+  background: url('../../../assets/interfaz/lupa_menos.png') 0 0 / 100% 100%;
+  transform-origin: 50% 0;
+}
+.lupa.lejos { background-image: url('../../../assets/interfaz/lupa_mas.png'); }
+.lupa:active { transform: rotate(8deg); }
+
+/* Cartelitos bajo la lupa: lo que se va reuniendo */
 .colecciones {
   position: absolute;
-  top: calc(var(--arriba) + 31 * var(--px));
+  top: calc(var(--arriba) + 57 * var(--px));
   right: max(8px, env(safe-area-inset-right));
   display: grid;
   gap: 4px;

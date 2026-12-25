@@ -2,11 +2,13 @@
 import * as Phaser from 'phaser';
 import type { GameEvent, Session } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
+import { firstCanvas } from './lens.ts';
 import { WorldScene } from './scene.ts';
-import { viewport } from './viewport.ts';
 
 export interface GameView {
   destroy(): void;
+  /** Pasa de ver el escenario de cerca a verlo de lejos, y al revés. */
+  toggleFar(): void;
   /** Un punto del escenario en píxeles CSS de la pantalla. */
   screenOf(p: Point): Point;
   /** Centro de los muebles de un tipo que ahora responden al tocarlos. */
@@ -26,35 +28,34 @@ export interface GameOptions {
   /** Mientras devuelva `true`, no se mueve nada. */
   paused: () => boolean;
   onEvents: (events: GameEvent[]) => void;
+  /** La vista se ha alejado o acercado, a petición o por su cuenta. */
+  onFar: (far: boolean) => void;
 }
 
 export function startGame(options: GameOptions): Promise<GameView> {
   return new Promise((resolve, reject) => {
-    const view = viewport();
+    const { world } = options.session;
+    const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, screenOf: (p) => scene.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type) }),
+      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type) }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({
       type: Phaser.AUTO,
       parent: options.parent,
-      width: view.width,
-      height: view.height,
-      zoom: view.zoom,
+      ...view,
       pixelArt: true,
       roundPixels: true,
       banner: false,
       audio: { noAudio: true },
-      input: { keyboard: false, activePointers: 1 },
+      // Los toques los recoge `touch.ts`.
+      input: { keyboard: false, mouse: false, touch: false },
       scale: { mode: Phaser.Scale.NONE },
       scene,
     });
-    const resize = () => {
-      const v = viewport();
-      game.scale.setZoom(v.zoom);
-      game.scale.resize(v.width, v.height);
-    };
+    const resize = () => scene.lens?.resize();
+    const toggleFar = () => { if (!options.frozen()) scene.lens.far = !scene.lens.far; };
     window.addEventListener('resize', resize);
     function destroy() {
       window.removeEventListener('resize', resize);
