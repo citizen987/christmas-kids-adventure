@@ -1,5 +1,17 @@
 # Registro de iteraciones
 
+## Iteración 13.1 — Personajes con cara propia (0.13.1)
+
+**Entregado**
+
+- Las ocho personas de la familia, rehechas en volumen: peinado, barba, gafas, cuerpo y ropa de cada cual, de frente, de espaldas y de lado.
+- Retrato propio en los diálogos, con el doble de detalle: ojos, cejas, gafas y sonrisa.
+
+**Para probar**
+
+- Hablar con todos. ¿Se reconoce a cada cual en pequeño y en el retrato?
+- Andar en las cuatro direcciones con Aleix y con Nora.
+
 ## Iteración 13 — El regalo morado (0.13.0)
 
 **Entregado**
@@ -30,6 +42,8 @@
 
 - Entrar y salir de casa varias veces, también pegado a los lados.
 - Pasar por delante y por detrás del árbol.
+
+**Resultado:** visto bueno para seguir con los personajes.
 
 ## Iteración 12 — El regalo dorado (0.12.0)
 

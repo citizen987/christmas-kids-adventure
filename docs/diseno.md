@@ -103,4 +103,6 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 
-Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, de la estatura de Aleix.
+Cada personaje tiene su cuerpo y su cara: Román, corpulento, calvo, con barba gris y gafas oscuras; Elisa, melena corta granate, gafas claras y delantal; Damián, alto, pelo corto y barba cerrada negros; Livia, media melena castaña con flequillo y gafas claras; Sira, melena larga y lisa y gafas negras; Bruno, ancho, cabeza rapada, barba corta y gafas finas; Aleix, flequillo castaño claro; Nora, melena ondulada con lazo, de la estatura de Aleix.
+
+La cámara de las personas es más baja que la de los muebles (20° en vez de 43°): se les ve la cara y no la coronilla. En los diálogos salen con un retrato más detallado; los perros y el Pelusón, de momento, con su dibujo ampliado.
