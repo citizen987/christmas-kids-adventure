@@ -1,10 +1,12 @@
 # Quién sale en el juego y dónde está. El dibujo de cada uno está en assets/graficos/personaje/.
 # `cola: true`: la mueve cuando se acerca el protagonista. `pasea: 20`: da paseos cortos, como mucho a 20 píxeles.
 # Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
-aleix: {nombre: Aleix, protagonista: true}
-nora: {nombre: Nora, protagonista: true}
+# voz: su balbuceo al hablar. Cómo se escribe: docs/sonido.md. Los perros no tienen: ladran en el guion.
+aleix: {nombre: Aleix, protagonista: true, voz: {tono: do5, timbre: 1.3, ritmo: 90}}
+nora: {nombre: Nora, protagonista: true, voz: {tono: re5, timbre: 1.4, ritmo: 80}}
 roman:
   nombre: Román
+  voz: {tono: do4, timbre: 0.85, ritmo: 125}
   lugar: [150, 272]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -13,6 +15,7 @@ roman:
       dibujo: roman_sentado
 elisa:
   nombre: Elisa
+  voz: {tono: mi4, timbre: 1.1, ritmo: 105}
   lugar: [394, 428]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -21,6 +24,7 @@ elisa:
       dibujo: elisa_sentado
 damian:
   nombre: Damián
+  voz: {tono: la3, timbre: 0.9, ritmo: 90}
   lugar: [324, 276]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -29,6 +33,7 @@ damian:
       dibujo: damian_sentado
 livia:
   nombre: Livia
+  voz: {tono: sol4, timbre: 1.15, ritmo: 85}
   lugar: [250, 174]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -37,6 +42,7 @@ livia:
       dibujo: livia_sentado
 sira:
   nombre: Sira
+  voz: {tono: la4, timbre: 1.1, ritmo: 100}
   lugar: [258, 424]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -45,6 +51,7 @@ sira:
       dibujo: sira_sentado
 bruno:
   nombre: Bruno
+  voz: {tono: sol3, timbre: 0.8, ritmo: 110}
   lugar: [362, 838]
   estados:
     - si: [{marca: invitado}] # En la mesa.
@@ -82,6 +89,7 @@ siro:
       pasea: 22
 peluson:
   nombre: Pelusón
+  voz: {tono: re4, timbre: 1.45, ritmo: 75}
   lugar: [118, 644]
   estados:
     - si: [{marca: fin}]

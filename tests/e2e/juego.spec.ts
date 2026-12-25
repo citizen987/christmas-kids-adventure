@@ -145,7 +145,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await suena([]);
 });
 
-test('el mundo suena: pasos, puerta, ambientes y perros', async ({ page }) => {
+test('el mundo suena: pasos, puerta, ambientes, voces y perros', async ({ page }) => {
   await empezar(page);
   // A velocidad normal: con la de las pruebas, un paseo corto acaba antes del primer paso.
   await page.goto('./?debug');
@@ -163,8 +163,11 @@ test('el mundo suena: pasos, puerta, ambientes y perros', async ({ page }) => {
   await expect.poll(ambiente).toEqual([]);
   await boton(page, 'Reanudar').tap();
   await expect.poll(ambiente).toContain('fuego');
+  await hablar(page, 'roman');
+  expect(await oido()).toContain('voz_roman');
   await hablar(page, 'zuco');
   expect(await oido()).toContain('ladrido_zuco');
+  expect(await oido()).not.toContain('voz_zuco');
   await tocar(page, { x: 317, y: 490 });
   await tocar(page, { x: 312, y: 560 });
   expect(await oido()).toContain('corona');

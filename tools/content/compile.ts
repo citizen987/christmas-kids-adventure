@@ -31,10 +31,12 @@ export function compile(sources: Sources = readSources()): Content {
   const things = new ThingReader();
   const companion = Array.isArray(game.acompanante.value) ? { lugar: game.acompanante, estados: game.estados } : game.acompanante.fields(['lugar', 'estados']);
   const placedCharacters: Content['map']['characters'] = [{ id: COMPANION, ...things.read(companion.lugar, companion.estados) }];
+  const sounds = new SoundReader(file('sonidos.yaml'));
   const people = file('personajes.yaml').fields();
   for (const [id, node] of Object.entries(people)) {
-    const c = node.fields(['nombre', 'lugar', 'protagonista', 'cola', 'estados']);
+    const c = node.fields(['nombre', 'lugar', 'protagonista', 'voz', 'cola', 'estados']);
     texts[`char.${id}`] = c.nombre.text();
+    if (!c.voz.missing) sounds.voice(id, c.voz);
     if (c.protagonista.flag()) heroes.push(id);
     else placedCharacters.push({ id, ...(c.cola.flag() && { wags: true }), ...things.read(c.lugar, c.estados) });
   }
@@ -66,7 +68,6 @@ export function compile(sources: Sources = readSources()): Content {
   }
   for (const c of collections) if (c.items.length === 0) game.colecciones.fail(`ningún objeto es de la colección «${c.id}»`);
 
-  const sounds = new SoundReader(file('sonidos.yaml'));
   const furniture = compileFurniture(file('mobiliario.yaml'), sounds);
   const rooms = folder('estancias');
   const map: Content['map'] = {

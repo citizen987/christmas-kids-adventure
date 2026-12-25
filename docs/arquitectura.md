@@ -29,7 +29,7 @@ Tres reglas mantienen las piezas separadas:
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`) y a qué distancias (`scales`). No saben nada de este juego |
-| | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`) |
+| | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game` | Arrancar y parar Phaser |
 | | `scene` | Colocar todo y responder a los gestos |
@@ -103,6 +103,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - Phaser arranca sin audio: el reproductor es propio porque los menús suenan antes de descargarlo.
 - `logic/world/soundscape` dice qué se pisa, qué puerta se cruza y qué ambientes se oyen en un punto; `engine/soundscape` lo pregunta al andar y se lo pide al reproductor.
 - Los ambientes son bucles que suben y bajan. Los que no se oyen se apagan del todo, para no gastar batería.
+- Las voces: `speech` pasa el texto a sílabas (vocal, momento y altura), `voice` fabrica cada vocal y el reproductor programa la frase entera de una vez. Así no depende de los fotogramas y se puede callar.
 - El audio se abre con el primer toque. Si no se puede, el juego sigue en silencio.
 
 ## Pruebas

@@ -1,6 +1,7 @@
 /** Caja de diálogo: retrato a la izquierda, nombre en su placa y el texto, que se va escribiendo. */
 import { sounds } from '../../audio/sounds.ts';
-import { t } from '../../content.ts';
+import { game, t } from '../../content.ts';
+import { babble } from '../../logic/sound/speech.ts';
 import { calm } from '../../motion.ts';
 import { el } from '../dom.ts';
 import { face } from '../picture.ts';
@@ -8,6 +9,8 @@ import { face } from '../picture.ts';
 /** Evita que el mismo toque que abre un diálogo lo pase sin leer. */
 const GUARD_MS = 300;
 const LETTERS_PER_SECOND = 45;
+/** Segundos que espera la voz: a que suene el papel, o el sonido que lleve la frase. */
+const VOICE_DELAY = { paper: 0.06, sound: 0.35 };
 
 export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string }
 
@@ -30,7 +33,9 @@ export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => v
     pending.textContent = all.slice(letters).join('');
     writing = letters < all.length;
     root.classList.toggle('escribiendo', writing);
-    onSpeak(writing ? speeches[index].character : undefined);
+    // Lo que cuenta el narrador va entre paréntesis: ahí nadie mueve la boca.
+    const aloud = writing && !speeches[index].text.startsWith('(');
+    onSpeak(aloud ? speeches[index].character : undefined);
   };
   const tick = () => {
     if (!writing || !root.isConnected) return;
@@ -42,6 +47,8 @@ export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => v
     if (speech.character !== speeches[index - 1]?.character) stamp.replaceChildren(face(speech.character));
     name.textContent = speech.name;
     if (speech.sound) sounds.playWorld(speech.sound);
+    const voice = game.content.sounds.voices[speech.character];
+    sounds.speak(speech.character, voice ? babble(speech.text, voice, LETTERS_PER_SECOND) : [], VOICE_DELAY[speech.sound ? 'sound' : 'paper']);
     shownAt = performance.now();
     write(instant ? Infinity : 0);
     requestAnimationFrame(tick);
@@ -50,6 +57,7 @@ export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => v
   const next = () => {
     if (performance.now() - shownAt < GUARD_MS) return;
     sounds.play('pasar');
+    sounds.hush();
     if (writing) return write(Infinity);
     index++;
     if (index < speeches.length) show();

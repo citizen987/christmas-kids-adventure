@@ -11,7 +11,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | [Menús en juegos](https://www.getly.store/store/procedural-pixel-works-mwgcav1z/posts/menu-sounds-in-godot-4-hover-confirm-back-and-error-sounds-on-every-button-automatically) | Aceptar sube, volver baja, y se ponen a todos los botones de una vez | Igual, y cada clase de botón trae el suyo |
 | [Audiokinetic](https://www.audiokinetic.com/en/blog/approaching-ui-audio-ui-design-perspective-1) | Diseñar el sonido como parte de la interfaz | Suena el material que se ve: madera, papel, cristal, campanillas |
 | [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/provide-separate-volume-controls-or-mutes-for-effects-speech-and-background-music/) y [Xbox 105](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/105) | Volumen aparte para efectos y música; nada importante solo con sonido | Campanita para los sonidos; la música tendrá su control. Todo lo que suena también se ve |
-| [Celeste](https://www.thegamer.com/celeste-sound-designer-reveals-how-the-games-dialogue-audio-was-created/), Undertale, Animal Crossing | Los personajes «hablan» con ruiditos, cada uno con su tono | Propuesto para más adelante |
+| [Celeste](https://www.thegamer.com/celeste-sound-designer-reveals-how-the-games-dialogue-audio-was-created/), Undertale, Animal Crossing | Los personajes «hablan» con ruiditos, cada uno con su tono | Igual: una vocal por sílaba, con la nota y el timbre de cada uno |
 
 ## Estilo
 
@@ -24,7 +24,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 
 | Nivel | Cuáles | Volumen |
 |---|---|---|
-| Susurro | Pasos, ambientes y diálogos | Hasta 0,2 |
+| Susurro | Pasos, ambientes, diálogos y voces | Hasta 0,2 |
 | Discreto | Botones, inventario, pausa, perros y cosas que pasan | De 0,2 a 0,4 |
 | Premio | Objeto, tesoro, final | Más de 0,4 |
 
@@ -59,6 +59,27 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 
 - El ambiente de un mueble se oye entero a 30 píxeles y se pierde a 140. Desde otra zona llega apagado.
 - Un ambiente necesita `bucle`; los demás sonidos no pueden llevarlo.
+
+## Las voces
+
+Cada personaje balbucea su frase mientras se escribe. No se entiende, pero se sabe quién habla y si pregunta. En `data/personajes.yaml`:
+
+```yaml
+voz: {tono: sol4, timbre: 1.15, ritmo: 85}
+```
+
+| Campo | Qué es |
+|---|---|
+| `tono` | Su nota: de la escala, entre las octavas 3 (grave) y 5 (aguda). Cada uno, una distinta |
+| `timbre` | Tamaño de la boca, de 0.6 a 1.6. Más de 1 suena pequeña; menos, grande |
+| `ritmo` | Milésimas entre sílabas, como mínimo. Más es hablar más despacio |
+
+- Suenan las vocales del texto, también en catalán e inglés. Sube al preguntar y baja al terminar.
+- Lo que va entre paréntesis lo cuenta el narrador: no se oye.
+- Al pasar la frase, la voz calla. En la pausa, también.
+- Si la frase lleva `{suena: …}`, la voz espera un poco.
+- Zuco y Siro no tienen voz: sus frases llevan ladridos, ronquidos y demás.
+- El volumen y las vocales, comunes a todos, están en `voces`, en `sonidos.yaml`.
 
 ## Escribir un sonido
 
@@ -95,5 +116,4 @@ Las pruebas fallan si un botón de una pantalla no tiene sonido.
 
 ## Después
 
-1. **Voces:** un ruidito por personaje mientras se escribe su frase.
-2. **Música:** una pieza corta en bucle para el menú y otra para la casa, con las mismas notas e instrumentos, y su propio control junto a la campana.
+1. **Música:** una pieza corta en bucle para el menú y otra para la casa, con las mismas notas e instrumentos, y su propio control junto a la campana.
