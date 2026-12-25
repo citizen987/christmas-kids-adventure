@@ -87,18 +87,24 @@ export class FurnitureSprites {
     for (const shine of this.shines.values()) shine.setVisible(time % 1.2 < 0.6);
   }
 
-  /** El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. */
+  /**
+   * El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. Si hay dos muy juntos,
+   * va antes el que está justo bajo el dedo; si lo están los dos, el de delante.
+   */
   at(x: number, y: number, min: number): Target | undefined {
     const using = this.using();
-    let best: number | undefined;
+    let best: { index: number; inside: boolean; y: number } | undefined;
     const { furniture } = this.session.world.map;
     furniture.forEach((f, index) => {
       const { w, h } = sizeOf(f);
-      if (Math.abs(x - f.x) > Math.max(w / 2, min) || Math.abs(y - (f.y - h / 2)) > Math.max(h / 2, min)) return;
+      const dx = Math.abs(x - f.x);
+      const dy = Math.abs(y - (f.y - h / 2));
+      if (dx > Math.max(w / 2, min) || dy > Math.max(h / 2, min)) return;
       if (!this.session.furnitureReaction(index, using)) return;
-      if (best === undefined || f.y > furniture[best].y) best = index;
+      const inside = dx <= w / 2 && dy <= h / 2;
+      if (!best || (inside === best.inside ? f.y > best.y : inside)) best = { index, inside, y: f.y };
     });
-    return best === undefined ? undefined : { kind: 'furniture', index: best, using };
+    return best && { kind: 'furniture', index: best.index, using };
   }
 
   touchable(type: string): Point[] {

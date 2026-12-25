@@ -4,7 +4,6 @@
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
-- **Más muebles que contestan.** Hay dos: la nevera y el reloj.
 - **Animaciones**, en este orden. La casa encendida y el jardín vivo ya están.
   1. Todo responde: muebles que dan un saltito, objetos que vuelan al inventario, polvo o nieve al andar, confeti al final.
   2. Personajes con vida: respirar, colas, perros que pasean, gestos al hablar.

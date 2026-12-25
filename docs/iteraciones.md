@@ -1,5 +1,17 @@
 # Registro de iteraciones
 
+## Iteración 19 — Muebles que contestan (0.19.0)
+
+**Entregado**
+
+- 18 muebles nuevos con frase, además de la nevera y el reloj. Hay al menos uno en cada estancia. Son opcionales y brillan hasta que se tocan.
+- Si hay dos muebles muy juntos, como la diana y el cuadro, contesta el que está justo bajo el dedo.
+
+**Para probar**
+
+- ¿Apetece ir tocando lo que brilla, o hay demasiados brillos y despistan de los regalos?
+- ¿Qué frase hace más gracia a los niños? ¿Y a los mayores? ¿Sobra alguna?
+
 ## Iteración 18 — Jardín vivo (0.18.0)
 
 **Entregado**

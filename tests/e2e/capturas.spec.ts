@@ -144,4 +144,10 @@ test('capturas', async ({ page }) => {
   await foto(page, '32-pelusas');
   await en(page, 440, 346, 'up', [...gifts, ...tufts], { taken: [...gifts, ...tufts], flags: ['invitado', 'fin', 'pelusin'], finished: true });
   await foto(page, '33-pelusin');
+  await en(page, 445, 420, 'up', []);
+  const horno = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('horno')[0])!);
+  await page.touchscreen.tap(horno.x, horno.y);
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  await page.waitForTimeout(2500);
+  await foto(page, '34-horno');
 });

@@ -89,7 +89,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 ## Opcional, para alargar
 
 - **Diez pelusas verdes** por la casa y el jardín, en `pelusas.yaml`. Se pueden coger desde el principio. Después del final, el Pelusón las pide y con ellas hace un **Pelusín**, que se queda a su lado en el comedor. Damián se queda sin cuadrar las sillas otra vez: doce para once. El otro niño dice en qué estancia queda alguna.
-- **Muebles que contestan** al tocarlos.
+- **Veinte muebles que contestan** al tocarlos, al menos uno por estancia, en `muebles.yaml`.
 - **Acariciar a los perros** varias veces seguidas tiene premio.
 
 ## Guiños para adultos
@@ -104,6 +104,11 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 | Bruno | «El muñeco y yo tenemos el mismo entrenador personal». |
 | La nevera | «Dentro hay táperes de tres Navidades. Uno ha saludado». |
 | El reloj | «Va cinco minutos adelantado para que la familia llegue solo media hora tarde». |
+| El váter | «Es el único despacho de la casa con pestillo». |
+| El horno | «Pone “cinco minutos más”. Lo pone desde las once». |
+| El perchero | «Aguanta once abrigos y una despedida de cuarenta minutos». |
+
+El resto de los muebles, en `data/guion/muebles.yaml`.
 
 ## Decidido
 

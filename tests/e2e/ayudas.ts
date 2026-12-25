@@ -91,6 +91,8 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
       else await page.waitForTimeout(50);
     }
     if (step!.last) return;
+    // De paso se puede haber tocado un mueble que contesta.
+    if (await page.getByTestId('dialog').isVisible()) await leerDialogo(page);
   }
   throw new Error(`no se llega a ${target.x},${target.y}`);
 }
