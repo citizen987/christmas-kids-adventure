@@ -213,6 +213,30 @@ test('tocar un mueble que tiene algo que decir', async ({ page }) => {
   expect(state.visitedRooms).toContain('salon');
 });
 
+/** Cuántos dibujos distintos del fuego se ven en un segundo. */
+const llamas = (page: Page) => page.evaluate(async () => {
+  const seen = new Set<number | undefined>();
+  for (let i = 0; i < 20; i++) { seen.add(window.__juego.frame('chimenea')); await new Promise((r) => setTimeout(r, 50)); }
+  return seen.size;
+});
+
+test('el fuego arde también durante un diálogo y se para en la pausa', async ({ page }) => {
+  await empezar(page);
+  await tocar(page, (await page.evaluate(() => window.__juego.furniture('reloj')))[0]);
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  expect(await llamas(page)).toBeGreaterThan(2);
+  await leerDialogo(page);
+  await boton(page, 'Pausar').tap();
+  expect(await llamas(page)).toBe(1);
+});
+
+test('si el móvil pide menos movimiento, el ambiente se queda quieto', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await empezar(page);
+  await tocar(page, { x: 140, y: 270 });
+  expect(await llamas(page)).toBe(1);
+});
+
 for (const [locale, language, start, room, change] of [
   ['ca-ES', 'ca', 'Partida nova', 'Habitació dels nens', 'Configuració'],
   ['en-GB', 'en', 'New game', "Kids' bedroom", 'Settings'],

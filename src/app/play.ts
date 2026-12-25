@@ -41,7 +41,8 @@ export class Play {
         session,
         speed: () => SPEED[settings.current.speed] * this.haste,
         using: () => this.hud?.using ?? undefined,
-        frozen: () => this.frozen,
+        frozen: () => this.paused || !!this.hud?.talking,
+        paused: () => this.paused,
         onEvents: (events) => this.handle(events),
       });
       this.session = session;
@@ -86,8 +87,8 @@ export class Play {
     hud.setCollections(progress(game, state).collections);
   }
 
-  private get frozen(): boolean {
-    return !this.session || !!this.hud?.talking || this.app.overlay.isOpen;
+  private get paused(): boolean {
+    return !this.session || this.app.overlay.isOpen;
   }
 
   private save(): void {

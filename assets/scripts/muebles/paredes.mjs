@@ -1,5 +1,6 @@
 /** Muebles: paredes. */
 import { M, cilindro, cojin, dibujo, esfera, mueble, tono } from '../volumen.mjs';
+import { animar } from './animado.mjs';
 import { libro } from './piezas.mjs';
 
 const LIBROS = [M.rojo, M.azul, M.oro, M.verde, M.morado, M.naranja];
@@ -27,10 +28,10 @@ export const paredes = (r) => {
       c.rect(x, y, 9, 1, M.crema[2]);
       for (let j = 0; j < 8; j++) for (let k = Math.floor(j / 2); k < 7 - Math.floor(j / 2); k++) c.px(x + k, y + 1 + j, m[k < 3 ? 4 : k > 4 ? 2 : 3]);
     }), false),
-    aplique: dibujo(18, 26, (c) => {
+    aplique: animar(dibujo(18, 26, (c) => {
       cilindro(c, 7, 13, 4, 9, M.oro); c.rect(5, 21, 8, 2, M.oro[2]); cilindro(c, 5, 12, 8, 2, M.oro);
-      c.ellipse(8.5, 7, 4, 6, '#ffb84a').ellipse(8.5, 8, 3, 4.5, '#ffe08a').ellipse(8.5, 9, 1.5, 3, '#fffbe6');
-    }, false),
+      c.ellipse(8.5, 7, 4, 6, '#ffb84a');
+    }, false), (c, n, a) => { const k = Math.sin(a * 2) * 0.6; c.ellipse(8.5, 8 - k, 3, 4.5 + k, '#ffe08a').ellipse(8.5 + Math.sin(a) * 0.6, 9, 1.5, 3 + k, '#fffbe6'); }),
     ventana_cortina: dibujo(48, 32, (c) => {
       mueble(c, 9, 24, 30, 3, 3, M.pino);
       c.rect(10, 3, 28, 22, M.oscura[2]).rect(12, 5, 24, 18, '#86b9e2').rect(12, 5, 24, 9, '#b7ddf4').rect(12, 5, 24, 2, '#5b82b4').rect(12, 5, 2, 18, '#6a94c6');

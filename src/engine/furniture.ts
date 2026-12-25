@@ -4,13 +4,15 @@ import { frames } from 'virtual:atlas';
 import type { Session, Target } from '../logic/session.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, isFixed } from '../logic/world/things.ts';
+import type { Ambient } from './ambient.ts';
 import type { Lighting } from './lighting.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
 const FLAT_DEPTH = -1.5;
 
 /** Dibujo de un mueble y el hueco que ocupa en el atlas. */
-const picture = (f: FurniturePlacement) => `mueble/${f.look ?? f.type}`;
+const lookOf = (f: FurniturePlacement) => f.look ?? f.type;
+const picture = (f: FurniturePlacement) => `mueble/${lookOf(f)}`;
 const sizeOf = (f: FurniturePlacement) => frames[picture(f)].frame;
 
 export class FurnitureSprites {
@@ -22,6 +24,7 @@ export class FurnitureSprites {
     private readonly session: Session,
     private readonly using: () => string | undefined,
     private readonly lighting: Lighting,
+    private readonly ambient: Ambient,
   ) {
     this.sync();
   }
@@ -43,17 +46,26 @@ export class FurnitureSprites {
 
   private draw(f: FurniturePlacement, index: number): Phaser.GameObjects.Image[] {
     const { game, world: { furnitureDefs } } = this.session;
-    const { flat, w, h } = defOf(f, furnitureDefs);
+    const def = defOf(f, furnitureDefs);
+    const { flat, w, h, fps } = def;
     const fixed = isFixed(game.content.map.furniture[index], furnitureDefs);
     const image = (depth: number) => this.scene.add.image(f.x, f.y, 'atlas', picture(f)).setOrigin(0.5, 1).setDepth(depth);
-    // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
-    if (flat === 'suelo' || flat === 'pared') return fixed ? [] : [image(FLAT_DEPTH)];
+    // Lo plano (alfombras, cuadros) ya va pintado en el fondo; lo que se mueve va encima de su copia. El resto se ordena por su base.
+    if (flat === 'suelo' || flat === 'pared') {
+      if (fixed && !fps) return [];
+      const picture = image(FLAT_DEPTH);
+      this.ambient.add(picture, lookOf(f), def);
+      return [picture];
+    }
     const sprite = image(f.y - h / 2);
     // Los marcos de las puertas nunca se atenúan: señalan las salidas.
     if (flat) return [sprite];
     this.lighting.add(sprite, { x: f.x, y: f.y - 1 });
-    if (fixed) return [sprite];
-    return [sprite, this.scene.add.image(f.x + 3, f.y - h / 2 + 1, 'atlas', 'efecto/sombra').setDisplaySize(w + 12, h + 6).setDepth(FLAT_DEPTH)];
+    const glow = def.glow ? this.scene.add.image(f.x, f.y + 10, 'atlas', 'efecto/resplandor').setDepth(FLAT_DEPTH).setBlendMode('ADD') : undefined;
+    this.ambient.add(sprite, lookOf(f), def, glow);
+    const drawn = glow ? [sprite, glow] : [sprite];
+    if (fixed) return drawn;
+    return [...drawn, this.scene.add.image(f.x + 3, f.y - h / 2 + 1, 'atlas', 'efecto/sombra').setDisplaySize(w + 12, h + 6).setDepth(FLAT_DEPTH)];
   }
 
   /** Vuelve a mirar cuáles brillan. Basta con hacerlo cuando pasa algo. */

@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 15 — Casa encendida (0.15.0)
+
+**Entregado**
+
+- Arden las chimeneas del salón y de la cabaña, con chispas y una luz viva en el suelo.
+- Las luces del árbol se avivan por turnos. Se mueven las llamas de las velas y del aplique, y el péndulo del reloj.
+- Sale vapor de la olla de la cocina y de la taza del salón.
+- Durante las conversaciones sigue todo en marcha: fuego, luces, globos y parpadeo de los personajes. En la pausa se para.
+- Si el móvil pide menos movimiento, el ambiente se queda quieto.
+
+**Para probar**
+
+- El salón, la cocina, la cabaña y el comedor. ¿Se nota la vida sin distraer?
+- ¿Se siguen distinguiendo los brillos de lo que se puede tocar?
+- Un diálogo largo junto a la chimenea.
+- ¿El móvil se calienta o gasta más que antes?
+
 ## Iteración 14.1 — Repaso del final (0.14.1)
 
 **Corregido**

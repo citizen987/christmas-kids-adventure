@@ -29,7 +29,16 @@ export interface FurniturePlacement extends Thing { type: string; /** Sin ella e
  * Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base).
  * `flat`: `suelo` y `pared` van pintados en el fondo; `dintel` es un marco por el que se pasa.
  */
-export interface FurnitureDef { shape: string; w: number; h: number; flat?: string }
+export interface FurnitureDef {
+  shape: string;
+  w: number;
+  h: number;
+  flat?: string;
+  /** Si se mueve solo, dibujos por segundo. */
+  fps?: number;
+  /** Alumbra el suelo con luz de fuego. */
+  glow?: boolean;
+}
 
 /** Todas las medidas van en píxeles del escenario, sin cuadrícula. */
 export interface MapData {

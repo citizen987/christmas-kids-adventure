@@ -32,6 +32,7 @@ Tres reglas mantienen las piezas separadas:
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
+| | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
@@ -70,6 +71,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - El dibujo se busca por el nombre: el objeto `galleta` usa `objeto/galleta.png`.
 - `assets/scripts/` los dibuja: `muebles/` por estancia, `jardin`, `personajes/`, `efectos` (y objetos) y `escenario/` por capas (suelos, muros, exterior, luces, vallas).
 - Los muebles (`muebles/`, con `exterior.mjs` para el jardín y la cabaña) se modelan en volumen con bloques, barras, cojines, bolas y piezas torneadas; las plantas, puertas, paredes y alfombras se dibujan en plano. `modelo.mjs` proyecta los modelos a píxeles al generar los dibujos. El juego solo recibe el PNG.
+- Un mueble que se mueve lleva `ritmo` en `mobiliario.yaml` y una tira de ocho dibujos en `assets/graficos/animacion/`; el primero es el mueble quieto. Las llamas, el vapor y las luces los pinta `muebles/animado.mjs` sobre el modelo ya hecho, así que cada mueble se calcula una sola vez. `engine/ambient.ts` pasa los dibujos, solo de lo que está en pantalla.
 - `personajes/gente.mjs` dice cómo es cada persona; `cabeza` y `figura` la modelan; `retrato` saca su cara para los diálogos (`assets/graficos/retrato/`). Los perros están en `perros` y el Pelusón, en `peluson`. Todos comparten la cámara de `camara`. Para sentar a alguien, su `dibujo` es `<nombre>_sentado`, o `<nombre>_en_silla` si es un perro.
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.

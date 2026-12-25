@@ -1,6 +1,7 @@
 /** El árbol de Navidad del salón. Sin regalos debajo: se los han llevado. */
 import { ruido } from '../lienzo.mjs';
 import { barra, bloque, bola, girar, llevar, retrato, torno } from '../modelo.mjs';
+import { animar } from './animado.mjs';
 import { M } from '../volumen.mjs';
 
 /** Regalo con lazo. `x, y` es el centro de su base. */
@@ -41,13 +42,35 @@ const en = (k, grados, t, fuera = 0) => {
   return [Math.cos(a) * r, Math.sin(a) * r, z0 + h * t];
 };
 
+/** Las bombillas se modelan de un color que no usa nadie más, uno por grupo, para encontrarlas luego en el dibujo. */
+const GRUPOS = ['#fe01f0', '#fe01f1', '#fe01f2', '#fe01f3'];
+const BRILLO = ['#94562a', '#e8a030', '#ffc84a', '#ffe08a', '#fff8d8'];
+
+/** Las luces se avivan y se apagan por turnos, sin parpadeos: cada grupo va un cuarto de vuelta detrás del anterior. */
+const encender = (base) => {
+  const luces = [];
+  for (let y = 0; y < base.h; y++) for (let x = 0; x < base.w; x++) {
+    const o = (y * base.w + x) * 4;
+    const grupo = GRUPOS.indexOf(`#${[...base.data.subarray(o, o + 3)].map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+    if (grupo >= 0) luces.push([x, y, grupo]);
+  }
+  const es = (x, y) => luces.some(([i, j]) => i === x && j === y);
+  const centro = luces.map(([x, y]) => es(x - 1, y) && es(x + 1, y) && es(x, y - 1) && es(x, y + 1));
+  return animar(base, (c, n, a) => luces.forEach(([x, y, grupo], i) => {
+    const fuerza = 0.5 + 0.5 * Math.cos(a - (grupo * Math.PI) / 2);
+    // En lo más alto, un halo de un píxel sobre las ramas
+    if (fuerza > 0.8) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!es(x + i, y + j) && base.alpha(x + i, y + j)) c.px(x + i, y + j, '#f0b850');
+    c.px(x, y, BRILLO[Math.min(4, Math.round(fuerza * 3) + (centro[i] ? 1 : 0))]);
+  }));
+};
+
 /** Guirnalda de cuentas doradas que cuelga en cada piso, con una bombilla cada tanto. */
 const guirnalda = (k) => {
   const n = Math.round(PISOS[k][2] * 1.25);
   return Array.from({ length: n + 1 }, (_, i) => {
     const grados = 4 + (172 * i) / n;
     const sitio = en(k, grados, 0.3 + 0.1 * Math.cos((grados * Math.PI) / 60), 0.6);
-    return i % 4 === 2 ? bola(LUZ, sitio, 1.5, { fino: true, tono: () => 0.4 }) : bola(M.oro, sitio, 1, { fino: true, tono: () => 0.12 });
+    return i % 4 === 2 ? bola(Array(6).fill(GRUPOS[(((i - 2) / 4) + k) % 4]), sitio, 1.6, { fino: true }) : bola(M.oro, sitio, 1, { fino: true, tono: () => 0.12 });
   });
 };
 
@@ -75,11 +98,11 @@ export const arbol = () => ({
     ...paquete(M.azul, M.blanco, [-6, -5], [12, 10, 11], 8), ...paquete(M.oro, M.verde, [8, -4], [11, 10, 13], -12),
     ...paquete(M.rojo, M.oro, [-13, 4], [11, 9, 8], -10), ...paquete(M.morado, M.oro, [2, 6], [12, 9, 8], 6),
   ], 10),
-  arbol: retrato(64, 98, [
+  arbol: encender(retrato(64, 98, [
     torno(M.madera, [0, 0, 8], 24, 3.4),
     torno(M.rojo, [0, 0, 0], 15, (t) => 9.4 + 3 * t), torno(M.oro, [0, 0, 12.6], 3.4, 13.2),
     // Lazo del macetero
     ...[-1, 1].flatMap((i) => [bola(M.oro, [i * 3.4, 11.8, 7], [3, 1.5, 2.2]), barra(M.oro, [i, 11.8, 6.4], [i * 3, 11.4, 1.6], 0.9)]), bola(M.oro, [0, 12.6, 7], 1.5),
     ...PISOS.map(piso), ...PISOS.slice(0, 4).flatMap((_, k) => guirnalda(k)), ...bolas, ...llevar([estrella], [0, 1, 108]),
-  ], 12),
+  ], 12)),
 });

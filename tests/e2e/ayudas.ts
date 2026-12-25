@@ -8,6 +8,7 @@ interface Debug {
   items(): { id: string; x: number; y: number }[];
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
+  frame(type: string): number | undefined;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
 }
 declare global { interface Window { __juego: Debug } }

@@ -20,6 +20,8 @@ export function exposeDebug(play: Play): void {
       items: () => play.session?.itemsInWorld ?? [],
       /** Dibujo de los muebles de un tipo que responden al tocarlos: centro de cada uno. */
       furniture: (type: string) => play.view?.touchable(type) ?? [],
+      /** Dibujo en el que está un mueble que se mueve solo. */
+      frame: (type: string) => play.view?.frameOf(type),
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,

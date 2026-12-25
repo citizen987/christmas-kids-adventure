@@ -5,6 +5,7 @@ import backgroundUrl from '../../assets/graficos/escenario.png';
 import { facingFor, type Target } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
+import { Ambient } from './ambient.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
@@ -22,6 +23,7 @@ export class WorldScene extends Phaser.Scene {
   furniture!: FurnitureSprites;
   private items!: ItemSprites;
   private lighting!: Lighting;
+  readonly ambient = new Ambient();
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
@@ -44,7 +46,7 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
     this.items = new ItemSprites(this, this.lighting);
-    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting);
+    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down');
       this.actors.set(c.id, actor);
@@ -95,10 +97,15 @@ export class WorldScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    const { session, speed, frozen, onEvents } = this.options;
-    if (!this.hero || frozen()) return;
+    const { session, speed, frozen, paused, onEvents } = this.options;
+    if (!this.hero || paused()) return;
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
+    this.breathe();
+    if (frozen()) {
+      for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
+      return;
+    }
     // Con el juego en marcha no hay ninguna conversación abierta.
     if (this.outdated) this.showChanges();
     else for (const actor of this.actors.values()) actor.settle();
@@ -118,16 +125,22 @@ export class WorldScene extends Phaser.Scene {
       }
     }
     for (const actor of this.actors.values()) actor.animate(this.clock, actor.advance(seconds));
+    if (events.length) this.furniture.refresh();
+    this.follow();
+    if (events.length) onEvents(events);
+  }
+
+  /** Lo que sigue en marcha aunque alguien esté hablando. */
+  private breathe(): void {
+    const { talks } = this.options.session.state;
     const bob = Math.round(Math.sin(this.clock * 4));
     for (const [id, bubble] of this.bubbles) {
       const { sprite, tall, visible } = this.actors.get(id)!;
-      bubble.setVisible(visible && !session.state.talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
+      bubble.setVisible(visible && !talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
     }
-    if (events.length) this.furniture.refresh();
     this.furniture.animate(this.clock);
     this.items.animate(this.clock);
-    this.follow();
-    if (events.length) onEvents(events);
+    this.ambient.animate(this.clock, this.cameras.main.worldView);
   }
 
   private showChanges(): void {

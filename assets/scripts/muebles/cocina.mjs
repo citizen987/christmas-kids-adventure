@@ -1,5 +1,6 @@
 /** Muebles: cocina y recibidor. */
 import { barra, bloque, bola, mullido, pintar, puerta, retrato, torno, vaciar, veta } from '../modelo.mjs';
+import { animar, conAire, vapor } from './animado.mjs';
 import { Lienzo } from '../lienzo.mjs';
 import { M, dibujo } from '../volumen.mjs';
 
@@ -48,7 +49,7 @@ export const cocina = () => ({
   nevera: retrato(24, 54, nevera(), 7),
   encimera: modulo([tapa, ...puertas, torno(M.rojo, [-0.5, -1, 23], 7.4, 4.2), torno(M.crema, [-0.5, -1, 30], 1.6, 4.6), bola(M.rojo, [-0.5, -1, 32.4], 1.2)]),
   encimera_tarta: modulo([tapa, ...puertas, torno(M.metal, [-0.5, 0, 23], 1.2, 7), torno(M.oscura, [-0.5, 0, 24], 5, 5.8), torno(M.rosa, [-0.5, 0, 28.6], 1.6, 6.1), ...[[-3, 0], [2, -2], [1.4, 2.4]].map(([x, y]) => bola(M.rojo, [x, y, 31], 1.3))]),
-  horno: horno(),
+  horno: animar(conAire(horno(), 14), (c, n, a) => vapor(c, 7.5, 18, 14, a, 2.5)),
   fregadero: modulo([vaciar(tapa, bloque(M.agua, [0, 0.6, 18], [12, 8, 9], 1.4), M.metal), bloque(M.agua, [0, 0.6, 21], [12, 8, 0.8], 0.3), ...puertas, barra(M.metal, [0, -5, 23], [0, -5, 31], 0.9), barra(M.metal, [0, -5, 31], [0, 0, 31], 0.9), barra(M.metal, [0, 0, 31], [0, 0, 29], 0.9)]),
   isla_cocina: retrato(66, 46, isla(), 12),
   barril: retrato(24, 38, barril(), 9),

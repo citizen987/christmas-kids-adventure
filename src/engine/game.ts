@@ -11,6 +11,8 @@ export interface GameView {
   screenOf(p: Point): Point;
   /** Centro de los muebles de un tipo que ahora responden al tocarlos. */
   touchable(type: string): Point[];
+  /** Dibujo en el que está un mueble que se mueve solo. */
+  frameOf(type: string): number | undefined;
 }
 
 export interface GameOptions {
@@ -19,8 +21,10 @@ export interface GameOptions {
   speed: () => number;
   /** Objeto del inventario elegido para usarlo. */
   using: () => string | undefined;
-  /** Mientras devuelva `true`, el mundo se queda quieto y no atiende toques. */
+  /** Mientras devuelva `true`, nadie anda ni se atienden toques, pero el ambiente sigue. */
   frozen: () => boolean;
+  /** Mientras devuelva `true`, no se mueve nada. */
+  paused: () => boolean;
   onEvents: (events: GameEvent[]) => void;
 }
 
@@ -29,7 +33,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = viewport();
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, screenOf: (p) => scene.screenOf(p), touchable: (type) => scene.furniture.touchable(type) }),
+      () => resolve({ destroy, screenOf: (p) => scene.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type) }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

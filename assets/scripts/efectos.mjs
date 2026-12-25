@@ -67,6 +67,15 @@ export const efectos = () => ({
     for (let i = 3; i < c.data.length; i += 4) if (c.data[i]) c.data[i] = 80;
     return c;
   })(),
+  /** Luz del fuego en el suelo, en tres anillos. */
+  resplandor: (() => {
+    const c = new Lienzo(80, 68);
+    for (let y = 0; y < 68; y++) for (let x = 0; x < 80; x++) {
+      const d = Math.hypot((x - 39.5) / 40, (y - 33.5) / 34) + ((x + y) % 2) * 0.04;
+      if (d < 1) c.px(x, y, '#ffa040', d < 0.4 ? 48 : d < 0.7 ? 28 : 12);
+    }
+    return c;
+  })(),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
   brillo: plano(9, 9, (c) => c.rect(4, 0, 1, 9, P.blanco).rect(0, 4, 9, 1, P.blanco).rect(3, 3, 3, 3, '#ffe9a8'), false),

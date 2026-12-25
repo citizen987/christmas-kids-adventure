@@ -10,6 +10,7 @@ import { escenario } from './escenario/index.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes, retratos } from './personajes/index.mjs';
+import { tira } from './muebles/animado.mjs';
 import { muebles } from './muebles/index.mjs';
 
 const pedidos = process.argv.slice(2);
@@ -28,7 +29,10 @@ const guardar = (ruta, dibujo, siempre = false) => {
 const colocables = compile().furniture;
 const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
 
-const grupos = { personaje: personajes(), retrato: retratos(), mueble: enUso({ ...muebles(), ...jardin() }), objeto: objetos(), efecto: efectos() };
+const decorado = enUso({ ...muebles(), ...jardin() });
+const animados = Object.fromEntries(Object.entries(decorado).filter(([, d]) => d.cuadros).map(([id, d]) => [id, tira(d.cuadros)]));
+
+const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado, animacion: animados, objeto: objetos(), efecto: efectos() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }
