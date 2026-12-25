@@ -1,8 +1,13 @@
-/* Un píxel de los dibujos mide --px, que `scale.ts` ajusta a la pantalla. La letra pixel tiene 10 por cuerpo. */
-/* Andika, para leer; Cuento, la letra pixel, para títulos, botones y carteles. */
-@font-face { font-family: Andika; font-weight: 400; font-display: block; src: url('@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: Andika; font-weight: 700; font-display: block; src: url('@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: Cuento; font-weight: 700; font-display: block; src: url('../../../assets/interfaz/cuento-negrita.ttf') format('truetype'); }
+/* Un píxel de los dibujos mide --px, que `scale.ts` ajusta a la pantalla. */
+/* `size-adjust`: con --px de 2, cada píxel de la letra ocupa un número entero de píxeles en pantallas de densidad 3. */
+@font-face {
+  font-family: 'Jersey 10';
+  font-display: block;
+  src: url('@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2') format('woff2');
+  size-adjust: 124.4%;
+  ascent-override: 80%;
+  descent-override: 20%;
+}
 
 :root {
   --noche: #141a3a;
@@ -13,7 +18,7 @@
   --oro: #ffd45c;
   --px: 2px;
   --relleno: #f8e9c6;
-  /* Píxeles de letra por cuerpo. */
+  /* Tamaño de la letra, en píxeles de los dibujos. */
   --cuerpo: 10;
 }
 :root[data-text='grande'] { --cuerpo: 12.5; }
@@ -27,7 +32,9 @@ html, body, #app {
   overflow: hidden;
   background: var(--noche);
   color: var(--crema);
-  font-family: Andika, ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+  /* Solo tiene un grosor, ya grueso: que el navegador no invente otro. */
+  font-synthesis: none;
+  font-family: 'Jersey 10', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
   line-height: 1.3;
   overscroll-behavior: none;
   touch-action: manipulation;
@@ -36,8 +43,6 @@ html, body, #app {
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
-
-h1, h2, .boton, .estancia, .coleccion, .caja strong { font-family: Cuento, Andika, sans-serif; }
 
 .escenario, .capa { position: fixed; inset: 0; overflow: hidden; }
 .escenario { touch-action: none; }

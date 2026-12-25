@@ -101,7 +101,7 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 
 **Por qué:** los menús son lo primero que se ve y desentonaban con la casa. Libro y carta son objetos navideños y, además, papel liso sobre el que se lee bien.
 **Sigue siendo HTML:** los textos se adaptan al tamaño elegido, los lee un lector de pantalla y las pruebas los encuentran. Los dibujos solo visten.
-**Letra propia** (cambiada en parte por la 20): las fuentes gratuitas son de terceros, y la del móvil rompe el dibujo. Coste: un idioma con signos nuevos obliga a dibujarlos.
+**Letra propia** (sustituida por la 20): las fuentes gratuitas son de terceros, y la del móvil rompe el dibujo. Coste: un idioma con signos nuevos obliga a dibujarlos.
 **Alternativas:** imágenes completas por pantalla (no se adaptan a cada móvil ni al texto grande); interfaz dentro de Phaser (obliga a cargarlo ya en el menú y pierde accesibilidad).
 
 ## 18. El escenario se calcula a partir de lo que ha pasado
@@ -117,9 +117,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** partidas al azar que siempre son las mismas, hasta que han salido todas las escenas. Si falla, se puede repetir.
 **Límite:** no prueba todas las combinaciones; un atasco muy raro podría escaparse.
 
-## 20. Andika para leer, letra pixel para decorar
+## 20. Una sola letra, pixel y gruesa: Jersey 10
 
-**Por qué:** con 10 píxeles por letra, los trazos finos y los escalones cansan en frases enteras, sobre todo a quien empieza a leer. Andika está hecha para la lectoescritura: «a» y «g» como las del colegio y letras que no se confunden.
+**Por qué:** la primera, propia, tenía 10 píxeles por letra y trazos finos: cansaba en frases enteras. Jersey 10 sigue siendo pixel, pero con el trazo el doble de grueso y más detalle en cada letra.
+**Una para todo:** se probó Andika, sin píxeles, en los textos y la propia en los títulos. Se leía bien, pero la mezcla quedaba extraña.
 **Excepción a «nada de terceros»:** pedida por la persona responsable. Licencia libre (SIL OFL), que permite usarla y publicarla; va dentro de la compilación, sin CDN.
-**Alternativas probadas en el diálogo real:** la pixel en negrita (más densa y ancha), Pixelify Sans (la «e» y la «a» se confunden), Patrick Hand (estrecha), Atkinson, Lexend y Nunito (claras, pero no pensadas para aprender a leer).
-**Coste:** unos 50 KB más en la hoja de estilos y dos estilos de letra que conviven.
+**Alternativas probadas en el diálogo real:** la propia en negrita o suavizada, Andika pasada a píxeles, Pixelify Sans, Jersey 15 y 20, VT323 y varias sin píxeles.
+**Coste:** solo tiene un grosor; se destaca con el color y el tamaño.
