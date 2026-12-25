@@ -1,5 +1,24 @@
 # Registro de iteraciones
 
+## Iteración 8 — Interfaz de cuento de Navidad (0.8.0)
+
+**Análisis:** el escenario tenía luz, volumen y materiales, y encima había rectángulos planos con la letra del móvil. En los juegos pixel art con interfaces cuidadas se repiten tres ideas: los menús son objetos del mundo (libros, cartas, carteles), los marcos se estiran sin deformar las esquinas y todo comparte tamaño de píxel, también la letra.
+
+**Entregado**
+
+- Menú: la tapa de un cuento de cuero rojo y oro, sobre un pueblo nevado de noche, con guirnalda de luces y copos cayendo.
+- Elegir protagonista, Ajustes y Pausa: páginas de ese libro, con lazo en el título y marcapáginas.
+- Diálogos, avisos y confirmaciones: cartas con orla de correo aéreo y lacre. El retrato va en el sello.
+- En la partida: cartel de madera colgante, bola del árbol para la pausa, cajitas para los objetos y etiqueta de regalo para los avisos.
+- Botones de tela con puntadas; el principal, con nieve encima. El progreso se llena como un bastón de caramelo.
+- Letra pixel propia, con los signos de los tres idiomas.
+
+**Para probar**
+
+- ¿Se lee bien la letra nueva en los diálogos, también quien está empezando a leer? En Ajustes está el tamaño grande.
+- ¿Se reconoce la bola como botón de pausa?
+- Girar el móvil en el menú y en Ajustes.
+
 ## Iteración 7 — Usar, tocar y tres idiomas (0.7.0)
 
 **Entregado**

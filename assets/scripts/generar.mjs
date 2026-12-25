@@ -7,8 +7,11 @@ import { compile } from '../../tools/content/compile.ts';
 import { Lienzo } from './lienzo.mjs';
 import { objetos, efectos } from './efectos.mjs';
 import { escenario } from './escenario/index.mjs';
+import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes } from './personajes.mjs';
+import { GLIFOS, negrita } from './letra/glifos.mjs';
+import { ttf } from './letra/ttf.mjs';
 import { muebles } from './muebles/index.mjs';
 
 const pedidos = process.argv.slice(2);
@@ -43,4 +46,12 @@ for (let j = 0; j < h * 6; j++) for (let i = 0; i < w * 6; i++) {
   if (hoja.data[o + 3]) icono.data.set(hoja.data.subarray(o, o + 4), ((j + 12) * 192 + i + 18) * 4);
 }
 guardar('public/icono.png', icono);
+
+// La interfaz la usa el CSS, no Phaser: va fuera de `graficos/` para que no entre en el atlas.
+for (const [id, dibujo] of Object.entries(interfaz())) guardar(`assets/interfaz/${id}.png`, dibujo);
+if (!pedidos.length || pedidos.includes('letra')) {
+  const gorda = Object.fromEntries(Object.entries(GLIFOS).map(([letra, glifo]) => [letra, negrita(letra, glifo)]));
+  writeFileSync(new URL('assets/interfaz/cuento.ttf', raiz), ttf(GLIFOS, { familia: 'Cuento', peso: 400 }));
+  writeFileSync(new URL('assets/interfaz/cuento-negrita.ttf', raiz), ttf(gorda, { familia: 'Cuento', peso: 700 }));
+}
 console.log(`${total} dibujos guardados`);

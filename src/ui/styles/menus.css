@@ -1,65 +1,93 @@
-/* Menús */
+/* Pantallas completas: noche nevada con guirnalda. */
 .pantalla, .velo {
   position: absolute;
   inset: 0;
   display: flex;
   overflow-y: auto;
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(44px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
-.pantalla {
-  background:
-    radial-gradient(circle at 20% 30%, #fff8 0 2px, transparent 3px) 0 0 / 90px 110px,
-    radial-gradient(circle at 70% 60%, #fff5 0 1.5px, transparent 2.5px) 0 0 / 70px 80px,
-    linear-gradient(#1c2440, #35528f);
-}
-.velo { background: #1c2440c8; }
+.velo { background: #141a3acc; }
+.pantalla { z-index: 1; }
 .pantalla > *, .velo > * { margin: auto; }
 
-.menu { flex-direction: column; align-items: center; gap: 24px; }
-.portada { margin-bottom: 0; text-align: center; }
-.opciones { margin-top: 0; }
-h1 {
-  font-size: clamp(2rem, 11vw, 3.2rem);
-  line-height: 1;
-  font-weight: 900;
-  max-width: 9em;
-  margin: 0 auto;
-  color: var(--oro);
-  text-shadow: 0 3px 0 var(--rojo), 0 6px 0 var(--rojo-o);
+.capa:has(> .pantalla) {
+  background:
+    url('../../../assets/interfaz/paisaje.png') calc(50% + 100px) 100% / calc(256 * var(--px)) auto repeat-x,
+    url('../../../assets/interfaz/luna.png') calc(100% - 20px) 60px / calc(46 * var(--px)) auto no-repeat,
+    url('../../../assets/interfaz/estrellas.png') 0 0 / calc(128 * var(--px)) auto,
+    linear-gradient(#141a3a 0 18%, #1b2450 0 40%, #26346a 0 62%, #355088 0);
 }
-.lema { margin-top: 18px; }
-.reparto { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin-top: 16px; }
-.opciones, .panel { width: min(100%, 22rem); display: flex; flex-direction: column; gap: 12px; }
-.panel {
-  background: var(--crema);
-  color: var(--tinta);
-  border: 4px solid var(--tinta);
-  box-shadow: 0 0 0 4px var(--rojo);
-  padding: 20px;
+.capa:has(> .pantalla)::before, .capa:has(> .pantalla)::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; }
+/* Copos: la capa mide un dibujo más de lo que se ve y baja justo ese tramo. */
+.capa:has(> .pantalla)::before {
+  top: calc(-128 * var(--px));
+  bottom: 0;
+  background: url('../../../assets/interfaz/copos.png') 0 0 / calc(128 * var(--px)) auto;
+  animation: nevar 14s linear infinite;
+}
+@keyframes nevar { to { transform: translateY(calc(128 * var(--px))); } }
+/* Dos fotogramas, uno encima de otro: las bombillas se turnan. */
+.capa:has(> .pantalla)::after {
+  top: 0;
+  height: calc(28 * var(--px));
+  background: url('../../../assets/interfaz/guirnalda.png') 50% 0 / calc(96 * var(--px)) auto repeat-x;
+  animation: bombillas 1.6s steps(1) infinite;
+}
+@keyframes bombillas { 50% { background-position-y: calc(-28 * var(--px)); } }
+
+/* Menú principal: la tapa del cuento y sus botones */
+.menu { flex-direction: column; align-items: center; gap: 26px; }
+.portada {
+  --relleno: #a73343;
+  position: relative;
+  width: min(100%, 370px);
+  margin-bottom: 0;
+  padding: 44px 34px 38px 54px;
   text-align: center;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/portada.png') 19 20 19 29 fill / calc(19 * var(--px)) calc(20 * var(--px)) calc(19 * var(--px)) calc(29 * var(--px)) round;
 }
-.panel .dibujo { margin: 0 auto; }
-h2 { font-size: 1.4rem; line-height: 1.15; }
-.detalle { text-align: center; font-size: 0.85rem; }
-.aviso { background: var(--oro); color: var(--tinta); padding: 10px 12px; font-size: 0.9rem; }
-
-.protagonistas, .grupo { display: flex; gap: 10px; }
-.protagonista { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 170px; }
-.protagonista, .opcion { flex: 1; padding: 8px; font-weight: 700; border: 3px solid #cbb999; background: var(--papel); }
-[aria-pressed='true'] { border-color: var(--rojo); background: #fff; box-shadow: 0 0 0 2px var(--rojo); }
-label { text-align: left; font-weight: 700; }
-input {
-  width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; color: inherit;
-  border: 3px solid var(--tinta); border-radius: 0; background: #fff; user-select: text; -webkit-user-select: text;
+/* Ramita de acebo sobre el título */
+.portada::before {
+  content: '';
+  display: block;
+  width: calc(30 * var(--px));
+  height: calc(16 * var(--px));
+  margin: -18px auto 6px;
+  background: url('../../../assets/interfaz/acebo.png') 0 0 / 100% 100%;
 }
-.opcion { min-height: 48px; }
-.grupo { flex-wrap: wrap; }
-.ajuste { text-align: left; display: grid; gap: 6px; font-weight: 700; }
-.progreso { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: left; }
-.progreso dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+h1 {
+  font-size: calc(20 * var(--px));
+  line-height: 1;
+  color: var(--oro);
+  text-shadow: 0 2px 0 #c9802c, 0 4px 0 var(--rojo-o), 2px 4px 0 var(--rojo-o), -2px 2px 0 var(--rojo-o), 2px 0 0 var(--rojo-o), 0 -2px 0 var(--rojo-o);
+}
+.lema { margin-top: 12px; text-shadow: 0 var(--px) 0 var(--rojo-o); }
+.reparto {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 12px -8px 0;
+  padding: 14px 4px 10px;
+  background: #26346a url('../../../assets/interfaz/paisaje.png') 0 100% / calc(256 * var(--px)) auto padding-box;
+  border: calc(2 * var(--px)) solid transparent;
+  border-image: url('../../../assets/interfaz/marco_oro.png') 5 / calc(5 * var(--px)) round;
+}
+.opciones { width: min(100%, 17rem); margin-top: 0; display: flex; flex-direction: column; gap: 14px; }
+/* Letra suelta sobre el paisaje: con fondo, para que se lea también en la nieve. */
+.detalle, .cargando { align-self: center; padding: 3px 10px; text-align: center; background: #141a3ab8; }
+.aviso {
+  padding: 14px 18px;
+  color: var(--tinta);
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/carta.png') 13 fill / calc(13 * var(--px)) round;
+}
 
+@media (max-width: 359px) { h1 { font-size: calc(15 * var(--px)); } .portada { padding-left: 46px; padding-right: 24px; } .reparto .dibujo { zoom: 0.75; } }
 @media (orientation: landscape) and (max-height: 520px) {
-  .menu { flex-direction: row; }
+  .menu { flex-direction: row; padding-top: 16px; padding-bottom: 16px; }
+  .portada { width: 400px; padding-top: 38px; padding-bottom: 32px; }
+  h1 { font-size: calc(15 * var(--px)); }
   .menu > .portada, .menu > .opciones { margin: auto; }
-  h1 { font-size: 2.2rem; }
 }

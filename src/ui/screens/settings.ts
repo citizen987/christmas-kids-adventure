@@ -19,7 +19,7 @@ export function settingsScreen(o: {
       el('span', {}, t(`settings.${key}.label`)), el('div', { class: 'grupo' }, ...buttons));
   };
   return el('section', { class: 'pantalla', 'data-testid': 'settings' },
-    el('div', { class: 'panel' },
+    el('div', { class: 'panel libro' },
       el('h2', {}, t('settings.title')),
       // Cada idioma con su propio nombre, para encontrarlo aunque no se entienda el resto.
       choice('language', o.language, o.languages.map(({ id, name }) => ({ value: id, label: name, lang: id }))),

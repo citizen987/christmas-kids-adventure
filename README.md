@@ -55,4 +55,4 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Estado
 
-Iteración 7: se puede jugar en castellano, catalán e inglés. Se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 8: se puede jugar en castellano, catalán e inglés, con interfaz de cuento de Navidad. Se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

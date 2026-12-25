@@ -4,6 +4,7 @@ import { pickLanguage } from '../logic/i18n.ts';
 import { openStore, SaveManager } from '../logic/save/storage.ts';
 import { el } from '../ui/dom.ts';
 import { Overlay } from '../ui/overlay.ts';
+import { fitPixels } from '../ui/scale.ts';
 import type { AppContext } from './context.ts';
 import { debugSpeed, exposeDebug } from './debug.ts';
 import { Menus } from './menus.ts';
@@ -36,6 +37,8 @@ export class App {
       },
     };
     applySettings();
+    fitPixels();
+    window.addEventListener('resize', fitPixels);
     root.replaceChildren(context.stage, context.layer, context.overlay.root);
 
     const haste = debugSpeed();

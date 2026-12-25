@@ -1,0 +1,28 @@
+/* Botones de tela con ribete dorado. El principal lleva nieve encima. */
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+.boton {
+  --relleno: #37894f;
+  position: relative;
+  min-height: 52px;
+  padding: 8px 20px 14px;
+  font-weight: 700;
+  color: var(--crema);
+  text-shadow: 0 var(--px) 0 #123a2c;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/boton_verde.png') 9 fill / calc(9 * var(--px)) round;
+}
+.boton.principal { padding-top: 14px; min-height: 58px; margin-top: 4px; --relleno: #c43a40; border-image-source: url('../../../assets/interfaz/boton_rojo.png'); text-shadow: 0 var(--px) 0 var(--rojo-o); }
+.boton.peligro { --relleno: #f8e9c6; border-image-source: url('../../../assets/interfaz/boton_papel.png'); color: var(--rojo); text-shadow: none; }
+.boton.principal::before {
+  content: '';
+  position: absolute;
+  inset: calc(-5 * var(--px)) calc(-1 * var(--px)) auto;
+  height: calc(12 * var(--px));
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/nieve.png') 0 12 fill / 0 calc(12 * var(--px)) round stretch;
+  background: linear-gradient(#eaf1fa, #eaf1fa) 50% calc(2 * var(--px)) / calc(100% - 8 * var(--px)) calc(4 * var(--px)) no-repeat;
+  pointer-events: none;
+}
+.boton:active { transform: translateY(var(--px)); filter: brightness(0.88); }

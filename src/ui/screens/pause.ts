@@ -1,15 +1,21 @@
 import { t } from '../../content.ts';
 import { button, el } from '../dom.ts';
 
+interface Count { done: number; total: number }
+
+/** Un renglón con su cuenta y su barra. */
+const row = (label: string, { done, total }: Count) => el('div', {},
+  el('dt', {}, label), el('dd', {}, `${done} / ${total}`),
+  el('dd', { class: 'barra', 'aria-hidden': 'true', style: `--parte: ${done / total}` }));
+
 export function pausePanel(o: {
-  rooms: string; people: string; onResume: () => void; onRestart: () => void; onExit: () => void;
+  rooms: Count; people: Count; onResume: () => void; onRestart: () => void; onExit: () => void;
 }): HTMLElement {
   return el('section', { class: 'velo', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('pause.title'), 'data-testid': 'pause' },
-    el('div', { class: 'panel' },
+    el('div', { class: 'panel libro' },
       el('h2', {}, t('pause.title')),
       el('dl', { class: 'progreso' },
-        el('dt', {}, t('pause.rooms')), el('dd', {}, o.rooms),
-        el('dt', {}, t('pause.people')), el('dd', {}, o.people)),
+        row(t('pause.rooms'), o.rooms), row(t('pause.people'), o.people)),
       button(t('pause.resume'), o.onResume, 'principal'),
       button(t('pause.restart'), o.onRestart),
       button(t('pause.exit'), o.onExit)));

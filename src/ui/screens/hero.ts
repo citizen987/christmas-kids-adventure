@@ -23,7 +23,7 @@ export function heroScreen(o: {
     options.forEach((b, i) => b.setAttribute('aria-pressed', String(o.heroes[i] === hero)));
   };
   select(selected);
-  const form = el('form', { class: 'panel' },
+  const form = el('form', { class: 'panel libro' },
     el('h2', {}, t('hero.title')),
     el('div', { class: 'protagonistas' }, ...options),
     el('label', { for: 'nombre' }, t('hero.name')), input,

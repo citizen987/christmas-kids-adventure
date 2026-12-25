@@ -29,5 +29,5 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   };
   show();
   return el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next },
-    el('span', { class: 'caja' }, face, el('span', { class: 'texto' }, name, text, el('small', {}, t('dialog.next')))));
+    el('span', { class: 'caja' }, face, name, text, el('small', {}, t('dialog.next'))));
 }

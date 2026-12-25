@@ -96,3 +96,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué:** son dos toques sencillos, sin precisión ni gestos escondidos, y mientras tanto se lee qué hacer.
 **Alternativa:** arrastrar el objeto. En el móvil el dedo tapa el destino y no se puede llevar algo a otra estancia sin soltarlo.
 **Solo responden los muebles con escena:** si contestaran todos, tocar el suelo cerca de uno interrumpiría el paseo.
+
+## 17. La interfaz, con dibujos y letra propios
+
+**Por qué:** los menús son lo primero que se ve y desentonaban con la casa. Libro y carta son objetos navideños y, además, papel liso sobre el que se lee bien.
+**Sigue siendo HTML:** los textos se adaptan al tamaño elegido, los lee un lector de pantalla y las pruebas los encuentran. Los dibujos solo visten.
+**Letra propia:** las fuentes gratuitas son de terceros, y la del móvil rompe el dibujo. Coste: un idioma con signos nuevos obliga a dibujarlos.
+**Alternativas:** imágenes completas por pantalla (no se adaptan a cada móvil ni al texto grande); interfaz dentro de Phaser (obliga a cargarlo ya en el menú y pierde accesibilidad).

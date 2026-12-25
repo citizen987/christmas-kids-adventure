@@ -35,6 +35,7 @@ test('capturas', async ({ page }) => {
   const elisa = await page.evaluate(() => window.__juego.screenOf({ x: 394, y: 416 })!);
   await page.touchscreen.tap(elisa.x, elisa.y);
   await expect(page.getByTestId('dialog')).toBeVisible();
+  await page.waitForTimeout(400);
   await foto(page, '05-dialogo');
   await en(page, 292, 640);
   await foto(page, '06-jardin');

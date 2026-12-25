@@ -15,7 +15,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm test` | Tests de la lógica (menos de un segundo) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
 | `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/estancias/`, `data/escenario.yaml` o `data/mobiliario.yaml`, porque el fondo lleva las sombras de los muebles |
-| `npm run assets -- roman sofa` | Redibujar solo esos |
+| `npm run assets -- roman sofa` | Redibujar solo esos (`letra` rehace la fuente) |
 | `npm run capturas` | Rehacer `docs/capturas/` |
 
 `@playwright/test` está fijado a la versión del Chromium preinstalado en las sesiones en la nube. No la subas sin comprobarlo.
@@ -30,6 +30,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Público:** niños de 7 años acompañados de sus padres. Textos cortos, con guiños para adultos. Partida de 15 minutos como máximo, sin contar lo opcional.
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos.
+- **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con letra propia. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
 - **El contenido va en `data/`, nunca en el código:** ni nombres de personajes, objetos o estancias, ni frases, ni puzles. Si el guion necesita algo que no existe, se añade una condición o un efecto en `src/logic/story/`, no un caso especial.

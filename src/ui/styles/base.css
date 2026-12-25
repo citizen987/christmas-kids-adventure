@@ -1,17 +1,20 @@
+/* Un píxel de los dibujos mide --px, que `scale.ts` ajusta a la pantalla. La letra tiene 10 píxeles por cuerpo. */
+@font-face { font-family: Cuento; font-weight: 400; font-display: block; src: url('../../../assets/interfaz/cuento.ttf') format('truetype'); }
+@font-face { font-family: Cuento; font-weight: 700; font-display: block; src: url('../../../assets/interfaz/cuento-negrita.ttf') format('truetype'); }
+
 :root {
-  --noche: #1c2440;
-  --tinta: #2b1d2e;
-  --crema: #fbf7ef;
-  --papel: #f0dfc0;
-  --rojo: #b92a36;
-  --rojo-o: #7c1a2c;
-  --verde: #22713f;
-  --verde-o: #174c33;
-  --oro: #f4c04a;
-  --base: 18px;
+  --noche: #141a3a;
+  --tinta: #43203a;
+  --crema: #fdf4dc;
+  --rojo: #a3222f;
+  --rojo-o: #6d1830;
+  --oro: #ffd45c;
+  --px: 2px;
+  --relleno: #f8e9c6;
+  --base: calc(10 * var(--px));
   font-size: var(--base);
 }
-:root[data-text='grande'] { --base: 22px; }
+:root[data-text='grande'] { --base: calc(12.5 * var(--px)); }
 
 * { box-sizing: border-box; margin: 0; }
 
@@ -20,8 +23,8 @@ html, body, #app {
   overflow: hidden;
   background: var(--noche);
   color: var(--crema);
-  font-family: ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-  line-height: 1.35;
+  font-family: Cuento, ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+  line-height: 1.3;
   overscroll-behavior: none;
   touch-action: manipulation;
   user-select: none;
@@ -33,24 +36,14 @@ html, body, #app {
 .escenario, .capa { position: fixed; inset: 0; overflow: hidden; }
 .escenario { touch-action: none; }
 .escenario canvas { display: block; image-rendering: pixelated; }
-.capa { pointer-events: none; }
+.capa { pointer-events: none; image-rendering: pixelated; }
 .capa > * { pointer-events: auto; }
+.boton, .panel, .libro h2, .portada, .caja, .estancia {
+  /* Color del centro del marco, por debajo: tapa la línea que asoma si el ancho no es exacto. */
+  background: linear-gradient(var(--relleno), var(--relleno)) 50% 50% / calc(100% - 12 * var(--px)) calc(100% - 12 * var(--px)) no-repeat;
+}
 .dibujo { image-rendering: pixelated; display: block; flex: none; }
 
-/* Botones */
-button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-.boton {
-  min-height: 52px;
-  padding: 8px 16px;
-  font-weight: 700;
-  color: var(--crema);
-  background: var(--verde);
-  border: 3px solid var(--tinta);
-  box-shadow: inset 0 -5px 0 var(--verde-o);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-.boton.principal { background: var(--rojo); box-shadow: inset 0 -5px 0 var(--rojo-o); }
-.boton.peligro { color: var(--rojo-o); background: var(--crema); border-color: var(--rojo-o); box-shadow: none; }
-.boton:active { transform: translateY(2px); box-shadow: none; }
-
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -33,8 +33,9 @@ Tres reglas mantienen las piezas separadas:
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, avisos |
 | | `hud/` | Indicadores, inventario y caja de diálogo |
+| | `scale` | Que cada píxel dibujado ocupe píxeles reales enteros |
 | | `overlay` | Capa de pausa y preguntas |
-| | `styles/` | Un CSS por parte |
+| | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
 | `src/app/` | `app`, `menus`, `play` | Arranque, menús y partida en pantalla con autoguardado |
 | | `debug` | Ayudas para las pruebas |
 
@@ -62,6 +63,8 @@ Tres reglas mantienen las piezas separadas:
 - El dibujo se busca por el nombre: el objeto `galleta` usa `objeto/galleta.png`.
 - `assets/scripts/` los dibuja: `muebles/` por estancia, `jardin`, `personajes`, `efectos` (y objetos) y `escenario/` por capas (suelos, muros, exterior, luces, vallas).
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
+- `assets/interfaz/` tiene los marcos, adornos y la letra de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibujan `interfaz/` y `letra/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
+- La letra se dibuja con `#` en `letra/glifos.mjs`; `ttf.mjs` la convierte en fuente, y la negrita sale sola. Un test avisa si un texto usa un signo que falta.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble. Lee los PNG ya guardados, así que respeta los retoques a mano.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería.
 - Cada estancia pertenece a una zona de luz. El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.

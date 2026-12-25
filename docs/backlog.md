@@ -1,6 +1,6 @@
 # Backlog
 
-## Siguiente: iteración 8 — Primer regalo
+## Siguiente: iteración 9 — Primer regalo
 
 El guion general está aprobado y se escribe en `data/guion/`. Ya se pueden tocar muebles, usar objetos y recordar permisos. Falta en código que un personaje se mueva o cambie de sitio, para que Zuco se levante del regalo.
 

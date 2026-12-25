@@ -1,25 +1,62 @@
 /* Encima del juego */
-.hud { position: absolute; inset: 0; pointer-events: none; }
+.hud { position: absolute; inset: 0; pointer-events: none; --arriba: max(12px, env(safe-area-inset-top)); }
 .hud > button, .inventario > button { pointer-events: auto; }
-.estancia, .globo-aviso { background: var(--tinta); color: var(--crema); padding: 6px 12px; }
+
+/* Cartel de madera colgado del borde de la pantalla */
 .estancia {
+  --relleno: #6d3e2c;
   position: absolute;
-  top: max(12px, env(safe-area-inset-top));
+  top: var(--arriba);
   left: max(12px, env(safe-area-inset-left));
   max-width: calc(100% - 96px);
+  min-height: 48px;
+  padding: 11px 18px;
   font-weight: 700;
+  text-shadow: 0 var(--px) 0 #2a1420;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/cartel.png') 7 fill / calc(7 * var(--px)) round;
+  transform-origin: left top;
 }
 .estancia:empty { display: none; }
+.estancia::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 2 * var(--px));
+  left: 16px;
+  right: 16px;
+  height: calc(var(--arriba) + var(--px));
+  background:
+    url('../../../assets/interfaz/cadena.png') 0 100% / calc(5 * var(--px)) auto repeat-y,
+    url('../../../assets/interfaz/cadena.png') 100% 100% / calc(5 * var(--px)) auto repeat-y;
+}
+@keyframes entrar {
+  from { transform: translateY(-130%); }
+  60% { transform: translateY(6%) rotate(1.5deg); }
+  80% { transform: rotate(-0.8deg); }
+}
+.estancia.nueva { animation: entrar 0.5s ease-out; }
+
+/* Bola del árbol que abre la pausa */
 .pausa {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
-  width: 52px;
-  padding: 0;
-  display: grid;
-  place-items: center;
+  top: calc(var(--arriba) - 6px);
+  right: max(10px, env(safe-area-inset-right));
+  width: calc(30 * var(--px));
+  height: calc(36 * var(--px));
+  background: url('../../../assets/interfaz/bola.png') 0 0 / 100% 100%;
+  transform-origin: 50% 0;
 }
-.pausa::before { content: ''; width: 16px; height: 18px; border: solid var(--crema); border-width: 0 5px; }
+.pausa::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 2 * var(--px));
+  left: calc(50% - 2.5 * var(--px));
+  width: calc(5 * var(--px));
+  height: var(--arriba);
+  background: url('../../../assets/interfaz/cadena.png') 0 100% / 100% auto repeat-y;
+}
+.pausa:active { transform: rotate(8deg); }
+
 .inventario {
   position: absolute;
   bottom: max(12px, env(safe-area-inset-bottom));
@@ -27,28 +64,38 @@
   right: 0;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
-.hueco { width: 60px; height: 60px; display: grid; place-items: center; background: var(--papel); border: 3px solid var(--tinta); box-shadow: 0 0 0 3px var(--oro); }
-.hueco[aria-pressed='true'] { background: #fff; border-color: var(--rojo); box-shadow: 0 0 0 4px var(--rojo); transform: translateY(-6px); }
-.globo-aviso small { display: block; color: var(--oro); }
+.hueco { position: relative; width: calc(32 * var(--px)); height: calc(32 * var(--px)); padding: 0; display: grid; place-items: center; background: url('../../../assets/interfaz/hueco.png') 0 0 / 100% 100%; }
+/* El elegido para usarlo se levanta, con marco dorado y estrella. */
+.hueco[aria-pressed='true'] { background-image: url('../../../assets/interfaz/hueco_elegido.png'); transform: translateY(-6px); }
+.hueco:active { transform: translateY(var(--px)); }
+
+/* Etiqueta de regalo con el aviso */
 .globo-aviso {
   position: absolute;
   bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px);
   left: 50%;
   width: max-content;
-  max-width: min(90%, 26rem);
+  max-width: min(94%, 26rem);
+  min-height: 52px;
+  padding: 13px 20px 13px 42px;
+  color: var(--tinta);
   transform: translateX(-50%);
-  text-align: center;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/etiqueta.png') 9 6 9 16 fill / calc(9 * var(--px)) calc(6 * var(--px)) calc(9 * var(--px)) calc(16 * var(--px)) round stretch;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s, visibility 0.2s;
 }
-.globo-aviso.visible { opacity: 1; visibility: visible; }
-
-@keyframes entrar {
-  from { transform: translateY(-120%); }
-  60% { transform: translateY(8%) scale(1.12); }
+.globo-aviso::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 6 * var(--px));
+  left: calc(5 * var(--px));
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+  background: url('../../../assets/interfaz/ojal.png') 0 0 / 100% 100%;
 }
-.estancia { transform-origin: left top; }
-.estancia.nueva { animation: entrar 0.45s ease-out; }
+.globo-aviso small { display: block; font-size: inherit; color: var(--rojo-o); }
+.globo-aviso.visible { opacity: 1; visibility: visible; }

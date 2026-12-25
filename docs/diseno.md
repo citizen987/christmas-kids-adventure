@@ -71,6 +71,24 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 
 ## Estilo
 
+### Interfaz
+
+**La interfaz son objetos de Navidad,** no ventanas:
+
+| Dónde | Qué es |
+|---|---|
+| Menú | Tapa de un libro de cuentos, ante un pueblo nevado de noche |
+| Protagonista, Ajustes, Pausa | Página del libro, con lazo y marcapáginas |
+| Diálogos, avisos, confirmaciones | Carta con orla de correo aéreo; el retrato es el sello |
+| Estancia, pausa, objetos, avisos breves | Cartel de madera, bola del árbol, cajita, etiqueta de regalo |
+
+- El botón principal es rojo y tiene nieve; los demás son verdes. Los que borran algo son de papel, con letra roja.
+- Lo elegido lleva marco dorado y una estrella: no depende solo del color.
+- La letra, «Cuento», es propia. Debajo de un texto largo, siempre papel liso.
+- Si el móvil pide menos movimiento, no hay copos, luces ni balanceos.
+
+### Escenario
+
 Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, cálida, en contraste con la nieve.
 
 - **Una sola luz**, arriba a la izquierda. Cada mueble tiene tapa clara, frente medio y lado derecho oscuro.

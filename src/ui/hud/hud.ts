@@ -1,6 +1,6 @@
 /** Lo que se ve encima del juego: estancia, pausa, avisos, inventario y diálogos. */
 import { t } from '../../content.ts';
-import { button, el } from '../dom.ts';
+import { el } from '../dom.ts';
 import { dialogBox, type Speech } from './dialog.ts';
 import { Inventory } from './inventory.ts';
 
@@ -16,8 +16,7 @@ export class Hud {
   private message: string | null = null;
 
   constructor(onPause: () => void) {
-    const pause = button('', onPause, 'pausa');
-    pause.setAttribute('aria-label', t('pause.open'));
+    const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), onClick: onPause });
     this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.toastBox, this.inventory.root);
   }
 

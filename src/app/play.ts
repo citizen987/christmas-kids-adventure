@@ -28,7 +28,7 @@ export class Play {
   async start(state: GameState): Promise<void> {
     const { overlay, layer, stage, settings } = this.app;
     overlay.close();
-    layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', {}, t('game.loading'))));
+    layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', { class: 'cargando' }, t('game.loading'))));
     try {
       // Phaser pesa: se descarga al jugar, no al abrir el menú.
       const { startGame } = await import('../engine/game.ts');
@@ -62,8 +62,8 @@ export class Play {
     if (overlay.isOpen) return;
     const p = progress(session.world, session.state);
     overlay.show(pausePanel({
-      rooms: `${p.rooms} / ${p.totalRooms}`,
-      people: `${p.people} / ${p.totalPeople}`,
+      rooms: { done: p.rooms, total: p.totalRooms },
+      people: { done: p.people, total: p.totalPeople },
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
         const { hero, heroName } = session.state;
