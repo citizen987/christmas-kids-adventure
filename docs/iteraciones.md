@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 12.1 — Árbol del salón y puerta de casa (0.12.1)
+
+**Análisis:** las dos hojas de la puerta estaban pintadas dentro del hueco de paso, así que se andaba por encima de ellas.
+
+**Entregado**
+
+- Puerta roja de dos hojas, abierta de par en par contra la fachada, con una corona en cada una. El paso queda libre y las hojas estorban como cualquier mueble. Sale luz de casa a los escalones.
+- Farolas de la entrada, un poco más separadas para no tapar la puerta.
+- Árbol de Navidad en volumen: ramas sueltas, bolas, guirnaldas con luces, estrella y macetero con lazo.
+
+**Para probar**
+
+- Entrar y salir de casa varias veces, también pegado a los lados.
+- Pasar por delante y por detrás del árbol.
+
 ## Iteración 12 — El regalo dorado (0.12.0)
 
 **Entregado**
@@ -26,6 +41,8 @@
 **Para probar**
 
 - Una vuelta por toda la casa y el jardín. ¿Se reconoce cada mueble? ¿Alguno desentona?
+
+**Resultado:** muy bien. Se pide mejorar el árbol del salón y la puerta de casa.
 
 ## Iteración 11 — El regalo azul (0.11.0)
 

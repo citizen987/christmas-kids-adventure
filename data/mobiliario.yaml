@@ -24,9 +24,6 @@ ventana: {plano: pared}
 ventana_luz: {plano: pared}
 tacos: {plano: pared}
 campana: {plano: pared}
-corona: {plano: pared}
-puerta_izquierda: {plano: pared}
-puerta_derecha: {plano: pared}
 puerta_ninos: {plano: dintel}
 puerta_padres: {plano: dintel}
 puerta_abuelos: {plano: dintel}
@@ -37,6 +34,8 @@ puerta_recibidor: {plano: dintel}
 puerta_cocina: {plano: dintel}
 puerta_casa: {plano: dintel}
 puerta_cabana: {plano: dintel}
+hoja_izquierda: {base: [rect, 20, 8]}
+hoja_derecha: {base: [rect, 20, 8]}
 columna: {base: [ellipse, 12, 8]}
 litera: {base: [rect, 48, 24]}
 cama_doble: {base: [rect, 50, 46]}

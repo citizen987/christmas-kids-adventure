@@ -9,7 +9,7 @@ import { suelos } from './suelos.mjs';
 import { vallas } from './vallas.mjs';
 
 /** Luz de cada mueble que alumbra: desplazamiento, radio y fuerza. */
-const LUCES = { chimenea: [0, -8, 74, 0.34], chimenea_piedra: [0, -8, 60, 0.3], lampara: [0, -34, 40, 0.26], mesilla: [0, -22, 30, 0.28], aplique: [0, -14, 34, 0.3], farola: [0, -10, 40, 0.3], ventana_luz: [0, 14, 30, 0.2], arbol: [0, -14, 50, 0.16] };
+const LUCES = { chimenea: [0, -8, 74, 0.34], chimenea_piedra: [0, -8, 60, 0.3], lampara: [0, -34, 40, 0.26], mesilla: [0, -22, 30, 0.28], aplique: [0, -14, 34, 0.3], farola: [0, -10, 40, 0.3], ventana_luz: [0, 14, 30, 0.2], arbol: [0, -20, 60, 0.24], puerta_casa: [0, 14, 40, 0.3] };
 
 export function escenario() {
   const c = new Lienzo(W, H);

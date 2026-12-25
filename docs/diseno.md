@@ -25,7 +25,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 ### Cómo se distingue una estancia de otra
 
-- **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel.
+- **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel. La de casa tiene además dos hojas rojas, abiertas contra la fachada: nunca ocupan el paso.
 - **Qué estancia es:** cada una tiene su suelo; los dormitorios, además, su color de pared. Salón y comedor comparten espacio: los separan dos columnas, un listón y distinto parqué.
 - **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos, los bocadillos y los brillos no se atenúan, porque indican a dónde ir. El nombre de la estancia salta al cambiar.
 - Salón y comedor se iluminan juntos; jardín y piscina, también.

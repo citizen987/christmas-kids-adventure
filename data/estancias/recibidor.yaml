@@ -11,7 +11,5 @@ muebles:
   - perchero: [300, 408]
   - alfombra_persa: [317, 456]
   - planta: [338, 404]
-  - puerta_izquierda: [303, 520]
-  - puerta_derecha: [331, 520]
   - puerta_recibidor: [317, 392]
   - puerta_casa: [317, 516]
