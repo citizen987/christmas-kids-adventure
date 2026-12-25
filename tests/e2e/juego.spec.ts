@@ -22,7 +22,7 @@ test('empezar: elegir protagonista, cambiar el nombre y volver atrás', async ({
 test('el nombre elegido sale en los diálogos y el otro niño es un personaje', async ({ page }) => {
   await empezar(page, 'aleix', 'Lucero');
   const kid = (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'nora')!;
-  await tocar(page, kid);
+  await tocar(page, { x: kid.x, y: kid.y - 10 });
   const dialog = page.getByTestId('dialog');
   await expect(dialog).toContainText('Nora');
   await expect(dialog).toContainText('Lucero');
@@ -32,11 +32,11 @@ test('el nombre elegido sale en los diálogos y el otro niño es un personaje', 
 
 test('pausa: congela, reanuda, sale y continúa donde estaba', async ({ page }) => {
   await empezar(page);
-  await tocar(page, { x: 5, y: 7 });
+  await tocar(page, { x: 84, y: 112 });
   await boton(page, 'Pausar').tap();
   await expect(page.getByTestId('pause')).toContainText('1 / 12');
   await page.touchscreen.tap(30, 300);
-  await expect.poll(async () => (await estado(page)).pos).toEqual({ x: 5, y: 7 });
+  await expect.poll(async () => (await estado(page)).pos).toEqual({ x: 84, y: 112 });
   await boton(page, 'Reanudar').tap();
   await expect(page.getByTestId('pause')).toHaveCount(0);
 
@@ -47,32 +47,32 @@ test('pausa: congela, reanuda, sale y continúa donde estaba', async ({ page }) 
   await expect(page.getByTestId('menu')).toContainText('Nora · Estancias: 1 de 12');
   await boton(page, 'Continuar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
-  expect((await estado(page)).pos).toEqual({ x: 5, y: 7 });
+  expect((await estado(page)).pos).toEqual({ x: 84, y: 112 });
 });
 
 test('reiniciar pide confirmación y conserva protagonista y nombre', async ({ page }) => {
   await empezar(page, 'nora', 'Copo');
-  await tocar(page, { x: 5, y: 7 });
+  await tocar(page, { x: 84, y: 112 });
   await boton(page, 'Pausar').tap();
   await boton(page, 'Reiniciar').tap();
   await boton(page, 'Cancelar').tap();
   await expect(page.getByTestId('pause')).toBeVisible();
-  expect((await estado(page)).pos).toEqual({ x: 5, y: 7 });
+  expect((await estado(page)).pos).toEqual({ x: 84, y: 112 });
   await boton(page, 'Reiniciar').tap();
   await boton(page, 'Sí, reiniciar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
-  expect(await estado(page)).toMatchObject({ hero: 'nora', heroName: 'Copo', pos: { x: 3, y: 6 } });
+  expect(await estado(page)).toMatchObject({ hero: 'nora', heroName: 'Copo', pos: { x: 60, y: 102 } });
 });
 
 test('al cambiar de aplicación se pausa y se guarda', async ({ page }) => {
   await empezar(page);
-  await tocar(page, { x: 5, y: 7 });
+  await tocar(page, { x: 84, y: 112 });
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { value: true, configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(page.getByTestId('pause')).toBeVisible();
-  expect(JSON.parse((await guardada(page))!).pos).toEqual({ x: 5, y: 7 });
+  expect(JSON.parse((await guardada(page))!).pos).toEqual({ x: 84, y: 112 });
 });
 
 test('borrar o sustituir una partida pide confirmación', async ({ page }) => {
@@ -118,6 +118,19 @@ test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
   await empezar(page);
 });
 
+test('una partida de la versión anterior se puede continuar', async ({ page }) => {
+  await page.goto('./?debug');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 1, hero: 'nora', heroName: 'Copo', pos: { x: 14, y: 40 }, facing: 'down',
+    visitedRooms: ['dorm_ninos', 'salon'], talks: { zuco: 1 }, taken: ['galleta'], inventory: ['galleta'], finished: false,
+  })), SAVE);
+  await page.reload();
+  await expect(page.getByTestId('menu')).toContainText('Copo · Estancias: 2 de 12');
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
+  expect(await estado(page)).toMatchObject({ pos: { x: 60, y: 102 }, talks: { zuco: 1 } });
+});
+
 test('girar el móvil no rompe el juego', async ({ page }) => {
   await empezar(page);
   const { width, height } = page.viewportSize()!;
@@ -126,8 +139,8 @@ test('girar el móvil no rompe el juego', async ({ page }) => {
     const box = (await page.locator('.escenario canvas').boundingBox())!;
     return box.width >= height && box.height >= width && box.width < height + 8 && box.height < width + 8;
   }).toBe(true);
-  await tocar(page, { x: 5, y: 7 });
-  expect((await estado(page)).pos).toEqual({ x: 5, y: 7 });
+  await tocar(page, { x: 84, y: 112 });
+  expect((await estado(page)).pos).toEqual({ x: 84, y: 112 });
 });
 
 test('partida completa solo con toques: todo el escenario y todos los personajes', async ({ page }) => {
@@ -138,11 +151,11 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await empezar(page);
   await hablar(page, 'aleix');
   await hablar(page, 'livia');
-  await tocar(page, { x: 21, y: 6 });
-  await tocar(page, { x: 26, y: 6 });
+  await tocar(page, { x: 345, y: 108 });
+  await tocar(page, { x: 455, y: 108 });
   await hablar(page, 'sira');
   await hablar(page, 'roman');
-  await tocar(page, { x: 22, y: 25 });
+  await tocar(page, { x: 446, y: 270 });
   await expect(page.getByTestId('toast')).toContainText('Galleta de jengibre');
   await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
   await hablar(page, 'zuco');

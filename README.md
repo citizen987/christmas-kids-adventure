@@ -22,7 +22,7 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Escenarios
 
-- Casa de dos plantas
+- Casa de una planta
 - Jardín
 - Piscina congelada, convertida en pista de hielo
 
@@ -53,4 +53,4 @@ Cuando GitHub Pages esté activado: <https://citizen987.github.io/christmas-kids
 
 ## Estado
 
-Iteración 1: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 2: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

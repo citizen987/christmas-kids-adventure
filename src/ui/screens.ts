@@ -14,7 +14,7 @@ export function menuScreen(o: {
       el('h1', {}, t('app.title')),
       el('p', { class: 'lema' }, t('app.subtitle')),
       el('div', { class: 'reparto' },
-        picture('personaje/aleix/down/0', 4), picture('personaje/peluson/down/0', 5), picture('personaje/nora/down/0', 4))),
+        picture('personaje/aleix/down/0', 4), picture('personaje/peluson/down/0', 4), picture('personaje/nora/down/0', 4))),
     el('div', { class: 'opciones' },
       o.damaged && el('p', { class: 'aviso' }, t('menu.damaged')),
       !o.persistent && el('p', { class: 'aviso' }, t('menu.noStorage')),

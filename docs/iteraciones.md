@@ -1,5 +1,24 @@
 # Registro de iteraciones
 
+## Iteración 2 — Casa de una planta y borrador de guion (0.2.0)
+
+**Entregado**
+
+- Casa de una planta con las mismas 12 estancias y jardín rehecho.
+- Escenario sin cuadrícula: muros finos, formas redondeadas y caminos en línea recta.
+- Cuerpos distintos para cada personaje, barbas enteras y abuelo barrigón.
+- Un PNG por dibujo en el repositorio; un único atlas en el móvil.
+- Las partidas anteriores conservan el progreso.
+- Borrador del guion en `docs/guion.md`, sin implementar.
+
+**Para probar**
+
+- Continuar la partida que ya había.
+- Recorrer la casa y el jardín: ¿se sigue notando la cuadrícula?
+- Hablar con todo el mundo y fijarse en los cuerpos y las barbas.
+
+**Pendiente de respuesta:** las decisiones del final de `docs/guion.md`.
+
 ## Iteración 1 — Versión jugable sin guion (0.1.0)
 
 **Entregado**
@@ -18,4 +37,4 @@
 - Cerrar el navegador y usar Continuar.
 - Girar el móvil.
 
-**Pendiente de respuesta:** tamaño de los personajes, velocidad, aspecto del Pelusón y de la familia, distribución de la casa.
+**Resultado:** aprobada. Se pide una sola planta, menos aspecto de casillas, personajes más distintos entre sí, barbas enteras, abuelo más gordo y dibujos por separado.

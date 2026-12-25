@@ -1,67 +1,84 @@
-import type { FurnitureDef, HeroId, MapData, Placement, Point, RoomDef, TileDef } from './types';
+import type { FurnitureDef, HeroId, MapData, Placement, Point, RoomDef, Shape } from './types';
+
+/** Medio cuerpo del protagonista: lo que se separa de muros y muebles. */
+const BODY = { x: 5, y: 3 };
+/** Hueco que ocupa un personaje en el suelo. */
+const CHARACTER = { x: 7, y: 4 };
 
 /** El personaje `companion` del mapa es el niño o la niña que no se ha elegido. */
 export function otherHero(hero: HeroId): HeroId {
   return hero === 'aleix' ? 'nora' : 'aleix';
 }
 
-/** Escenario completo: una única cuadrícula con las dos plantas y el jardín. */
+export function contains([kind, a, b, c, d]: Shape, p: Point): boolean {
+  if (kind === 'rect') return p.x >= a && p.y >= b && p.x < a + c && p.y < b + d;
+  return ((p.x - a) / c) ** 2 + ((p.y - b) / d) ** 2 <= 1;
+}
+
+/** Escenario completo: casa y jardín en un único espacio sin cuadrícula. */
 export class World {
   readonly width: number;
   readonly height: number;
   readonly characters: Placement[];
-  private readonly blocked: Uint8Array;
+  /** Un valor por píxel. Los obstáculos ya incluyen el cuerpo del protagonista. */
+  private readonly solid: Uint8Array;
+  private readonly walls: Uint8Array;
 
   constructor(
     readonly map: MapData,
     readonly furnitureDefs: Record<string, FurnitureDef>,
     hero: HeroId,
   ) {
-    this.height = map.rows.length;
-    this.width = map.rows[0].length;
-    this.characters = map.characters.map((c) => ({
-      ...c,
-      id: c.id === 'companion' ? otherHero(hero) : c.id,
-    }));
-    this.blocked = new Uint8Array(this.width * this.height);
-    for (let y = 0; y < this.height; y++) {
-      for (let x = 0; x < this.width; x++) {
-        if (this.tileAt(x, y)?.solid) this.block(x, y);
-      }
-    }
+    this.width = map.size.w;
+    this.height = map.size.h;
+    this.characters = map.characters.map((c) => ({ ...c, id: c.id === 'companion' ? otherHero(hero) : c.id }));
+    this.walls = new Uint8Array(this.width * this.height);
+    for (const { rect: [x, y, w, h] } of map.walls) this.fill(this.walls, ['rect', x, y, w, h + map.wallFace]);
+    for (const [x, y, w, h] of map.fences) this.fill(this.walls, ['rect', x, y, w, h]);
+    this.solid = this.walls.slice();
     for (const f of map.furniture) {
-      const def = furnitureDefs[f.type];
-      if (def.flat) continue;
-      for (let y = f.y; y < f.y + def.h; y++) {
-        for (let x = f.x; x < f.x + def.w; x++) this.block(x, y);
+      const { shape, w, h, flat } = furnitureDefs[f.type];
+      if (flat) continue;
+      this.fill(this.solid, shape === 'rect' ? ['rect', f.x - w / 2, f.y - h, w, h] : ['ellipse', f.x, f.y - h / 2, w / 2, h / 2]);
+    }
+    for (const c of this.characters) this.fill(this.solid, ['ellipse', c.x, c.y, CHARACTER.x, CHARACTER.y]);
+  }
+
+  private fill(mask: Uint8Array, [kind, a, b, c, d]: Shape): void {
+    const grown: Shape = kind === 'rect'
+      ? ['rect', a - BODY.x, b - BODY.y, c + BODY.x * 2, d + BODY.y * 2]
+      : ['ellipse', a, b, c + BODY.x, d + BODY.y];
+    const [, ga, gb, gc, gd] = grown;
+    const [left, top, right, bottom] = kind === 'rect' ? [ga, gb, ga + gc, gb + gd] : [ga - gc, gb - gd, ga + gc, gb + gd];
+    for (let y = Math.max(0, Math.floor(top)); y <= Math.min(this.height - 1, Math.ceil(bottom)); y++) {
+      for (let x = Math.max(0, Math.floor(left)); x <= Math.min(this.width - 1, Math.ceil(right)); x++) {
+        if (contains(grown, { x, y })) mask[y * this.width + x] = 1;
       }
     }
-    for (const c of this.characters) this.block(c.x, c.y);
   }
 
-  private block(x: number, y: number): void {
-    this.blocked[y * this.width + x] = 1;
+  private open(mask: Uint8Array, x: number, y: number): boolean {
+    const px = Math.round(x);
+    const py = Math.round(y);
+    return px >= 0 && py >= 0 && px < this.width && py < this.height && mask[py * this.width + px] === 0;
   }
 
-  inside(x: number, y: number): boolean {
-    return x >= 0 && y >= 0 && x < this.width && y < this.height;
+  isFree(p: Point): boolean {
+    return this.open(this.solid, p.x, p.y);
   }
 
-  tileAt(x: number, y: number): TileDef | undefined {
-    return this.inside(x, y) ? this.map.legend[this.map.rows[y][x]] : undefined;
-  }
-
-  isWalkable(x: number, y: number): boolean {
-    return (
-      Number.isInteger(x) && Number.isInteger(y) && this.inside(x, y) &&
-      this.blocked[y * this.width + x] === 0
-    );
+  /** ¿Se puede ir en línea recta? Con `wallsOnly`, los muebles y personajes no estorban. */
+  clearLine(from: Point, to: Point, wallsOnly = false): boolean {
+    const mask = wallsOnly ? this.walls : this.solid;
+    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y)));
+    for (let i = 1; i <= steps; i++) {
+      if (!this.open(mask, from.x + ((to.x - from.x) * i) / steps, from.y + ((to.y - from.y) * i) / steps)) return false;
+    }
+    return true;
   }
 
   /** Las estancias pequeñas (piscina, caseta) van antes que el jardín que las rodea. */
   roomAt(p: Point): RoomDef | undefined {
-    return this.map.rooms.find((room) =>
-      room.rects.some(([x, y, w, h]) => p.x >= x && p.y >= y && p.x < x + w && p.y < y + h),
-    );
+    return this.map.rooms.find((room) => room.shapes.some((s) => contains(s, p)));
   }
 }

@@ -1,5 +1,5 @@
-/** Lienzo de píxeles mínimo y codificador PNG, sin dependencias. */
-import { deflateSync, crc32 } from 'node:zlib';
+/** Lienzo de píxeles mínimo. */
+import { PNG } from 'pngjs';
 
 const parse = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
@@ -30,6 +30,18 @@ export class Lienzo {
   /** Rectángulo sin las cuatro esquinas. */
   round(x, y, w, h, color) {
     return this.rect(x + 1, y, w - 2, h, color).rect(x, y + 1, w, h - 2, color);
+  }
+
+  /** Rectángulo con esquinas redondeadas de radio `r`. */
+  suave(x, y, w, h, r, color) {
+    for (let j = 0; j < h; j++) {
+      for (let i = 0; i < w; i++) {
+        const dx = Math.max(r - i - 0.5, i + 0.5 - (w - r), 0);
+        const dy = Math.max(r - j - 0.5, j + 0.5 - (h - r), 0);
+        if (dx * dx + dy * dy <= r * r) this.px(x + i, y + j, color);
+      }
+    }
+    return this;
   }
 
   ellipse(cx, cy, rx, ry, color) {
@@ -68,30 +80,33 @@ export class Lienzo {
   }
 
   png() {
-    const raw = Buffer.alloc((this.w * 4 + 1) * this.h);
-    for (let y = 0; y < this.h; y++) {
-      Buffer.from(this.data.buffer, y * this.w * 4, this.w * 4).copy(raw, y * (this.w * 4 + 1) + 1);
-    }
-    const chunk = (type, body) => {
-      const head = Buffer.alloc(4);
-      head.writeUInt32BE(body.length);
-      const content = Buffer.concat([Buffer.from(type), body]);
-      const crc = Buffer.alloc(4);
-      crc.writeUInt32BE(crc32(content));
-      return Buffer.concat([head, content, crc]);
-    };
-    const header = Buffer.alloc(13);
-    header.writeUInt32BE(this.w, 0);
-    header.writeUInt32BE(this.h, 4);
-    header.set([8, 6, 0, 0, 0], 8);
-    return Buffer.concat([
-      Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-      chunk('IHDR', header), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0)),
-    ]);
+    const png = new PNG({ width: this.w, height: this.h });
+    png.data = Buffer.from(this.data.buffer);
+    return PNG.sync.write(png, { filterType: 0, deflateLevel: 9, deflateStrategy: 0 });
   }
 }
 
-/** Azar repetible, para que el atlas salga idéntico cada vez. */
+/** Ruido repetible entre 0 y 1 para un punto. */
+export function ruido(x, y, semilla = 0) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(semilla + 1, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32;
+}
+
+/** Ruido suave: manchas de unos `escala` píxeles. */
+export function manchas(x, y, escala, semilla = 0) {
+  const fx = x / escala;
+  const fy = y / escala;
+  const ix = Math.floor(fx);
+  const iy = Math.floor(fy);
+  const s = (t) => t * t * (3 - 2 * t);
+  const u = s(fx - ix);
+  const v = s(fy - iy);
+  const n = (i, j) => ruido(ix + i, iy + j, semilla);
+  return (n(0, 0) * (1 - u) + n(1, 0) * u) * (1 - v) + (n(0, 1) * (1 - u) + n(1, 1) * u) * v;
+}
+
+/** Azar repetible, para que los dibujos salgan idénticos cada vez. */
 export function azar(seed) {
   let s = seed;
   return () => {

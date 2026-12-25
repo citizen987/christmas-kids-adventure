@@ -61,7 +61,7 @@ export class Hud {
     };
     this.dialog = el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next },
       el('span', { class: 'caja' },
-        el('span', { class: 'retrato' }, picture(`personaje/${o.character}/down/0`, 4, 21)),
+        el('span', { class: 'retrato' }, picture(`personaje/${o.character}/down/0`, 4, 20)),
         el('span', { class: 'texto' }, el('strong', {}, o.name), text, el('small', {}, t('dialog.next')))));
     show();
     this.root.append(this.dialog);

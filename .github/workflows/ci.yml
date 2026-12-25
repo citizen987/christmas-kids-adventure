@@ -1,7 +1,6 @@
 name: Probar y publicar
 
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,7 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   logica:
@@ -24,8 +23,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Los gráficos guardados salen de sus scripts
-        run: npm run assets && git diff --exit-code -- assets/graficos/atlas.json
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }

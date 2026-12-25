@@ -2,7 +2,7 @@ import type { Facing, HeroId, Point } from './types';
 import { HEROES } from './types';
 import type { World } from './world';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const MAX_NAME_LENGTH = 12;
 export const DEFAULT_NAMES: Record<HeroId, string> = { aleix: 'Aleix', nora: 'Nora' };
 const FACINGS: readonly Facing[] = ['down', 'up', 'left', 'right'];
@@ -56,15 +56,15 @@ const knownIds = (v: unknown, known: string[]): string[] =>
 export function parseState(raw: unknown, worldFor: (hero: HeroId) => World): GameState | null {
   if (!isRecord(raw)) return null;
   if (typeof raw.version !== 'number' || raw.version < 1 || raw.version > SAVE_VERSION) return null;
-  // Aquí irán las migraciones cuando SAVE_VERSION suba: 1 → 2, 2 → 3…
   const hero = HEROES.find((h) => h === raw.hero);
   if (!hero) return null;
   const world = worldFor(hero);
   const state = newGame(world, hero, cleanName(raw.heroName, hero));
 
-  if (isRecord(raw.pos)) {
-    const { x, y } = raw.pos;
-    if (typeof x === 'number' && typeof y === 'number' && world.isWalkable(x, y)) state.pos = { x, y };
+  // Versión 1: la posición iba en casillas de otro mapa. Se conserva todo menos eso.
+  if (raw.version >= 2 && isRecord(raw.pos)) {
+    const { x, y } = raw.pos as unknown as Point;
+    if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y })) state.pos = { x, y };
   }
   state.facing = FACINGS.find((f) => f === raw.facing) ?? 'down';
   state.visitedRooms = knownIds(raw.visitedRooms, world.map.rooms.map((r) => r.id));

@@ -98,13 +98,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .boton:active { transform: translateY(2px); box-shadow: none; }
 
 .protagonistas, .grupo { display: flex; gap: 10px; }
-.protagonista, .opcion { flex: 1; min-height: 48px; padding: 8px; font-weight: 700; border: 3px solid #cbb999; background: var(--papel); }
+.protagonista { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 170px; }
+.protagonista, .opcion { flex: 1; padding: 8px; font-weight: 700; border: 3px solid #cbb999; background: var(--papel); }
 [aria-pressed='true'] { border-color: var(--rojo); background: #fff; box-shadow: 0 0 0 2px var(--rojo); }
 label { text-align: left; font-weight: 700; }
 input {
   width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; color: inherit;
   border: 3px solid var(--tinta); border-radius: 0; background: #fff; user-select: text; -webkit-user-select: text;
 }
+.opcion { min-height: 48px; }
 .ajuste { text-align: left; display: grid; gap: 6px; font-weight: 700; }
 .progreso { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: left; }
 .progreso dd { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -175,7 +177,7 @@ input {
   border: 4px solid var(--tinta);
   box-shadow: 0 0 0 4px var(--rojo);
 }
-.retrato { display: grid; place-items: center; align-self: center; width: 88px; flex: none; overflow: hidden; background: #c9dcef; border: 3px solid var(--tinta); }
+.retrato { display: grid; place-items: end center; align-self: center; width: 96px; height: 92px; flex: none; overflow: hidden; background: #c9dcef; border: 3px solid var(--tinta); }
 .texto { display: flex; flex-direction: column; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .texto strong { color: var(--rojo); }
 .texto small { margin-top: auto; padding-top: 6px; text-align: right; color: #6b5a6e; }

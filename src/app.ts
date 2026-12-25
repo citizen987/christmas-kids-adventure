@@ -9,7 +9,8 @@ import { el } from './ui/dom';
 import { Hud } from './ui/hud';
 import { confirmPanel, heroScreen, menuScreen, messagePanel, pausePanel, settingsScreen } from './ui/screens';
 
-const SPEED = { normal: 5, rapida: 8 };
+/** Píxeles del escenario por segundo. */
+const SPEED = { normal: 78, rapida: 125 };
 
 export class App {
   private readonly stage = el('div', { class: 'escenario' });
@@ -197,6 +198,8 @@ export class App {
         state: () => (this.session ? structuredClone(this.session.state) : null),
         moving: () => this.session?.moving ?? false,
         characters: () => this.session?.world.characters ?? [],
+        /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
+        route: (p: Point) => this.session?.route({ kind: 'floor', ...p }) ?? [],
         screenOf: (p: Point) => this.view?.screenOf(p) ?? null,
       },
     });

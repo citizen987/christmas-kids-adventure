@@ -4,9 +4,11 @@
 
 Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha escondido. Partida cortita, familiar y con humor.
 
+**Público:** niños de 7 años acompañados de sus padres, con guiños para adultos. **Duración:** 15 minutos como máximo, sin contar lo opcional.
+
 ## Reglas
 
-- **Un único escenario**, sin niveles ni fases: planta alta, planta baja y jardín, conectados y accesibles desde el principio.
+- **Un único escenario**, sin niveles ni fases: casa de una planta y jardín, conectados y accesibles desde el principio.
 - **Para terminar** hay que visitar todas las estancias y hablar al menos una vez con todos los personajes, perros incluidos. El guion añadirá los regalos y los puzles.
 - **Protagonista** a elegir, Aleix o Nora, con nombre editable (12 caracteres). El otro aparece como personaje.
 
@@ -14,11 +16,11 @@ Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha esc
 
 | Zona | Estancias |
 |---|---|
-| Planta alta | Cuarto de los niños (inicio), de los padres, de los abuelos, baño, pasillo |
-| Planta baja | Recibidor, salón, cocina, comedor |
+| Casa, al norte | Cuarto de los niños (inicio), de los padres, de los abuelos, baño |
+| Casa, al sur | Pasillo, recibidor, salón, cocina, comedor |
 | Jardín | Jardín, piscina helada, caseta |
 
-La planta alta está dibujada al norte de la baja, con un trozo de tejado en medio y la escalera uniéndolas. Se sube y se baja andando, sin cortes. Del recibidor y del comedor se sale al jardín.
+Todo se ve sin techo y se recorre andando, sin cortes. Los cuartos dan al pasillo, y el pasillo a salón, recibidor y cocina. Del recibidor y del comedor se sale al jardín.
 
 ## Personajes y dónde están ahora
 
@@ -50,4 +52,6 @@ La planta alta está dibujada al norte de la baja, con un trozo de tejado en med
 
 ## Estilo
 
-Pixel art propio de 16×16 por casilla, vista cenital inclinada, contorno oscuro y paleta navideña común (`assets/scripts/paleta.mjs`). El aspecto de los personajes es provisional.
+Pixel art propio sin cuadrícula: muros finos, muebles y alfombras redondeados, camino y piscina de forma libre. Vista cenital inclinada, contorno oscuro y paleta navideña común (`assets/scripts/paleta.mjs`). 
+
+Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, algo más baja que Aleix.

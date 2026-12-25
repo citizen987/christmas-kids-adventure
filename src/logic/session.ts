@@ -21,7 +21,7 @@ export type GameEvent =
  * y devuelve lo que ha pasado.
  */
 export class Session {
-  /** Posición exacta en casillas; `state.pos` es la casilla que se guarda. */
+  /** Posición exacta; `state.pos` es la misma, redondeada, y es la que se guarda. */
   readonly position: Point;
   private path: Point[] = [];
   private goal: Target | null = null;
@@ -43,20 +43,26 @@ export class Session {
     return this.world.map.items.filter((i) => !this.state.taken.includes(i.id));
   }
 
-  /** Procesa un toque. Devuelve la casilla de destino. */
-  tap(target: Target): Point {
+  /** Tramos que se caminarían al tocar `target`. No cambia nada. */
+  route(target: Target): Point[] {
     const reach = new Reach(this.world, this.state.pos);
     const thing = this.locate(target);
     const destination = thing ? reach.besides(thing) : reach.nearestTo(target as Point);
-    if (!destination) return this.state.pos;
-    this.path = reach.pathTo(destination);
-    // Vuelve al centro de su casilla si el toque llega a medio paso.
-    if (this.path.length === 0) this.path = [{ ...this.state.pos }];
-    this.goal = target;
-    return destination;
+    if (!destination) return [];
+    const path = reach.pathTo(destination);
+    return path.length > 0 ? path : [{ ...this.state.pos }];
   }
 
-  /** Avanza el tiempo. `speed` va en casillas por segundo. */
+  /** Procesa un toque. Devuelve el punto de destino. */
+  tap(target: Target): Point {
+    const path = this.route(target);
+    if (path.length === 0) return this.state.pos;
+    this.path = path;
+    this.goal = target;
+    return path[path.length - 1];
+  }
+
+  /** Avanza el tiempo. `speed` va en píxeles del escenario por segundo. */
   update(seconds: number, speed: number): GameEvent[] {
     const events: GameEvent[] = [];
     this.checkRoom(events);
@@ -66,18 +72,20 @@ export class Session {
       const dx = next.x - this.position.x;
       const dy = next.y - this.position.y;
       const gap = Math.hypot(dx, dy);
-      if (gap > 0.001) this.state.facing = facingFor(dx, dy);
+      if (gap > 1) this.state.facing = facingFor(dx, dy);
       const step = Math.min(gap, budget);
-      if (gap > 0) {
+      budget -= step;
+      if (step < gap) {
         this.position.x += (dx / gap) * step;
         this.position.y += (dy / gap) * step;
+      } else {
+        this.position.x = next.x;
+        this.position.y = next.y;
+        this.path.shift();
       }
-      budget -= step;
-      if (step < gap) break;
-      this.position.x = next.x;
-      this.position.y = next.y;
-      this.state.pos = { x: next.x, y: next.y };
-      this.path.shift();
+      // El redondeo podría caer dentro de un mueble; en ese caso vale el punto anterior.
+      const rounded = { x: Math.round(this.position.x), y: Math.round(this.position.y) };
+      if (this.world.isFree(rounded)) this.state.pos = rounded;
       this.checkRoom(events);
       if (this.path.length === 0) {
         events.push({ type: 'arrived' });

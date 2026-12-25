@@ -2,132 +2,183 @@
 import { Lienzo, azar } from './lienzo.mjs';
 import { P } from './paleta.mjs';
 
-const W = 20;
-const H = 32;
+const W = 34;
+const H = 46;
 const PASO = { 0: [0, 0], 1: [2, 0], 2: [0, 2], 3: [0, 0] };
 
+/**
+ * Cada cual con su cuerpo: `pierna` y `cuerpo` son alturas; `hombros` y `barriga`,
+ * anchuras; `cabeza`, ancho y alto.
+ */
 const GENTE = {
-  aleix: { nino: true, pelo: '#6b3f26', peloC: '#8a5634', corte: 'corto', ropa: P.rojo, ropaO: P.rojoO, franja: P.blanco, pantalon: P.azulO },
-  nora: { nino: true, pelo: '#a35a2a', peloC: '#c67a3e', corte: 'coletas', ropa: P.verde, ropaO: P.verdeO, franja: P.oro, pantalon: P.rojoO },
-  roman: { pelo: '#d9d9e0', peloC: '#ffffff', corte: 'calvo', bigote: true, gafas: true, ropa: P.oroO, ropaO: '#95601f', chaleco: P.verdeO, pantalon: P.carbon },
-  elisa: { pelo: '#cfcbd8', peloC: '#f1eef6', corte: 'mono', gafas: true, ropa: P.morado, ropaO: P.moradoO, delantal: P.blanco, pantalon: P.moradoO },
-  damian: { pelo: '#3a2a2a', peloC: '#574040', corte: 'corto', barba: true, ropa: P.azul, ropaO: P.azulO, franja: P.blanco, pantalon: '#5a4636' },
-  livia: { pelo: '#5a3324', peloC: '#7c4a33', corte: 'largo', ropa: P.rojoC, ropaO: P.rojo, bufanda: P.oro, pantalon: P.carbon },
-  sira: { pelo: '#e0b04e', peloC: '#f6d27c', corte: 'media', ropa: '#3f9a9a', ropaO: '#2a6e73', bufanda: P.rojo, pantalon: P.azulO },
-  bruno: { pelo: '#7a3b24', peloC: '#9c5434', corte: 'gorro', barba: true, ropa: P.verdeO, ropaO: '#143f31', bufanda: P.rojo, pantalon: '#5a4636' },
+  aleix: { pierna: 4, cuerpo: 8, hombros: 9, barriga: 9, cabeza: [13, 12], pelo: '#6b3f26', peloC: '#8a5634', corte: 'corto', ropa: P.rojo, ropaO: P.rojoO, franja: P.blanco, pantalon: P.azulO },
+  nora: { pierna: 3, cuerpo: 7, hombros: 8, barriga: 9, cabeza: [13, 12], pelo: '#a35a2a', peloC: '#c67a3e', corte: 'coletas', ropa: P.verde, ropaO: P.verdeO, franja: P.oro, pantalon: P.rojoO },
+  roman: { pierna: 4, cuerpo: 13, hombros: 15, barriga: 23, cabeza: [14, 13], pelo: '#d9d9e0', peloC: '#ffffff', corte: 'calvo', bigote: true, gafas: true, ropa: P.oroO, ropaO: '#95601f', chaleco: P.verdeO, pantalon: P.carbon },
+  elisa: { pierna: 2, cuerpo: 10, hombros: 10, barriga: 14, cabeza: [12, 12], pelo: '#cfcbd8', peloC: '#f1eef6', corte: 'mono', gafas: true, ropa: P.morado, ropaO: P.moradoO, delantal: P.blanco, pantalon: P.moradoO },
+  damian: { pierna: 9, cuerpo: 12, hombros: 13, barriga: 11, cabeza: [12, 13], pelo: '#3a2a2a', peloC: '#5d4545', corte: 'corto', barba: 3, ropa: P.azul, ropaO: P.azulO, franja: P.blanco, pantalon: '#5a4636' },
+  livia: { pierna: 7, cuerpo: 10, hombros: 10, barriga: 10, cabeza: [12, 12], pelo: '#5a3324', peloC: '#7c4a33', corte: 'largo', ropa: P.rojoC, ropaO: P.rojo, bufanda: P.oro, pantalon: P.carbon },
+  sira: { pierna: 9, cuerpo: 11, hombros: 9, barriga: 8, cabeza: [11, 12], pelo: '#e0b04e', peloC: '#f6d27c', corte: 'media', ropa: '#3f9a9a', ropaO: '#2a6e73', bufanda: P.rojo, pantalon: P.azulO },
+  bruno: { pierna: 6, cuerpo: 13, hombros: 18, barriga: 17, cabeza: [13, 12], pelo: '#8a4426', peloC: '#b06236', corte: 'gorro', barba: 6, ropa: P.verdeO, ropaO: '#143f31', pantalon: '#5a4636' },
 };
 
 function persona(o, dir, n) {
   const c = new Lienzo(W, H);
-  const pierna = o.nino ? 3 : 5;
-  const cuerpo = o.nino ? 6 : 8;
-  const ancho = o.nino ? 8 : 10;
+  const cx = W / 2;
+  const suelo = H - 1;
   const [izq, der] = PASO[n];
   const bote = izq || der ? 1 : 0;
-  const suelo = 31;
-  const yCuerpo = suelo - pierna - cuerpo - bote;
-  const x0 = 10 - ancho / 2;
   const lado = dir === 'side';
+  const [hw, hh] = o.cabeza;
+  const yCuerpo = suelo - o.pierna - o.cuerpo - bote;
+  // De lado el tronco es más estrecho, pero la barriga se nota igual.
+  const hombros = lado ? Math.round(o.hombros * 0.72) : o.hombros;
+  const barriga = lado ? Math.round(o.barriga * 0.86) : o.barriga;
+  const pie = Math.max(3, Math.round(o.hombros / 3.4));
 
   // Piernas y zapatos
-  const pata = (x, sube) => c.rect(x, yCuerpo + cuerpo, 3, pierna + bote - sube, o.pantalon).rect(x, suelo - sube - 1, 3, 1, '#4a2f2a');
+  const pata = (x, sube) => c.rect(x, yCuerpo + o.cuerpo - 2, pie, o.pierna + 2 + bote - sube, o.pantalon)
+    .rect(x, suelo - sube - 2, pie + (lado ? 1 : 0), 2, '#4a2f2a');
   if (lado) {
-    pata(8 - (izq ? 2 : 0) + (der ? 2 : 0), der ? 1 : 0);
-    pata(9 + (izq ? 2 : 0) - (der ? 2 : 0), izq ? 1 : 0);
+    pata(cx - pie / 2 - (izq ? 3 : 0) + (der ? 2 : 0), der ? 1 : 0);
+    pata(cx - pie / 2 + (izq ? 2 : 0) - (der ? 3 : 0), izq ? 1 : 0);
   } else {
-    pata(x0 + 1, izq);
-    pata(x0 + ancho - 4, der);
+    const hueco = Math.max(1, Math.round(o.barriga / 9));
+    pata(cx - hueco - pie, izq);
+    pata(cx + hueco, der);
   }
 
-  // Tronco
-  const bx = lado ? x0 + 1 : x0;
-  const bw = lado ? ancho - 2 : ancho;
-  c.rect(bx, yCuerpo, bw, cuerpo, o.ropa).rect(bx, yCuerpo + cuerpo - 1, bw, 1, o.ropaO);
-  if (o.franja) for (let x = bx; x < bx + bw; x++) c.px(x, yCuerpo + 3 + (x % 2), o.franja);
-  if (o.chaleco) c.rect(bx, yCuerpo, 3, cuerpo, o.chaleco).rect(bx + bw - 3, yCuerpo, 3, cuerpo, o.chaleco);
-  if (o.delantal && dir !== 'up') c.rect(lado ? bx + bw - 4 : bx + 2, yCuerpo + 2, lado ? 4 : bw - 4, cuerpo - 1, o.delantal);
+  // Tronco: de los hombros a la barriga, fila a fila
+  const ancho = (j) => {
+    const t = j / (o.cuerpo - 1);
+    const curva = Math.sin(Math.min(1, t * 1.25) * Math.PI / 2);
+    // Las barrigas grandes se recogen por abajo, como una pelota.
+    const redonda = o.barriga > o.hombros + 3;
+    const desdeAbajo = o.cuerpo - 1 - j;
+    const cierre = redonda ? [6, 3, 1][desdeAbajo] ?? (j === 0 ? 2 : 0) : j === 0 || desdeAbajo === 0 ? 2 : 0;
+    return Math.round((hombros + (barriga - hombros) * curva) / 2) * 2 - cierre;
+  };
+  const adelante = lado && o.barriga > o.hombros + 4 ? 2 : 0;
+  for (let j = 0; j < o.cuerpo; j++) {
+    const w = ancho(j);
+    const x = cx - w / 2 + Math.round(adelante * Math.sin((j / o.cuerpo) * Math.PI));
+    const y = yCuerpo + j;
+    c.rect(x, y, w, 1, j >= o.cuerpo - 2 ? o.ropaO : o.ropa);
+    if (o.franja && (j === 3 || j === 4)) for (let i = 0; i < w; i++) if ((x + i + j) % 2) c.px(x + i, y, o.franja);
+    if (o.chaleco) {
+      const solapa = Math.max(3, Math.round(w * 0.3));
+      if (dir === 'up') c.rect(x, y, w, 1, o.chaleco);
+      else c.rect(x, y, solapa, 1, o.chaleco).rect(lado ? x : x + w - solapa, y, solapa, 1, o.chaleco);
+    }
+    if (o.delantal && dir !== 'up' && j > 1) c.rect(lado ? x + w - 5 : x + 3, y, lado ? 5 : w - 6, 1, j === 5 ? P.nieveO : o.delantal);
+  }
+  if (o.chaleco && dir === 'down') c.px(cx, yCuerpo + 5, P.oro).px(cx, yCuerpo + 8, P.oro);
 
   // Brazos
-  const brazo = (x, dy) => c.rect(x, yCuerpo + 1 + dy, 2, cuerpo - 3, o.ropaO).rect(x, yCuerpo + cuerpo - 2 + dy, 2, 2, P.piel);
-  if (lado) brazo(9 + (izq ? -2 : 0) + (der ? 2 : 0), 0);
+  const largo = Math.max(4, o.cuerpo - 4);
+  const brazo = (x, dy) => c.suave(x, yCuerpo + 1 + dy, 3, largo, 1, o.ropaO).rect(x, yCuerpo + largo + dy, 3, 2, P.piel);
+  if (lado) brazo(cx - 2 + (izq ? -3 : 0) + (der ? 3 : 0), 0);
   else {
-    brazo(x0 - 1, der ? -1 : 0);
-    brazo(x0 + ancho - 1, izq ? -1 : 0);
+    const fuera = Math.max(hombros, ancho(Math.floor(o.cuerpo / 2))) / 2;
+    brazo(cx - fuera - 2, der ? -1 : 0);
+    brazo(cx + fuera - 1, izq ? -1 : 0);
+  }
+  if (o.bufanda) {
+    const w = hombros + 1;
+    c.suave(cx - w / 2, yCuerpo - 1, w, 4, 1, o.bufanda).rect(dir === 'down' ? cx + 1 : cx - 4, yCuerpo + 2, 3, 5, o.bufanda);
   }
 
   // Cabeza
-  const hy = yCuerpo - 11;
-  const hx = 4;
-  c.round(hx, hy, 12, 12, P.piel);
-  if (dir !== 'up') c.rect(hx + 2, hy + 11, 8, 1, P.pielO);
-  pelo(c, o, dir, hx, hy);
-  cara(c, o, dir, hx, hy, n === 3);
-  if (o.bufanda) {
-    c.rect(lado ? 6 : 5, yCuerpo, lado ? 8 : 10, 2, o.bufanda);
-    c.rect(dir === 'down' ? 12 : 6, yCuerpo + 2, 2, 3, o.bufanda);
-  }
+  const x = Math.round(cx - hw / 2);
+  const y = yCuerpo - hh + 1;
+  c.suave(x, y, hw, hh, 4, P.piel);
+  if (dir !== 'up') c.rect(x + 3, y + hh - 1, hw - 6, 1, P.pielO);
+  if (o.barba && dir !== 'up') barba(c, o, lado, x, y);
+  pelo(c, o, dir, x, y);
+  cara(c, o, dir, x, y, n === 3);
   return c.outline(P.linea);
+}
+
+/** Barba entera: baja por las patillas, cubre la mandíbula y cuelga `o.barba` píxeles. */
+function barba(c, o, lado, x, y) {
+  const [hw, hh] = o.cabeza;
+  const izquierda = lado ? x + 3 : x;
+  const w = lado ? hw - 3 : hw;
+  c.rect(izquierda, y + 5, lado ? 2 : 1, 4, o.pelo);
+  if (!lado) c.rect(x + hw - 1, y + 5, 1, 4, o.pelo);
+  c.suave(izquierda, y + 8, w, hh - 8 + o.barba, 4, o.pelo).rect(izquierda, y + 8, w, 2, o.pelo);
+  // Mechones claros y boca dentro de la barba.
+  for (let i = 2; i < w - 2; i += 3) c.rect(izquierda + i, y + hh - 1, 1, Math.max(1, o.barba - 1), o.peloC);
 }
 
 function pelo(c, o, dir, x, y) {
   const { pelo: p, peloC: l, corte } = o;
+  const [w, h] = o.cabeza;
   const atras = dir === 'up';
   const lado = dir === 'side';
   if (corte === 'calvo') {
-    if (atras) c.rect(x, y + 5, 12, 5, p).rect(x + 1, y + 5, 10, 1, l);
-    else if (lado) c.rect(x, y + 5, 5, 5, p);
-    else c.rect(x, y + 5, 2, 4, p).rect(x + 10, y + 5, 2, 4, p);
-    c.rect(x + 7, y + 1, 2, 1, '#ffe2c4');
+    if (atras) c.suave(x - 1, y + 5, w + 2, 6, 2, p).rect(x + 1, y + 5, w - 2, 1, l);
+    else if (lado) c.suave(x - 1, y + 4, 6, 7, 2, p);
+    else c.suave(x - 1, y + 5, 3, 5, 1, p).suave(x + w - 2, y + 5, 3, 5, 1, p);
+    c.rect(x + w - 6, y + 1, 3, 1, '#ffe2c4');
     return;
   }
-  // Casquete común
-  c.round(x, y - 1, 12, 5, p).rect(x + 3, y, 5, 1, l);
-  if (atras) c.round(x, y, 12, 10, p).rect(x + 3, y + 1, 5, 1, l);
-  else if (lado) c.rect(x, y + 3, 5, 5, p);
-  else c.rect(x, y + 3, 2, 3, p).rect(x + 10, y + 3, 2, 3, p).px(x + 3, y + 4, p).px(x + 4, y + 4, p).px(x + 7, y + 4, p);
+  // Casquete común, redondeado
+  c.suave(x, y - 1, w, 7, 4, p);
+  if (!atras) c.rect(x + 2, y + 4, w - 4, 2, P.piel);
+  if (atras) c.suave(x, y - 1, w, h - 1, 4, p);
+  else if (lado) c.suave(x, y, 5, 9, 2, p);
+  else if (o.barba) c.rect(x, y + 3, 1, 3, p).rect(x + w - 1, y + 3, 1, 3, p).rect(x + 2, y + 4, w - 4, 1, l);
+  else c.rect(x, y + 3, 2, 3, p).rect(x + w - 2, y + 3, 2, 3, p).rect(x + 3, y + 4, 2, 1, p).px(x + 7, y + 4, p);
+  c.rect(x + 3, y, 5, 1, l);
 
-  if (corte === 'corto') c.px(x + 5, y - 2, p).px(x + 6, y - 2, p).px(x + 7, y - 3, p);
+  if (corte === 'corto') c.rect(x + 4, y - 2, 5, 1, p).rect(x + 6, y - 3, 2, 1, p);
   if (corte === 'largo') {
-    if (lado) c.rect(x - 1, y + 3, 5, 11, p);
-    else c.rect(x - 1, y + 3, 2, 11, p).rect(x + 11, y + 3, 2, 11, p);
-    if (atras) c.rect(x, y + 8, 12, 6, p);
+    if (lado) c.suave(x - 1, y + 2, 6, 15, 2, p);
+    else if (atras) c.suave(x - 1, y + 2, w + 2, 15, 3, p).rect(x + 3, y + 4, 1, 9, l).rect(x + 8, y + 5, 1, 8, l);
+    else c.suave(x - 1, y + 2, 3, 14, 1, p).suave(x + w - 2, y + 2, 3, 14, 1, p);
   }
   if (corte === 'media') {
-    if (lado) c.rect(x - 1, y + 3, 5, 7, p);
-    else c.rect(x - 1, y + 3, 2, 7, p).rect(x + 11, y + 3, 2, 7, p);
-    if (!lado) c.rect(x + 9, y + 2, 2, 1, P.rojo);
+    if (lado) c.suave(x - 1, y + 2, 6, 9, 2, p);
+    else if (atras) c.suave(x - 1, y + 2, w + 2, 9, 3, p);
+    else c.suave(x - 1, y + 2, 3, 9, 1, p).suave(x + w - 2, y + 2, 3, 9, 1, p).rect(x + w - 4, y + 2, 2, 1, P.rojo);
   }
   if (corte === 'coletas') {
-    const coleta = (cx) => c.round(cx, y + 3, 3, 6, p).rect(cx, y + 3, 3, 1, P.rojo);
-    if (lado) coleta(x - 2);
-    else { coleta(x - 3); coleta(x + 12); }
+    const coleta = (cx) => c.suave(cx, y + 3, 4, 8, 2, p).rect(cx + 1, y + 3, 2, 1, P.rojo).px(cx + 1, y + 5, l);
+    if (lado) coleta(x - 3);
+    else { coleta(x - 4); coleta(x + w); }
   }
-  if (corte === 'mono') c.round(lado ? x : x + 3, y - 5, 6, 5, p).rect(lado ? x + 2 : x + 5, y - 4, 2, 1, l);
+  if (corte === 'mono') c.ellipse(lado ? x + 2 : x + w / 2 - 0.5, y - 3, 3.5, 3, p).rect(lado ? x + 1 : x + 4, y - 5, 2, 1, l);
   if (corte === 'gorro') {
-    c.round(x, y - 2, 12, 5, P.rojo).rect(x, y + 2, 12, 2, P.blanco);
-    c.rect(x + 5, y - 4, 3, 3, P.blanco);
+    c.suave(x - 1, y - 3, w + 2, 7, 4, P.rojo).suave(x - 1, y + 2, w + 2, 3, 1, P.blanco).rect(x + 3, y - 2, 4, 1, P.rojoC);
+    c.ellipse(x + w / 2 - 0.5, y - 4, 2, 2, P.blanco);
   }
 }
 
 function cara(c, o, dir, x, y, parpadeo) {
   if (dir === 'up') return;
-  const ojos = dir === 'side' ? [x + 9] : [x + 3, x + 8];
-  if (o.barba) {
-    if (dir === 'side') c.rect(x + 4, y + 8, 8, 4, o.pelo);
-    else c.rect(x, y + 7, 2, 4, o.pelo).rect(x + 1, y + 9, 10, 3, o.pelo);
-  }
+  const [w] = o.cabeza;
+  const lado = dir === 'side';
+  const m = x + Math.floor(w / 2);
+  const ojos = lado ? [x + w - 3] : [m - 3, m + 2 + (w % 2)];
   for (const e of ojos) {
     if (parpadeo) c.rect(e, y + 7, 1, 1, P.linea);
     else c.rect(e, y + 5, 1, 3, P.linea);
-    if (o.gafas) c.px(e - 1, y + 6, P.oroO).px(e + 1, y + 6, P.oroO).rect(e - 1, y + 4, 3, 1, P.oroO).rect(e - 1, y + 8, 3, 1, P.oroO);
+    if (o.gafas) c.rect(e - 1, y + 4, 3, 1, P.oroO).rect(e - 1, y + 8, 3, 1, P.oroO).rect(e < m ? e - 2 : e + 2, y + 5, 1, 3, P.oroO).px(m, y + 6, P.oroO).px(m - 1, y + 6, P.oroO);
   }
-  if (dir === 'side') {
-    c.px(x + 12, y + 7, P.piel).px(x + 8, y + 9, P.rosa).px(x + 10, y + 9, P.rojoO);
-    if (o.bigote) c.rect(x + 8, y + 9, 4, 1, o.peloC);
-  } else {
-    c.px(x + 2, y + 9, P.rosa).px(x + 9, y + 9, P.rosa).rect(x + 5, y + 9, 2, 1, o.barba ? P.rosa : P.rojoO);
-    if (o.bigote) c.rect(x + 3, y + 9, 6, 1, o.peloC).px(x + 2, y + 10, o.peloC).px(x + 9, y + 10, o.peloC);
+  if (lado) {
+    c.px(x + w, y + 7, P.piel);
+    if (o.barba) c.rect(x + w - 4, y + 8, 4, 1, o.peloC).rect(x + w - 3, y + 10, 2, 1, P.rosa);
+    else c.px(x + w - 5, y + 9, P.rosa).rect(x + w - 3, y + 10, 2, 1, P.rojoO);
+    if (o.bigote) c.suave(x + w - 5, y + 9, 6, 3, 1, o.peloC);
+    return;
   }
+  const boca = m - 1;
+  if (o.barba) {
+    c.rect(m - 3, y + 8, 6 + (w % 2), 1, o.peloC).rect(boca, y + 10, 2 + (w % 2), 1, P.rosa);
+    return;
+  }
+  c.rect(x + 1, y + 8, 2, 1, P.rosa).rect(x + w - 3, y + 8, 2, 1, P.rosa).rect(boca, y + 10, 2 + (w % 2), 1, P.rojoO);
+  if (o.bigote) c.suave(m - 4, y + 9, 8, 3, 1, o.peloC).px(m - 5, y + 11, o.peloC).px(m + 4, y + 11, o.peloC);
 }
 
 const PERROS = {
@@ -197,14 +248,22 @@ function peluson(dir, n) {
   return c.outline(P.linea);
 }
 
+/** Una hoja por personaje: filas de frente, de espaldas y de lado; cuatro fotogramas por fila. */
+function hoja(dibujos) {
+  const { w, h } = dibujos[0];
+  const c = new Lienzo(w * 4, h * 3);
+  dibujos.forEach((d, i) => c.paste(d, (i % 4) * w, Math.floor(i / 4) * h));
+  return c;
+}
+
 export function personajes() {
   const out = {};
   for (const dir of ['down', 'up', 'side']) {
     for (let n = 0; n < 4; n++) {
-      for (const [id, o] of Object.entries(GENTE)) out[`${id}/${dir}/${n}`] = persona(o, dir, n);
-      for (const [id, o] of Object.entries(PERROS)) out[`${id}/${dir}/${n}`] = perro(o, dir, n);
-      out[`peluson/${dir}/${n}`] = peluson(dir, n);
+      for (const [id, o] of Object.entries(GENTE)) (out[id] ??= []).push(persona(o, dir, n));
+      for (const [id, o] of Object.entries(PERROS)) (out[id] ??= []).push(perro(o, dir, n));
+      (out.peluson ??= []).push(peluson(dir, n));
     }
   }
-  return out;
+  return Object.fromEntries(Object.entries(out).map(([id, dibujos]) => [id, hoja(dibujos)]));
 }

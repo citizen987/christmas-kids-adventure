@@ -9,7 +9,7 @@ import { createTranslate } from './logic/i18n';
 import type { FurnitureDef, HeroId, MapData } from './logic/types';
 import { World } from './logic/world';
 
-export const map: MapData = mapJson;
+export const map = mapJson as unknown as MapData;
 export const furniture: Record<string, FurnitureDef> = furnitureJson;
 export const characters: Record<string, { kind: string; playable?: boolean }> = charactersJson;
 export const items: Record<string, { sprite: string }> = itemsJson;

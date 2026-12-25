@@ -1,17 +1,79 @@
 # Guion
 
-**Estado: pendiente.** En la iteración 2 se propondrá un borrador para decidirlo juntos. Hasta entonces, los diálogos de `data/dialogos.json` son frases de prueba.
+**Estado: borrador para decidir juntos. Nada de esto está implementado.** Hasta entonces, los diálogos de `data/dialogos.json` son frases de prueba.
 
-## Lo que ya está decidido
+## La historia en cinco frases
 
-- El Pelusón, un bicho verde, redondito y peludo, ha escondido los regalos por la casa y el jardín.
-- El final exige visitar todas las estancias e interactuar con todos los personajes.
-- Tono familiar y cómico. El Pelusón es travieso, no da miedo.
+Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El Pelusón ha escondido los cuatro regalos de la familia. Cada uno se recupera con un puzle sencillo y la ayuda de alguien. El rastro acaba en la caseta, donde vive el Pelusón. No es malo: lleva años oyendo la fiesta desde fuera y nunca le ha tocado un regalo.
 
-## Preguntas para la iteración 2
+**El chiste que lo une todo:** Damián no entiende por qué ha puesto once platos si son diez. Al final, el que sobraba era el del Pelusón.
 
-- ¿Cuántos regalos hay y de quién es cada uno?
-- ¿Por qué los ha escondido el Pelusón?
-- ¿Cuánto debe durar una partida?
-- ¿Qué edad tienen quienes van a jugar? De eso depende la dificultad y la cantidad de texto.
-- ¿Cómo termina? ¿Hay reconciliación?
+## Cómo empieza
+
+1. En el cuarto, el otro niño avisa de que no hay regalos.
+2. En el salón, bajo el árbol, está la nota:
+
+> *Regalos había, regalos no hay.*
+> *Los tengo yo. ¡Guay, guay, guay!*
+> *Firmado: nadie. (El Pelusón no ha sido).*
+
+3. Los cuatro regalos se buscan **en cualquier orden**.
+
+## Los cuatro regalos
+
+| Regalo | Dónde está | Cómo se consigue |
+|---|---|---|
+| **Rojo** | Cocina: Zuco está sentado encima y no se mueve | Pedir permiso a Elisa para coger la galleta y dársela a Zuco |
+| **Azul** | Piscina: Siro duerme abrazado a él | Livia deja buscar la pelota en su cuarto. Al lanzarla, Siro sale patinando |
+| **Dorado** | Jardín: el muñeco de nieve lo tiene de sombrero | Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda, Sira |
+| **Morado** | Baño: flota en la bañera, bajo la espuma | Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón |
+
+Así se pasa por todas las estancias y se habla con todo el mundo sin que parezca una lista de tareas.
+
+## Cómo termina
+
+1. Con los cuatro regalos, unas huellas redondas llevan a la caseta, hasta entonces cerrada.
+2. El Pelusón se hace pasar por un cojín. No cuela.
+3. Confiesa: quería ver qué se siente al tener un regalo. No ha abierto ninguno. «Bueno, uno lo he olido».
+4. Se le invita a comer. Damián por fin cuadra los platos.
+5. Escena final en el comedor: los once juntos. Hay un paquete pequeño con una etiqueta: «Para el Pelusón».
+
+## Duración
+
+Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con niños.
+
+## Ayudas para los 7 años
+
+- Frases de una o dos líneas. Lo importante no depende de entender un chiste.
+- El otro niño da siempre una pista del siguiente paso, cada vez más clara.
+- No se puede perder ni quedarse atascado. Un objeto mal usado da una respuesta graciosa.
+- Como mucho, tres objetos a la vez en el inventario.
+
+## Opcional, para alargar
+
+- **Diez pelusas verdes** escondidas. Al encontrarlas todas, el Pelusón sale peinado en la escena final.
+- **Muebles que contestan** al tocarlos.
+- **Acariciar a los perros** varias veces seguidas tiene premio.
+
+## Guiños para adultos
+
+| Quién | Frase |
+|---|---|
+| Román | «No estaba dormido. Estaba revisando los párpados por dentro». |
+| Elisa | «¿No quieres más? Entonces te pongo solo un poco más». |
+| Damián | «El mueble venía con instrucciones. Me sobró una pieza. Mejor no te sientes ahí». |
+| Livia | «Hace siete años que no voy sola al baño. Por mí, busca sin prisa». |
+| Sira | «Yo solo venía a comer. Llevo aquí desde el día 23». |
+| Bruno | «El muñeco y yo tenemos el mismo entrenador personal». |
+| La nevera | «Dentro hay táperes de tres Navidades. Uno ha saludado». |
+| El reloj | «Va cinco minutos adelantado para que la familia llegue solo media hora tarde». |
+
+## Lo que hay que decidir
+
+| Decisión | Propuesta | Alternativa |
+|---|---|---|
+| ¿Por qué roba los regalos? | Nunca ha recibido uno | Es un bromista y ya está |
+| ¿Cuántos regalos? | Cuatro, en cualquier orden | Tres, más corto |
+| ¿Cómo acaba el Pelusón? | Invitado a la mesa | Se escapa y deja abierta otra aventura |
+| ¿Entra algo opcional? | Pelusas y muebles que contestan, después del final | Nada opcional |
+| ¿Tono de los guiños? | Como los de la tabla | Más suaves o más gamberros |

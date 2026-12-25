@@ -11,8 +11,8 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 
 | Pieza | Responsabilidad |
 |---|---|
-| `src/logic/world.ts` | Cuadrícula, colisiones y estancias |
-| `src/logic/pathfinding.ts` | Qué se alcanza y por dónde |
+| `src/logic/world.ts` | Colisiones al píxel y estancias |
+| `src/logic/pathfinding.ts` | Qué se alcanza y por dónde. Explora una malla de 8 px y luego estira el camino en líneas rectas |
 | `src/logic/session.ts` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | `src/logic/state.ts` | Datos de la partida, reparación y progreso |
 | `src/logic/storage.ts` | Guardado, ajustes y reserva en memoria |
@@ -33,13 +33,16 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 - En `localStorage`, claves `christmas-kids-adventure:partida` y `:ajustes`. Nada sale del dispositivo.
 - Se guarda con cada evento, al pausar y al cambiar de app.
 - `parseState` no se fía de nada: lo que falta o no encaja vuelve a su valor inicial. Si no se reconoce la versión o el protagonista, el menú avisa y permite empezar otra.
+- Versión 2: la posición va en píxeles. Las partidas de la versión 1 conservan el progreso y vuelven al punto de inicio.
 - Si el navegador bloquea el guardado, se juega en memoria y el menú lo dice.
 
 ## Gráficos
 
-- `npm run assets` dibuja todo por código y lo empaqueta en un atlas. El resultado es idéntico cada vez.
+- En el repositorio, cada dibujo es un PNG en `assets/graficos/`. Los personajes son hojas de 4 fotogramas (quieto, dos pasos, parpadeo) × 3 vistas (frente, espalda, lado).
+- `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
+- `escenario.png` es el fondo entero (suelos, muros, camino, piscina), pintado a partir de `data/mapa.json`. Un test avisa si no coinciden.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería.
-- El suelo se compone en una sola imagen al empezar. Personajes y muebles se ordenan por la altura de sus pies.
+- Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros van siempre debajo.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.
 
 ## Pruebas
@@ -50,4 +53,4 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 
 ## Publicación
 
-`.github/workflows/ci.yml` prueba cada pull request. Al fusionar en `main`, prueba y publica en GitHub Pages.
+`.github/workflows/ci.yml` prueba cada subida a `main` y, si todo está en verde, la publica en GitHub Pages. Si algo falla, sigue publicada la versión anterior.

@@ -4,13 +4,20 @@ Todo el contenido del juego, separado del código.
 
 | Archivo | Contenido |
 |---|---|
-| `mapa.json` | Plano de todo el escenario (una letra por casilla), estancias, muebles, personajes y objetos |
-| `mobiliario.json` | Casillas que ocupa cada mueble. `flat`: decoración que no bloquea el paso |
+| `mapa.json` | Escenario completo en píxeles: estancias, suelos, muros, vallas, camino, muebles, personajes y objetos |
+| `mobiliario.json` | Hueco que ocupa cada mueble en el suelo, en píxeles. `flat`: decoración que no bloquea el paso |
 | `personajes.json` | Lista de personajes y cuáles son elegibles |
 | `objetos.json` | Objetos que se pueden recoger |
 | `dialogos.json` | Conversaciones de cada personaje, como claves de texto. Cada visita avanza a la siguiente |
 | `i18n/es.json` | Todos los textos en español. Para traducir se copia este archivo |
 
-En `mapa.json`, el personaje `companion` es el niño o la niña que no se ha elegido.
+En `mapa.json`:
+
+- Las formas son `["rect", x, y, ancho, alto]` o `["ellipse", centroX, centroY, radioX, radioY]`.
+- Los muebles y personajes se colocan por el centro de su base.
+- Los muros indican su remate; la cara frontal, de `wallFace` píxeles, se pinta debajo y también bloquea el paso.
+- Tras cambiar suelos, muros, vallas o camino hay que repintar el fondo con `npm run assets`.
+
+El personaje `companion` es el niño o la niña que no se ha elegido.
 
 Los puzles tendrán aquí su propio archivo cuando el guion esté decidido.

@@ -1,7 +1,4 @@
-/**
- * Muebles y decoración. Cada dibujo mide de ancho sus casillas × 16 y puede ser
- * más alto que ellas: se apoya por abajo y sobresale por arriba.
- */
+/** Muebles y decoración. Cada dibujo se apoya por el centro de su borde inferior. */
 import { Lienzo, azar } from './lienzo.mjs';
 import { P } from './paleta.mjs';
 
@@ -14,14 +11,32 @@ const make = (w, h, draw, outline = true) => {
 const caja = (c, x, y, w, h, tapa, [top, front, dark] = [P.maderaC, P.madera, P.maderaO]) =>
   c.rect(x, y, w, tapa, top).rect(x, y + tapa, w, h - tapa, front).rect(x, y + h - 1, w, 1, dark);
 
-const cama = (w, manta, mantaO, dibujo, almohadas) => make(w, 40, (c) => {
-  c.rect(1, 1, w - 2, 12, P.madera).rect(1, 1, w - 2, 2, P.maderaC);
-  c.rect(1, 9, w - 2, 28, P.blanco).rect(1, 35, w - 2, 4, P.maderaO);
+const cama = (w, manta, mantaO, dibujo, almohadas) => make(w, 46, (c) => {
+  c.suave(1, 1, w - 2, 20, 7, P.madera).suave(3, 2, w - 6, 16, 6, P.maderaC).suave(3, 4, w - 6, 16, 6, P.madera);
+  c.suave(1, 9, w - 2, 36, 4, P.maderaO).suave(1, 9, w - 2, 32, 4, P.blanco);
   const aw = (w - 4) / almohadas;
-  for (let i = 0; i < almohadas; i++) c.round(3 + i * aw, 9, aw - 2, 7, P.nieveO).round(3 + i * aw, 8, aw - 2, 7, P.blanco);
-  c.rect(1, 18, w - 2, 18, manta).rect(1, 18, w - 2, 3, P.blanco).rect(1, 33, w - 2, 3, mantaO);
-  for (let y = 23; y < 32; y += 5) for (let x = 4 + (y % 2) * 3; x < w - 4; x += 7) c.rect(x, y, 2, 2, dibujo);
+  for (let i = 0; i < almohadas; i++) c.suave(3 + i * aw, 10, aw - 2, 8, 3, P.nieveO).suave(3 + i * aw, 9, aw - 2, 7, 3, P.blanco);
+  c.suave(1, 19, w - 2, 23, 4, mantaO).suave(1, 19, w - 2, 20, 4, manta);
+  for (let x = 1; x < w - 1; x++) c.rect(x, 18, 1, 3 + (Math.sin(x / 3) > 0 ? 1 : 0), P.blanco);
+  for (let y = 25; y < 36; y += 5) for (let x = 4 + (y % 2) * 3; x < w - 4; x += 7) c.rect(x, y, 2, 2, dibujo);
 });
+
+/** Copa de abeto: faldas curvas de ancho y alto dados, con nieve en las puntas. */
+const copa = (c, cx, top, faldas) => {
+  let y = top;
+  const pisos = faldas.map(([r, h], i) => { const p = { r, h, y }; y += h - (i ? 5 : 4); return p; });
+  for (const { r, h, y: y0 } of pisos.reverse()) {
+    for (let j = 0; j < h; j++) {
+      const half = r * Math.pow((j + 1) / h, 0.8);
+      const borde = j === h - 1 ? 0.82 : 1;
+      for (let x = Math.round(cx - half * borde); x <= Math.round(cx + half * borde); x++) {
+        const t = (x - cx) / r;
+        c.px(x, y0 + j, j > h - 4 ? P.verdeO : t < -0.25 ? P.verdeC : P.verde);
+        if (j < h * 0.45 && t > -0.75 && (x + j) % 5) c.px(x, y0 + j, P.blanco);
+      }
+    }
+  }
+};
 
 const encimera = (draw) => make(16, 26, (c) => {
   c.rect(0, 5, 16, 6, P.grisC).rect(0, 5, 16, 1, P.blanco).rect(0, 11, 16, 14, P.verde).rect(0, 24, 16, 2, P.verdeO);
@@ -29,20 +44,12 @@ const encimera = (draw) => make(16, 26, (c) => {
 }, false);
 const puertas = (c) => c.rect(2, 13, 12, 10, P.verdeC).rect(3, 14, 10, 8, P.verde).rect(7, 13, 2, 10, P.verdeO).px(6, 17, P.oro).px(9, 17, P.oro);
 
-const abeto = (c, cx, top, filas, ancho) => {
-  for (let f = 0; f < filas; f++) {
-    for (let y = 0; y < 9; y++) {
-      const half = ((y + 2 + f * 3) / (filas * 3 + 8)) * ancho;
-      c.rect(Math.round(cx - half), top + f * 7 + y, Math.round(half * 2), 1, y > 6 ? P.verdeO : P.verde);
-      c.rect(Math.round(cx - half) + 1, top + f * 7 + y, Math.max(1, Math.round(half * 0.5)), 1, y > 6 ? P.verde : P.verdeC);
-    }
-  }
-};
-
-const sofa = (w, color, oscuro, claro) => make(w, 26, (c) => {
-  c.round(1, 3, w - 2, 13, color).rect(3, 3, w - 6, 1, claro);
-  c.rect(3, 13, w - 6, 6, claro).rect(3, 19, w - 6, 5, color).rect(3, 23, w - 6, 1, oscuro);
-  c.round(1, 9, 4, 15, color).round(w - 5, 9, 4, 15, color).rect(2, 9, 2, 1, claro).rect(w - 4, 9, 2, 1, claro);
+const sofa = (w, color, oscuro, claro, cojines) => make(w, 30, (c) => {
+  c.suave(2, 2, w - 4, 20, 7, color).suave(5, 3, w - 10, 3, 1, claro);
+  c.suave(3, 18, w - 6, 11, 3, oscuro);
+  const cw = (w - 10) / cojines;
+  for (let i = 0; i < cojines; i++) c.suave(5 + i * cw, 14, cw, 10, 4, oscuro).suave(5 + i * cw, 13, cw, 9, 4, claro);
+  for (const x of [1, w - 8]) c.suave(x, 11, 7, 18, 3, color).suave(x + 1, 11, 5, 4, 2, claro);
 });
 
 export function muebles() {
@@ -52,14 +59,20 @@ export function muebles() {
       c.ellipse(23.5, 15.5, 23, 15, P.azulO).ellipse(23.5, 15.5, 21, 13, P.azul);
       c.sprite(16, 8, ['.......##.......', '......####......', '......####......', '################', '.##############.', '...##########...', '....########....', '....########....', '...####..####...', '..###......###..', '..#..........#..'], { '#': P.oro });
     }, false),
-    alfombra_roja: make(64, 32, (c) => {
-      c.rect(2, 1, 60, 30, P.rojoO).rect(4, 3, 56, 26, P.rojo).rect(7, 6, 50, 20, P.verdeO).rect(9, 8, 46, 16, P.rojo);
-      for (let y = 2; y < 30; y += 2) c.rect(0, y, 2, 1, P.crema).rect(62, y, 2, 1, P.crema);
-      for (let x = 14; x < 52; x += 10) c.rect(x, 13, 6, 6, P.crema).rect(x + 2, 11, 2, 10, P.crema).rect(x + 2, 15, 2, 2, P.rojo);
+    alfombra_roja: make(88, 46, (c) => {
+      c.ellipse(43.5, 22.5, 43, 22.5, P.crema).ellipse(43.5, 22.5, 41, 20.5, P.rojoO).ellipse(43.5, 22.5, 38, 18, P.rojo);
+      c.ellipse(43.5, 22.5, 28, 12, P.verdeO).ellipse(43.5, 22.5, 26, 10.5, P.rojo);
+      for (let i = 0; i < 16; i++) c.rect(43 + Math.round(Math.cos(i * Math.PI / 8) * 33), 22 + Math.round(Math.sin(i * Math.PI / 8) * 15), 2, 2, P.oro);
+      for (let i = 0; i < 6; i++) for (let d = 0; d < 8; d++) c.rect(43 + Math.round(Math.cos(i * Math.PI / 3) * d * 1.6), 22 + Math.round(Math.sin(i * Math.PI / 3) * d), 2, 1, P.crema);
     }, false),
-    felpudo: make(32, 16, (c) => {
-      c.rect(2, 3, 28, 11, P.verdeO).rect(4, 5, 24, 7, P.verde);
-      for (let x = 7; x < 26; x += 6) c.rect(x, 7, 3, 3, P.oro);
+    alfombra_pasillo: make(150, 22, (c) => {
+      c.suave(0, 0, 150, 22, 10, P.azulO).suave(2, 2, 146, 18, 8, P.azul).suave(5, 5, 140, 12, 6, P.azulO).suave(6, 6, 138, 10, 5, P.azul);
+      for (let x = 16; x < 140; x += 16) c.sprite(x, 8, ['..#..', '.###.', '#####', '.###.', '..#..'], { '#': (x / 16) % 2 ? P.blanco : P.oro });
+    }, false),
+    alfombrilla: make(30, 18, (c) => c.ellipse(14.5, 8.5, 14.5, 8.5, P.azulC).ellipse(14.5, 8.5, 12, 6.5, P.hieloC).ellipse(14.5, 8.5, 6, 3, P.azulC), false),
+    felpudo: make(34, 12, (c) => {
+      c.suave(0, 0, 34, 12, 5, P.verdeO).suave(1, 1, 32, 10, 4, P.verde);
+      for (let x = 7; x < 28; x += 8) c.rect(x, 4, 3, 3, P.oro);
     }, false),
     ventana: make(16, 16, (c) => {
       c.rect(1, 1, 14, 12, P.blanco).rect(3, 3, 10, 8, '#35528f').rect(3, 8, 10, 3, P.azulC).rect(7, 3, 2, 8, P.blanco).rect(3, 6, 10, 1, P.blanco);
@@ -80,14 +93,15 @@ export function muebles() {
       c.rect(1, 4, 30, 1, P.maderaC);
       c.rect(5, 5, 2, 8, P.oroO).rect(3, 4, 6, 3, P.gris).rect(14, 5, 5, 3, P.rojo).rect(15, 8, 3, 6, P.gris).rect(25, 5, 1, 7, P.maderaC).rect(23, 10, 5, 4, P.grisC);
     }, false),
-    cama_roja: cama(32, P.rojo, P.rojoO, P.oro, 1),
-    cama_verde: cama(32, P.verde, P.verdeO, P.rojoC, 1),
-    cama_doble: cama(48, P.azul, P.azulO, P.blanco, 2),
-    cama_abuelos: cama(48, P.morado, P.moradoO, P.oro, 2),
-    juguetes: make(32, 26, (c) => {
-      caja(c, 1, 11, 30, 14, 5, [P.rojoC, P.rojo, P.rojoO]);
-      c.rect(1, 11, 30, 5, P.linea).ellipse(8, 10, 4, 4, P.oro).ellipse(8, 10, 2, 2, P.azul).rect(15, 6, 6, 9, P.azul).rect(16, 7, 4, 2, P.blanco);
-      c.ellipse(25, 8, 3, 3, P.madera).ellipse(25, 13, 4, 3, P.madera).px(24, 8, P.linea).px(26, 8, P.linea).rect(13, 19, 6, 3, P.oro);
+    cama_roja: cama(34, P.rojo, P.rojoO, P.oro, 1),
+    cama_verde: cama(34, P.verde, P.verdeO, P.rojoC, 1),
+    cama_doble: cama(50, P.azul, P.azulO, P.blanco, 2),
+    cama_abuelos: cama(50, P.morado, P.moradoO, P.oro, 2),
+    juguetes: make(34, 28, (c) => {
+      c.suave(1, 11, 32, 16, 4, P.rojoO).suave(1, 11, 32, 14, 4, P.rojo).suave(3, 12, 28, 6, 3, P.linea);
+      c.ellipse(9, 10, 5, 5, P.oro).ellipse(9, 10, 2.5, 2.5, P.azul).suave(15, 5, 7, 11, 2, P.azul).rect(16, 7, 5, 2, P.blanco);
+      c.ellipse(27, 8, 3.5, 3.5, P.madera).ellipse(27, 14, 4, 3, P.madera).ellipse(24, 5, 1, 1, P.madera).ellipse(30, 5, 1, 1, P.madera).px(26, 8, P.linea).px(28, 8, P.linea);
+      c.suave(12, 20, 10, 4, 1, P.oro);
     }),
     armario: make(32, 38, (c) => {
       caja(c, 1, 1, 30, 36, 4);
@@ -103,12 +117,12 @@ export function muebles() {
       for (const [x, y] of [[5, 10], [10, 11], [8, 6]]) c.rect(x, y, 2, 2, P.rojo);
       c.rect(7, 16, 2, 3, P.verdeO);
     }),
-    sillon: sofa(16, P.oroO, '#95601f', P.oro),
-    sofa: sofa(48, P.verde, P.verdeO, P.verdeC),
-    banera: make(32, 26, (c) => {
-      c.round(1, 7, 30, 18, P.blanco).round(3, 9, 26, 8, P.hieloO).rect(1, 20, 30, 1, P.nieveO).rect(3, 5, 2, 5, P.gris).rect(3, 5, 5, 1, P.gris);
-      for (const [x, y] of [[12, 9], [17, 7], [21, 9], [25, 8]]) c.ellipse(x, y, 3, 2, P.blanco);
-      c.round(15, 3, 6, 5, P.oro).rect(20, 5, 3, 1, P.rojoC).px(18, 4, P.linea);
+    sillon: sofa(28, P.oroO, '#95601f', P.oro, 1),
+    sofa: sofa(58, P.verde, P.verdeO, P.verdeC, 2),
+    banera: make(46, 30, (c) => {
+      c.suave(1, 7, 44, 22, 10, P.nieveO).suave(1, 5, 44, 20, 9, P.blanco).suave(4, 8, 38, 12, 6, P.hieloO);
+      for (const [x, y, r] of [[13, 10, 4], [19, 8, 3], [25, 10, 4], [32, 9, 3], [37, 12, 3]]) c.ellipse(x, y, r, r - 1, P.blanco);
+      c.ellipse(25, 5, 3, 3, P.oro).rect(27, 5, 3, 1, P.rojoC).px(26, 4, P.linea).rect(5, 1, 2, 7, P.gris).rect(5, 1, 6, 2, P.gris);
     }),
     lavabo: make(16, 26, (c) => c.round(1, 9, 14, 8, P.blanco).round(3, 10, 10, 5, P.hieloO).rect(7, 6, 2, 5, P.gris).rect(5, 17, 6, 8, P.nieveO)),
     vater: make(16, 26, (c) => c.round(3, 3, 10, 10, P.blanco).rect(10, 5, 2, 1, P.gris).round(2, 12, 12, 9, P.blanco).round(4, 13, 8, 5, P.hieloO).rect(5, 21, 6, 4, P.nieveO)),
@@ -135,23 +149,20 @@ export function muebles() {
       c.rect(16, 29, 16, 3, P.maderaO).ellipse(23.5, 25, 6, 5, P.rojo).ellipse(23.5, 26, 4, 4, '#f08a3c').ellipse(23.5, 28, 2, 3, P.oro).rect(20, 18, 1, 3, P.rojo).rect(26, 17, 1, 4, '#f08a3c');
       c.rect(6, 0, 2, 3, P.rojo).rect(40, 0, 2, 3, P.rojo).rect(20, 1, 8, 2, P.verde);
     }),
-    arbol: make(32, 58, (c) => {
-      c.rect(13, 47, 6, 6, P.maderaO).rect(9, 51, 14, 6, P.rojo).rect(9, 51, 14, 1, P.rojoC);
-      abeto(c, 16, 8, 5, 15);
-      c.sprite(12, 1, ['...##...', '...##...', '########', '.######.', '..####..', '.##..##.'], { '#': P.oro });
-      const bolas = [P.rojo, P.oro, P.azulC, P.rojoC];
-      [[14, 14], [18, 18], [11, 21], [16, 25], [21, 27], [9, 29], [14, 33], [20, 35], [7, 37], [24, 38], [12, 41], [18, 42], [5, 43], [25, 44]].forEach(([x, y], i) =>
-        c.rect(x, y, 3, 3, bolas[i % 4]).px(x, y, P.blanco));
-    }),
-    television: make(32, 28, (c) => {
-      caja(c, 1, 17, 30, 10, 3);
-      c.rect(4, 1, 24, 15, P.carbon).rect(6, 3, 20, 11, P.azulO).rect(6, 10, 20, 4, P.blanco).rect(14, 6, 5, 5, P.verdeC).rect(9, 5, 1, 1, P.blanco).rect(22, 4, 1, 1, P.blanco).rect(14, 16, 4, 2, P.carbon);
+    arbol: make(48, 66, (c) => {
+      c.rect(21, 53, 6, 6, P.maderaO).suave(14, 55, 20, 10, 4, P.rojoO).suave(14, 55, 20, 7, 3, P.rojo);
+      copa(c, 23.5, 7, [[9, 13], [14, 16], [19, 17], [22, 18]]);
+      for (let i = 3; i < c.data.length; i += 4) if (c.data[i] && c.data[i - 3] === 0xfb && c.data[i - 1] === 0xef) c.data.set([0x2f, 0x8a, 0x4e], i - 3);
+      c.sprite(18, 1, ['.....##.....', '.....##.....', '############', '.##########.', '...######...', '...##..##...'], { '#': P.oro });
+      for (const [y, r] of [[21, 9], [32, 13], [44, 18]]) for (let x = -r; x <= r; x++) c.px(23.5 + x, y + Math.round(3 * (1 - (x / r) ** 2)), P.oro);
+      const bolas = [P.rojo, P.azulC, P.rojoC, P.morado];
+      [[21, 15], [27, 18], [17, 25], [30, 27], [23, 29], [13, 36], [34, 37], [21, 38], [28, 41], [8, 48], [16, 50], [38, 49], [31, 50], [24, 49]].forEach(([x, y], i) => c.ellipse(x, y, 1.5, 1.5, bolas[i % 4]).px(x - 1, y - 1, P.blanco));
     }),
     perchero: make(16, 38, (c) => {
       c.rect(7, 2, 2, 34, P.madera).rect(4, 35, 8, 2, P.maderaO).rect(3, 5, 10, 1, P.madera);
       c.round(1, 7, 7, 15, P.rojo).round(8, 7, 7, 13, P.azul).rect(1, 20, 7, 1, P.rojoO).rect(10, 3, 5, 3, P.oro);
     }),
-    nevera: make(16, 38, (c) => c.round(1, 1, 14, 36, P.blanco).rect(1, 14, 14, 1, P.gris).rect(11, 7, 1, 5, P.gris).rect(11, 17, 1, 7, P.gris).rect(3, 5, 4, 4, P.oro).rect(4, 18, 3, 3, P.rojo).rect(2, 35, 12, 1, P.gris)),
+    nevera: make(18, 40, (c) => c.suave(1, 1, 16, 38, 5, P.gris).suave(1, 1, 16, 36, 5, P.blanco).rect(1, 15, 16, 1, P.gris).rect(13, 7, 1, 5, P.gris).rect(13, 18, 1, 7, P.gris).ellipse(6, 8, 2, 2, P.oro).rect(4, 20, 4, 4, P.rojo).rect(5, 21, 2, 2, P.blanco)),
     encimera: encimera((c) => { puertas(c); c.round(4, 1, 7, 6, P.rojo).rect(4, 2, 7, 1, P.blanco); }),
     horno: encimera((c) => c.rect(0, 11, 16, 14, P.grisC).rect(2, 15, 12, 8, P.carbon).rect(4, 17, 8, 4, '#f08a3c').rect(2, 12, 2, 2, P.rojo).rect(12, 12, 2, 2, P.rojo).rect(1, 6, 14, 4, P.carbon).round(3, 1, 9, 7, P.azul).rect(3, 2, 9, 1, P.azulC)),
     fregadero: encimera((c) => { puertas(c); c.rect(2, 6, 12, 4, P.gris).rect(3, 7, 10, 3, P.hieloO).rect(7, 2, 2, 5, P.grisO).rect(7, 2, 4, 1, P.grisO); }),
@@ -161,35 +172,49 @@ export function muebles() {
       [[5, 7, P.rojo], [11, 7, P.blanco], [17, 7, P.oro], [23, 7, P.azulC], [6, 14, P.blanco], [13, 14, P.oro], [21, 14, P.rojoC]].forEach(([x, y, k]) => c.rect(x, y, 4, 5, k));
       c.rect(4, 23, 11, 11, P.verdeC).rect(17, 23, 11, 11, P.verdeC).rect(13, 28, 1, 2, P.oro).rect(18, 28, 1, 2, P.oro);
     }),
-    mesa_cocina: make(48, 26, (c) => {
-      c.rect(1, 3, 46, 13, P.maderaC).rect(1, 16, 46, 3, P.madera).rect(3, 19, 3, 6, P.maderaO).rect(42, 19, 3, 6, P.maderaO);
-      for (let x = 4; x < 44; x += 4) c.rect(x, 6, 2, 1, '#dba56c').rect(x + 2, 12, 2, 1, '#dba56c');
-      c.ellipse(8, 8, 4, 3, P.blanco).rect(36, 4, 6, 7, P.rojo).rect(36, 5, 6, 1, P.blanco).ellipse(24, 10, 7, 4, P.blanco);
+    mesa_cocina: make(46, 36, (c) => {
+      c.rect(20, 22, 6, 11, P.maderaO).ellipse(22.5, 32, 9, 2.5, P.maderaO);
+      c.ellipse(22.5, 14, 21.5, 12, P.madera).ellipse(22.5, 11.5, 21.5, 10.5, P.maderaC).ellipse(22.5, 11.5, 18, 8, '#d79c64').ellipse(22.5, 11.5, 16.5, 7, P.maderaC);
+      c.ellipse(10, 10, 4.5, 3, P.blanco).ellipse(9.5, 9.5, 2, 1, P.nieveO).suave(33, 3, 7, 9, 2, P.rojo).rect(33, 5, 7, 1, P.blanco).ellipse(22.5, 13, 7, 4, P.grisC).ellipse(22.5, 12.5, 5.5, 3, P.blanco);
     }),
-    mesa_comedor: make(64, 42, (c) => {
-      c.rect(1, 3, 62, 26, P.blanco).rect(1, 29, 62, 5, P.nieveO).rect(4, 34, 3, 7, P.maderaO).rect(57, 34, 3, 7, P.maderaO).rect(26, 3, 12, 31, P.rojo);
-      for (const x of [9, 19, 45, 55]) for (const y of [9, 23]) c.ellipse(x, y, 4, 3, P.grisC).ellipse(x, y, 2, 2, P.verdeC);
-      c.ellipse(31.5, 15, 7, 5, P.oroO).ellipse(31.5, 13, 5, 4, P.madera).rect(24, 11, 3, 3, P.maderaC).rect(36, 11, 3, 3, P.maderaC);
-      c.rect(30, 23, 3, 6, P.blanco).rect(31, 20, 1, 3, P.oro);
+    mesa_comedor: make(82, 48, (c) => {
+      for (const x of [17, 60]) c.rect(x, 34, 4, 12, P.maderaO);
+      c.ellipse(40.5, 24, 39.5, 17, P.grisC);
+      for (let x = 1; x < 81; x++) if (Math.floor(x / 4) % 2) c.rect(x, 24, 1, Math.round(17 * Math.sqrt(Math.max(0, 1 - ((x - 40.5) / 39.5) ** 2))) + 2, P.nieveO);
+      c.ellipse(40.5, 19, 39.5, 17, P.blanco);
+      for (let y = 2; y < 36; y++) c.rect(34, y, 14, 1, P.rojo);
+      c.rect(34, 36, 14, 4, P.rojoO).rect(36, 2, 1, 34, P.rojoC).rect(45, 2, 1, 34, P.rojoC);
+      for (const [x, y] of [[14, 13], [14, 25], [26, 8], [26, 30], [56, 8], [56, 30], [68, 13], [68, 25]]) c.ellipse(x, y, 4.5, 3, P.grisC).ellipse(x, y, 3, 2, P.verdeC);
+      c.ellipse(40.5, 17, 9, 5, P.oroO).ellipse(40.5, 14, 6.5, 5, P.madera).ellipse(39, 12, 3, 2, P.maderaC).ellipse(33, 15, 2, 2, P.maderaC).ellipse(48, 15, 2, 2, P.maderaC);
+      c.rect(39, 26, 3, 6, P.blanco).rect(40, 23, 1, 3, P.oro);
     }),
-    silla: make(16, 26, (c) => c.rect(3, 3, 10, 12, P.madera).rect(5, 5, 6, 8, P.maderaC).rect(3, 14, 10, 5, P.rojo).rect(3, 19, 2, 6, P.maderaO).rect(11, 19, 2, 6, P.maderaO)),
+    silla: make(18, 28, (c) => c.rect(3, 20, 2, 7, P.maderaO).rect(13, 20, 2, 7, P.maderaO).suave(2, 1, 14, 17, 6, P.madera).suave(4, 3, 10, 12, 4, P.maderaC).suave(2, 14, 14, 8, 3, P.rojoO).suave(2, 13, 14, 7, 3, P.rojo)),
     aparador: make(32, 30, (c) => {
       caja(c, 1, 10, 30, 19, 5);
       for (const x of [3, 12, 21]) c.rect(x, 17, 8, 9, P.maderaC).px(x + 4, 21, P.oro);
       c.round(5, 5, 7, 8, P.azulC).rect(18, 4, 9, 8, P.oro).rect(20, 6, 5, 4, P.blanco);
     }),
     lampara: make(16, 40, (c) => c.rect(7, 14, 2, 22, P.oroO).rect(4, 36, 8, 2, P.oroO).rect(3, 4, 10, 10, P.oro).rect(4, 2, 8, 2, P.oro).rect(4, 5, 3, 8, '#ffe9a8')),
-    abeto: make(16, 40, (c) => {
-      c.rect(6, 33, 4, 5, P.maderaO);
-      abeto(c, 8, 4, 4, 7);
-      for (const [x, y, w] of [[6, 5, 3], [4, 12, 4], [8, 18, 4], [3, 21, 4], [9, 26, 4], [2, 29, 5]]) c.rect(x, y, w, 2, P.blanco);
+    abeto: make(32, 52, (c) => {
+      c.rect(13, 38, 6, 13, P.maderaO);
+      copa(c, 15.5, 3, [[7, 11], [10, 13], [13, 14], [15, 14]]);
     }),
+    abeto_pequeno: make(22, 34, (c) => {
+      c.rect(9, 22, 4, 11, P.maderaO);
+      copa(c, 10.5, 2, [[5, 9], [8, 11], [10, 11]]);
+    }),
+    arbusto: make(24, 20, (c) => {
+      c.ellipse(7, 13, 6, 5.5, P.verdeO).ellipse(17, 13, 6, 5.5, P.verdeO).ellipse(12, 10, 7, 7, P.verde).ellipse(6, 11, 4, 3, P.verde);
+      c.ellipse(11, 6, 6, 3, P.blanco).ellipse(18, 10, 4, 2, P.blanco).ellipse(5, 10, 3, 1.6, P.blanco);
+      for (const [x, y] of [[8, 13], [14, 12], [18, 15], [11, 16]]) c.rect(x, y, 2, 2, P.rojo);
+    }),
+    piedra: make(22, 16, (c) => c.ellipse(10.5, 9.5, 9.5, 5.5, P.grisO).ellipse(9.5, 8, 8, 5, P.gris).ellipse(9, 5, 6.5, 3, P.blanco)),
     muneco_nieve: make(16, 34, (c) => {
       c.ellipse(7.5, 25, 6.5, 6.5, P.blanco).ellipse(7.5, 14, 4.8, 4.8, P.blanco).rect(4, 28, 8, 2, P.nieveO);
       c.rect(3, 9, 10, 1, P.carbon).rect(5, 3, 6, 6, P.carbon).rect(5, 7, 6, 1, P.rojo).px(6, 13, P.linea).px(9, 13, P.linea).rect(8, 15, 4, 1, '#f08a3c');
       c.rect(4, 18, 8, 2, P.rojo).rect(9, 20, 2, 4, P.rojo).px(7, 23, P.linea).px(7, 26, P.linea);
     }),
-    banco: make(32, 26, (c) => c.rect(2, 6, 28, 4, P.madera).rect(2, 11, 28, 3, P.madera).rect(1, 16, 30, 4, P.maderaC).rect(3, 20, 3, 5, P.maderaO).rect(26, 20, 3, 5, P.maderaO).rect(2, 4, 28, 3, P.blanco).rect(8, 15, 12, 2, P.blanco)),
+    banco: make(38, 28, (c) => c.rect(5, 20, 3, 7, P.maderaO).rect(30, 20, 3, 7, P.maderaO).suave(2, 5, 34, 5, 2, P.madera).suave(2, 11, 34, 4, 2, P.madera).suave(1, 16, 36, 6, 3, P.maderaC).suave(2, 2, 34, 5, 2, P.blanco).suave(9, 15, 15, 3, 1, P.blanco)),
     farola: make(16, 46, (c) => c.rect(7, 14, 2, 28, P.carbon).rect(5, 42, 6, 2, P.carbon).rect(4, 5, 8, 9, P.oro).rect(5, 6, 3, 7, '#ffe9a8').rect(3, 3, 10, 2, P.carbon).rect(4, 1, 8, 2, P.blanco).rect(5, 18, 6, 2, P.rojo).rect(4, 20, 2, 3, P.rojo).rect(10, 20, 2, 3, P.rojo)),
     trineo: make(32, 22, (c) => c.rect(2, 18, 27, 2, P.oroO).rect(28, 13, 2, 6, P.oroO).rect(6, 13, 2, 5, P.maderaO).rect(22, 13, 2, 5, P.maderaO).rect(3, 6, 23, 8, P.rojo).rect(3, 6, 23, 2, P.rojoC).rect(3, 10, 23, 1, P.rojoO)),
     banco_trabajo: make(32, 28, (c) => {
@@ -215,8 +240,8 @@ export const objetos = () => ({
 
 export const efectos = () => ({
   sombra: (() => {
-    const c = new Lienzo(16, 7);
-    c.ellipse(7.5, 3, 7.5, 3, P.linea);
+    const c = new Lienzo(20, 8);
+    c.ellipse(9.5, 3.5, 9.5, 3.5, P.linea);
     for (let i = 3; i < c.data.length; i += 4) if (c.data[i]) c.data[i] = 70;
     return c;
   })(),

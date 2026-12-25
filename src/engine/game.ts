@@ -1,22 +1,23 @@
 /** Motor gráfico: dibuja la sesión con Phaser y convierte los toques en objetivos. */
 import * as Phaser from 'phaser';
-import atlasUrl from '../../assets/graficos/atlas.png';
-import atlasData from '../../assets/graficos/atlas.json';
+import { frames, url as atlasUrl } from 'virtual:atlas';
+import backgroundUrl from '../../assets/graficos/escenario.png';
 import { items as itemDefs } from '../content';
 import type { GameEvent, Session, Target } from '../logic/session';
 import type { Facing, Point } from '../logic/types';
 import { facingFor } from '../logic/session';
 
-const TILE = 16;
-/** Casillas que se ven, más o menos, en el lado corto de la pantalla. */
-const TILES_SHORT_SIDE = 12;
+/** Píxeles del escenario que se ven, más o menos, en el lado corto de la pantalla. */
+const SHORT_SIDE = 195;
 /** Tamaño mínimo de la zona táctil, en píxeles CSS. */
 const MIN_TOUCH = 44;
 const STEP_SECONDS = 0.14;
+/** Para que un objeto se vea encima de la mesa en la que está. */
+const ITEM_LIFT = 12;
 
 export interface GameView {
   destroy(): void;
-  /** Centro de una casilla en píxeles CSS de la pantalla. */
+  /** Un punto del escenario en píxeles CSS de la pantalla. */
   screenOf(p: Point): Point;
 }
 
@@ -29,13 +30,11 @@ export interface GameOptions {
   onEvents: (events: GameEvent[]) => void;
 }
 
-const feet = (p: Point) => ({ x: (p.x + 0.5) * TILE, y: (p.y + 1) * TILE - 2 });
-
 /** Lienzo de pocos píxeles, ampliado un número entero de píxeles físicos: nítido y barato. */
 function viewport() {
   const dpr = window.devicePixelRatio || 1;
   const { innerWidth: w, innerHeight: h } = window;
-  const scale = Math.max(1, Math.round((Math.min(w, h) * dpr) / (TILES_SHORT_SIDE * TILE)));
+  const scale = Math.max(1, Math.round((Math.min(w, h) * dpr) / SHORT_SIDE));
   return { width: Math.ceil((w * dpr) / scale), height: Math.ceil((h * dpr) / scale), zoom: scale / dpr };
 }
 
@@ -45,17 +44,20 @@ class Actor {
   private readonly blinkOffset: number;
 
   constructor(scene: Phaser.Scene, readonly id: string, at: Point, public facing: Facing) {
-    const { x, y } = feet(at);
-    this.shadow = scene.add.image(x, y, 'atlas', 'efecto/sombra');
-    this.sprite = scene.add.sprite(x, y + 2, 'atlas', `personaje/${id}/down/0`).setOrigin(0.5, 1);
-    this.blinkOffset = at.x * 0.37 + at.y * 0.61;
+    this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
+    this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${id}/down/0`).setOrigin(0.5, 1);
+    this.blinkOffset = at.x * 0.023 + at.y * 0.038;
     this.place(at);
   }
 
-  place(at: Point): void {
-    const { x, y } = feet(at);
-    this.shadow.setPosition(x, y).setDepth(y - 1);
-    this.sprite.setPosition(x, y + 2).setDepth(y);
+  /** Altura real del personaje, sin el margen vacío de su dibujo. */
+  get tall(): number {
+    return this.sprite.height - frames[`personaje/${this.id}/down/0`].top;
+  }
+
+  place({ x, y }: Point): void {
+    this.shadow.setPosition(x, y).setDepth(y - 0.5);
+    this.sprite.setPosition(x, y + 3).setDepth(y);
   }
 
   animate(time: number, walking: boolean): void {
@@ -81,15 +83,15 @@ class WorldScene extends Phaser.Scene {
 
   preload(): void {
     this.load.once('loaderror', this.onFail);
-    this.load.atlas('atlas', atlasUrl, atlasData);
+    this.load.atlas('atlas', atlasUrl, { frames });
+    this.load.image('background', backgroundUrl);
   }
 
   create(): void {
     const { session } = this.options;
-    if (!this.textures.exists('atlas')) return;
-    this.textures.get('atlas').setFilter(Phaser.Textures.FilterMode.NEAREST);
+    if (!this.textures.exists('atlas') || !this.textures.exists('background')) return;
     this.cameras.main.setBackgroundColor('#1c2440');
-    this.drawGround();
+    this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.addFurniture();
     for (const c of session.world.characters) {
       const actor = new Actor(this, c.id, c, 'down');
@@ -98,9 +100,9 @@ class WorldScene extends Phaser.Scene {
       this.bubbles.set(c.id, bubble);
     }
     for (const item of session.itemsInWorld) {
-      const { x, y } = feet(item);
-      const sprite = this.add.image(x, y - 8, 'atlas', itemDefs[item.id].sprite).setDepth(y + TILE);
-      const shine = this.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(y + TILE + 1);
+      const { x, y } = item;
+      const sprite = this.add.image(x, y - 8, 'atlas', itemDefs[item.id].sprite).setDepth(y + ITEM_LIFT);
+      const shine = this.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(y + ITEM_LIFT);
       this.itemSprites.set(item.id, [sprite, shine]);
     }
     this.hero = new Actor(this, session.state.hero, session.position, session.state.facing);
@@ -110,39 +112,12 @@ class WorldScene extends Phaser.Scene {
     this.onReady();
   }
 
-  /** Suelo, muros y decoración plana van en una sola imagen: así solo se dibuja una pieza por fotograma. */
-  private drawGround(): void {
-    const { world } = this.options.session;
-    const texture = this.textures.createCanvas('ground', world.width * TILE, world.height * TILE)!;
-    // `texture.drawFrame` relee el lienzo entero en cada llamada: con 1650 casillas son segundos.
-    const draw = (id: string, x: number, y: number) => {
-      const f = this.textures.getFrame('atlas', id);
-      texture.context.drawImage(
-        f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight, x * TILE, y * TILE, f.cutWidth, f.cutHeight,
-      );
-    };
-    for (let y = 0; y < world.height; y++) {
-      for (let x = 0; x < world.width; x++) {
-        const def = world.tileAt(x, y)!;
-        const part = def.wall ? (world.tileAt(x, y + 1)?.wall ? '_remate' : '_cara') : '';
-        draw(`suelo/${def.tile}${part}`, x, y);
-      }
-    }
-    for (const f of world.map.furniture) {
-      if (world.furnitureDefs[f.type].flat) draw(`mueble/${f.type}`, f.x, f.y);
-    }
-    texture.refresh();
-    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.add.image(0, 0, 'ground').setOrigin(0).setDepth(-1);
-  }
-
   private addFurniture(): void {
     const { world } = this.options.session;
     for (const f of world.map.furniture) {
-      const def = world.furnitureDefs[f.type];
-      if (def.flat) continue;
-      const bottom = (f.y + def.h) * TILE;
-      this.add.image(f.x * TILE, bottom, 'atlas', `mueble/${f.type}`).setOrigin(0, 1).setDepth(bottom - 3);
+      // Lo plano (alfombras, cuadros) queda siempre por debajo; el resto se ordena por su base.
+      const { flat, h } = world.furnitureDefs[f.type];
+      this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(flat ? -1 : f.y - h / 2);
     }
   }
 
@@ -151,10 +126,9 @@ class WorldScene extends Phaser.Scene {
     if (frozen()) return;
     const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     const target = this.targetAt(point.x, point.y);
-    const destination = session.tap(target);
-    const at = feet(destination);
+    const at = session.tap(target);
     this.tweens.killTweensOf(this.marker);
-    this.marker.setPosition(at.x, at.y - 2).setVisible(true).setAlpha(1).setScale(1);
+    this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
     this.tweens.add({ targets: this.marker, alpha: 0, scale: 0.5, duration: 600 });
   }
 
@@ -162,20 +136,19 @@ class WorldScene extends Phaser.Scene {
   private targetAt(x: number, y: number): Target {
     const { session } = this.options;
     const min = MIN_TOUCH / this.scale.zoom / 2;
-    let best: Target = { kind: 'floor', x: Math.floor(x / TILE), y: Math.floor(y / TILE) };
+    let best: Target = { kind: 'floor', x, y };
     let bestGap = Infinity;
-    const consider = (sprite: Phaser.GameObjects.Image, target: Target) => {
-      const c = sprite.getCenter();
-      const inX = Math.abs(x - c.x!) <= Math.max(sprite.width / 2, min);
-      const inY = Math.abs(y - c.y!) <= Math.max(sprite.height / 2, min);
-      const gap = Math.hypot(x - c.x!, y - c.y!);
+    const consider = (cx: number, cy: number, height: number, target: Target) => {
+      const inX = Math.abs(x - cx) <= Math.max(10, min);
+      const inY = Math.abs(y - cy) <= Math.max(height / 2, min);
+      const gap = Math.hypot(x - cx, y - cy);
       if (inX && inY && gap < bestGap) {
         best = target;
         bestGap = gap;
       }
     };
-    for (const [id, actor] of this.actors) consider(actor.sprite, { kind: 'character', id });
-    for (const item of session.itemsInWorld) consider(this.itemSprites.get(item.id)![0], { kind: 'item', id: item.id });
+    for (const [id, actor] of this.actors) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id });
+    for (const item of session.itemsInWorld) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id });
     return best;
   }
 
@@ -200,8 +173,8 @@ class WorldScene extends Phaser.Scene {
     for (const actor of this.actors.values()) actor.animate(this.clock, false);
     const bob = Math.round(Math.sin(this.clock * 4));
     for (const [id, bubble] of this.bubbles) {
-      const { sprite } = this.actors.get(id)!;
-      bubble.setVisible(!session.state.talks[id]).setPosition(sprite.x, sprite.y - sprite.height - 6 + bob);
+      const { sprite, tall } = this.actors.get(id)!;
+      bubble.setVisible(!session.state.talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
     }
     for (const parts of this.itemSprites.values()) parts[1].setVisible(this.clock % 1.2 < 0.6);
     this.follow();
@@ -214,15 +187,15 @@ class WorldScene extends Phaser.Scene {
     const axis = (center: number, view: number, size: number) =>
       Math.round(view >= size ? (size - view) / 2 : Phaser.Math.Clamp(center - view / 2, 0, size - view));
     const { x, y } = this.hero.sprite;
-    camera.setScroll(axis(x, camera.width, world.width * TILE), axis(y - 12, camera.height, world.height * TILE));
+    camera.setScroll(axis(x, camera.width, world.width), axis(y - 12, camera.height, world.height));
   }
 
   screenOf(p: Point): Point {
     const camera = this.cameras.main;
     const rect = this.game.canvas.getBoundingClientRect();
     return {
-      x: rect.left + ((p.x + 0.5) * TILE - camera.scrollX) * this.scale.zoom,
-      y: rect.top + ((p.y + 0.5) * TILE - camera.scrollY) * this.scale.zoom,
+      x: rect.left + (p.x - camera.scrollX) * this.scale.zoom,
+      y: rect.top + (p.y - camera.scrollY) * this.scale.zoom,
     };
   }
 }

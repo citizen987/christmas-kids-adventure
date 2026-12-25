@@ -13,7 +13,8 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm run check` | Todo: tipos, tests, compilación y pruebas en móvil |
 | `npm test` | Tests de la lógica (menos de un segundo) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
-| `npm run assets` | Volver a dibujar `assets/graficos/` tras tocar `assets/scripts/` |
+| `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cambiar muros, suelos o caminos en `data/mapa.json` |
+| `npm run assets -- roman sofa` | Redibujar solo esos |
 | `npm run capturas` | Rehacer `docs/capturas/` |
 
 `@playwright/test` está fijado a la versión del Chromium preinstalado en las sesiones en la nube. No la subas sin comprobarlo.
@@ -21,9 +22,12 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 ## Reglas
 
 - **Iteraciones pequeñas.** Cada una termina en algo que se pueda probar en el móvil. Al entregar, para y espera el visto bueno.
+- **Sin pull requests.** Se trabaja y se entrega directamente en `main`. Cada subida pasa las pruebas en GitHub y solo se publica si están en verde. Antes de subir, `npm run check` completo.
 - **El guion se decide con la persona responsable** antes de implementarlo.
 - **Repositorio público:** solo los nombres inventados del README. Nada personal en código, datos, commits o capturas.
-- **Nada de terceros** en arte, sonido o textos. El pixel art se dibuja en `assets/scripts/`; no edites el PNG a mano.
+- **Nada de terceros** en arte, sonido o textos. El pixel art se dibuja en `assets/scripts/`, un PNG por dibujo. Si alguno se retoca a mano, quita antes su dibujo del script para que no lo pise.
+- **Público:** niños de 7 años acompañados de sus padres. Textos cortos, con guiños para adultos. Partida de 15 minutos como máximo, sin contar lo opcional.
+- **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
 - **`src/logic/` no importa Phaser ni toca el DOM.** Las reglas del juego van ahí, con test.
 - **Todo texto visible** va en `data/i18n/es.json`, también las etiquetas de accesibilidad.
@@ -45,4 +49,4 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | Una decisión con alternativas | `docs/decisiones.md` |
 | Cualquier entrega | `docs/iteraciones.md`, `docs/backlog.md` y la versión de `package.json` |
 
-4. Rama y pull request con: qué cambia, qué probar en el móvil, capturas y qué se propone después.
+4. Subir a `main`, comprobar que «Probar y publicar» termina bien y explicar en el chat: qué cambia, qué probar en el móvil, capturas y qué se propone después.
