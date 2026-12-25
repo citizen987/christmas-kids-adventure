@@ -33,17 +33,24 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 - Toca a la familia o a los perros para interactuar.
 - Usa los objetos del inventario para resolver puzles y conseguir pistas.
 
+## Jugar
+
+Cuando GitHub Pages esté activado: <https://citizen987.github.io/christmas-kids-adventure/>
+
 ## Técnica
 
-- [Phaser](https://phaser.io) y JavaScript, sin controles en pantalla.
-- Gráficos pixel art originales generados con Claude.
-- Pensado para móvil y publicable con GitHub Pages.
+- [Phaser](https://phaser.io), TypeScript y Vite, sin CDN ni controles en pantalla.
+- Gráficos pixel art originales, dibujados por código con Claude.
+- Pensado para móvil y publicado con GitHub Pages.
+
+| Carpeta | Contenido |
+|---|---|
+| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
+| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos) y `ui` (menús) |
+| [`data/`](data/) | Mapa, personajes, objetos, diálogos y textos |
+| [`assets/`](assets/) | Gráficos y los scripts que los dibujan |
+| [`tests/`](tests/) | Pruebas de la lógica y en Chrome con tamaño de móvil |
 
 ## Estado
 
-En diseño. Plan:
-
-1. Movimiento, colisiones y escaleras entre plantas
-2. Selección de personaje, diálogos e inventario
-3. Puzles y regalos
-4. Arte final y animaciones
+Iteración 1: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

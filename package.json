@@ -1,0 +1,31 @@
+{
+  "name": "christmas-kids-adventure",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aventura navideña point and click en 2D, para jugar en familia desde el móvil.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "assets": "node assets/scripts/generar.mjs",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "capturas": "CAPTURAS=1 playwright test capturas --project=vertical",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

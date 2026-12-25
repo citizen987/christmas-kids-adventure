@@ -1,0 +1,13 @@
+{
+  "aleix": { "kind": "person", "playable": true },
+  "nora": { "kind": "person", "playable": true },
+  "roman": { "kind": "person" },
+  "elisa": { "kind": "person" },
+  "damian": { "kind": "person" },
+  "livia": { "kind": "person" },
+  "sira": { "kind": "person" },
+  "bruno": { "kind": "person" },
+  "zuco": { "kind": "dog" },
+  "siro": { "kind": "dog" },
+  "peluson": { "kind": "villain" }
+}
