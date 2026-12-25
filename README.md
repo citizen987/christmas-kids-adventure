@@ -14,7 +14,7 @@ Es la mañana de Navidad y debajo del árbol no hay nada. El **Pelusón**, un bi
 | Román y Elisa | Abuelos |
 | Damián y Livia | Padres |
 | Sira y Bruno | Tíos |
-| Zuco | Bulldog francés marrón |
+| Zuco | Bulldog francés canela |
 | Siro | Bulldog francés blanco |
 | Pelusón | El villano |
 

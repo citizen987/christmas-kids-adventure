@@ -9,7 +9,7 @@ Con los cuatro regalos, unas huellas llevan a la cabaña. El Pelusón se hace pa
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
 - **Sonido:** efectos y música originales, con su ajuste de volumen.
-- **Arte final:** perros y Pelusón con más volumen y retrato propio, animaciones y retratos con expresión.
+- **Arte final:** animaciones y retratos con expresión.
 - **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
 
 ## Ideas sin compromiso

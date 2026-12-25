@@ -3,8 +3,9 @@ import { Lienzo } from '../lienzo.mjs';
 import { pintar } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { contorno, mezcla } from '../volumen.mjs';
+import { CAMARA } from './camara.mjs';
 import { PIEL } from './cabeza.mjs';
-import { CAMARA, centro, cuerpo } from './figura.mjs';
+import { centro, cuerpo } from './figura.mjs';
 
 const T = 44;
 const ESCALA = 2.15;

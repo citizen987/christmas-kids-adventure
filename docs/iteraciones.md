@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 13.2 — Perros y Pelusón (0.13.2)
+
+**Entregado**
+
+- Zuco y Siro, rehechos en volumen como bulldogs franceses: Zuco, canela con antifaz y orejas negros y pechera blanca; Siro, blanco con ojeras, orejas moteadas y los dientes de abajo asomando.
+- Sus posturas: sentado en el regalo, dormido y con la pelota.
+- El Pelusón, con mechones, ojos saltones y bufanda con punta.
+- Retrato propio de los tres en los diálogos. Icono del juego con el Pelusón nuevo.
+
+**Para probar**
+
+- Hablar con los perros antes y después de sus regalos, y con el Pelusón.
+
 ## Iteración 13.1 — Personajes con cara propia (0.13.1)
 
 **Entregado**
@@ -11,6 +24,8 @@
 
 - Hablar con todos. ¿Se reconoce a cada cual en pequeño y en el retrato?
 - Andar en las cuatro direcciones con Aleix y con Nora.
+
+**Resultado:** visto bueno para seguir con los perros y el Pelusón.
 
 ## Iteración 13 — El regalo morado (0.13.0)
 

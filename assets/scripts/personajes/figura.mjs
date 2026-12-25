@@ -3,13 +3,10 @@ import { ruido, Lienzo } from '../lienzo.mjs';
 import { barra, bola, bloque, girar, pintar, torno } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, mezcla } from '../volumen.mjs';
+import { C, CAMARA, GRADOS, S } from './camara.mjs';
 import { PIEL, cabeza } from './cabeza.mjs';
 
 const [W, H] = [38, 50];
-/** Más baja que la de los muebles: así se les ve la cara y no la coronilla. */
-export const CAMARA = { altura: 20, luz: [-0.46, 0.62, 0.64] };
-const GRADOS = { down: 0, up: 180, side: 90 };
-const [S, C] = [Math.sin((CAMARA.altura * Math.PI) / 180), Math.cos((CAMARA.altura * Math.PI) / 180)];
 
 /** Altura del centro de la cabeza. */
 export const centro = (o) => o.pierna + o.cuerpo + o.cabeza[2] - 0.6;

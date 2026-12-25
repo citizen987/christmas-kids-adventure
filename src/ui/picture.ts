@@ -5,11 +5,8 @@ import { el } from './dom.ts';
 /** Un personaje de frente. */
 export const portrait = (character: string) => `personaje/${character}/down/0`;
 
-/** Su cara, para los diálogos. Quien no tiene retrato propio sale con su dibujo del juego, ampliado. */
-export function face(character: string): HTMLCanvasElement {
-  const own = `retrato/${character}`;
-  return own in frames ? picture(own, 2) : picture(portrait(character), 4, 20);
-}
+/** Su cara, para los diálogos. */
+export const face = (character: string) => picture(`retrato/${character}`, 2);
 
 const sheet = new Image();
 sheet.src = atlasUrl;
