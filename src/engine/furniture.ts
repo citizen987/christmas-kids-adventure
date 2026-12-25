@@ -1,12 +1,14 @@
 /** Muebles en pantalla. Brillan los que tienen algo nuevo que decir, y se sabe cuál hay bajo el dedo. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
+import { sounds } from '../audio/sounds.ts';
 import type { Session, Target } from '../logic/session.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
 import { hop, rest } from './hop.ts';
 import type { Lighting } from './lighting.ts';
+import type { Snowfall } from './snowfall.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
 const FLAT_DEPTH = -1.5;
@@ -28,6 +30,7 @@ export class FurnitureSprites {
     private readonly using: () => string | undefined,
     private readonly lighting: Lighting,
     private readonly ambient: Ambient,
+    private readonly snowfall: Snowfall,
   ) {
     this.sync();
   }
@@ -94,7 +97,23 @@ export class FurnitureSprites {
   bounce(index: number): void {
     const f = this.session.world.map.furniture[index];
     const image = this.shown.get(index)?.images[0];
-    if (image && !defOf(f, this.session.world.furnitureDefs).flat) hop(this.scene, image, f.y);
+    const { flat, sheds } = defOf(f, this.session.world.furnitureDefs);
+    if (!image || flat) return;
+    hop(this.scene, image, f.y);
+    if (!sheds) return;
+    sounds.playWorld(sheds);
+    this.snowfall.drop((part) => this.crown(f, part), f);
+  }
+
+  /** Un punto pintado de un mueble, de arriba (0) hacia la mitad (1). */
+  private crown(f: FurniturePlacement, part: number): Point {
+    const { w, h } = sizeOf(f);
+    const y = f.y - h * (0.95 - part * 0.6);
+    for (let tries = 0; tries < 8; tries++) {
+      const x = f.x + (Math.random() - 0.5) * w;
+      if (this.painted(f, x, y)) return { x, y };
+    }
+    return { x: f.x, y };
   }
 
   /** El mueble dibujado bajo el dedo, el de más adelante, responda o no. */

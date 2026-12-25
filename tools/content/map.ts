@@ -19,12 +19,14 @@ const MAX_FPS = 12;
 
 export function compileFurniture(node: Node, sounds: SoundReader): Record<string, FurnitureDef> {
   return Object.fromEntries(Object.entries(node.fields()).map(([id, def]) => {
-    const { base, plano, ritmo, resplandor, ambiente, al_pasar, alfombra } = def.fields(['base', 'plano', 'ritmo', 'resplandor', 'ambiente', 'al_pasar', 'alfombra']);
+    const { base, plano, ritmo, resplandor, ambiente, al_pasar, alfombra, suelta_nieve, posadero } = def.fields(['base', 'plano', 'ritmo', 'resplandor', 'ambiente', 'al_pasar', 'alfombra', 'suelta_nieve', 'posadero']);
     if (!al_pasar.missing && plano.value !== 'dintel') al_pasar.fail('solo puede llevarlo una puerta (plano: dintel)');
     if (!alfombra.missing && plano.value !== 'suelo') alfombra.fail('solo puede llevarlo algo que esté en el suelo (plano: suelo)');
     if (!ritmo.missing && !(Number(ritmo.value) > 0 && Number(ritmo.value) <= MAX_FPS)) ritmo.fail(`se esperaba un número de dibujos por segundo, hasta ${MAX_FPS}`);
+    if (!plano.missing) for (const n of [suelta_nieve, posadero]) if (!n.missing) n.fail('no puede llevarlo algo plano');
     const alive = { ...(!ritmo.missing && { fps: Number(ritmo.value) }), ...(!resplandor.missing && resplandor.flag() && { glow: true }),
       ...(!ambiente.missing && { ambience: sounds.one(ambiente, true) }), ...(!al_pasar.missing && { passing: sounds.one(al_pasar) }), ...(!alfombra.missing && alfombra.flag() && { rug: true }),
+      ...(!suelta_nieve.missing && { sheds: sounds.one(suelta_nieve) }), ...(!posadero.missing && { perch: posadero.number() }),
     };
     if (!plano.missing) return [id, { shape: 'rect', w: 0, h: 0, flat: plano.one(['suelo', 'pared', 'dintel'], 'el tipo'), ...alive }];
     const [kind, w, h] = Array.isArray(base.value) ? base.value : [];
@@ -49,7 +51,8 @@ function placements(node: Node, types: string[], things: ThingReader, room?: str
 type Scenery = Omit<MapData, 'spawn' | 'characters' | 'items'>;
 
 export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture: Record<string, FurnitureDef>, things: ThingReader, sounds: SoundReader, texts: Record<string, string>): Scenery {
-  const s = scenery.fields(['tamano', 'cara_muro', 'suelos', 'muros', 'vallas', 'camino', 'losas', 'piscina', 'alrededores']);
+  const s = scenery.fields(['tamano', 'cara_muro', 'suelos', 'muros', 'vallas', 'camino', 'losas', 'piscina', 'alrededores', 'pajaro']);
+  const bird = s.pajaro.fields(['se_posa', 'se_va']);
   const types = Object.keys(furniture);
   const floor = (n: Node) => {
     const { tipo, zonas } = n.fields(['tipo', 'zonas']);
@@ -81,6 +84,7 @@ export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture
     path: { width: path.ancho.number(), lines: path.lineas.list().map((l) => l.list().map((p) => p.numbers(2) as [number, number])) },
     decks: s.losas.list().map((n) => n.rect()),
     pool: s.piscina.rect(),
+    bird: { lands: sounds.one(bird.se_posa), leaves: sounds.one(bird.se_va) },
     furniture: [...placements(s.alrededores, types, things), ...placed],
   };
 }

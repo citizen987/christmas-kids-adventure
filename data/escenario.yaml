@@ -63,6 +63,9 @@ losas:
   - [421, 679, 92, 96]
 piscina: [350, 602, 142, 154]
 
+# El petirrojo que visita el jardín: lo que suena. Dónde se posa lo dice `posadero`, en mobiliario.yaml.
+pajaro: {se_posa: trino, se_va: aleteo}
+
 # Bosque y fachada, donde no se camina.
 alrededores:
   - ventana_luz: [84, 508]

@@ -9,8 +9,8 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `personajes.yaml` | Nombre, [voz](../docs/sonido.md#las-voces), lugar y [estados](../docs/escribir-el-guion.md#que-las-cosas-cambien) de cada uno, cuáles son protagonistas y quién mueve la cola |
 | `objetos.yaml` | Nombre, descripción, lugar, estados y colección de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
-| `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |
-| `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan y si se mueven solos |
+| `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina, bosque y lo que canta el pájaro |
+| `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan, si se mueven solos, si sueltan nieve y si un pájaro puede posarse |
 | `interfaz.yaml` | Textos de menús y botones |
 | `sonidos.yaml` | Instrumentos, sonidos, pisadas y vocales de las voces. [Guía](../docs/sonido.md) |
 | `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |

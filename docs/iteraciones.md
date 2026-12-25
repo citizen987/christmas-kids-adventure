@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 28 — Sorpresas (0.28.0)
+
+**Entregado**
+
+- Un petirrojo visita el jardín: llega volando, se posa cerca, canta, picotea y da saltitos. Si se le acercan o se le toca, se va; al rato vuelve.
+- Los abetos, setos y arbustos sueltan un puñado de nieve al tocarlos. También la leñera y el árbol pelado.
+- Tres sonidos nuevos: el canto, el aleteo y la nieve que cae.
+- Con «menos movimiento» en el móvil, no hay pájaro ni cae nieve de los árboles.
+
+**Para probar**
+
+- ¿Aparece el pájaro a menudo, o demasiado? ¿Da tiempo a verlo antes de que se vaya?
+- Tocar los árboles: ¿se entiende que cae nieve?
+- ¿Molesta alguno de los sonidos?
+
+**Resultado de la 26:** los personajes con vida gustan. El Pelusón no se asomará: se queda en secreto.
+
 ## Iteración 27 — Dejar el dedo quieto (0.27.0)
 
 **Entregado**

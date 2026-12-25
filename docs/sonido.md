@@ -57,6 +57,8 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | Ambiente de un mueble | `ambiente: fuego`, en `mobiliario.yaml` | Chimeneas, fuente, reloj y olla |
 | Ambiente de una zona | `ambiente: viento`, en la estancia que tiene `luz` | Viento en el jardín |
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
+| Nieve que cae | `suelta_nieve: nevada`, en `mobiliario.yaml` | Árboles, setos y leñera, al tocarlos |
+| El pájaro | `pajaro: {se_posa: trino, se_va: aleteo}`, en `escenario.yaml` | El petirrojo del jardín |
 | Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta y el desagüe |
 
 - El ambiente de un mueble se oye entero a 30 píxeles y se pierde a 140. Desde otra zona llega apagado.

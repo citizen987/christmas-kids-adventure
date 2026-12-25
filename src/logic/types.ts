@@ -47,6 +47,10 @@ export interface FurnitureDef {
   passing?: string;
   /** Alfombra: cambia el sonido de los pasos. */
   rug?: boolean;
+  /** Suelta nieve al tocarlo, con este sonido. */
+  sheds?: string;
+  /** Un pájaro puede posarse en él, a esta altura. */
+  perch?: number;
 }
 
 /** Todas las medidas van en píxeles del escenario, sin cuadrícula. */
@@ -69,6 +73,8 @@ export interface MapData {
   path: { width: number; lines: [number, number][][] };
   decks: Rect[];
   pool: Rect;
+  /** Lo que suena al posarse y al echar a volar el pájaro del jardín. */
+  bird: { lands: string; leaves: string };
 }
 
 /** Objetos que se cuentan juntos y no ocupan inventario. */

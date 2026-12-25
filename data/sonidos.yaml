@@ -97,6 +97,16 @@ instrumentos:
     apagado: 170
     desliza: [0.8, 1.35]
 
+  # Un pajarito: notas cortas que suben de golpe.
+  pio:
+    ondas: [[1, 1, 1], [2, 0.12, 0.6]]
+    ataque: 8
+    apagado: 95
+    desliza: [0.8, 1.25]
+  # Un puñado de nieve que se desprende y llega al suelo.
+  alud:
+    soplo: {de: 1800, a: 600, fuerza: 1, ataque: 160, apagado: 420}
+
   # El walkie-talkie de juguete.
   interferencia:
     soplo: {de: 1500, a: 2600, fuerza: 1, ataque: 3, apagado: 45}
@@ -321,6 +331,18 @@ sonidos:
     volumen: 0.25
     variacion: 4
     notas: [{con: goma, nota: la5}, {con: goma, nota: do6, en: 170, fuerza: 0.8}]
+  trino: # El petirrojo, al posarse.
+    volumen: 0.13
+    variacion: 5
+    notas: [{con: pio, nota: la6}, {con: pio, nota: do7, en: 110}, {con: pio, nota: la6, en: 210, fuerza: 0.7}, {con: pio, nota: do7, en: 430, fuerza: 0.6}]
+  aleteo:
+    volumen: 0.12
+    variacion: 8
+    notas: [{con: hoja, en: [0, 75, 150, 225]}, {con: hoja, en: [300, 380, 460], fuerza: 0.5}]
+  nevada: # La nieve de un árbol, al tocarlo.
+    volumen: 0.2
+    variacion: 8
+    notas: [{con: alud}, {con: pelo, en: [330, 420, 540], fuerza: 0.7}, {con: crujido, en: [380, 500], fuerza: 0.3}]
   plop:
     volumen: 0.35
     notas: [{con: gota, nota: do5}, {con: hoja, fuerza: 0.15}]

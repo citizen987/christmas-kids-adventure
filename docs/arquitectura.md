@@ -27,7 +27,7 @@ Tres reglas mantienen las piezas separadas:
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles) y `patience` (cuándo avisar a quien se atasca) |
-| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); qué se oye y qué se pisa (`soundscape`) |
+| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
@@ -39,7 +39,8 @@ Tres reglas mantienen las piezas separadas:
 | | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
-| | `hop`, `dust` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda |
+| | `hop`, `dust`, `snowfall` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
+| | `robin` | El petirrojo del jardín, en pantalla |
 | `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones, caja de diálogo, walkie-talkie y vuelo de lo que se consigue (`flight`) |

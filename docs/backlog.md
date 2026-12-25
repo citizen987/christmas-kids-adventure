@@ -8,8 +8,6 @@ El walkie-talkie ya está. Falta **la lista de los regalos**: una carta con los 
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
-- **Animaciones**, en este orden. La casa encendida, el jardín vivo, «Todo responde» y «Personajes con vida» ya están.
-  1. Sorpresas: un pájaro, nieve que cae de una rama, el Pelusón asomado (por decidir: da una pista).
 - **Vida:** patinar sobre el hielo, Pelusón que huye.
 - **Sonido:** la interfaz, el mundo y las voces ya están. Falta la música, con su propio volumen. Ver [sonido](sonido.md).
 - **Arte final:** retratos con expresión.

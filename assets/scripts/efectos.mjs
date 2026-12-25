@@ -93,6 +93,13 @@ export const efectos = () => ({
     ['...www....', '.wwwwwmww.', 'wwwmmwwwms', 'wwmmmmmmms', 'smmmssmmss', '.ssss.sss.'],
     ['..ww...w..', '.wwms.wwm.', '.smss.smms', 'ww...w.ss.', 'smsswms.ws', '.ss.sss.s.'],
   ].map((filas, i) => [`${nombre}_${i + 1}`, new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, color)]))),
+  /** Petirrojo, mirando a la derecha: quieto, picoteando, y con las alas arriba y abajo. */
+  ...Object.fromEntries([
+    ['....bbbb...', '...bbbkb...', '...bbrrrpp.', '.bbbbrrrr..', 'bbdbbrrrr..', 'bddddbwww..', '.dddbwww...', 'dd...l.l...'],
+    ['...........', '...........', '....bbbb...', '.bbbbbkbb..', 'bbdbbbrrrp.', 'bddddbrrrpp', '.dddbwwrr..', 'dd...l.l...'],
+    ['..dd.......', '..ddd......', '..dddb.....', '...ddbbbbb.', '...ddbbbkb.', '.bbbbbbrrpp', 'dbbbbbrrrr.', 'd..bwwwrr..', '....www....'],
+    ['...........', '......bbbb.', '.bbbbbbbkb.', 'dbbbdbbrrpp', 'd.bddbrrrr.', '..ddwwwrr..', '..ddww.....', '..dd.......', '..d........'],
+  ].map((filas, i) => [`pajaro_${i + 1}`, plano(filas[0].length + 2, filas.length + 2, (c) => c.sprite(1, 1, filas, { b: M.madera[4], d: M.madera[2], r: '#f0642c', w: '#fbeedd', k: '#1c1420', p: '#e8b23a', l: '#8a5a34' }))])),
   /** Estrella que señala por dónde ir. */
   guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),

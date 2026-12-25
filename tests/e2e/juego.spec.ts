@@ -342,6 +342,27 @@ test('si el móvil pide menos movimiento, el ambiente se queda quieto', async ({
   expect(await llamas(page)).toBe(1);
 });
 
+test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va al tocarlo', async ({ page }) => {
+  await page.goto('./?debug');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 270, y: 800 }, facing: 'down',
+    visitedRooms: ['jardin'], talks: {}, taken: [], inventory: [], seen: [], flags: [], finished: false,
+  })), SAVE);
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  const bird = () => page.evaluate(() => { const at = window.__juego.bird(); return at && window.__juego.screenOf(at); });
+  const sounds = () => page.evaluate(() => window.__juego.sounds());
+  await expect.poll(bird, { timeout: 15_000 }).not.toBeNull();
+  const at = (await bird())!;
+  await page.touchscreen.tap(at.x, at.y - 6);
+  await expect.poll(bird, { intervals: [50] }).toBeNull();
+  expect(await sounds()).toContain('aleteo');
+  await quieto(page);
+  const tree = (await page.evaluate(() => window.__juego.screenOf({ x: 326, y: 710 })))!;
+  await page.touchscreen.tap(tree.x, tree.y);
+  await expect.poll(sounds).toContain('nevada');
+});
+
 test('quien ha hablado se queda mirando al protagonista y, cuando se va, vuelve a mirar de frente', async ({ page }) => {
   await empezar(page);
   const facing = () => page.evaluate(() => window.__juego.facing('aleix'));

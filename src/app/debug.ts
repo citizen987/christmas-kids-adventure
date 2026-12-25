@@ -27,6 +27,8 @@ export function exposeDebug(play: Play): void {
       sparks: () => play.view?.sparks() ?? 0,
       /** Hacia dónde mira un personaje. */
       facing: (id: string) => play.view?.facingOf(id),
+      /** Dónde está posado el pájaro. */
+      bird: () => play.view?.birdAt() ?? null,
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       /** ¿Se ve ya quién y qué hay en ese punto? */
