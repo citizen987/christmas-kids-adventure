@@ -10,7 +10,7 @@ muebles:
   - aplique: [196, 212]
   - alfombra_grande: [112, 316]
   - sofa_espalda: [112, 334]
-  - sillon_rojo: [62, 288]
+  - sillon_rojo: [64, 290]
   - mesa_centro: [112, 296]
   - cama_perro: [214, 344]
   - pelota: [246, 342]

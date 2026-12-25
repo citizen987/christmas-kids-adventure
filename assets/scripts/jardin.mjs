@@ -107,7 +107,6 @@ export const jardin = () => ({
     for (const [x, y, a] of [[13, 60, 9], [68, 76, 9], [58, 36, 7], [30, 18, 4]]) esfera(c, x, y, a, 3, M.nieve, 0.15);
   }),
   escalerilla: dibujo(24, 34, (c) => { for (const x of [3, 18]) cilindro(c, x, 2, 3, 30, M.metal); for (const y of [13, 20, 27]) c.rect(6, y, 12, 1, M.metal[5]).rect(6, y + 1, 12, 2, M.metal[1]); }),
-  banco: dibujo(46, 36, (c) => { for (const x of [5, 38]) { cilindro(c, x, 8, 3, 27, M.hierro); } c.rect(6, 24, 34, 5, M.oscura[0]); for (const y of [7, 13]) { cojin(c, 2, y, 42, 5, 2, M.madera, 2); } tapa(c, 1, 18, 44, 8, M.clara, 2); frente(c, 2, 26, 42, 3, M.madera); cojin(c, 2, 2, 42, 7, 3, M.nieve, 3, 0.14); esfera(c, 15, 20, 10, 3, M.nieve, 0.15); }),
   muneco_nieve: dibujo(34, 46, (c) => {
     for (let t = 0; t <= 1; t += 0.05) c.px(9 - 7 * t, 26 - 6 * t, M.oscura[2]).px(24 + 7 * t, 26 - 7 * t, M.oscura[2]);
     esfera(c, 16.5, 34, 11, 10.5, M.nieve, 0.1); esfera(c, 16.5, 23, 8.2, 7.8, M.nieve, 0.12); esfera(c, 16.5, 14, 6.8, 6.4, M.nieve, 0.16);

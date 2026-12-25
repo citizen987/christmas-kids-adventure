@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 10.1 — Asientos con buena perspectiva (0.10.1)
+
+**Análisis:** el sofá de espaldas era uno de frente con una tabla delante; las sillas de los lados, la de frente medio tapada; las de frente no tenían asiento.
+
+**Entregado**
+
+- Sofá, sillones, sillas, banqueta y banco del jardín, rehechos con asiento, grosor, patas y la misma perspectiva.
+- Sillones girados hacia el centro de cada estancia; alguna silla, algo torcida.
+- Manta navideña en el respaldo del sofá.
+
+**Para probar**
+
+- Salón, comedor, cabaña y cuarto de los abuelos. ¿Se entiende cada mueble de un vistazo?
+- Pasear alrededor de la mesa y del sofá.
+
 ## Iteración 10 — El regalo rojo (0.10.0)
 
 **Entregado**
