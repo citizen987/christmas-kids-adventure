@@ -26,7 +26,7 @@ Tres reglas mantienen las piezas separadas:
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
-| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles) y `patience` (cuándo avisar a quien se atasca) |
+| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles), `patience` (cuándo avisar a quien se atasca) y `casefile` (qué se sabe de cada regalo) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
@@ -41,7 +41,7 @@ Tres reglas mantienen las piezas separadas:
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | | `hop`, `dust` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda |
 | `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
-| `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
+| `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, el caso, avisos |
 | | `hud/` | Indicadores, inventario, colecciones, caja de diálogo, walkie-talkie y vuelo de lo que se consigue (`flight`) |
 | | `confetti` | Confeti del final |
 | | `page` | Que el navegador no amplíe la página |

@@ -91,6 +91,18 @@ pedir_galleta:
 
 Solo valen en escenas con `repite: true` y sin `hace`.
 
+### La hoja del caso
+
+`data/caso.yaml` dice qué se sabe de cada objeto de una colección. Tiene que nombrarlos todos.
+
+| Campo | Qué es |
+|---|---|
+| `si` | Desde cuándo se puede mirar |
+| `objetos › … › perdido` | Frase mientras no se sabe nada |
+| `objetos › … › descubierto` | `si`, la frase en `texto` y quién lo tiene: `personaje` o `mueble` |
+| `objetos › … › recuperado` | Frase cuando ya se lleva encima |
+| `sospechoso › notas` | Frases del pie. Sale la primera cuyo `si` se cumpla; la última no lleva |
+
 ## Qué escena sale
 
 **La primera que encaje.** Se miran los capítulos en el orden de `capitulos`, en `data/juego.yaml`, y las escenas de arriba abajo. Una escena sin `repite` sale una sola vez.

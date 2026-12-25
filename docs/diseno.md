@@ -69,11 +69,11 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, borrar partida.
-- **Pausa:** progreso, sonidos, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Pausa:** progreso, sonidos, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Vibra si se lleva un rato sin avanzar.
 - **Campanita:** en el lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos: normal (dos ondas), suave (una) o nada (un aspa).
-- **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
-- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. Sale al encontrar el primero. Las diez pelusas verdes, opcionales, se cuentan igual.
+- **El caso de los regalos:** la hoja del detective. De cada regalo, una frase y un hueco: «?» al principio, la cara de quien lo tiene al descubrirlo y un lacre al recuperarlo. Al pie, el sospechoso. Se abre desde la pausa y tocando el cartelito de los regalos, a partir de leer la nota. Solo cuenta lo ya descubierto: qué hacer lo dice el walkie-talkie.
+- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. El de los regalos sale al leer la nota, con 0/4, y se puede tocar. Las diez pelusas verdes, opcionales, se cuentan igual desde que se encuentra la primera.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
 
 ## Idiomas
@@ -89,7 +89,7 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 | Dónde | Qué es |
 |---|---|
 | Menú | Tapa de un libro de cuentos, ante un pueblo nevado de noche |
-| Protagonista, Ajustes, Pausa | Página del libro, con lazo y marcapáginas |
+| Protagonista, Ajustes, Pausa, El caso | Página del libro, con lazo y marcapáginas |
 | Diálogos, avisos, confirmaciones | Carta con orla de correo aéreo; el retrato es el sello |
 | Estancia, pausa, objetos, avisos breves | Cartel de madera, bola del árbol, cajita, etiqueta de regalo |
 

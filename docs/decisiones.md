@@ -162,3 +162,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** un walkie-talkie siempre a mano, pistas de vaga a clara y una estrella en la siguiente puerta solo cuando se pide ayuda dos veces. Si alguien se atasca, el walkie avisa pero no habla solo.
 **Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
 **Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.
+
+## 26. Una hoja del caso en vez de «¿Qué me falta?»
+
+**Por qué:** la lista anterior decía a quién saludar y qué visitar, que no hace falta para terminar. Lo que se olvida al dejar el juego a medias es qué regalos quedan y quién los tiene.
+**Cómo:** solo cuenta lo descubierto y no dice qué hacer: de eso se encarga el walkie-talkie. Los huecos se entienden sin leer.
+**Alternativas:** mantener las dos (la pausa no cabe en móviles bajos); una lista de tareas (habría que leerla y quita la gracia de investigar).
+**Coste:** quien quiera saludar a todos ve cuántos le faltan, pero no quiénes.
