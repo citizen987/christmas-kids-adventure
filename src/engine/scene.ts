@@ -12,6 +12,7 @@ import { ItemSprites } from './items.ts';
 import { Breath } from './breath.ts';
 import { Lighting } from './lighting.ts';
 import { Snow } from './snow.ts';
+import { Soundscape } from './soundscape.ts';
 
 /** Tamaño mínimo de la zona táctil, en píxeles CSS. */
 const MIN_TOUCH = 44;
@@ -26,6 +27,7 @@ export class WorldScene extends Phaser.Scene {
   private items!: ItemSprites;
   private lighting!: Lighting;
   readonly ambient = new Ambient();
+  soundscape!: Soundscape;
   private snow!: Snow;
   private breath!: Breath;
   private marker!: Phaser.GameObjects.Image;
@@ -60,6 +62,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.items.sync(session.itemsInWorld);
     this.hero = new Actor(this, { id: session.state.hero, ...session.position }, session.state.facing);
+    this.soundscape = new Soundscape(session);
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
@@ -104,10 +107,12 @@ export class WorldScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     const { session, speed, frozen, paused, onEvents } = this.options;
-    if (!this.hero || paused()) return;
+    if (!this.hero) return;
+    if (paused()) return this.soundscape.quiet();
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
     this.breathe(seconds);
+    this.soundscape.listen(seconds, frozen());
     if (frozen()) {
       for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
       return;
@@ -120,7 +125,7 @@ export class WorldScene extends Phaser.Scene {
     this.hero.place(session.position);
     this.lighting.update(session.state.pos, seconds);
     this.hero.facing = session.state.facing;
-    this.hero.animate(this.clock, walking && session.moving);
+    this.soundscape.move(this.hero.animate(this.clock, walking && session.moving));
 
     for (const event of events) {
       if (event.type === 'gained') this.items.keep(session.itemsInWorld);

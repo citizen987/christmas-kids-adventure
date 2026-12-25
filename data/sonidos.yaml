@@ -6,6 +6,7 @@ escala: [do, re, mi, sol, la]
 
 # De qué está hecho cada sonido. Tiempos en milésimas de segundo.
 # ondas: [altura respecto a la nota, fuerza, duración]. soplo: ruido filtrado, de un tono a otro en hercios.
+# desliza: la nota resbala de una altura a otra mientras suena.
 instrumentos:
   # Las de un árbol de Navidad: dulce y con brillo.
   campanilla:
@@ -34,9 +35,71 @@ instrumentos:
     soplo: {de: 1400, a: 4200, fuerza: 1, ataque: 45, apagado: 170}
   hoja:
     soplo: {de: 3200, a: 1800, fuerza: 1, ataque: 12, apagado: 90}
+  # Pasos: el golpe del pie en cada suelo.
+  tarima:
+    ondas: [[1, 1, 1], [2.4, 0.3, 0.5]]
+    ataque: 2
+    apagado: 70
+    soplo: {de: 1500, a: 500, fuerza: 1.4, ataque: 1, apagado: 50}
+  loseta:
+    ondas: [[1, 0.4, 1], [2.7, 0.2, 0.6]]
+    ataque: 1
+    apagado: 45
+    soplo: {de: 3200, a: 1800, fuerza: 1.4, ataque: 1, apagado: 30}
+  pelo:
+    soplo: {de: 900, a: 400, fuerza: 1, ataque: 10, apagado: 90}
+  crujido:
+    soplo: {de: 3600, a: 2000, fuerza: 1, ataque: 4, apagado: 34}
+  patinazo:
+    soplo: {de: 3500, a: 6500, fuerza: 1, ataque: 45, apagado: 120}
+  # Una gota que cae: la nota sube de golpe.
+  gota:
+    ondas: [[1, 1, 1], [2, 0.12, 0.6]]
+    ataque: 3
+    apagado: 110
+    desliza: [0.65, 1.5]
+  # Chispa de leña.
+  chispa:
+    soplo: {de: 3000, a: 1500, fuerza: 1, ataque: 1, apagado: 18}
+  # Soplos largos, para los ambientes.
+  llama:
+    soplo: {de: 380, a: 620, fuerza: 1, ataque: 700, apagado: 2200}
+  chorro:
+    soplo: {de: 1300, a: 1700, fuerza: 1, ataque: 500, apagado: 2000}
+  racha:
+    soplo: {de: 420, a: 950, fuerza: 1, ataque: 1900, apagado: 4200}
+  # Perros de juguete.
+  perro:
+    ondas: [[1, 1, 1], [2, 0.7, 0.9], [3, 0.5, 0.8], [4, 0.3, 0.6], [5, 0.2, 0.5]]
+    ataque: 10
+    apagado: 190
+    desliza: [1.25, 0.7]
+    soplo: {de: 1400, a: 700, fuerza: 1.2, ataque: 6, apagado: 90}
+  ronco:
+    ondas: [[0.25, 1, 1], [0.254, 0.9, 1], [0.5, 0.8, 1], [0.76, 0.6, 1], [1, 0.5, 1], [1.27, 0.35, 1]]
+    ataque: 260
+    apagado: 700
+    desliza: [0.8, 1.1]
+    soplo: {de: 500, a: 900, fuerza: 1.5, ataque: 260, apagado: 500}
+  silbido:
+    ondas: [[1, 1, 1]]
+    ataque: 90
+    apagado: 700
+    desliza: [1.5, 0.75]
+  trompetilla:
+    ondas: [[0.25, 1, 1], [0.5, 0.9, 1], [0.75, 0.8, 1], [1, 0.7, 1], [1.25, 0.6, 1], [1.5, 0.5, 1], [2, 0.4, 1]]
+    ataque: 6
+    apagado: 75
+    desliza: [1, 0.85]
+  goma:
+    ondas: [[1, 1, 1], [2, 0.5, 0.8], [3, 0.25, 0.6]]
+    ataque: 12
+    apagado: 170
+    desliza: [0.8, 1.35]
 
 # Un sonido por cada momento. volumen: de 0 a 1. variacion: cuánto cambia el tono cada vez, en %.
 # Cada nota: con qué instrumento, cuál, en qué momento (en) y con qué fuerza de 0 a 1.
+# «en» puede ser una lista, para repetirla. Con «bucle», el sonido vuelve a empezar cada tantas milésimas: son los ambientes.
 sonidos:
   # — Botones: cortos y discretos, se oyen mucho —
   boton:
@@ -139,3 +202,133 @@ sonidos:
       - {con: cascabel, nota: sol6, en: 1060, fuerza: 0.35}
       - {con: cascabel, nota: sol6, en: 1200, fuerza: 0.25}
       - {con: cascabel, nota: sol6, en: 1340, fuerza: 0.15}
+
+  # — Pasos: se oyen sin parar, así que apenas se notan —
+  paso_madera:
+    volumen: 0.1
+    variacion: 6
+    notas: [{con: tarima, nota: sol4}]
+  paso_baldosa:
+    volumen: 0.07
+    variacion: 6
+    notas: [{con: loseta, nota: do6}]
+  paso_blando:
+    volumen: 0.08
+    variacion: 8
+    notas: [{con: pelo}]
+  paso_piedra:
+    volumen: 0.08
+    variacion: 7
+    notas: [{con: loseta, nota: re5}, {con: crujido, en: 25, fuerza: 0.3}]
+  paso_nieve:
+    volumen: 0.1
+    variacion: 10
+    notas: [{con: crujido, en: [0, 48]}, {con: crujido, en: [22, 80], fuerza: 0.6}]
+  paso_hielo:
+    volumen: 0.07
+    variacion: 8
+    notas: [{con: patinazo}, {con: loseta, nota: mi6, fuerza: 0.25}]
+
+  # — Ambientes: suben al acercarse —
+  fuego:
+    volumen: 0.16
+    bucle: 5000
+    notas:
+      - {con: llama, en: [0, 900, 1700, 2600, 3400, 4200], fuerza: 0.4}
+      - {con: chispa, en: [310, 1240, 1290, 2870, 4310]}
+      - {con: chispa, en: [120, 760, 1330, 2050, 2110, 3420, 3950, 4360, 4790], fuerza: 0.45}
+  agua:
+    volumen: 0.12
+    bucle: 4000
+    notas:
+      - {con: chorro, en: [0, 500, 1000, 1500, 2000, 2500, 3000, 3500], fuerza: 0.3}
+      - {con: gota, nota: la5, en: [140, 1190, 2480, 3310], fuerza: 0.5}
+      - {con: gota, nota: do6, en: [520, 1730, 2900], fuerza: 0.4}
+      - {con: gota, nota: mi6, en: [860, 2150, 3640], fuerza: 0.3}
+  viento:
+    volumen: 0.07
+    bucle: 8000
+    notas:
+      - {con: racha, en: [0, 2300, 5200]}
+      - {con: racha, en: [1300, 3900, 6700], fuerza: 0.6}
+  tictac:
+    volumen: 0.07
+    bucle: 1600
+    notas:
+      - {con: madera, nota: la6}
+      - {con: madera, nota: mi6, en: 800}
+  burbujas:
+    volumen: 0.07
+    bucle: 3000
+    notas:
+      - {con: gota, nota: sol5, en: [0, 640, 1810]}
+      - {con: gota, nota: re5, en: [270, 1330, 2420], fuerza: 0.8}
+      - {con: gota, nota: la5, en: [980, 2130, 2690], fuerza: 0.5}
+
+  # — Puertas y cosas que pasan —
+  corona: # Cascabeles colgados de la puerta.
+    volumen: 0.2
+    variacion: 3
+    notas:
+      - {con: cascabel, nota: sol6}
+      - {con: cascabel, nota: mi6, en: 90, fuerza: 0.7}
+      - {con: cascabel, nota: sol6, en: 190, fuerza: 0.45}
+      - {con: cascabel, nota: mi6, en: 310, fuerza: 0.25}
+  ladrido_zuco: # Grave y con pereza.
+    volumen: 0.35
+    variacion: 4
+    notas: [{con: perro, nota: sol4}]
+  ladrido_siro: # Agudo y dos veces.
+    volumen: 0.33
+    variacion: 4
+    notas: [{con: perro, nota: re5}, {con: perro, nota: mi5, en: 210}]
+  ronquido:
+    volumen: 0.22
+    notas: [{con: ronco, nota: la4}, {con: silbido, nota: la5, en: 950, fuerza: 0.35}]
+  pedorreta: # Ha sido Zuco.
+    volumen: 0.26
+    variacion: 6
+    notas:
+      - {con: trompetilla, nota: la4, en: [0, 45, 90, 135]}
+      - {con: trompetilla, nota: sol4, en: [185, 240, 300, 370], fuerza: 0.8}
+  olfateo:
+    volumen: 0.2
+    notas: [{con: hoja, en: [0, 150]}, {con: hoja, en: 360, fuerza: 0.7}]
+  bocado: # Una galleta entera, de una vez.
+    volumen: 0.3
+    notas: [{con: crujido, en: [0, 18, 40]}, {con: crujido, en: [170, 195, 330, 350], fuerza: 0.5}, {con: gota, nota: sol4, en: 520, fuerza: 0.6}]
+  pito: # La pelota de Siro al apretarla.
+    volumen: 0.25
+    variacion: 4
+    notas: [{con: goma, nota: la5}, {con: goma, nota: do6, en: 170, fuerza: 0.8}]
+  plop:
+    volumen: 0.35
+    notas: [{con: gota, nota: do5}, {con: hoja, fuerza: 0.15}]
+  desague:
+    volumen: 0.3
+    notas:
+      - {con: gota, nota: la5, en: [0, 330], fuerza: 0.8}
+      - {con: gota, nota: sol5, en: [150, 480]}
+      - {con: gota, nota: mi5, en: [620, 730, 820]}
+      - {con: gota, nota: re5, en: [900, 970, 1030, 1080]}
+      - {con: ronco, nota: la4, en: 700, fuerza: 0.7}
+
+# Cómo suenan los pasos en cada suelo: los de las estancias, los del jardín y las alfombras.
+pisadas:
+  parque: paso_madera
+  espiga: paso_madera
+  tablones: paso_madera
+  alfombra: paso_blando
+  nieve: paso_nieve
+  hielo: paso_hielo
+  camino: paso_piedra
+  losas: paso_piedra
+  escalones: paso_piedra
+  baldosa: paso_baldosa
+  azulejo: paso_baldosa
+  terracota: paso_baldosa
+  moqueta_ninos: paso_blando
+  moqueta_padres: paso_blando
+  moqueta_abuelos: paso_blando
+  moqueta_tios: paso_blando
+  moqueta_juegos: paso_blando

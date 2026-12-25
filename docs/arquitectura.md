@@ -27,12 +27,13 @@ Tres reglas mantienen las piezas separadas:
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
-| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`) |
+| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); qué se oye y qué se pisa (`soundscape`) |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
+| | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
@@ -91,6 +92,8 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - No hay archivos de audio: `sonidos.yaml` describe cada sonido, `synth` calcula su onda la primera vez que suena y el reproductor la guarda en memoria.
 - Los componentes solo dicen qué momento es (`sound: 'volver'`); no saben cómo suena ni con qué volumen.
 - Phaser arranca sin audio: el reproductor es propio porque los menús suenan antes de descargarlo.
+- `logic/world/soundscape` dice qué se pisa, qué puerta se cruza y qué ambientes se oyen en un punto; `engine/soundscape` lo pregunta al andar y se lo pide al reproductor.
+- Los ambientes son bucles que suben y bajan. Los que no se oyen se apagan del todo, para no gastar batería.
 - El audio se abre con el primer toque. Si no se puede, el juego sigue en silencio.
 
 ## Pruebas

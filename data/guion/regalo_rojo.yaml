@@ -7,6 +7,7 @@ zuco_sentado:
   cuando: {hablar: zuco}
   si: [{no: {marca: zuco_se_aparta}}, {no: {tiene: galleta}}]
   dice:
+    - {suena: ladrido_zuco}
     - ¡Guau! (Zuco está sentado encima de un regalo rojo).
     - yo: Zuco, ¿me lo das?
     - (Zuco mira la galleta de la mesa. Te mira a ti. Mira la galleta).
@@ -18,6 +19,7 @@ zuco_huele:
   si: [{no: {marca: zuco_se_aparta}}, {tiene: galleta}]
   repite: true
   dice:
+    - {suena: olfateo}
     - ¡Snif, snif! (Zuco ha olido tu galleta. Empieza a llover baba).
 
 zuco_no_se_mueve:
@@ -25,6 +27,7 @@ zuco_no_se_mueve:
   si: [{no: {marca: zuco_se_aparta}}]
   repite: true
   dice:
+    - {suena: pedorreta}
     - Prrrf. (Ha sido Zuco. El regalo aguanta como puede).
 
 galleta_sin_permiso:
@@ -54,6 +57,7 @@ elisa_despues:
 galleta_con_zuco:
   cuando: {usar: galleta, con: zuco}
   dice:
+    - {suena: bocado}
     - ¡Ñam! (De un bocado. Masticar es para otros perros).
     - (Zuco se levanta muy despacio, como si fuera idea suya).
     - yo: ¡El regalo rojo! Está calentito.
@@ -71,6 +75,7 @@ galleta_con_siro_dormido:
   si: [{no: {marca: siro_se_despierta}}]
   repite: true
   dice:
+    - {suena: ronquido}
     - Zzz… (Siro la huele sin despertarse y estornuda. Sueña con otra cosa).
 
 galleta_con_siro:

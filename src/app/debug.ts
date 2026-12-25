@@ -27,6 +27,8 @@ export function exposeDebug(play: Play): void {
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       /** Lo último que ha sonado de verdad. */
       sounds: () => [...sounds.recent],
+      /** Ambientes que se oyen ahora. */
+      around: () => sounds.around,
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
     },
   });

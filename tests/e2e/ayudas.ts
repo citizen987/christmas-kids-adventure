@@ -9,6 +9,7 @@ interface Debug {
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
   sounds(): string[];
+  around(): string[];
   frame(type: string): number | undefined;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
 }

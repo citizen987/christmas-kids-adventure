@@ -15,6 +15,8 @@ export class Actor {
   /** Cómo tiene que acabar, si está cambiando. */
   private next: Placement | null = null;
   private walks = false;
+  /** Pie que está en el aire al andar. */
+  private foot = 0;
   private look: string;
   /** Hacia dónde mira cuando nadie le habla. */
   private rest?: Facing;
@@ -92,11 +94,15 @@ export class Actor {
     for (const image of [this.sprite, this.shadow]) image.setAlpha(value).setVisible(value > 0);
   }
 
-  animate(time: number, walking: boolean): void {
+  /** Devuelve si acaba de apoyar un pie. */
+  animate(time: number, walking: boolean): boolean {
     let n = 0;
     if (walking) n = [1, 0, 2, 0][Math.floor(time / STEP_SECONDS) % 4];
     else if ((time + this.blinkOffset) % 3.4 < 0.13) n = 3;
     const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
     this.sprite.setFrame(`personaje/${this.look}/${view}/${n}`).setFlipX(this.facing === 'left');
+    const step = walking && n > 0 && n !== this.foot;
+    this.foot = walking ? n : 0;
+    return step;
   }
 }

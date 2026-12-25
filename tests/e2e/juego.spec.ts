@@ -145,6 +145,34 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await suena([]);
 });
 
+test('el mundo suena: pasos, puerta, ambientes y perros', async ({ page }) => {
+  await empezar(page);
+  const oido = () => page.evaluate(() => window.__juego.sounds());
+  const ambiente = () => page.evaluate(() => window.__juego.around().sort());
+  await tocar(page, { x: 140, y: 176 });
+  expect(await oido()).toContain('paso_blando');
+  await tocar(page, { x: 180, y: 290 });
+  expect(await oido()).toContain('paso_madera');
+  await expect.poll(ambiente).toEqual(expect.arrayContaining(['fuego', 'tictac']));
+  // En la pausa se calla todo, y al volver sigue.
+  await boton(page, 'Pausar').tap();
+  await expect.poll(ambiente).toEqual([]);
+  await boton(page, 'Reanudar').tap();
+  await expect.poll(ambiente).toContain('fuego');
+  await hablar(page, 'zuco');
+  expect(await oido()).toContain('ladrido_zuco');
+  await tocar(page, { x: 317, y: 490 });
+  await tocar(page, { x: 312, y: 560 });
+  expect(await oido()).toContain('corona');
+  await tocar(page, { x: 320, y: 760 });
+  await expect.poll(ambiente).toContain('viento');
+  expect(await oido()).toContain('paso_nieve');
+  await boton(page, 'Pausar').tap();
+  await boton(page, 'Salir').tap();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await expect.poll(ambiente).toEqual([]);
+});
+
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
   await page.goto('./');
   await page.evaluate((k) => localStorage.setItem(k, '{"version":1,'), SAVE);

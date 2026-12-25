@@ -58,6 +58,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     window.addEventListener('resize', resize);
     function destroy() {
       window.removeEventListener('resize', resize);
+      scene.soundscape?.quiet();
       game.destroy(true);
     }
   });

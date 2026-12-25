@@ -6,6 +6,7 @@ siro_dormido:
   cuando: {hablar: siro}
   si: [{no: {marca: siro_se_despierta}}, {no: {tiene: pelota}}]
   dice:
+    - {suena: ronquido}
     - Zzz… (Siro duerme abrazado a un regalo azul).
     - yo: Siro, ¿me lo das?
     - Zzz… pelota… zzz… (Siro habla en sueños. Mejor no darle vueltas).
@@ -17,6 +18,7 @@ siro_huele_pelota:
   si: [{no: {marca: siro_se_despierta}}, {tiene: pelota}]
   repite: true
   dice:
+    - {suena: olfateo}
     - Zzz… ¿snif? (Siro ha olido la pelota. Mueve las cuatro patas sin despertarse).
 
 siro_ronca:
@@ -24,18 +26,22 @@ siro_ronca:
   si: [{no: {marca: siro_se_despierta}}]
   repite: true
   dice:
+    - {suena: ronquido}
     - Zzz… (Siro ronca en círculos y abraza el regalo todavía más fuerte).
 
 coge_pelota:
   cuando: {coger: pelota}
   dice:
+    - {suena: pito}
     - La pelota de Siro. Tiene más babas que goma.
   hace: [{dar: pelota}]
 
 pelota_con_siro:
   cuando: {usar: pelota, con: siro}
   dice:
+    - {suena: pito}
     - yo: ¡Siro, la pelota!
+    - {suena: ladrido_siro}
     - ¡Guau! (Siro sale disparado. Las patas van por un lado y Siro, por otro).
     - (La atrapa patinando de culo y saluda al público. No hay público).
   hace: [{quitar: pelota}, {marcar: siro_se_despierta}]

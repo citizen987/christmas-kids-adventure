@@ -11,18 +11,72 @@ const GAP_MS = 50;
 /** Si el móvil tarda más en despertar el audio, el sonido ya no viene a cuento. */
 const LATE_MS = 400;
 const REMEMBERED = 20;
+/** Lo que tarda un ambiente en subir o bajar, y en apagarse del todo. */
+const FADE_SECONDS = 0.35;
+const GONE_SECONDS = 2;
+/** Los bucles son largos y sin agudos: con la mitad de muestras basta y se calculan antes. */
+const LOOP_RATE = 22050;
+
+interface Loop { source: AudioBufferSourceNode; gain: GainNode; target: number }
 
 export class Player {
   level: Level = 'normal';
   /** Lo último que ha sonado, para las pruebas. */
-  readonly recent: Cue[] = [];
+  readonly recent: string[] = [];
   private context: AudioContext | null = null;
-  private readonly buffers = new Map<Cue, AudioBuffer>();
-  private readonly playedAt = new Map<Cue, number>();
+  private readonly loops = new Map<string, Loop>();
+  private readonly buffers = new Map<string, AudioBuffer>();
+  private readonly playedAt = new Map<string, number>();
 
   constructor(private readonly data: SoundData) {}
 
+  /** Un momento de la interfaz. */
   play(cue: Cue): void {
+    this.playWorld(cue);
+  }
+
+  /** Ambientes que se oyen ahora, para las pruebas. */
+  get around(): string[] {
+    return [...this.loops.keys()];
+  }
+
+  /** Pone cada ambiente a su fuerza, de 0 a 1. Los que no están en `mix` se apagan. */
+  ambience(mix: Record<string, number>): void {
+    const { context, loops } = this;
+    // Nunca abre ni despierta el audio: para eso hace falta un toque.
+    if (context?.state !== 'running') return;
+    const now = context.currentTime;
+    const heard = this.level === 'no' ? {} : mix;
+    for (const [id, loop] of loops) {
+      if (heard[id]) continue;
+      loop.gain.gain.setTargetAtTime(0, now, FADE_SECONDS);
+      loop.source.stop(now + GONE_SECONDS);
+      loops.delete(id);
+    }
+    for (const [id, strength] of Object.entries(heard)) {
+      const target = strength * GAIN[this.level];
+      const loop = loops.get(id) ?? this.startLoop(context, id);
+      if (Math.abs(loop.target - target) < 0.01) continue;
+      loop.target = target;
+      loop.gain.gain.setTargetAtTime(target, now, FADE_SECONDS);
+    }
+  }
+
+  private startLoop(context: AudioContext, id: string): Loop {
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = this.buffer(context, id);
+    source.loop = true;
+    gain.gain.value = 0;
+    source.connect(gain).connect(context.destination);
+    source.start();
+    const loop = { source, gain, target: 0 };
+    this.loops.set(id, loop);
+    return loop;
+  }
+
+  /** Un sonido del mundo, por el nombre que le dan los datos. */
+  playWorld(cue: string): void {
     const asked = performance.now();
     if (this.level === 'no' || document.hidden || asked - (this.playedAt.get(cue) ?? -Infinity) < GAP_MS) return;
     const context = this.open();
@@ -52,7 +106,7 @@ export class Player {
     return this.context;
   }
 
-  private start(context: AudioContext, cue: Cue): void {
+  private start(context: AudioContext, cue: string): void {
     const source = context.createBufferSource();
     const gain = context.createGain();
     const { variation } = this.data.sounds[cue];
@@ -66,11 +120,13 @@ export class Player {
   }
 
   /** Cada sonido se calcula la primera vez que hace falta. */
-  private buffer(context: AudioContext, cue: Cue): AudioBuffer {
+  private buffer(context: AudioContext, cue: string): AudioBuffer {
     let buffer = this.buffers.get(cue);
     if (!buffer) {
-      const wave = render(this.data.sounds[cue], this.data, context.sampleRate);
-      buffer = context.createBuffer(1, wave.length, context.sampleRate);
+      const sound = this.data.sounds[cue];
+      const rate = sound.loop ? LOOP_RATE : context.sampleRate;
+      const wave = render(sound, this.data, rate);
+      buffer = context.createBuffer(1, wave.length, rate);
       buffer.copyToChannel(wave, 0);
       this.buffers.set(cue, buffer);
     }

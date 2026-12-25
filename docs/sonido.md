@@ -6,7 +6,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 
 | Referencia | Qué dice | Qué se hace aquí |
 |---|---|---|
-| [Material Design](https://m2.material.io/design/sound/applying-sound-to-ui.html) | Cada sonido, según su importancia. Los que se repiten, cortos. Los de logro, reservados. El silencio también se diseña | Tres niveles; caminar y cambiar de estancia no suenan |
+| [Material Design](https://m2.material.io/design/sound/applying-sound-to-ui.html) | Cada sonido, según su importancia. Los que se repiten, cortos. Los de logro, reservados. El silencio también se diseña | Tres niveles, y los pasos casi no se notan |
 | [Android, avisos sonoros](https://developer.android.com/design/ui/ai-glasses/guides/interaction/earcons) | Pocos y fáciles de distinguir: hay que aprenderlos | Un sonido por significado, no por pantalla |
 | [Menús en juegos](https://www.getly.store/store/procedural-pixel-works-mwgcav1z/posts/menu-sounds-in-godot-4-hover-confirm-back-and-error-sounds-on-every-button-automatically) | Aceptar sube, volver baja, y se ponen a todos los botones de una vez | Igual, y cada clase de botón trae el suyo |
 | [Audiokinetic](https://www.audiokinetic.com/en/blog/approaching-ui-audio-ui-design-perspective-1) | Diseñar el sonido como parte de la interfaz | Suena el material que se ve: madera, papel, cristal, campanillas |
@@ -24,13 +24,14 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 
 | Nivel | Cuáles | Volumen |
 |---|---|---|
-| Susurro | Diálogos | Hasta 0,2 |
-| Discreto | Botones, inventario, pausa | De 0,2 a 0,4 |
+| Susurro | Pasos, ambientes y diálogos | Hasta 0,2 |
+| Discreto | Botones, inventario, pausa, perros y cosas que pasan | De 0,2 a 0,4 |
 | Premio | Objeto, tesoro, final | Más de 0,4 |
 
 - **Un toque, un sonido.** Se pueden sumar un premio y el papel del diálogo que se cierra; nada más.
 - **Sin errores que riñan.** No hay zumbidos: si algo no sirve, contesta un personaje.
-- **En silencio:** tocar el suelo, caminar, cambiar de estancia y lo que ocurre solo, como la pausa al cambiar de app.
+- **El mundo acompaña:** pasos y ambientes van por debajo de cualquier botón. Al hablar alguien, el ambiente se retira; en la pausa, se calla.
+- **En silencio:** tocar el suelo, las puertas de dentro (son marcos, sin hoja) y lo que ocurre solo, como la pausa al cambiar de app.
 
 ## Cuándo suena cada uno
 
@@ -46,6 +47,19 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | `objeto`, `tesoro` | Se consigue un objeto o algo de una colección |
 | `final` | Se termina la partida |
 
+## El mundo
+
+| Qué | Dónde se escribe | Ahora |
+|---|---|---|
+| Pasos | `pisadas`, en `sonidos.yaml`: un sonido por suelo. Alfombras, con `alfombra: true` en `mobiliario.yaml` | Madera, baldosa, alfombra, piedra, nieve y hielo |
+| Ambiente de un mueble | `ambiente: fuego`, en `mobiliario.yaml` | Chimeneas, fuente, reloj y olla |
+| Ambiente de una zona | `ambiente: viento`, en la estancia que tiene `luz` | Viento en el jardín |
+| Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
+| Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta y el desagüe |
+
+- El ambiente de un mueble se oye entero a 30 píxeles y se pierde a 140. Desde otra zona llega apagado.
+- Un ambiente necesita `bucle`; los demás sonidos no pueden llevarlo.
+
 ## Escribir un sonido
 
 ```yaml
@@ -57,15 +71,18 @@ principal:
     - {con: campanilla, nota: sol6, en: 80, fuerza: 0.8}   # 80 milésimas después
 ```
 
+- `en` puede ser una lista, `en: [0, 90, 180]`, para repetir la nota.
+- Con `bucle: 4000` el sonido se repite cada cuatro segundos, sin que se note el corte.
+- `desliza: [0.65, 1.5]`, en un instrumento, hace resbalar la nota: gotas, ladridos.
 - Los instrumentos se definen arriba, en el mismo archivo: cambiar `campanilla` cambia todos los sonidos que la usan.
-- `npm run datos` avisa de notas fuera de la escala, instrumentos que no existen, sonidos que faltan y los que duran demasiado.
+- `npm run datos` avisa de notas fuera de la escala, instrumentos que no existen, sonidos que faltan, que nadie usa o que duran demasiado.
 - `npm run sonidos` los guarda en WAV en `test-results/sonidos/`, para oírlos sin abrir el juego.
 
 ## Ponerlo en un componente
 
 - **Botón normal:** `button(texto, acción, clase)` ya suena según su clase. El cuarto parámetro lo cambia: `button(t('hero.back'), onBack, '', 'volver')`.
 - **Cualquier otro elemento:** `el('button', { sound: 'elegir', onClick })`.
-- **Algo que no es un toque:** `sounds.play('objeto')`.
+- **Algo que no es un toque:** `sounds.play('objeto')`. Los del mundo, cuyo nombre viene de los datos, con `sounds.playWorld(nombre)`.
 - **Un momento nuevo:** se añade su nombre a `CUES`, en `src/logic/sound/types.ts`, y su receta a los datos. Si falta uno de los dos, no compila.
 
 Las pruebas fallan si un botón de una pantalla no tiene sonido.
@@ -78,6 +95,5 @@ Las pruebas fallan si un botón de una pantalla no tiene sonido.
 
 ## Después
 
-1. **Mundo:** pasos según el suelo, puertas, perros, el tapón de la bañera. Harán falta sonidos en los muebles y un efecto `sonar` en el guion.
-2. **Voces:** un ruidito por personaje mientras se escribe su frase.
-3. **Música:** una pieza corta en bucle para el menú y otra para la casa, con las mismas notas e instrumentos, y su propio control junto a la campana.
+1. **Voces:** un ruidito por personaje mientras se escribe su frase.
+2. **Música:** una pieza corta en bucle para el menú y otra para la casa, con las mismas notas e instrumentos, y su propio control junto a la campana.

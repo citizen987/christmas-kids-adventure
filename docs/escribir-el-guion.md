@@ -51,6 +51,16 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{quitar: galleta}` | la quita del inventario |
 | `{marcar: permiso}` | lo recuerda para después. El nombre se inventa. Sirve para otras escenas y para que [algo cambie de sitio](#que-las-cosas-cambien) |
 
+### Con sonido
+
+`{suena: nombre}` en `dice` se oye al salir la frase que lleva detrás. Los nombres están en `data/sonidos.yaml`.
+
+```yaml
+  dice:
+    - {suena: ladrido_zuco}
+    - ¡Guau! (Zuco te mira).
+```
+
 ### Quién habla
 
 - Una frase suelta la dice el personaje que se ha tocado, o quien juega si no hay nadie. Con varios en `con`, también quien juega: para otro, se escribe `bruno: …`.
