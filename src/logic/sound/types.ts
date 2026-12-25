@@ -34,4 +34,34 @@ export interface Sound {
   loop?: number;
   notes: Note[];
 }
-export interface SoundData { instruments: Record<string, Instrument>; sounds: Record<string, Sound> }
+
+export const VOWELS = ['a', 'e', 'i', 'o', 'u'] as const;
+export type Vowel = (typeof VOWELS)[number];
+/** Lo común a todas las voces. */
+export interface SpeechData {
+  volume: number;
+  /** Lo que dura una sílaba, en segundos. */
+  length: number;
+  /** Los tres tonos que distinguen cada vocal, en hercios, para una persona adulta. */
+  vowels: Record<Vowel, number[]>;
+}
+/** Cómo habla alguien. Se escribe en `data/personajes.yaml`. */
+export interface Voice {
+  /** Su nota de siempre, en hercios. */
+  pitch: number;
+  /** Tamaño de la boca: más de 1, pequeña y clara; menos, grande y oscura. */
+  timbre: number;
+  /** Segundos entre sílabas, como mínimo. */
+  rhythm: number;
+  /** Alturas respecto a `pitch` por las que se mueve, de grave a aguda. Todas son notas de la escala. */
+  tune: number[];
+}
+export interface Syllable { at: number; vowel: Vowel; /** Respecto al tono de la voz. */ pitch: number }
+
+export interface SoundData {
+  instruments: Record<string, Instrument>;
+  sounds: Record<string, Sound>;
+  speech: SpeechData;
+  /** Voz de cada personaje. Quien no tiene, como los perros, no balbucea. */
+  voices: Record<string, Voice>;
+}

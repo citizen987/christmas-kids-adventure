@@ -82,7 +82,7 @@ function finish(wave: Float32Array<ArrayBuffer>, volume: number, rate: number): 
   return level(wave, volume);
 }
 
-function level(wave: Float32Array<ArrayBuffer>, volume: number): Float32Array<ArrayBuffer> {
+export function level(wave: Float32Array<ArrayBuffer>, volume: number): Float32Array<ArrayBuffer> {
   const peak = wave.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
   if (peak > 0) for (let i = 0; i < wave.length; i++) wave[i] *= volume / peak;
   return wave;
