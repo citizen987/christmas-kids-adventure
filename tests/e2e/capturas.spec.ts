@@ -74,7 +74,7 @@ test('capturas', async ({ page }) => {
   const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items().find((i) => i.id === 'regalo_rojo')!)!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
   await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/3');
+  await expect(page.getByTestId('collections')).toContainText('1/4');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');
   await en(page, 392, 690, 'right', ['pelota']);
@@ -95,6 +95,14 @@ test('capturas', async ({ page }) => {
   }
   await page.waitForTimeout(600);
   await foto(page, '24-muneco-elegante');
+  await en(page, 106, 452, 'left', ['baston']);
+  await foto(page, '25-banera');
+  await page.getByTestId('inventory').getByRole('button').tap();
+  const banera = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('banera')[0])!);
+  await page.touchscreen.tap(banera.x, banera.y);
+  await leerDialogo(page);
+  await page.waitForTimeout(600);
+  await foto(page, '26-banera-vacia');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');

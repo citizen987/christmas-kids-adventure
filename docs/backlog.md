@@ -1,12 +1,11 @@
 # Backlog
 
-## Siguiente: iteración 13 — Regalo morado
+## Siguiente: iteración 14 — El final
 
-Flota en la bañera, bajo la espuma. Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón. Por dibujar: el regalo morado, el bastón y la bañera con el regalo y vacía.
+Con los cuatro regalos, unas huellas llevan a la cabaña. El Pelusón se hace pasar por un cojín, confiesa y se le invita a comer. Escena final en el comedor con los once y un paquete para él. Por decidir con la persona responsable: los diálogos y cómo se ve la comida. Por dibujar: el paquete pequeño y las posturas que se quieran.
 
 ## Después (orden por decidir)
 
-- **El final:** huellas hasta la cabaña, confesión del Pelusón y comida con los once. Por dibujar: las posturas que se quieran.
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
 - **Sonido:** efectos y música originales, con su ajuste de volumen.

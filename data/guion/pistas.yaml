@@ -6,7 +6,7 @@ regalos_conseguidos:
   si: [{saludado: acompanante}, {coleccion: regalos}]
   repite: true
   dice:
-    - ¡Tres regalos a salvo! Uno huele a Zuco, otro a Siro y otro a zanahoria.
+    - ¡Los cuatro regalos a salvo! Huelen a perro, a perro mojado, a zanahoria y a fresa.
     - Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
 
 # Regalo rojo.
@@ -103,7 +103,44 @@ pedir_bufanda:
   dice:
     - ¿Una bufanda? La tía Sira las colecciona. Está jugando al billar contra ella misma.
 
+# Regalo morado.
+coger_regalo_morado:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {no: {tiene: regalo_morado}}, {marca: banera_vacia}]
+  repite: true
+  dice:
+    - ¿Ya no hay agua? ¡Pues coge el regalo morado de la bañera! Y sin mojarte los calcetines.
+
+usar_baston:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: baston}]
+  repite: true
+  dice:
+    - Con ese gancho se pesca cualquier tapón. Toca el bastón y luego toca la bañera.
+
+coger_baston:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: baston_permiso}, {no: {marca: banera_vacia}}]
+  repite: true
+  dice:
+    - El bastón está en el cuarto de los abuelos. El abuelo ha dicho que sí con los ojos cerrados.
+
+pedir_baston:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: quiere_baston}, {no: {marca: banera_vacia}}]
+  repite: true
+  dice:
+    - ¿Algo largo y con gancho? El abuelo Román tiene un bastón. Está en el salón, descansando de descansar.
+
 # Por dónde empezar.
+mirar_al_bano:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}, {tiene: regalo_dorado}]
+  repite: true
+  dice:
+    - La bañera está llena de espuma, y en esta casa nadie se baña sin que lo persigan.
+    - Mira bien en el baño. Los patitos no llevan lazo.
+
 mirar_a_bruno:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}]

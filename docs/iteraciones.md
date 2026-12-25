@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 13 — El regalo morado (0.13.0)
+
+**Entregado**
+
+- El regalo morado de principio a fin: flota en la bañera, bajo la espuma. Román deja su bastón, que está en el cuarto de los abuelos, y con él se quita el tapón.
+- La bañera se vacía a la vista y el patito se queda en seco.
+- Livia cuenta de quién era ese baño. Respuestas propias al usar el bastón con los perros, Román o el Pelusón, y al mojar la galleta o la pelota.
+- Pistas para los cuatro regalos. El final provisional los pide todos; quien ya lo había visto puede seguir su partida.
+- Hecho solo con contenido y dibujos, sin tocar el código del juego.
+
+**Para probar**
+
+- ¿Se ve el regalo en la bañera al entrar en el baño?
+- ¿Se entiende que hace falta el bastón y dónde está?
+- Partida entera con los cuatro regalos: ¿cuánto dura?
+
 ## Iteración 12 — El regalo dorado (0.12.0)
 
 **Entregado**

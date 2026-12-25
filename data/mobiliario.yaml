@@ -48,6 +48,7 @@ armario: {base: [rect, 32, 12]}
 aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
 banera: {base: [rect, 48, 22]}
+banera_vacia: {base: [rect, 48, 22]}
 chimenea: {base: [rect, 54, 14]}
 chimenea_piedra: {base: [rect, 54, 14]}
 sofa_espalda: {base: [rect, 68, 18]}

@@ -180,10 +180,10 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await leerDialogo(page);
   await expect(toast).toContainText('Regalo rojo');
   await expect(slot).toHaveCount(0);
-  await expect(page.getByTestId('collections')).toContainText('1/3');
+  await expect(page.getByTestId('collections')).toContainText('1/4');
   await page.reload();
   await boton(page, 'Continuar').tap();
-  await expect(page.getByTestId('collections')).toContainText('1/3');
+  await expect(page.getByTestId('collections')).toContainText('1/4');
   await hablar(page, 'zuco');
 });
 
@@ -284,15 +284,29 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   const paseo = { dorm_abuelos: [330, 176], dorm_tios: [430, 180], bano: [112, 430] };
   for (const [x, y] of Object.values(paseo)) await tocar(page, { x, y });
   expect((await estado(page)).visitedRooms).toEqual(expect.arrayContaining(Object.keys(paseo)));
-  await hablar(page, 'sira');
-  await hablar(page, 'roman');
-  const [note] = await page.evaluate(() => window.__juego.furniture('nota'));
-  await tocar(page, note);
-  await leerDialogo(page);
   const coger = async (id: string) => {
     await tocar(page, await page.evaluate((id) => { const i = window.__juego.items().find((i) => i.id === id)!; return { x: i.x, y: i.y - 8 }; }, id));
     await leerDialogo(page);
   };
+  const banera = async () => {
+    await tocar(page, (await page.evaluate(() => window.__juego.furniture('banera')))[0]);
+    await leerDialogo(page);
+  };
+  await banera();
+  await hablar(page, 'sira');
+  await hablar(page, 'roman');
+  // Con permiso, el bastón se coge sin más.
+  await tocar(page, await page.evaluate(() => { const i = window.__juego.items().find((i) => i.id === 'baston')!; return { x: i.x, y: i.y - 8 }; }));
+  await expect(page.getByTestId('toast')).toContainText('Bastón de Román');
+  await tocar(page, { x: 112, y: 430 });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await banera();
+  await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(0);
+  await coger('regalo_morado');
+  await expect(page.getByTestId('collections')).toContainText('1/4');
+  const [note] = await page.evaluate(() => window.__juego.furniture('nota'));
+  await tocar(page, note);
+  await leerDialogo(page);
   await hablar(page, 'damian');
   await hablar(page, 'elisa');
   // Sin permiso, la galleta se queda en la mesa.
@@ -309,7 +323,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'zuco');
   await page.waitForTimeout(1200);
   await coger('regalo_rojo');
-  await expect(page.getByTestId('collections')).toContainText('1/3');
+  await expect(page.getByTestId('collections')).toContainText('2/4');
   await hablar(page, 'siro');
   await coger('pelota');
   await tocar(page, { x: 392, y: 690 });
@@ -317,7 +331,7 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'siro');
   await page.waitForTimeout(1500);
   await coger('regalo_azul');
-  await expect(page.getByTestId('collections')).toContainText('2/3');
+  await expect(page.getByTestId('collections')).toContainText('3/4');
   await hablar(page, 'bruno');
   await hablar(page, 'damian');
   await hablar(page, 'sira');
@@ -333,10 +347,10 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await page.getByTestId('inventory').getByRole('button').tap();
   await hablar(page, 'bruno');
   await coger('regalo_dorado');
-  await expect(page.getByTestId('collections')).toContainText('3/3');
+  await expect(page.getByTestId('collections')).toContainText('4/4');
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
-  await expect(page.getByTestId('message')).toContainText('¡Tres regalos a salvo!');
+  await expect(page.getByTestId('message')).toContainText('¡Cuatro regalos a salvo!');
   await cabe(page, 'message');
   await boton(page, 'Seguir paseando').tap();
   await quieto(page);

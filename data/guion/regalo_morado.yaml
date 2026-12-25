@@ -1,0 +1,106 @@
+# El regalo morado: flota en la bañera, bajo la espuma. Con el bastón de Román se quita el tapón.
+#   quiere_baston    ya sabe que le hace falta
+#   baston_permiso   Román ha dicho que sí
+#   banera_vacia     se ha ido el agua y el regalo está libre
+
+mira_banera:
+  cuando: {tocar: banera}
+  si: [{no: {marca: banera_vacia}}]
+  dice:
+    - ¡Un lazo entre la espuma! Es el regalo morado.
+    - Si quito el tapón, se va el agua. Pero está al fondo y no llego.
+    - Necesito algo largo y con gancho. ¡Como el bastón del abuelo Román!
+  hace: [{marcar: quiere_baston}]
+
+mira_banera_otra_vez:
+  cuando: {tocar: banera}
+  si: [{no: {marca: banera_vacia}}]
+  repite: true
+  dice:
+    - El patito vigila el regalo morado. No parpadea nunca. Impone un poco.
+
+mira_banera_vacia:
+  cuando: {tocar: banera}
+  repite: true
+  dice:
+    - Sin agua, el patito se ha quedado en el paro.
+
+# De quién era el baño.
+livia_banera:
+  cuando: {hablar: livia}
+  si: [{marca: quiere_baston}]
+  dice:
+    - yo: Mamá, ¿la bañera la has llenado tú?
+    - Era para mí. Hace siete años que no voy sola al baño.
+    - Por mí, busca sin prisa. Yo me quedo vigilando la cama.
+
+# El bastón.
+baston_sin_permiso:
+  cuando: {coger: baston}
+  si: [{no: {marca: baston_permiso}}]
+  repite: true
+  dice:
+    - Es el bastón del abuelo Román. Sin permiso no, que luego anda buscándolo… sin bastón.
+
+roman_permiso:
+  cuando: {hablar: roman}
+  si: [{marca: quiere_baston}]
+  dice:
+    - yo: ¡Abuelo! ¿Me dejas tu bastón?
+    - No estaba dormido. Estaba revisando los párpados por dentro.
+    - Cógelo, está en nuestro cuarto. Yo hoy no pienso ir a ninguna parte.
+  hace: [{marcar: baston_permiso}]
+
+roman_despues_del_bano:
+  cuando: {hablar: roman}
+  si: [{marca: banera_vacia}]
+  repite: true
+  dice:
+    - Mi bastón huele a champú de fresa. Ahora es el más limpio de la familia.
+
+baston_con_banera:
+  cuando: {usar: baston, con: banera}
+  dice:
+    - Engancho la cadena, tiro y… ¡plop!
+    - ¡Glu, glu, GLUUUB! El desagüe ronca igualito que el abuelo.
+    - "Dejo el bastón a secar. El abuelo no se ha movido en toda la mañana: hay tiempo."
+  hace: [{quitar: baston}, {marcar: banera_vacia}]
+
+# Usarlo con quien no es.
+baston_con_roman:
+  cuando: {usar: baston, con: roman}
+  repite: true
+  dice:
+    - Quédatelo un rato, {hero}. Para no moverme no me hace falta.
+
+baston_con_perros:
+  cuando: {usar: baston, con: [zuco, siro]}
+  repite: true
+  dice:
+    - (Mira el bastón. Es el mejor palo que ha visto en su vida. Mejor guardarlo ya).
+
+baston_con_peluson:
+  cuando: {usar: baston, con: peluson}
+  repite: true
+  dice:
+    - ¡Ji, ji, ji! ¡Cosquillas no! Digo… los cojines no tenemos cosquillas.
+
+# Mojar lo que no toca.
+galleta_con_banera:
+  cuando: {usar: galleta, con: banera}
+  repite: true
+  dice:
+    - Mojar la galleta, sí. En leche. No en champú.
+
+pelota_con_banera:
+  cuando: {usar: pelota, con: banera}
+  repite: true
+  dice:
+    - Si la lavo, Siro no la reconoce. Las babas son su firma.
+
+coge_regalo_morado:
+  cuando: {coger: regalo_morado}
+  dice:
+    - ¡El regalo morado! Está empapado y huele a fresa.
+    - Hay un pelo verde en el lazo. Y este está limpísimo.
+  hace: [{dar: regalo_morado}]

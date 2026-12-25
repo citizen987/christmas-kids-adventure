@@ -39,3 +39,15 @@ regalo_dorado:
   estados:
     - si: [{marca: con_nariz}, {marca: con_bufanda}]
       lugar: [380, 856]
+baston:
+  nombre: Bastón de Román
+  descripcion: Sirve para andar, para señalar y para que nadie se siente en su sillón.
+  lugar: [316, 122]
+# Hasta que se vacía la bañera, el regalo va en su dibujo.
+regalo_morado:
+  nombre: Regalo morado
+  descripcion: Huele a champú de fresa. Es el regalo más limpio del mundo.
+  coleccion: regalos
+  estados:
+    - si: [{marca: banera_vacia}]
+      lugar: [66, 452]

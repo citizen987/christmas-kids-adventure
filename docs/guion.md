@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion general aprobado. Hechos la nota y los regalos rojo, azul y dorado** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
+**Estado: guion general aprobado. Hechos la nota y los cuatro regalos. Falta el final** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado`, `regalo_morado` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 
@@ -49,6 +49,15 @@ Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El P
 3. La bufanda está en el cuarto de los tíos. Sin permiso de Sira no se coge.
 4. Se le ponen en cualquier orden, tocando al muñeco o a Bruno.
 5. Con las dos, Bruno le pone su chistera y deja el regalo en la nieve.
+
+### El regalo morado, paso a paso
+
+1. Entre la espuma de la bañera asoma un lazo. El tapón está al fondo y no se llega.
+2. Román deja su bastón, que está en el cuarto de los abuelos. Sin su permiso no se coge.
+3. Con el bastón se engancha la cadena del tapón. La bañera se vacía y el bastón se queda allí, secándose.
+4. Se coge el regalo. En el lazo hay un pelo verde, esta vez limpísimo.
+
+Livia cuenta que ese baño era para ella. Es el único motivo por el que no tiene prisa.
 
 El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`: primero, lo que esté a medias.
 

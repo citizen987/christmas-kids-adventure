@@ -26,6 +26,13 @@ export const objetos = () => ({
   regalo_rojo: regalo(M.rojo, M.oro),
   regalo_azul: regalo(M.azul, M.blanco),
   regalo_dorado: regaloDorado(),
+  regalo_morado: regalo(M.morado, M.oro),
+  baston: dibujo(16, 16, (c) => {
+    for (let i = 0; i <= 11; i++) c.rect(9 - Math.round(i * 0.45), 4 + i, 2, 1, M.madera[4]).px(10 - Math.round(i * 0.45), 4 + i, M.madera[2]);
+    c.rect(4, 14, 2, 1, M.carbon[2]);
+    for (const [x, y] of [[9, 3], [10, 2], [11, 1], [12, 1], [13, 2], [14, 3], [14, 4]]) c.rect(x, y, 2 - (x > 13), 1, M.madera[x > 12 ? 3 : 5]).px(x, y + 1, M.madera[2]);
+    c.rect(8, 6, 3, 1, M.oro[4]);
+  }),
   zanahoria: dibujo(16, 16, (c) => {
     for (let i = 0; i <= 10; i++) { const r = 2.7 - i * 0.2; esfera(c, 10 - i * 0.75, 5.5 + i * 0.75, r, r, M.naranja, 0.15); }
     c.rect(7, 8, 2, 1, M.naranja[1]).rect(5, 11, 2, 1, M.naranja[1]).rect(9, 5, 2, 1, M.naranja[1]);
