@@ -5,6 +5,7 @@ import { ContentError, Node, type Problems } from './check.ts';
 import { ClauseReader } from './clauses.ts';
 import { compileFurniture, compileMap } from './map.ts';
 import { readSources, type Sources } from './read.ts';
+import { compileSounds } from './sounds.ts';
 import { compileStory } from './story.ts';
 import { ThingReader } from './things.ts';
 import { compileTranslations } from './translations.ts';
@@ -95,6 +96,7 @@ export function compile(sources: Sources = readSources()): Content {
     languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
+    sounds: compileSounds(file('sonidos.yaml')),
     ending: { art: end.imagen.one(characters, 'el personaje') },
   };
   if (problems.length) throw new ContentError(problems);

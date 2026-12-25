@@ -131,3 +131,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** se describen con piezas sencillas y un script calcula, píxel a píxel, qué se ve, con la luz y los seis tonos de siempre. Tarda un par de segundos y solo ocurre al generar los dibujos.
 **Alternativas:** gráficos de otros juegos o paquetes (son de terceros y no casan con la paleta); retocar los dibujos a mano (la perspectiva seguiría siendo a ojo).
 **Coste:** plantas, puertas, paredes y alfombras siguen dibujadas en plano; conviven los dos sistemas.
+
+## 22. Sonidos fabricados por el móvil, con receta propia
+
+**Por qué:** encaja con «nada de terceros», no descarga nada y se afinan cambiando un número en `data/sonidos.yaml`. Todos comparten instrumentos y escala, así que suenan a lo mismo.
+**Alternativas:** grabaciones o bancos de sonidos (de terceros); archivos generados al compilar (más descarga y dos formatos que mantener); el audio de Phaser (se descarga al jugar, y los menús suenan antes).
+**Volumen en una campanita** y no en un renglón de Ajustes: el renglón no cabía en móviles bajos y así también está en la pausa.
+**Coste:** una voz o un instrumento realista no se pueden hacer así. Si la música lo pidiera, se añadirían archivos solo para ella.

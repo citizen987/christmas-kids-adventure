@@ -12,6 +12,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |
 | `mobiliario.yaml` | Tipos de mueble y el hueco que ocupan |
 | `interfaz.yaml` | Textos de menús y botones |
+| `sonidos.yaml` | Instrumentos y sonidos. [Guía](../docs/sonido.md) |
 | `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |
 
 Cada nombre y cada frase está junto a lo que describe. El juego les pone una clave (`char.elisa`, `room.cocina`, `guion.saludos.elisa_saludo.1`) y la busca en el idioma elegido.

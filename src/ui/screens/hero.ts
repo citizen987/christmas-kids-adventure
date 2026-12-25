@@ -14,7 +14,7 @@ export function heroScreen(o: {
   });
   input.value = selected.name;
   const options = o.heroes.map((hero) =>
-    el('button', { type: 'button', class: 'protagonista', 'data-testid': `hero-${hero.id}`, onClick: () => select(hero) },
+    el('button', { type: 'button', class: 'protagonista', 'data-testid': `hero-${hero.id}`, sound: 'elegir', onClick: () => select(hero) },
       picture(portrait(hero.id), 4), hero.name));
   const select = (hero: typeof selected) => {
     // Un nombre ya escrito a mano se conserva al cambiar de personaje.
@@ -27,8 +27,8 @@ export function heroScreen(o: {
     el('h2', {}, t('hero.title')),
     el('div', { class: 'protagonistas' }, ...options),
     el('label', { for: 'nombre' }, t('hero.name')), input,
-    el('button', { type: 'submit', class: 'boton principal' }, t('hero.start')),
-    button(t('hero.back'), o.onBack));
+    el('button', { type: 'submit', class: 'boton principal', sound: 'principal' }, t('hero.start')),
+    button(t('hero.back'), o.onBack, '', 'volver'));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     input.blur();

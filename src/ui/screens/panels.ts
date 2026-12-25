@@ -7,7 +7,7 @@ export function confirmPanel(o: { title: string; text: string; ok: string; onOk:
   return el('section', { class: 'velo', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': o.title, 'data-testid': 'confirm' },
     el('div', { class: 'panel carta' },
       el('h2', {}, o.title), el('p', {}, o.text),
-      button(t('confirm.cancel'), o.onCancel, 'principal'),
+      button(t('confirm.cancel'), o.onCancel, 'principal', 'volver'),
       button(o.ok, o.onOk, 'peligro')));
 }
 

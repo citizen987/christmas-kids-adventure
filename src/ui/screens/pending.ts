@@ -15,5 +15,5 @@ export function pendingPanel({ people, rooms, onBack }: Pending): HTMLElement {
       ...(people.length ? [block(t('pending.people'), el('ul', { class: 'caras' },
         ...people.map(({ id, name }) => el('li', {}, el('span', { role: 'img', 'aria-label': name }, picture(portrait(id), 2, 20))))))] : []),
       ...(rooms.length ? [block(t('pending.rooms'), el('ul', { class: 'sitios' }, ...rooms.map((name) => el('li', {}, name))))] : []),
-      button(t('pending.back'), onBack, 'principal')));
+      button(t('pending.back'), onBack, 'principal', 'volver')));
 }

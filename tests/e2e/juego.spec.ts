@@ -109,6 +109,39 @@ test('los ajustes se recuerdan', async ({ page }) => {
   await expect(boton(page, 'Rápida')).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) => {
+  await page.goto('./?debug=4');
+  const suena = (last: string[]) => expect.poll(() => page.evaluate((n) => window.__juego.sounds().slice(n ? -n : 0), last.length)).toEqual(last);
+  await boton(page, 'Ajustes').tap();
+  await suena(['boton']);
+  await expect(boton(page, 'Sonidos: Normal')).toBeVisible();
+  await page.getByTestId('bell').tap();
+  await expect(boton(page, 'Sonidos: Suave')).toBeVisible();
+  await suena(['boton', 'campana']);
+  await boton(page, 'Volver').tap();
+  await suena(['campana', 'volver']);
+  await boton(page, 'Nueva partida').tap();
+  await boton(page, '¡A jugar!').tap();
+  await suena(['principal', 'principal']);
+  await expect(page.getByTestId('room')).not.toBeEmpty();
+  await hablar(page, 'nora');
+  await expect.poll(() => page.evaluate(() => window.__juego.sounds())).toEqual(expect.arrayContaining(['carta', 'pasar']));
+  await boton(page, 'Pausar').tap();
+  await suena(['pausa']);
+
+  // También desde la pausa. En silencio no suena nada, y sigue así al volver.
+  await page.getByTestId('bell').tap();
+  await expect(boton(page, 'Sonidos: No')).toBeVisible();
+  await boton(page, 'Reanudar').tap();
+  await page.waitForTimeout(200);
+  await suena(['pausa']);
+  await page.reload();
+  await boton(page, 'Ajustes').tap();
+  await expect(boton(page, 'Sonidos: No')).toBeVisible();
+  await page.waitForTimeout(200);
+  await suena([]);
+});
+
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
   await page.goto('./');
   await page.evaluate((k) => localStorage.setItem(k, '{"version":1,'), SAVE);

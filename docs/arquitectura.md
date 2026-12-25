@@ -21,19 +21,22 @@ Tres reglas mantienen las piezas separadas:
 |---|---|---|
 | `tools/content/` | `read`, `check` | Leer los YAML y explicar los errores con archivo y lugar |
 | | `clauses`, `things` | Condiciones y efectos; lugar y estados de lo que se coloca |
-| | `map`, `story`, `translations`, `compile` | Convertirlos en un solo `Content` |
+| | `map`, `story`, `sounds`, `translations`, `compile` | Convertirlos en un solo `Content` |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`) |
+| | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
+| `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
+| | `bell` | Campanita del volumen, en Ajustes y Pausa |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
@@ -79,13 +82,20 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros ya van pintados en el fondo.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.
 
+## Sonido
+
+- No hay archivos de audio: `sonidos.yaml` describe cada sonido, `synth` calcula su onda la primera vez que suena y el reproductor la guarda en memoria.
+- Los componentes solo dicen qué momento es (`sound: 'volver'`); no saben cómo suena ni con qué volumen.
+- Phaser arranca sin audio: el reproductor es propio porque los menús suenan antes de descargarlo.
+- El audio se abre con el primer toque. Si no se puede, el juego sigue en silencio.
+
 ## Pruebas
 
 - **Datos** (`npm run datos`): nombres que no existen, frases largas, escenas que no saldrían nunca, objetos imposibles de conseguir.
 - **Lógica** (`tests/unit/`): escenario, partida, guion y guardado. El sistema de escenas se prueba con un guion inventado, así que reescribir los diálogos no rompe tests.
 - **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Una prueba completa la partida entera solo con toques.
 - **Historia** (`historia.test.ts` y `jugador.ts`): partidas al azar, siempre las mismas, hasta que todas las escenas han salido. Usan la sesión real, caminando.
-- Con `?debug` en la dirección, `window.__juego` deja leer el estado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
+- Con `?debug` en la dirección, `window.__juego` deja leer el estado y lo último que ha sonado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
 
 ## Publicación
 

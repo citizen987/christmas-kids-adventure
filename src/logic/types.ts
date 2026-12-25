@@ -1,4 +1,5 @@
 /** Forma de los datos ya compilados. Los escribe `tools/content/` a partir de `data/`. */
+import type { SoundData } from './sound/types.ts';
 import type { Clause, StoryData } from './story/types.ts';
 
 export interface Point { x: number; y: number }
@@ -70,5 +71,6 @@ export interface Content {
   collections: Collection[];
   cover: string[];
   story: StoryData;
+  sounds: SoundData;
   ending: { art: string };
 }

@@ -9,7 +9,7 @@ Flota en la bañera, bajo la espuma. Román presta su bastón, que está en el c
 - **El final:** huellas hasta la cabaña, confesión del Pelusón y comida con los once. Por dibujar: las posturas que se quieran.
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.
-- **Sonido:** efectos y música originales, con su ajuste de volumen.
+- **Sonido:** los de la interfaz ya están. Faltan, por este orden: el mundo (pasos, puertas, perros), las voces de los diálogos y la música, con su propio volumen. Ver [sonido](sonido.md).
 - **Arte final:** personajes con más volumen, animaciones y retratos con expresión.
 - **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
 

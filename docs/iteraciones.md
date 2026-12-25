@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 12.1 — Sonidos de la interfaz (0.12.1)
+
+**Análisis:** cómo lo hacen otros juegos y guías de estilo, y qué se toma de cada uno, en [sonido](sonido.md).
+
+**Entregado**
+
+- 14 sonidos propios para botones, inventario, diálogos, objetos, regalos y final: madera, papel, cristal, campanillas y cascabeles.
+- Campanita en Ajustes y Pausa para dejarlos normales, suaves o en silencio. Se recuerda.
+- Cada sonido es una receta en `data/sonidos.yaml`; no hay grabaciones ni nada que descargar.
+- Cada componente trae su sonido, y las pruebas avisan si un botón se queda mudo.
+
+**Para probar**
+
+- Con el volumen del móvil a la mitad: ¿alguno cansa, molesta o casi no se oye?
+- ¿Se nota la diferencia entre avanzar y volver? ¿Hace ilusión coger un regalo?
+- En iPhone: con el interruptor de silencio no debería sonar, y al volver de otra app debería seguir sonando.
+
 ## Iteración 12 — El regalo dorado (0.12.0)
 
 **Entregado**

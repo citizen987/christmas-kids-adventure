@@ -41,13 +41,13 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 ## Técnica
 
 - [Phaser](https://phaser.io), TypeScript y Vite, sin CDN ni controles en pantalla.
-- Gráficos pixel art originales, dibujados por código con Claude.
+- Gráficos pixel art y sonidos originales, hechos por código con Claude.
 - Pensado para móvil y publicado con GitHub Pages.
 
 | Carpeta | Contenido |
 |---|---|
-| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [cómo escribirlo](docs/escribir-el-guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
-| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos), `ui` (menús) y `app` (los une) |
+| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [cómo escribirlo](docs/escribir-el-guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [sonido](docs/sonido.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
+| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos), `ui` (menús), `audio` (sonidos) y `app` (los une) |
 | [`data/`](data/) | Guion, personajes, objetos, estancias y textos, sin código |
 | [`tools/`](tools/) | Comprueba y compila `data/` |
 | [`assets/`](assets/) | Gráficos y los scripts que los dibujan |
