@@ -45,6 +45,7 @@ export class Soundscape {
   quiet(): void {
     this.wait = 0;
     sounds.ambience({});
+    sounds.hush();
   }
 
   private ground(p: Point): string {

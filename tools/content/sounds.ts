@@ -1,12 +1,15 @@
 /** Sonidos: `data/sonidos.yaml`. Las notas se escriben por su nombre y aquí se pasan a hercios. */
 import { OUTDOOR } from '../../src/logic/world/soundscape.ts';
 import { duration } from '../../src/logic/sound/synth.ts';
-import { CUES, type Instrument, type Note, type Sound, type SoundData } from '../../src/logic/sound/types.ts';
+import { HIGHEST, LOWEST } from '../../src/logic/sound/speech.ts';
+import { CUES, VOWELS, type Instrument, type Note, type Sound, type SoundData, type SpeechData, type Voice } from '../../src/logic/sound/types.ts';
 import type { Node } from './check.ts';
 
 const SEMITONES: Record<string, number> = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
 /** Más graves, el altavoz de un móvil casi no las da; más agudas, molestan. */
 const OCTAVES = [4, 5, 6, 7];
+/** Una voz lleva muchos agudos encima de su nota: puede ser más grave. */
+const VOICE_OCTAVES = [3, 4, 5];
 const MAX_SECONDS = 2.5;
 const MAX_LOOP = 8;
 /** Pisar una alfombra suena igual en cualquier estancia. */
@@ -34,19 +37,29 @@ function readInstrument(node: Node): Instrument {
 }
 
 /** `sol5` → 783,99. La nota tiene que ser de la escala: así todo suena bien junto. */
-function readPitch(node: Node, scale: string[]): number {
+function readPitch(node: Node, scale: string[], octaves = OCTAVES): number {
   const text = node.text();
   const [, name, octave] = /^([a-z]+)(\d)$/.exec(text) ?? [];
-  if (!scale.includes(name) || !OCTAVES.includes(Number(octave))) {
-    if (text) node.fail(`«${text}» no vale. Es una nota de la escala (${scale.join(', ')}) y una octava del ${OCTAVES[0]} al ${OCTAVES.at(-1)}, como ${scale[0]}5`);
+  if (!scale.includes(name) || !octaves.includes(Number(octave))) {
+    if (text) node.fail(`«${text}» no vale. Es una nota de la escala (${scale.join(', ')}) y una octava del ${octaves[0]} al ${octaves.at(-1)}, como ${scale[0]}5`);
     return 440;
   }
-  return 440 * 2 ** ((SEMITONES[name] - 9) / 12 + Number(octave) - 4);
+  return hertz(name, Number(octave));
 }
 
+const hertz = (name: string, octave: number) => 440 * 2 ** ((SEMITONES[name] - 9) / 12 + octave - 4);
+
+function readSpeech(node: Node): SpeechData {
+  const s = node.fields(['volumen', 'silaba', 'vocales']);
+  const vowels = s.vocales.fields([...VOWELS]);
+  return { volume: positive(s.volumen, 1), length: ms(s.silaba), vowels: Object.fromEntries(VOWELS.map((v) => [v, vowels[v].numbers(3)])) as SpeechData['vowels'] };
+}
+
+const readScale = (file: Node) => file.fields().escala.list().map((n) => n.one(Object.keys(SEMITONES), 'la nota'));
+
 export function compileSounds(file: Node): SoundData {
-  const { escala, instrumentos, sonidos } = file.fields(['escala', 'instrumentos', 'sonidos', 'pisadas']);
-  const scale = escala.list().map((n) => n.one(Object.keys(SEMITONES), 'la nota'));
+  const { instrumentos, sonidos, voces } = file.fields(['escala', 'instrumentos', 'sonidos', 'pisadas', 'voces']);
+  const scale = readScale(file);
   const instruments = Object.fromEntries(Object.entries(instrumentos.fields()).map(([id, node]) => [id, readInstrument(node)]));
 
   /** `en` puede ser una lista: la misma nota varias veces. */
@@ -61,7 +74,7 @@ export function compileSounds(file: Node): SoundData {
     const gain = n.fuerza.missing ? 1 : positive(n.fuerza, 1);
     return times.map((t) => ({ instrument, pitch, at: t / 1000, gain }));
   };
-  const data: SoundData = { instruments, sounds: {} };
+  const data: SoundData = { instruments, sounds: {}, speech: readSpeech(voces), voices: {} };
   for (const [id, node] of Object.entries(sonidos.fields())) {
     const s = node.fields(['volumen', 'variacion', 'bucle', 'notas']);
     const sound: Sound = {
@@ -95,6 +108,20 @@ export class SoundReader {
   one(node: Node, loop = false): string {
     const { sounds } = this.data;
     return node.one(Object.keys(sounds).filter((k) => !!sounds[k].loop === loop), loop ? 'el sonido con «bucle»' : 'el sonido sin «bucle»');
+  }
+
+  /** `voz` de un personaje. */
+  voice(id: string, node: Node): void {
+    const v = node.fields(['tono', 'timbre', 'ritmo']);
+    const scale = readScale(this.file);
+    const pitch = readPitch(v.tono, scale, VOICE_OCTAVES);
+    const ladder = [1, 2, 3, 4, 5, 6, 7].flatMap((octave) => scale.filter((n) => n in SEMITONES).map((n) => hertz(n, octave))).sort((a, b) => a - b);
+    const own = ladder.findIndex((h) => Math.abs(h - pitch) < 0.01);
+    const tune = ladder.slice(own + LOWEST, own + HIGHEST + 1).map((h) => h / pitch);
+    const timbre = v.timbre.number();
+    if (!(timbre >= 0.6 && timbre <= 1.6)) v.timbre.fail('tiene que estar entre 0.6 y 1.6');
+    const voice: Voice = { pitch, timbre, rhythm: ms(v.ritmo), tune };
+    this.data.voices[id] = voice;
   }
 
   /** `pisadas`: un sonido para cada suelo de las estancias, los del jardín y las alfombras. */

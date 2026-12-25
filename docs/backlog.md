@@ -12,7 +12,7 @@ La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y a
   1. Personajes con vida: respirar, colas, perros que pasean, gestos al hablar.
   2. Sorpresas: un pájaro, nieve que cae de una rama, el Pelusón asomado (por decidir: da una pista).
 - **Vida:** patinar sobre el hielo, Pelusón que huye.
-- **Sonido:** los de la interfaz y los del mundo ya están. Faltan las voces de los diálogos y la música, con su propio volumen. Ver [sonido](sonido.md).
+- **Sonido:** la interfaz, el mundo y las voces ya están. Falta la música, con su propio volumen. Ver [sonido](sonido.md).
 - **Arte final:** retratos con expresión.
 - **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
 

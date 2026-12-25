@@ -3,7 +3,8 @@
  * Si el navegador no puede, el juego sigue en silencio.
  */
 import { render } from '../logic/sound/synth.ts';
-import type { Cue, Level, SoundData } from '../logic/sound/types.ts';
+import type { Cue, Level, SoundData, Syllable, Vowel } from '../logic/sound/types.ts';
+import { renderVowel } from '../logic/sound/voice.ts';
 
 const GAIN: Record<Level, number> = { normal: 1, suave: 0.35, no: 0 };
 /** Dos toques casi a la vez suenan como uno. */
@@ -14,8 +15,11 @@ const REMEMBERED = 20;
 /** Lo que tarda un ambiente en subir o bajar, y en apagarse del todo. */
 const FADE_SECONDS = 0.35;
 const GONE_SECONDS = 2;
-/** Los bucles son largos y sin agudos: con la mitad de muestras basta y se calculan antes. */
-const LOOP_RATE = 22050;
+/** Ni los bucles ni las voces llevan agudos: con la mitad de muestras basta y se calculan antes. */
+const LOW_RATE = 22050;
+
+/** Callar a quien habla, sin chasquido. */
+const HUSH_SECONDS = 0.02;
 
 interface Loop { source: AudioBufferSourceNode; gain: GainNode; target: number }
 
@@ -24,6 +28,8 @@ export class Player {
   /** Lo último que ha sonado, para las pruebas. */
   readonly recent: string[] = [];
   private context: AudioContext | null = null;
+  /** Quien habla ahora. Cada frase tiene la suya, para callarla entera. */
+  private speech: { gain?: GainNode } | null = null;
   private readonly loops = new Map<string, Loop>();
   private readonly buffers = new Map<string, AudioBuffer>();
   private readonly playedAt = new Map<string, number>();
@@ -87,8 +93,45 @@ export class Player {
     context.resume().then(() => { if (performance.now() - asked < LATE_MS) this.start(context, cue); }, () => {});
   }
 
+  /** El balbuceo de una frase, con la voz de `who`, dentro de `delay` segundos. Calla al que estuviera hablando. */
+  speak(who: string, syllables: Syllable[], delay = 0): void {
+    this.hush();
+    const context = this.level === 'no' || document.hidden || !syllables.length ? null : this.open();
+    if (!context) return;
+    const speech: { gain?: GainNode } = this.speech = {};
+    const asked = performance.now();
+    const begin = () => {
+      if (this.speech !== speech || performance.now() - asked > LATE_MS) return;
+      const gain = speech.gain = context.createGain();
+      gain.gain.value = GAIN[this.level];
+      gain.connect(context.destination);
+      const start = context.currentTime + delay;
+      for (const { at, vowel, pitch } of syllables) {
+        const source = context.createBufferSource();
+        source.buffer = this.vowel(context, who, vowel);
+        source.playbackRate.value = pitch;
+        source.connect(gain);
+        source.start(start + at);
+      }
+      this.remember(`voz_${who}`);
+    };
+    if (context.state === 'running') begin();
+    else context.resume().then(begin, () => {});
+  }
+
+  hush(): void {
+    const { context, speech } = this;
+    this.speech = null;
+    if (!context || !speech?.gain) return;
+    const { gain } = speech;
+    gain.gain.setTargetAtTime(0, context.currentTime, HUSH_SECONDS);
+    // Suelta también las sílabas que faltaban.
+    setTimeout(() => gain.disconnect(), HUSH_SECONDS * 8000);
+  }
+
   /** Al cambiar de app. El siguiente sonido lo despierta. */
   sleep(): void {
+    this.hush();
     if (this.context?.state === 'running') this.context.suspend().catch(() => {});
   }
 
@@ -115,20 +158,32 @@ export class Player {
     gain.gain.value = GAIN[this.level];
     source.connect(gain).connect(context.destination);
     source.start();
+    this.remember(cue);
+  }
+
+  private remember(cue: string): void {
     this.recent.push(cue);
     if (this.recent.length > REMEMBERED) this.recent.shift();
   }
 
+  private vowel(context: AudioContext, who: string, vowel: Vowel): AudioBuffer {
+    return this.cached(context, `voz_${who}_${vowel}`, LOW_RATE, () => renderVowel(this.data.voices[who], vowel, this.data.speech, LOW_RATE));
+  }
+
   /** Cada sonido se calcula la primera vez que hace falta. */
   private buffer(context: AudioContext, cue: string): AudioBuffer {
-    let buffer = this.buffers.get(cue);
+    const sound = this.data.sounds[cue];
+    const rate = sound.loop ? LOW_RATE : context.sampleRate;
+    return this.cached(context, cue, rate, () => render(sound, this.data, rate));
+  }
+
+  private cached(context: AudioContext, id: string, rate: number, make: () => Float32Array<ArrayBuffer>): AudioBuffer {
+    let buffer = this.buffers.get(id);
     if (!buffer) {
-      const sound = this.data.sounds[cue];
-      const rate = sound.loop ? LOOP_RATE : context.sampleRate;
-      const wave = render(sound, this.data, rate);
+      const wave = make();
       buffer = context.createBuffer(1, wave.length, rate);
       buffer.copyToChannel(wave, 0);
-      this.buffers.set(cue, buffer);
+      this.buffers.set(id, buffer);
     }
     return buffer;
   }

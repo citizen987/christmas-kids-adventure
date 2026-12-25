@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 24 — Las voces (0.24.0)
+
+**Entregado**
+
+- Cada personaje balbucea su frase mientras se escribe, como en Animal Crossing. Nueve voces: los niños, agudas y rápidas; el abuelo, lento; Bruno, el más grave; el Pelusón, de juguete.
+- Suenan las vocales del texto, en los tres idiomas. La voz sube al preguntar y baja al terminar.
+- Lo que cuenta el narrador, entre paréntesis, va en silencio. Zuco y Siro siguen con sus ladridos y ronquidos.
+- Se calla al pasar la frase y en la pausa. La campanita también la controla.
+
+**Para probar**
+
+- Hablar con toda la familia. ¿Se reconoce a cada uno con los ojos cerrados? ¿Alguna voz no le pega?
+- ¿Cansan tras diez minutos? ¿Están altas o bajas respecto a los pasos y la chimenea?
+- ¿Hace gracia el Pelusón?
+
+**Resultado de la 22:** los sonidos del mundo gustan.
+
 ## Iteración 23 — Pellizcar (0.23.0)
 
 **Entregado**
