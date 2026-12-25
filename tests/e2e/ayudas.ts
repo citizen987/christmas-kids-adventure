@@ -70,7 +70,8 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
           document.elementFromPoint(at.x + i, at.y + j)?.matches('.escenario canvas'));
       };
       if (visible(target)) return { at: game.screenOf(target)!, last: true };
-      const alone = (p: { x: number; y: number }) => game.characters().every((c) => Math.abs(c.x - p.x) > 16 || Math.abs(c.y - 14 - p.y) > 28);
+      const alone = (p: { x: number; y: number }) => game.characters().every((c) => Math.abs(c.x - p.x) > 16 || Math.abs(c.y - 14 - p.y) > 28)
+        && game.items().every((i) => Math.hypot(i.x - p.x, i.y - 8 - p.y) > 18);
       let from = game.state()!.pos;
       const points = game.route(target).flatMap((to) => {
         const n = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 6);

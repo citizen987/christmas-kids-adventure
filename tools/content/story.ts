@@ -18,6 +18,7 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
       return { on: 'hablar', id: '' };
     }
     const f = node.fields({ usar: ['usar', 'con', 'en'], tocar: ['tocar', 'en'] }[on as string] ?? [on]);
+    if (on === 'reunir') return { on, ...clauses.collection(f[on]) };
     const id = clauses.ref(f[on], TRIGGERS[on], on === 'usar' ? ANY : undefined);
     const result: Trigger = { on, id };
     if (!f.con.missing) {

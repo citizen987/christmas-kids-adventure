@@ -295,6 +295,29 @@ for (const [locale, language, start, room, change] of [
   });
 }
 
+test('la última pelusa: el Pelusón hace un Pelusín, que se queda en el comedor', async ({ page }) => {
+  await empezar(page);
+  await page.goto('./');
+  await page.evaluate((k) => {
+    const tufts = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `pelusa_${n}`);
+    const all = ['regalo_rojo', 'regalo_azul', 'regalo_dorado', 'regalo_morado', ...tufts];
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: all, taken: all, flags: ['invitado', 'fin'], finished: true }));
+  }, SAVE);
+  await page.goto('./?debug');
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('collections')).toContainText('9/10');
+  await quieto(page);
+  const last = await page.evaluate(() => window.__juego.items().find((i) => i.id === 'pelusa_1')!);
+  await tocar(page, { x: last.x, y: last.y - 8 });
+  await expect(page.getByTestId('dialog')).toContainText('¡Diez pelusas!');
+  await leerDialogo(page);
+  await expect(page.getByTestId('collections')).toContainText('10/10');
+  await hablar(page, 'peluson');
+  await expect.poll(() => page.evaluate(() => window.__juego.furniture('pelusin').length)).toBe(1);
+  await tocar(page, (await page.evaluate(() => window.__juego.furniture('pelusin')))[0]);
+  await expect(page.getByTestId('dialog')).toContainText('guay');
+});
+
 // Lo que dejan libre las barras del navegador, de un móvil corriente a uno muy pequeño, de pie y tumbado.
 for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) {
   for (const texto of ['Normal', 'Grande']) {
@@ -305,9 +328,9 @@ for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) 
       await boton(page, 'Ajustes').tap();
       await boton(page, texto).first().tap();
       await empezar(page);
-      // Con un regalo, la pausa lleva un renglón más.
+      // Con un regalo y una pelusa, la pausa lleva dos renglones más.
       await page.goto('./');
-      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo'] })), SAVE);
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'] })), SAVE);
       await page.reload();
       await boton(page, 'Continuar').tap();
       await boton(page, 'Pausar').tap();
@@ -326,7 +349,7 @@ for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) 
       await boton(page, 'Nueva partida').tap();
       await boton(page, 'Sí, partida nueva').tap();
       await cabe(page, 'hero');
-      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo'], taken: ['regalo_rojo'], flags: ['invitado', 'fin'] })), SAVE);
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'], taken: ['regalo_rojo'], flags: ['invitado', 'fin'] })), SAVE);
       const [aleix, nora] = await Promise.all(['aleix', 'nora'].map((id) => page.getByTestId(`hero-${id}`).boundingBox()));
       expect(Math.abs(aleix!.width - nora!.width)).toBeLessThan(1);
       expect(aleix!.height).toBe(nora!.height);

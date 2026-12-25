@@ -2,7 +2,7 @@
 import { Lienzo, ruido } from '../lienzo.mjs';
 import { barra, bola, girar, pintar } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
-import { M, contorno, rampa } from '../volumen.mjs';
+import { M, contorno, esfera, rampa } from '../volumen.mjs';
 import { CAMARA, GRADOS, proyectar } from './camara.mjs';
 
 const PELO = rampa('#6cc04a', '#123c40', '#eaff9a');
@@ -76,6 +76,32 @@ export function peluson(dir, n, liso = false) {
 export function pelusonSentado(dir, n, liso = false) {
   const c = new Lienzo(W, H + 3);
   c.paste(peluson(dir, n === 3 ? 3 : 0, liso), 0, 0);
+  return c;
+}
+
+/** El Pelusín: el mismo, a la mitad y con los ojos igual de grandes. */
+export function mini(cerrados) {
+  const k = 0.56;
+  const c = new Lienzo(22, 24);
+  const pie = [11, 21];
+  pintar(c, modelo(0, 0, true), ...pie, { ...CAMARA, escala: k });
+  for (const x of [7, 12]) {
+    if (cerrados) c.rect(x, 13, 3, 1, P.linea);
+    else c.rect(x, 11, 3, 4, '#ffffff').rect(x + (x < 10 ? 1 : 0), 12, 2, 2, P.linea).px(x + (x < 10 ? 1 : 0), 12, '#ffffff');
+  }
+  c.rect(10, 16, 2, 1, P.linea).px(9, 15, P.linea).px(12, 15, P.linea);
+  return contorno(c);
+}
+
+/** Una pelusa: un montoncito de su pelo, con rizos y algún pelo suelto. */
+export function pelusa() {
+  const c = new Lienzo(16, 16);
+  esfera(c, 4.5, 11, 3, 2.6, PELO); esfera(c, 11, 11, 3, 2.6, PELO, -0.06); esfera(c, 7.5, 9, 4.2, 4.2, PELO, 0.06);
+  // Rizos
+  for (const [x, y, t] of [[6, 7, 5], [7, 6, 5], [8, 6, 5], [9, 7, 2], [9, 8, 2], [8, 9, 2], [7, 9, 2], [3, 11, 1], [4, 12, 1], [5, 12, 1], [6, 11, 1], [10, 12, 1], [11, 12, 1], [12, 11, 1], [11, 10, 4], [4, 9, 5]]) c.px(x, y, PELO[t]);
+  contorno(c);
+  // Pelos sueltos
+  for (const [x, y] of [[10, 4], [11, 3], [12, 3], [4, 5], [3, 4], [14, 9], [15, 8]]) c.px(x, y, PELO[2]);
   return c;
 }
 

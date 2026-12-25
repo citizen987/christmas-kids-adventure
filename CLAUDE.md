@@ -12,7 +12,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm run dev` | Servidor de desarrollo |
 | `npm run check` | Todo: tipos, tests, compilación y pruebas en móvil |
 | `npm run datos` | Comprobar `data/` en un segundo. Dice archivo y lugar de cada fallo |
-| `npm test` | Tests de la lógica (menos de un segundo) |
+| `npm test` | Tests de la lógica (unos 15 segundos) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
 | `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/estancias/`, `data/escenario.yaml` o `data/mobiliario.yaml`, porque el fondo lleva las sombras de los muebles |
 | `npm run assets -- roman sofa` | Redibujar solo esos |

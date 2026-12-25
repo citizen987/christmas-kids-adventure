@@ -65,7 +65,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Pausa:** progreso, sonidos, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Campanita:** en el lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos: normal (dos ondas), suave (una) o nada (un aspa).
 - **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
-- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la bola de pausa. Sale al encontrar el primero.
+- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la bola de pausa. Sale al encontrar el primero. Las diez pelusas verdes, opcionales, se cuentan igual.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
 
 ## Idiomas

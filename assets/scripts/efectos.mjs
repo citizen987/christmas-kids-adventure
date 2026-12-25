@@ -1,5 +1,6 @@
 /** Objetos del inventario y efectos. */
 import { Lienzo } from './lienzo.mjs';
+import { pelusa } from './personajes/peluson.mjs';
 import { P } from './paleta.mjs';
 import { M, cojin, dibujo, esfera } from './volumen.mjs';
 
@@ -34,6 +35,7 @@ export const objetos = () => ({
     esfera(c, 5, 4.6, 2, 1.4, M.verde); esfera(c, 9, 4.6, 2, 1.4, M.verde); c.rect(6, 5, 2, 1, M.verde[1]);
     c.rect(11, 9, 4, 3, M.crema[5]).rect(12, 10, 2, 1, M.verde[2]);
   }),
+  pelusa: pelusa(),
   baston: dibujo(16, 16, (c) => {
     for (let i = 0; i <= 11; i++) c.rect(9 - Math.round(i * 0.45), 4 + i, 2, 1, M.madera[4]).px(10 - Math.round(i * 0.45), 4 + i, M.madera[2]);
     c.rect(4, 14, 2, 1, M.carbon[2]);

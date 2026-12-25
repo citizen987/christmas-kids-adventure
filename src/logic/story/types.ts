@@ -11,9 +11,9 @@ export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar' | 're
 /**
  * Lo que provoca una escena. `id` es el personaje, objeto, estancia, mueble o colección. En `usar`, `id` es
  * el objeto y `with`, sobre quién o qué: vale cualquiera de la lista. `room` distingue muebles
- * iguales en estancias distintas.
+ * iguales en estancias distintas. `count`, en `reunir`, es con cuántos sale.
  */
-export interface Trigger { on: TriggerKind; id: string; with?: string[]; room?: string }
+export interface Trigger { on: TriggerKind; id: string; with?: string[]; room?: string; count?: number }
 /** Lo que ha pasado en la partida, con un solo destinatario. */
 export type Happening = Omit<Trigger, 'with'> & { with?: string };
 /** Una condición o un efecto: su nombre y a qué se refiere. */
