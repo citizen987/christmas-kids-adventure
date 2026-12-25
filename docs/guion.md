@@ -4,7 +4,7 @@
 
 ## La historia en cinco frases
 
-Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El Pelusón ha escondido los cuatro regalos de la familia. Cada uno se recupera con un puzle sencillo y la ayuda de alguien. El rastro acaba en la caseta, donde vive el Pelusón. No es malo: lleva años oyendo la fiesta desde fuera y nunca le ha tocado un regalo.
+Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El Pelusón ha escondido los cuatro regalos de la familia. Cada uno se recupera con un puzle sencillo y la ayuda de alguien. El rastro acaba en la cabaña, donde vive el Pelusón. No es malo: lleva años oyendo la fiesta desde fuera y nunca le ha tocado un regalo.
 
 **El chiste que lo une todo:** Damián ha contado once asientos para diez comensales, y uno es una banqueta verde que nadie recuerda haber comprado. Al final, es la del Pelusón. Ya se ve en el comedor.
 
