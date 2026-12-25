@@ -1,0 +1,141 @@
+# Sonidos del juego. No hay grabaciones: cada uno es una receta y el móvil lo fabrica.
+# Cómo se escriben y qué estilo siguen: docs/sonido.md. Para escucharlos: npm run sonidos.
+
+# Solo se usan estas notas: combinen como combinen, nunca desafinan entre sí.
+escala: [do, re, mi, sol, la]
+
+# De qué está hecho cada sonido. Tiempos en milésimas de segundo.
+# ondas: [altura respecto a la nota, fuerza, duración]. soplo: ruido filtrado, de un tono a otro en hercios.
+instrumentos:
+  # Las de un árbol de Navidad: dulce y con brillo.
+  campanilla:
+    ondas: [[1, 1, 1], [2, 0.25, 0.7], [2.76, 0.22, 0.45], [5.4, 0.08, 0.2]]
+    ataque: 3
+    apagado: 650
+  # Bola de cristal al tocarla: más fina y larga.
+  cristal:
+    ondas: [[1, 1, 1], [1.005, 0.5, 1], [2.32, 0.18, 0.5], [4.25, 0.06, 0.25]]
+    ataque: 4
+    apagado: 900
+  # Juguete de madera, como un xilófono.
+  madera:
+    ondas: [[1, 1, 1], [3.93, 0.22, 0.35], [9.2, 0.05, 0.15]]
+    ataque: 2
+    apagado: 190
+    soplo: {de: 2400, a: 1200, fuerza: 0.5, ataque: 1, apagado: 25}
+  # Los del trineo: muchos tintineos juntos.
+  cascabel:
+    ondas: [[1, 0.5, 1], [1.37, 0.4, 0.8], [1.83, 0.35, 0.7], [2.41, 0.25, 0.5]]
+    ataque: 2
+    apagado: 140
+    soplo: {de: 6500, a: 7500, fuerza: 0.8, ataque: 2, apagado: 70}
+  # Una carta que se desdobla y una hoja que se pasa.
+  papel:
+    soplo: {de: 1400, a: 4200, fuerza: 1, ataque: 45, apagado: 170}
+  hoja:
+    soplo: {de: 3200, a: 1800, fuerza: 1, ataque: 12, apagado: 90}
+
+# Un sonido por cada momento. volumen: de 0 a 1. variacion: cuánto cambia el tono cada vez, en %.
+# Cada nota: con qué instrumento, cuál, en qué momento (en) y con qué fuerza de 0 a 1.
+sonidos:
+  # — Botones: cortos y discretos, se oyen mucho —
+  boton:
+    volumen: 0.3
+    variacion: 1
+    notas:
+      - {con: madera, nota: sol5}
+      - {con: campanilla, nota: sol6, fuerza: 0.12}
+  principal:
+    volumen: 0.4
+    notas:
+      - {con: campanilla, nota: do6}
+      - {con: campanilla, nota: sol6, en: 80, fuerza: 0.8}
+      - {con: cascabel, nota: sol6, en: 80, fuerza: 0.25}
+  volver:
+    volumen: 0.3
+    notas:
+      - {con: madera, nota: sol5, fuerza: 0.8}
+      - {con: madera, nota: do5, en: 75}
+  elegir:
+    volumen: 0.26
+    variacion: 1
+    notas:
+      - {con: madera, nota: do6, fuerza: 0.6}
+      - {con: campanilla, nota: mi6, en: 25, fuerza: 0.35}
+  peligro:
+    volumen: 0.32
+    notas:
+      - {con: madera, nota: mi5}
+      - {con: madera, nota: la4, en: 110}
+  pausa:
+    volumen: 0.28
+    notas:
+      - {con: cristal, nota: mi6}
+      - {con: cristal, nota: la6, en: 45, fuerza: 0.35}
+
+  campana:
+    volumen: 0.32
+    notas:
+      - {con: campanilla, nota: do6}
+      - {con: cristal, nota: sol6, fuerza: 0.4}
+      - {con: campanilla, nota: do6, en: 130, fuerza: 0.45}
+
+  # — Inventario: sacar sube y guardar baja —
+  sacar:
+    volumen: 0.28
+    notas:
+      - {con: campanilla, nota: re6, fuerza: 0.7}
+      - {con: campanilla, nota: la6, en: 55, fuerza: 0.6}
+  guardar:
+    volumen: 0.22
+    notas:
+      - {con: campanilla, nota: la6, fuerza: 0.5}
+      - {con: campanilla, nota: re6, en: 55, fuerza: 0.6}
+
+  # — Diálogos: papel, casi un susurro —
+  carta:
+    volumen: 0.18
+    variacion: 3
+    notas:
+      - {con: papel}
+  pasar:
+    volumen: 0.12
+    variacion: 6
+    notas:
+      - {con: hoja}
+
+  # — Premios: los únicos que se hacen notar —
+  objeto:
+    volumen: 0.42
+    notas:
+      - {con: campanilla, nota: sol5, fuerza: 0.8}
+      - {con: campanilla, nota: do6, en: 90, fuerza: 0.8}
+      - {con: campanilla, nota: mi6, en: 180}
+      - {con: cascabel, nota: sol6, en: 180, fuerza: 0.25}
+  tesoro:
+    volumen: 0.5
+    notas:
+      - {con: campanilla, nota: do6, fuerza: 0.8}
+      - {con: campanilla, nota: mi6, en: 100, fuerza: 0.8}
+      - {con: campanilla, nota: sol6, en: 200, fuerza: 0.9}
+      - {con: campanilla, nota: do7, en: 330}
+      - {con: campanilla, nota: mi6, en: 330, fuerza: 0.5}
+      - {con: cascabel, nota: sol6, en: 330, fuerza: 0.35}
+      - {con: cascabel, nota: sol6, en: 480, fuerza: 0.25}
+      - {con: cascabel, nota: sol6, en: 630, fuerza: 0.15}
+  final:
+    volumen: 0.55
+    notas:
+      - {con: campanilla, nota: sol5, fuerza: 0.8}
+      - {con: campanilla, nota: la5, en: 140, fuerza: 0.8}
+      - {con: campanilla, nota: do6, en: 280, fuerza: 0.9}
+      - {con: campanilla, nota: mi6, en: 420, fuerza: 0.9}
+      - {con: campanilla, nota: re6, en: 640, fuerza: 0.8}
+      - {con: campanilla, nota: sol6, en: 780}
+      - {con: campanilla, nota: do6, en: 1060, fuerza: 0.7}
+      - {con: campanilla, nota: mi6, en: 1060, fuerza: 0.7}
+      - {con: cristal, nota: do7, en: 1060, fuerza: 0.8}
+      - {con: cascabel, nota: sol6, en: 640, fuerza: 0.2}
+      - {con: cascabel, nota: sol6, en: 1060, fuerza: 0.35}
+      - {con: cascabel, nota: sol6, en: 1200, fuerza: 0.25}
+      - {con: cascabel, nota: sol6, en: 1340, fuerza: 0.15}

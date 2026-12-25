@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 16 — El Pelusín (0.16.0)
+## Iteración 17 — El Pelusín (0.17.0)
 
 **Entregado**
 
@@ -15,6 +15,23 @@
 - ¿Se ven las pelusas sin estorbar para jugar a lo principal?
 - ¿Apetece buscarlas después del final? ¿Bastan las pistas del otro niño?
 - ¿Hace gracia el Pelusín?
+
+## Iteración 16 — Sonidos de la interfaz (0.16.0)
+
+**Análisis:** cómo lo hacen otros juegos y guías de estilo, y qué se toma de cada uno, en [sonido](sonido.md).
+
+**Entregado**
+
+- 14 sonidos propios para botones, inventario, diálogos, objetos, regalos y final: madera, papel, cristal, campanillas y cascabeles.
+- Campanita en Ajustes y Pausa para dejarlos normales, suaves o en silencio. Se recuerda.
+- Cada sonido es una receta en `data/sonidos.yaml`; no hay grabaciones ni nada que descargar.
+- Cada componente trae su sonido, y las pruebas avisan si un botón se queda mudo.
+
+**Para probar**
+
+- Con el volumen del móvil a la mitad: ¿alguno cansa, molesta o casi no se oye?
+- ¿Se nota la diferencia entre avanzar y volver? ¿Hace ilusión coger un regalo?
+- En iPhone: con el interruptor de silencio no debería sonar, y al volver de otra app debería seguir sonando.
 
 ## Iteración 15 — Casa encendida (0.15.0)
 

@@ -61,8 +61,9 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 ## Pantallas
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
-- **Ajustes:** idioma, tamaño del texto, velocidad al caminar, borrar partida.
-- **Pausa:** progreso, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, borrar partida.
+- **Pausa:** progreso, sonidos, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Campanita:** en el lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos: normal (dos ondas), suave (una) o nada (un aspa).
 - **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
 - **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la bola de pausa. Sale al encontrar el primero. Las diez pelusas verdes, opcionales, se cuentan igual.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
@@ -91,6 +92,10 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 - **Botones:** entre 44 y 48 px de alto.
 - **Diálogos** como en los RPG japoneses: cara a la izquierda, nombre en una placa y texto que se escribe solo. El primer toque lo completa y el segundo lo pasa. El lacre late cuando se puede seguir.
 - Si el móvil pide menos movimiento, el texto sale entero y no hay copos, luces ni balanceos.
+
+### Sonido
+
+Una caja de juguetes de Navidad: madera, papel, cristal y campanillas. Ver [sonido](sonido.md).
 
 ### Escenario
 

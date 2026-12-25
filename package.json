@@ -1,6 +1,6 @@
 {
   "name": "christmas-kids-adventure",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "description": "Aventura navideña point and click en 2D, para jugar en familia desde el móvil.",
   "type": "module",
@@ -11,6 +11,7 @@
     "dev": "vite --host",
     "datos": "node tools/content/cli.ts",
     "assets": "node assets/scripts/generar.mjs",
+    "sonidos": "node tools/sonidos.ts",
     "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",

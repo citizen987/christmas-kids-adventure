@@ -138,3 +138,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** cada mueble animado tiene ocho dibujos completos en bucle y un ritmo en `data/`. El motor solo cambia uno por otro.
 **Alternativas:** partículas (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
 **Coste:** el atlas crece; como los ocho dibujos se parecen mucho, comprimidos ocupan poco.
+
+## 23. Sonidos fabricados por el móvil, con receta propia
+
+**Por qué:** encaja con «nada de terceros», no descarga nada y se afinan cambiando un número en `data/sonidos.yaml`. Todos comparten instrumentos y escala, así que suenan a lo mismo.
+**Alternativas:** grabaciones o bancos de sonidos (de terceros); archivos generados al compilar (más descarga y dos formatos que mantener); el audio de Phaser (se descarga al jugar, y los menús suenan antes).
+**Volumen en una campanita** y no en un renglón de Ajustes: el renglón no cabía en móviles bajos y así también está en la pausa.
+**Coste:** una voz o un instrumento realista no se pueden hacer así. Si la música lo pidiera, se añadirían archivos solo para ella.

@@ -28,7 +28,7 @@ export class Inventory {
 
   private paint(): void {
     this.root.replaceChildren(...this.ids.map((id) => el('button', {
-      type: 'button', class: 'hueco', 'aria-label': t(`item.${id}`), 'aria-pressed': String(id === this.chosen),
+      type: 'button', class: 'hueco', 'aria-label': t(`item.${id}`), 'aria-pressed': String(id === this.chosen), sound: id === this.chosen ? 'guardar' : 'sacar',
       onClick: () => this.choose(id === this.chosen ? null : id),
     }, picture(`objeto/${id}`, 3))));
   }

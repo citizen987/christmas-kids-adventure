@@ -40,6 +40,21 @@
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/cinta.png') 8 14 10 fill / calc(8 * var(--px)) calc(14 * var(--px)) calc(10 * var(--px)) round stretch;
 }
+/* La campana de los sonidos, en la punta del lazo. */
+:has(> .campana) { display: contents; }
+.campana {
+  position: absolute;
+  top: -20px;
+  right: -8px;
+  width: calc(26 * var(--px));
+  height: calc(24 * var(--px));
+  min-width: 44px;
+  min-height: 44px;
+  background: url('../../../assets/interfaz/campana_normal.png') 50% 50% / calc(26 * var(--px)) auto no-repeat;
+}
+.campana[data-level='suave'] { background-image: url('../../../assets/interfaz/campana_suave.png'); }
+.campana[data-level='no'] { background-image: url('../../../assets/interfaz/campana_no.png'); }
+.campana:active { transform: rotate(-12deg); }
 h2 { font-size: 1.2em; line-height: 1.2; }
 
 .carta {

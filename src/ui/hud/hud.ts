@@ -18,7 +18,7 @@ export class Hud {
   private message: string | null = null;
 
   constructor(onPause: () => void) {
-    const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), onClick: onPause });
+    const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), sound: 'pausa', onClick: onPause });
     this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.collections, this.toastBox, this.inventory.root);
   }
 

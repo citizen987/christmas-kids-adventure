@@ -2,6 +2,7 @@
  * Ayudas para las pruebas de extremo a extremo. Con `?debug` en la dirección se puede leer
  * el estado, nunca cambiarlo; con `?debug=4` además se camina cuatro veces más rápido.
  */
+import { sounds } from '../audio/sounds.ts';
 import type { Point } from '../logic/types.ts';
 import type { Play } from './play.ts';
 
@@ -24,6 +25,8 @@ export function exposeDebug(play: Play): void {
       frame: (type: string) => play.view?.frameOf(type),
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
+      /** Lo último que ha sonado de verdad. */
+      sounds: () => [...sounds.recent],
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
     },
   });

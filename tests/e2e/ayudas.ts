@@ -8,6 +8,7 @@ interface Debug {
   items(): { id: string; x: number; y: number }[];
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
+  sounds(): string[];
   frame(type: string): number | undefined;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
 }
@@ -40,14 +41,15 @@ export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?
   await expect(page.getByTestId('room')).toHaveText('Cuarto de los niños');
 }
 
-/** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien. */
+/** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien y suenan. */
 export async function cabe(page: Page, cual: string) {
   await expect(page.getByTestId(cual)).toBeVisible();
   await expect.poll(() => page.getByTestId(cual).evaluate((s) => ({
     alto: Math.max(0, s.scrollHeight - s.clientHeight),
     ancho: Math.max(0, s.scrollWidth - s.clientWidth),
     pequenos: [...s.querySelectorAll('button')].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).map((b) => b.textContent),
-  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [] });
+    mudos: [...s.querySelectorAll<HTMLElement>('button:not([data-sound])')].map((b) => b.textContent),
+  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], mudos: [] });
 }
 
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;
