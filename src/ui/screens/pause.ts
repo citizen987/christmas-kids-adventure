@@ -1,6 +1,6 @@
 import { t } from '../../content.ts';
 import type { Count } from '../../logic/save/state.ts';
-import { button, el } from '../dom.ts';
+import { backButton, button, el } from '../dom.ts';
 import { volumes, type Volumes } from '../volume.ts';
 
 /** Un renglón con su cuenta y su barra. */
@@ -22,7 +22,7 @@ export function pausePanel(o: {
       el('dl', { class: 'progreso' },
         row(t('pause.rooms'), o.rooms), row(t('pause.people'), o.people),
         ...o.collections.map((c) => row(t(`collection.${c.id}`), c))),
-      button(t('pause.resume'), o.onResume, 'principal'),
+      backButton(t('pause.resume'), o.onResume, 'principal', 'principal'),
       el('div', { class: 'secundarios' },
         o.onCase && button(t('case.title'), o.onCase),
         button(t('pause.restart'), o.onRestart),

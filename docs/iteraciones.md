@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 30 — Música del final y muebles que suenan (0.30.0)
+## Iteración 31 — Música del final y muebles que suenan (0.31.0)
 
 **Entregado**
 
@@ -16,6 +16,21 @@
 **Por decidir:** la frase de la fuente dice que el agua está quieta, pero en el dibujo corre desde la iteración 18.
 
 **Resultado de la 28:** la música gusta.
+
+## Iteración 30 — El botón Atrás (0.30.0)
+
+**Entregado**
+
+- El botón o gesto Atrás del móvil ya no se sale del juego: jugando abre la pausa y, en las demás pantallas, hace lo mismo que su botón de volver.
+- Desde el menú sale, como en cualquier página.
+
+**Para probar**
+
+- En el navegador de Samsung y en Chrome: Atrás jugando, en plena conversación y en Ajustes.
+- Varias veces seguidas sin tocar nada: alterna entre pausa y juego. A partir de la quinta el navegador puede salir; la partida queda guardada.
+- En iPhone, deslizar desde el borde izquierdo hace lo mismo.
+
+**Resultado de la 27:** dejar el dedo quieto funciona bien.
 
 ## Iteración 29 — El caso de los regalos (0.29.0)
 

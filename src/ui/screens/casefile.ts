@@ -1,7 +1,7 @@
 /** La hoja del detective: qué se sabe de cada regalo. */
 import { t } from '../../content.ts';
 import type { CaseSheet } from '../../logic/story/casefile.ts';
-import { button, el } from '../dom.ts';
+import { backButton, el } from '../dom.ts';
 import { picture } from '../picture.ts';
 
 export function casefilePanel({ entries, note }: CaseSheet, onBack: () => void): HTMLElement {
@@ -14,5 +14,5 @@ export function casefilePanel({ entries, note }: CaseSheet, onBack: () => void):
         // La frase ya lo dice: el dibujo es para quien aún no lee.
         el('span', { class: 'quien', 'aria-hidden': 'true' }, art ? picture(art, 1) : status === 'lost' && '?')))),
       el('p', { class: 'sospechoso' }, el('b', {}, t('case.suspect')), ` ${t(`case.note.${note}`)}`),
-      button(t('casefile.back'), onBack, 'principal', 'volver')));
+      backButton(t('casefile.back'), onBack, 'principal')));
 }

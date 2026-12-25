@@ -169,3 +169,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** solo cuenta lo descubierto y no dice qué hacer: de eso se encarga el walkie-talkie. Los huecos se entienden sin leer.
 **Alternativas:** mantener las dos (la pausa no cabe en móviles bajos); una lista de tareas (habría que leerla y quita la gracia de investigar).
 **Coste:** quien quiera saludar a todos ve cuántos le faltan, pero no quiénes.
+
+## 27. Atrás pulsa el botón de volver
+
+**Por qué:** en Android, Atrás es lo primero que se pulsa para cerrar algo, y sacaba del juego.
+**Cómo:** cada pantalla marca su botón de volver con `backButton` y Atrás lo pulsa. Para que el navegador avise, `src/ui/back.ts` guarda cuatro páginas iguales de reserva mientras haya algo que cerrar, y las retira al llegar al menú.
+**Alternativas:** preguntar «¿Seguro que quieres salir?» (el navegador no deja poner texto propio y asusta); `CloseWatcher` (hecho para esto, pero no está en todos los navegadores).
+**Coste:** el navegador decide la última palabra: tras varios Atrás seguidos sin tocar la pantalla puede salir igualmente.

@@ -14,7 +14,6 @@ La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y a
 
 - Si los niños no entienden las pistas del walkie-talkie leyendo, dibujar en la última la cara de quien hay que ir a ver.
 - Más cuadros, con retratos de la familia.
-- Botón Atrás de Android para abrir la pausa.
 
 ## Problemas conocidos
 

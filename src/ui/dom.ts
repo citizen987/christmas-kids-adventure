@@ -25,3 +25,10 @@ type Variant = '' | 'principal' | 'peligro';
 /** Cada clase de botón trae su sonido; los que vuelven atrás o cancelan piden `volver`. */
 export const button = (label: string, onClick: () => void, variant: Variant = '', sound: Cue = variant || 'boton') =>
   el('button', { class: `boton ${variant}`, type: 'button', onClick, sound }, label);
+
+/** El que también se pulsa con el botón Atrás del móvil. Uno por pantalla, menos en el menú. */
+export const backButton = (label: string, onClick: () => void, variant: Variant = '', sound: Cue = 'volver') => {
+  const node = button(label, onClick, variant, sound);
+  node.dataset.back = '';
+  return node;
+};

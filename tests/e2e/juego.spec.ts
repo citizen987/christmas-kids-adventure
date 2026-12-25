@@ -217,6 +217,53 @@ test('la música cambia con el sitio y tiene su propio volumen', async ({ page }
   await pieza(null);
 });
 
+test('el botón Atrás del móvil abre la pausa, cierra lo que haya abierto y no se sale del juego', async ({ page }) => {
+  const atras = () => page.evaluate(() => history.back());
+  const paginas = () => page.evaluate(() => (history.state as { depth?: number } | null)?.depth ?? 0);
+  await page.goto('./');
+  await boton(page, 'Ajustes').tap();
+  await atras();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await boton(page, 'Nueva partida').tap();
+  await atras();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  // En el menú no queda nada que cerrar: ahí Atrás sale, como en cualquier página.
+  await expect.poll(paginas).toBe(0);
+
+  await empezar(page);
+  await atras();
+  await expect(page.getByTestId('pause')).toBeVisible();
+  // Otra vez, sin tocar nada entre medias.
+  await atras();
+  await expect(page.getByTestId('pause')).toHaveCount(0);
+  await expect(page.getByTestId('hud')).toBeVisible();
+  await atras();
+  await boton(page, 'Reiniciar').tap();
+  await atras();
+  await expect(page.getByTestId('confirm')).toHaveCount(0);
+  await expect(page.getByTestId('pause')).toBeVisible();
+  await boton(page, 'Salir').tap();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await expect.poll(paginas).toBe(0);
+  // Al recargar en plena partida se vuelve al menú, sin páginas de sobra.
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await expect.poll(paginas).toBe(0);
+});
+
+test('Atrás en mitad de una conversación la deja esperando', async ({ page }) => {
+  await empezar(page);
+  const { x, y } = (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'aleix')!;
+  await tocar(page, { x, y: y - 10 });
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  await page.evaluate(() => history.back());
+  await expect(page.getByTestId('pause')).toBeVisible();
+  await boton(page, 'Reanudar').tap();
+  await leerDialogo(page);
+});
+
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
   await page.goto('./');
   await page.evaluate((k) => localStorage.setItem(k, '{"version":1,'), SAVE);
@@ -314,7 +361,7 @@ test('la hoja del caso se abre al leer la nota y apunta lo que se descubre', asy
   await boton(page, 'Pausar').tap();
   await boton(page, 'El caso de los regalos').tap();
   await expect(red).toContainText('Zuco lo usa de cojín');
-  await boton(page, 'Volver').tap();
+  await page.evaluate(() => history.back());
   await boton(page, 'Reanudar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
 });
