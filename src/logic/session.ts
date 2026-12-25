@@ -2,11 +2,14 @@ import type { Game } from './game.ts';
 import type { GameState } from './save/state.ts';
 import type { ConditionContext } from './story/conditions.ts';
 import { EFFECTS, type StoryEvent } from './story/effects.ts';
+import { nextLines, placeToShow } from './story/hints.ts';
+import { Patience } from './story/patience.ts';
 import type { Story } from './story/story.ts';
 import type { Line, Scene } from './story/types.ts';
 import type { Facing, Placement, Point } from './types.ts';
 import { Reach } from './world/pathfinding.ts';
 import { defOf } from './world/things.ts';
+import { firstDoor } from './world/way.ts';
 import type { World } from './world/world.ts';
 
 /** `using`: objeto del inventario que se quiere usar sobre eso. `index`: posición del mueble en el mapa. */
@@ -26,6 +29,8 @@ export type GameEvent =
   | { type: 'used'; id: string }
   /** Algo del escenario ha cambiado de sitio o de aspecto, ha aparecido o ya no está. */
   | { type: 'changed' }
+  /** Lleva un rato sin avanzar. */
+  | { type: 'stuck' }
   | { type: 'finished' };
 
 /**
@@ -41,6 +46,7 @@ export class Session {
   private path: Point[] = [];
   private goal: Target | null = null;
   private room: string | undefined;
+  private readonly patience = new Patience();
 
   constructor(
     readonly game: Game,
@@ -136,8 +142,50 @@ export class Session {
       }
     }
     this.checkCollections(events);
+    if (this.patience.wait(seconds, this.state)) events.push({ type: 'stuck' });
     if (events.length) this.settle(events);
     return events;
+  }
+
+  /** Se ha avisado de que puede pedir ayuda, y sigue igual. */
+  get stuck(): boolean {
+    return this.patience.stuck;
+  }
+
+  /** Lo que sale solo por llamar, si hay algo. */
+  sceneOnCall(): Scene | undefined {
+    return this.story.find({ on: 'llamar', id: this.companion }, this.context);
+  }
+
+  /**
+   * Pide ayuda a quien acompaña, esté donde esté: responde lo mismo que en persona. Si hay una escena de
+   * llamada, va delante; si es de las que se repiten, sustituye a la respuesta.
+   */
+  call(): GameEvent[] {
+    const events: GameEvent[] = [];
+    const id = this.companion;
+    this.patience.reset();
+    const opening = this.sceneOnCall();
+    this.play(opening, events);
+    if (!opening?.repeat) {
+      this.state.talks[id] = (this.state.talks[id] ?? 0) + 1;
+      this.play(this.sceneAt({ kind: 'character', id }), events);
+    }
+    this.settle(events);
+    return events;
+  }
+
+  /** Dónde señalar el camino: la siguiente puerta hacia el sitio del que se ha dado una pista clara. */
+  get beacon(): Point | undefined {
+    const place = placeToShow(this.sceneAt({ kind: 'character', id: this.companion }), this.state);
+    if (!place || place === this.world.roomAt(this.state.pos)?.id) return undefined;
+    const [kind, a, b, c, d] = this.world.map.rooms.find((r) => r.id === place)!.shapes[0];
+    const path = this.route({ kind: 'floor', ...(kind === 'rect' ? { x: a + c / 2, y: b + d / 2 } : { x: a, y: b }) });
+    return firstDoor(this.state.pos, path, this.world.map.furniture, this.world.furnitureDefs);
+  }
+
+  private get companion(): string {
+    return this.game.companionOf(this.state.hero);
   }
 
   private locate(target: Target): Point | undefined {
@@ -211,7 +259,8 @@ export class Session {
   private play(scene: Scene | undefined, events: GameEvent[], target?: Target): boolean {
     if (!scene) return false;
     const changes = this.story.run(scene, this.context);
-    if (scene.lines.length > 0) events.push({ type: 'scene', lines: scene.lines, ...(target?.kind === 'character' && { id: target.id }) });
+    const lines = nextLines(scene, this.state);
+    if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }) });
     events.push(...changes);
     this.checkFinished(events);
     return true;

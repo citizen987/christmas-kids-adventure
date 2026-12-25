@@ -10,6 +10,7 @@ interface Debug {
   furniture(type: string): { x: number; y: number }[];
   sounds(): string[];
   around(): string[];
+  beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;

@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 25 — El walkie-talkie (0.25.0)
+
+**Entregado**
+
+- Un walkie-talkie bajo el cartel de la estancia para pedir ayuda al otro niño desde cualquier sitio.
+- Pistas por niveles en todos los pasos hasta el final: vaga, dónde es y qué hacer. En persona son las mismas.
+- Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar.
+- Tras 75 segundos sin nada nuevo, el walkie vibra y dice «¿Krrr?».
+- En el guion: `pistas`, `donde` y `{llamar: acompanante}`.
+
+**Para probar**
+
+- ¿Descubren solos para qué sirve el walkie? ¿Lo usan demasiado o demasiado poco?
+- ¿Con qué pista entienden lo que hay que hacer: la primera, la segunda o la tercera?
+- ¿El aviso llega a tiempo, tarde o molesta?
+
 ## Iteración 23 — Pellizcar (0.23.0)
 
 **Entregado**

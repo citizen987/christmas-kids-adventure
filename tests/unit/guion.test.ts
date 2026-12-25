@@ -294,6 +294,9 @@ describe('errores en los datos', () => {
     ['mueble que no está ahí', 'prueba:\n  cuando: {tocar: nevera, en: bano}\n  dice: [Hola]', 'en «bano» no hay ningún mueble «nevera»'],
     ['usar con algo que no existe', 'prueba:\n  cuando: {usar: galleta, con: nadie}\n  dice: [Hola]', 'mueble «nadie»'],
     ['respuesta general por delante de una concreta', 'uno:\n  cuando: {usar: cualquiera}\n  repite: true\n  dice: [No]\ndos:\n  cuando: {usar: galleta, con: zuco}\n  dice: [Sí]', '«puzle.uno» va antes'],
+    ['pistas sin repetir', scene('  pistas: [Hola]\n  dice: [Adiós]'), 'solo en una escena con «dice»'],
+    ['donde sin pistas', scene('  donde: cocina\n  dice: [Adiós]'), 'solo sirve junto a «pistas»'],
+    ['llamar a quien no lleva walkie', 'prueba:\n  cuando: {llamar: elisa}\n  dice: [Hola]', 'solo se puede llamar a «acompanante»'],
     ['escena que nunca saldría', `uno:\n  cuando: {hablar: elisa}\n  repite: true\n  dice: [Hola]\ndos:\n  cuando: {hablar: elisa}\n  dice: [Adiós]`, '«puzle.uno» va antes'],
   ])('%s', (_, chapter, message) => expect(problems(chapter)).toContain(message));
 

@@ -48,7 +48,7 @@ describe('partida guardada', () => {
       version: 1, hero: 'aleix', heroName: 'Copo', pos: { x: 14, y: 33 }, facing: 'up',
       visitedRooms: ['dorm_ninos', 'jardin'], talks: { bruno: 1 }, taken: ['galleta'], inventory: ['galleta'], finished: false,
     };
-    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: spawn, seen: greeted('bruno', 'aleix'), flags: [] } });
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: spawn, seen: greeted('bruno', 'aleix'), flags: [], hint: null } });
   });
 
   it('versión 3: una partida terminada en la casa antigua se puede seguir en la nueva', () => {
@@ -67,6 +67,19 @@ describe('partida guardada', () => {
     const again = start();
     if (loaded.status === 'ok') Object.assign(again.state, loaded.state);
     expect(said(go(again, { kind: 'character', id: 'elisa' }))).not.toEqual(first);
+  });
+
+  it('versión 5: aún no había pistas por niveles', () => {
+    const { hint, ...rest } = newState(game, 'nora', 'Copo');
+    const old = { ...rest, version: 5, seen: ['inicio.nota'], talks: { aleix: 1 } };
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, hint } });
+  });
+
+  it('recuerda por qué pista iba, y olvida las que no existen', () => {
+    const load = (hint: unknown) => parseState({ ...newState(game, 'nora', 'Copo'), hint }, game)!.hint;
+    expect(load({ id: 'pistas.mirar_a_zuco', calls: 2 })).toEqual({ id: 'pistas.mirar_a_zuco', calls: 2 });
+    expect(load({ id: 'pistas.mirar_a_zuco', calls: 99 })).toEqual({ id: 'pistas.mirar_a_zuco', calls: 3 });
+    for (const bad of [{ id: 'pistas.nada', calls: 1 }, { id: 'inicio.nota', calls: 1 }, { id: 'pistas.mirar_a_zuco', calls: 'x' }, 7]) expect(load(bad)).toBeNull();
   });
 
   it('una partida terminada lo sigue estando, salvo que el final pida ahora algo más', () => {

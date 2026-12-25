@@ -37,6 +37,12 @@ export function parseState(raw: unknown, game: Game): GameState | null {
   state.taken = items.filter((id) => state.inventory.includes(id) || knownIds(raw.taken, items).includes(id));
   state.seen = knownIds(raw.seen, story.scenes.map((s) => s.id));
   state.flags = knownIds(raw.flags, story.scenes.flatMap((s) => s.effects.filter((e) => e.op === 'marcar').map((e) => e.arg)));
+  // Desde la versión 6. Sin ello, o si la escena ya no existe, se empieza por la pista más vaga.
+  const hinted = isRecord(raw.hint) && story.scenes.find((s) => s.hints && s.id === (raw.hint as { id?: unknown }).id);
+  if (hinted) {
+    const { calls } = raw.hint as { calls?: unknown };
+    if (typeof calls === 'number' && Number.isInteger(calls) && calls > 0) state.hint = { id: hinted.id, calls: Math.min(calls, hinted.hints!.length + 1) };
+  }
   // Hasta la versión 4 solo se contaban las charlas: cada una equivale a un saludo visto.
   // Las escenas con condiciones son de puzles que aún no existían: darlas por vistas los dejaría sin salida.
   if (version < 5) {

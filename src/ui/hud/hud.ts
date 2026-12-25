@@ -8,6 +8,7 @@ import { collectionList, type CollectionCount } from './collections.ts';
 import { bump, fly } from './flight.ts';
 import { Inventory } from './inventory.ts';
 import { Magnifier } from './magnifier.ts';
+import { Walkie } from './walkie.ts';
 
 const TOAST_MS = 2200;
 
@@ -17,15 +18,17 @@ export class Hud {
   private readonly toastBox = el('p', { class: 'globo-aviso', role: 'status', 'data-testid': 'toast' });
   private readonly inventory = new Inventory(() => this.paintToast());
   private readonly magnifier: Magnifier;
+  private readonly walkie: Walkie;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
   private dialog: HTMLElement | null = null;
   private toastTimer = 0;
   private message: string | null = null;
 
-  constructor({ onPause, onLook }: { onPause: () => void; onLook: () => void }) {
+  constructor({ onPause, onLook, onCall }: { onPause: () => void; onLook: () => void; onCall: () => void }) {
+    this.walkie = new Walkie(onCall);
     this.magnifier = new Magnifier(onLook);
     const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), sound: 'pausa', onClick: onPause });
-    this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.magnifier.root, this.collections, this.toastBox, this.inventory.root);
+    this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, this.walkie.root, pause, this.magnifier.root, this.collections, this.toastBox, this.inventory.root);
   }
 
   get talking(): boolean {
@@ -52,6 +55,11 @@ export class Hud {
   /** ¿Se está viendo la casa desde lejos? */
   setFar(far: boolean): void {
     this.magnifier.far = far;
+  }
+
+  /** Avisa, o deja de avisar, de que se puede pedir ayuda. */
+  setNudge(on: boolean): void {
+    this.walkie.nudging = on;
   }
 
   setInventory(ids: string[]): void {
@@ -99,9 +107,11 @@ export class Hud {
 
   /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */
   talk(speeches: Speech[], onEnd: () => void): void {
+    this.walkie.busy = true;
     this.dialog = dialogBox(speeches, () => {
       this.dialog?.remove();
       this.dialog = null;
+      this.walkie.busy = false;
       onEnd();
     });
     this.root.append(this.dialog);

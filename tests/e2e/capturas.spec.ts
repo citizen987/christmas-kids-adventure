@@ -153,4 +153,9 @@ test('capturas', async ({ page }) => {
   await expect(page.getByTestId('dialog')).toBeVisible();
   await page.waitForTimeout(2500);
   await foto(page, '35-horno');
+  await en(page, 100, 166, 'down', [], { flags: [], taken: [], seen: ['saludos.acompanante_saludo', 'pistas.primera_llamada', 'inicio.nota'], talks: { aleix: 1 }, hint: { id: 'pistas.mirar_a_zuco', calls: 1 }, finished: false });
+  await page.getByTestId('walkie').tap();
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  await page.waitForTimeout(2500);
+  await foto(page, '36-walkie');
 });

@@ -2,7 +2,7 @@ import type { Game } from '../game.ts';
 import type { Facing, Point } from '../types.ts';
 
 /** Al subirla, añade la migración en `parse.ts` y un test con una partida antigua. */
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 export const MAX_NAME_LENGTH = 12;
 
 export interface GameState {
@@ -21,6 +21,8 @@ export interface GameState {
   seen: string[];
   /** Lo que han ido apuntando las escenas con `marcar`. */
   flags: string[];
+  /** Última escena con pistas y cuántas se han pedido. */
+  hint: { id: string; calls: number } | null;
   finished: boolean;
 }
 
@@ -43,6 +45,7 @@ export function newState(game: Game, hero: string, name: unknown): GameState {
     inventory: [],
     seen: [],
     flags: [],
+    hint: null,
     finished: false,
   };
 }

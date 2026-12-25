@@ -17,6 +17,7 @@ export class Story {
       trigger: { ...s.trigger, id: name(s.trigger.id), ...(s.trigger.with && { with: s.trigger.with.map(name) }) },
       when: castClauses(s.when, name),
       lines: s.lines.map((l) => ({ ...l, who: name(l.who) })),
+      ...(s.hints && { hints: s.hints.map((l) => ({ ...l, who: name(l.who) })) }),
     }));
     this.ending = castClauses(data.ending, name);
   }
