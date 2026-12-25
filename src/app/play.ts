@@ -28,6 +28,8 @@ export class Play {
   view: GameView | null = null;
   private hud: Hud | null = null;
   private coachTimer = 0;
+  /** Hay partida, aunque aún se esté cargando. */
+  active = false;
 
   constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
 
@@ -39,6 +41,7 @@ export class Play {
 
   async start(state: GameState): Promise<void> {
     const { overlay, layer, stage, settings } = this.app;
+    this.active = true;
     overlay.close();
     music.play('casa');
     layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', { class: 'cargando' }, t('game.loading'))));
@@ -135,6 +138,7 @@ export class Play {
     this.view?.destroy();
     this.view = null;
     this.session = null;
+    this.active = false;
     this.hud = null;
   }
 

@@ -3,6 +3,7 @@ import { music, sleep, sounds } from '../audio/sounds.ts';
 import { game, t, translator } from '../content.ts';
 import { pickLanguage } from '../logic/i18n.ts';
 import { openStore, SaveManager } from '../logic/save/storage.ts';
+import { canGoBack, goBack, keepBackInside } from '../ui/back.ts';
 import { el } from '../ui/dom.ts';
 import { Overlay } from '../ui/overlay.ts';
 import { keepFitting } from '../ui/scale.ts';
@@ -58,5 +59,17 @@ export class App {
     window.addEventListener('pagehide', () => play.pause());
     if (haste !== null) exposeDebug(play);
     menus.showMain();
+    const { overlay, layer } = context;
+    keepBackInside({
+      inside: () => overlay.isOpen || play.active || canGoBack(layer),
+      onBack: () => {
+        if (overlay.isOpen) goBack(overlay.root);
+        else if (!play.active) goBack(layer);
+        else if (play.session) {
+          play.pause();
+          sounds.play('pausa');
+        }
+      },
+    });
   }
 }

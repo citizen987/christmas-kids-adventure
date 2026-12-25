@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 29 — El botón Atrás (0.29.0)
+
+**Entregado**
+
+- El botón o gesto Atrás del móvil ya no se sale del juego: jugando abre la pausa y, en las demás pantallas, hace lo mismo que su botón de volver.
+- Desde el menú sale, como en cualquier página.
+
+**Para probar**
+
+- En el navegador de Samsung y en Chrome: Atrás jugando, en plena conversación y en Ajustes.
+- Varias veces seguidas sin tocar nada: alterna entre pausa y juego. A partir de la quinta el navegador puede salir; la partida queda guardada.
+- En iPhone, deslizar desde el borde izquierdo hace lo mismo.
+
+**Resultado de la 27:** dejar el dedo quieto funciona bien.
+
 ## Iteración 28 — La música (0.28.0)
 
 **Entregado**

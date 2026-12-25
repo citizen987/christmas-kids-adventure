@@ -1,6 +1,6 @@
 import { t } from '../../content.ts';
 import { MAX_NAME_LENGTH } from '../../logic/save/state.ts';
-import { button, el } from '../dom.ts';
+import { backButton, el } from '../dom.ts';
 import { picture, portrait } from '../picture.ts';
 
 export function heroScreen(o: {
@@ -28,7 +28,7 @@ export function heroScreen(o: {
     el('div', { class: 'protagonistas' }, ...options),
     el('label', { for: 'nombre' }, t('hero.name')), input,
     el('button', { type: 'submit', class: 'boton principal', sound: 'principal' }, t('hero.start')),
-    button(t('hero.back'), o.onBack, '', 'volver'));
+    backButton(t('hero.back'), o.onBack));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     input.blur();

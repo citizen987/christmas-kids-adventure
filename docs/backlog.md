@@ -18,7 +18,6 @@ La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y a
 ## Ideas sin compromiso
 
 - Más cuadros, con retratos de la familia.
-- Botón Atrás de Android para abrir la pausa.
 
 ## Problemas conocidos
 

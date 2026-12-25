@@ -162,3 +162,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** un walkie-talkie siempre a mano, pistas de vaga a clara y una estrella en la siguiente puerta solo cuando se pide ayuda dos veces. Si alguien se atasca, el walkie avisa pero no habla solo.
 **Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
 **Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.
+
+## 26. Atrás pulsa el botón de volver
+
+**Por qué:** en Android, Atrás es lo primero que se pulsa para cerrar algo, y sacaba del juego.
+**Cómo:** cada pantalla marca su botón de volver con `backButton` y Atrás lo pulsa. Para que el navegador avise, `src/ui/back.ts` guarda cuatro páginas iguales de reserva mientras haya algo que cerrar, y las retira al llegar al menú.
+**Alternativas:** preguntar «¿Seguro que quieres salir?» (el navegador no deja poner texto propio y asusta); `CloseWatcher` (hecho para esto, pero no está en todos los navegadores).
+**Coste:** el navegador decide la última palabra: tras varios Atrás seguidos sin tocar la pantalla puede salir igualmente.
