@@ -115,7 +115,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await boton(page, 'Ajustes').tap();
   await suena(['boton']);
   await expect(boton(page, 'Sonidos: Normal')).toBeVisible();
-  await page.getByTestId('bell').tap();
+  await page.getByTestId('volume-sound').tap();
   await expect(boton(page, 'Sonidos: Suave')).toBeVisible();
   await suena(['boton', 'campana']);
   await boton(page, 'Volver').tap();
@@ -133,7 +133,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await suena(['pausa']);
 
   // También desde la pausa. En silencio no suena nada, y sigue así al volver.
-  await page.getByTestId('bell').tap();
+  await page.getByTestId('volume-sound').tap();
   await expect(boton(page, 'Sonidos: No')).toBeVisible();
   await boton(page, 'Reanudar').tap();
   await page.waitForTimeout(200);
@@ -178,6 +178,43 @@ test('el mundo suena: pasos, puerta, ambientes, voces y perros', async ({ page }
   await boton(page, 'Salir').tap();
   await expect(page.getByTestId('menu')).toBeVisible();
   await expect.poll(ambiente).toEqual([]);
+});
+
+test('la música cambia con el sitio y tiene su propio volumen', async ({ page }) => {
+  await page.goto('./?debug=4');
+  const pieza = (id: string | null) => expect.poll(() => page.evaluate(() => window.__juego.music())).toBe(id);
+  await pieza(null);
+  // Sin sonidos también hay música.
+  await boton(page, 'Ajustes').tap();
+  await pieza('menu');
+  await page.getByTestId('volume-sound').tap();
+  await page.getByTestId('volume-sound').tap();
+  await expect(boton(page, 'Sonidos: No')).toBeVisible();
+  await expect(boton(page, 'Música: Normal')).toBeVisible();
+  await pieza('menu');
+  await boton(page, 'Volver').tap();
+  await boton(page, 'Nueva partida').tap();
+  await boton(page, '¡A jugar!').tap();
+  await expect(page.getByTestId('room')).not.toBeEmpty();
+  await pieza('casa');
+  await boton(page, 'Pausar').tap();
+  await page.getByTestId('volume-music').tap();
+  await expect(boton(page, 'Música: Suave')).toBeVisible();
+  await pieza('casa');
+  await page.getByTestId('volume-music').tap();
+  await expect(boton(page, 'Música: No')).toBeVisible();
+  await pieza(null);
+  await page.getByTestId('volume-music').tap();
+  await pieza('casa');
+  await boton(page, 'Salir').tap();
+  await pieza('menu');
+  await boton(page, 'Ajustes').tap();
+  await page.getByTestId('volume-music').tap();
+  await page.getByTestId('volume-music').tap();
+  await page.reload();
+  await boton(page, 'Ajustes').tap();
+  await expect(boton(page, 'Música: No')).toBeVisible();
+  await pieza(null);
 });
 
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {

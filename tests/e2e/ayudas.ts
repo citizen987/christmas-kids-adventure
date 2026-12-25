@@ -10,6 +10,7 @@ interface Debug {
   furniture(type: string): { x: number; y: number }[];
   sounds(): string[];
   around(): string[];
+  music(): string | null;
   sparks(): number;
   beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;

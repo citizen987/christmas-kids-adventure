@@ -4,6 +4,7 @@ import type { Clue, Content } from '../../src/logic/types.ts';
 import { ContentError, Node, type Problems } from './check.ts';
 import { ClauseReader } from './clauses.ts';
 import { compileFurniture, compileMap } from './map.ts';
+import { compileMusic } from './music.ts';
 import { readSources, type Sources } from './read.ts';
 import { SoundReader } from './sounds.ts';
 import { compileStory } from './story.ts';
@@ -115,6 +116,7 @@ export function compile(sources: Sources = readSources()): Content {
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
     sounds: sounds.compiled,
+    music: compileMusic(file('musica.yaml'), sounds),
     steps,
     ending: { art: end.imagen.list().map((n) => n.one([...characters, ...looks], 'el personaje')) },
   };

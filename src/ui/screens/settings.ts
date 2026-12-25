@@ -1,7 +1,7 @@
 import { t } from '../../content.ts';
 import type { Settings } from '../../logic/save/storage.ts';
-import { soundBell } from '../bell.ts';
 import { button, el } from '../dom.ts';
+import { volumes } from '../volume.ts';
 
 export function settingsScreen(o: {
   settings: Settings;
@@ -22,7 +22,10 @@ export function settingsScreen(o: {
   return el('section', { class: 'pantalla', 'data-testid': 'settings' },
     el('div', { class: 'panel libro' },
       el('h2', {}, t('settings.title')),
-      soundBell({ level: settings.sound, onLevel: (sound) => { settings.sound = sound; o.onChange({ ...settings }); } }),
+      volumes({
+        sound: { level: settings.sound, onLevel: (sound) => { settings.sound = sound; o.onChange({ ...settings }); } },
+        music: { level: settings.music, onLevel: (music) => { settings.music = music; o.onChange({ ...settings }); } },
+      }),
       // Cada idioma con su propio nombre, para encontrarlo aunque no se entienda el resto.
       choice('language', o.language, o.languages.map(({ id, name }) => ({ value: id, label: name, lang: id }))),
       choice('text', settings.text, [{ value: 'normal', label: t('settings.text.normal') }, { value: 'grande', label: t('settings.text.grande') }]),

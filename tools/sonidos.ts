@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { render } from '../src/logic/sound/synth.ts';
 import { babble } from '../src/logic/sound/speech.ts';
 import { renderVowel } from '../src/logic/sound/voice.ts';
+import type { Tune } from '../src/logic/sound/types.ts';
 import { compile } from './content/compile.ts';
 
 const RATE = 44100;
@@ -27,7 +28,7 @@ function wav(wave: Float32Array): Buffer {
   return file;
 }
 
-const { sounds, story, texts, languages, heroes } = compile();
+const { sounds, music, story, texts, languages, heroes } = compile();
 
 /** Lo mismo que hace el reproductor: las vocales, una detrás de otra, a su altura. */
 function speak(who: string): Float32Array {
@@ -44,6 +45,19 @@ function speak(who: string): Float32Array {
 
 mkdirSync(folder, { recursive: true });
 const all: number[] = [];
+/** Una vuelta de una pieza, sin el descanso. */
+function perform({ notes, volume }: Tune): Float32Array {
+  const TAIL = 2;
+  const wave = new Float32Array(Math.ceil((notes.at(-1)!.at + TAIL) * RATE));
+  const made = new Map<string, Float32Array>();
+  for (const { instrument, pitch, at, gain } of notes) {
+    const id = `${instrument}_${pitch}`;
+    if (!made.has(id)) made.set(id, render({ volume, variation: 0, notes: [{ instrument, pitch, at: 0, gain: 1 }] }, sounds, RATE));
+    made.get(id)!.forEach((v, i) => { wave[Math.round(at * RATE) + i] += v * gain; });
+  }
+  return wave;
+}
+
 const waves: [string, Float32Array][] = [
   ...Object.entries(sounds.sounds).map(([id, sound]): [string, Float32Array] => [id, render(sound, sounds, RATE)]),
   ...Object.keys(sounds.voices).map((who): [string, Float32Array] => [`voz_${who}`, speak(who)]),
@@ -53,6 +67,11 @@ for (const [id, wave] of waves) {
   console.log(`${(all.length / RATE).toFixed(1).padStart(5)} s  ${id} (${Math.round((wave.length / RATE) * 1000)} ms)`);
   for (const v of wave) all.push(v);
   for (let i = 0; i < RATE * 0.6; i++) all.push(0);
+}
+for (const [id, tune] of Object.entries(music)) {
+  const wave = perform(tune);
+  writeFileSync(`${folder}musica_${id}.wav`, wav(wave));
+  console.log(`         musica_${id} (${Math.round(wave.length / RATE)} s)`);
 }
 writeFileSync(`${folder}todos.wav`, wav(Float32Array.from(all)));
 console.log(`Guardados en ${folder}`);
