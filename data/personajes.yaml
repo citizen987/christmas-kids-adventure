@@ -12,7 +12,8 @@ zuco:
   nombre: Zuco
   lugar: [402, 467]
   estados:
-    # De muestra: se aparta al comerse la galleta.
+    - si: [{no: {marca: zuco_se_aparta}}]
+      dibujo: zuco_sentado
     - si: [{marca: zuco_se_aparta}]
       lugar: [470, 468]
 siro: {nombre: Siro, lugar: [424, 680]}

@@ -23,5 +23,13 @@ export const suelo = () => ({
     cojin(c, 50, 14, 8, 5, 2, M.azul, 2); cojin(c, 12, 7, 8, 5, 2, M.oro, 2);
   }, false),
   alfombrilla: dibujo(32, 20, (c) => c.ellipse(15.5, 10.5, 15, 9, M.azul[2]).ellipse(15.5, 9.5, 15, 9, M.azul[4]).ellipse(15.5, 9.5, 12, 7, M.agua[5]).ellipse(15.5, 9.5, 6, 3.4, M.azul[4]), false),
+  // La nota del Pelusón, con su pelusa.
+  nota: dibujo(22, 18, (c) => {
+    esfera(c, 4, 13, 3, 2.4, M.hoja, 0.25); esfera(c, 17.5, 4.5, 2.4, 2, M.hoja, 0.25);
+    c.rect(4, 3, 13, 12, M.crema[4]).rect(4, 3, 13, 1, M.crema[5]).rect(4, 14, 13, 1, M.crema[2]).rect(16, 4, 1, 11, M.crema[3]).rect(14, 3, 3, 1, M.crema[2]).px(16, 4, M.crema[1]);
+    for (const [y, w] of [[6, 8], [8, 9], [10, 6]]) c.rect(6, y, w, 1, M.morado[1]);
+    c.rect(12, 12, 2, 1, M.hoja[3]);
+    esfera(c, 6, 15, 2.2, 1.6, M.hoja, 0.35); c.px(1, 9, M.hoja[4]).px(19, 9, M.hoja[4]).px(20, 13, M.hoja[3]);
+  }),
   pelota: dibujo(12, 12, (c) => esfera(c, 5.5, 5.5, 4.6, 4.6, M.oro).rect(2, 5, 8, 1, M.rojo[4]).rect(3, 6, 7, 1, M.rojo[2])),
 });

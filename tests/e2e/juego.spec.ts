@@ -163,7 +163,7 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await hablar(page, 'elisa');
   // Usar algo no es saludar; si no sirve, no se pierde y deja de estar elegido.
   await expect(slot).toHaveAttribute('aria-pressed', 'false');
-  expect(await estado(page)).toMatchObject({ talks: {}, inventory: ['galleta'], seen: ['respuestas.no_sirve'] });
+  expect(await estado(page)).toMatchObject({ talks: {}, inventory: ['galleta'], seen: ['regalo_rojo.galleta_con_elisa'] });
 
   // Con quien sí sirve cambia el escenario: se aparta y aparece lo que tapaba.
   const zuco = async () => (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'zuco')!;
@@ -176,6 +176,7 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await page.waitForTimeout(1200);
   const [gift] = await page.evaluate(() => window.__juego.items());
   await tocar(page, { x: gift.x, y: gift.y - 8 });
+  await leerDialogo(page);
   await expect(toast).toContainText('Regalo rojo');
   await expect(slot).toHaveCount(0);
   await expect(page.getByTestId('collections')).toContainText('1/1');
@@ -284,17 +285,32 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   expect((await estado(page)).visitedRooms).toEqual(expect.arrayContaining(Object.keys(paseo)));
   await hablar(page, 'sira');
   await hablar(page, 'roman');
+  const [note] = await page.evaluate(() => window.__juego.furniture('nota'));
+  await tocar(page, note);
+  await leerDialogo(page);
   await hablar(page, 'damian');
   await hablar(page, 'elisa');
-  await tocar(page, { x: 460, y: 430 });
+  // Sin permiso, la galleta se queda en la mesa.
+  const galleta = { x: 460, y: 430 };
+  await tocar(page, galleta);
+  await leerDialogo(page);
+  await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(0);
+  await hablar(page, 'zuco');
+  await hablar(page, 'elisa');
+  await tocar(page, galleta);
   await expect(page.getByTestId('toast')).toContainText('Galleta de jengibre');
   await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(1);
+  await page.getByTestId('inventory').getByRole('button').tap();
   await hablar(page, 'zuco');
+  await page.waitForTimeout(1200);
+  await tocar(page, await page.evaluate(() => { const [g] = window.__juego.items(); return { x: g.x, y: g.y - 8 }; }));
+  await leerDialogo(page);
+  await expect(page.getByTestId('collections')).toContainText('1/1');
   await hablar(page, 'siro');
   await hablar(page, 'bruno');
   await expect(page.getByTestId('message')).toHaveCount(0);
   await hablar(page, 'peluson');
-  await expect(page.getByTestId('message')).toContainText('¡Lo has recorrido todo!');
+  await expect(page.getByTestId('message')).toContainText('¡El regalo rojo está a salvo!');
   await cabe(page, 'message');
   await boton(page, 'Seguir paseando').tap();
   await quieto(page);

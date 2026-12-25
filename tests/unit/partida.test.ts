@@ -1,15 +1,22 @@
 /** La partida real, con el guion de `data/`. No depende de lo que digan los diálogos. */
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
+import { Game } from '../../src/logic/game.ts';
 import { pickLanguage, Translator } from '../../src/logic/i18n.ts';
 import { cleanName } from '../../src/logic/save/state.ts';
 import type { GameEvent } from '../../src/logic/session.ts';
+import { compile } from '../../tools/content/compile.ts';
+import { readSources } from '../../tools/content/read.ts';
 import { center, go, said, start } from './ayudas.ts';
 
 const { map } = game.content;
 
 it.each(game.heroes)('con %s se completa visitándolo todo y hablando con todo el mundo', (hero) => {
-  const s = start(hero);
+  // Sin lo que pida la historia para acabar: eso lo juega historia.test.ts.
+  const sources = structuredClone(readSources());
+  const rules = sources['juego.yaml'] as Record<string, object>;
+  rules.final = { ...rules.final, si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
+  const s = start(hero, new Game(compile(sources)));
   const events: GameEvent[] = [];
   for (const c of s.world.characters) {
     const now = go(s, { kind: 'character', id: c.id });

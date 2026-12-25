@@ -37,10 +37,11 @@ export function parseState(raw: unknown, game: Game): GameState | null {
   state.taken = items.filter((id) => state.inventory.includes(id) || knownIds(raw.taken, items).includes(id));
   state.seen = knownIds(raw.seen, story.scenes.map((s) => s.id));
   state.flags = knownIds(raw.flags, story.scenes.flatMap((s) => s.effects.filter((e) => e.op === 'marcar').map((e) => e.arg)));
-  // Hasta la versión 4 solo se contaban las charlas: cada una equivale a una escena vista.
+  // Hasta la versión 4 solo se contaban las charlas: cada una equivale a un saludo visto.
+  // Las escenas con condiciones son de puzles que aún no existían: darlas por vistas los dejaría sin salida.
   if (version < 5) {
     for (const [id, times] of Object.entries(state.talks)) {
-      state.seen.push(...story.on({ on: 'hablar', id }).filter((s) => !s.repeat).slice(0, times).map((s) => s.id));
+      state.seen.push(...story.on({ on: 'hablar', id }).filter((s) => !s.repeat && s.when.length === 0).slice(0, times).map((s) => s.id));
     }
   }
   // Versiones 1 a 3: la casa era otra. Se conserva todo menos la posición y el final,

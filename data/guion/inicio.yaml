@@ -1,0 +1,16 @@
+# Cómo empieza: la nota bajo el árbol.
+
+nota:
+  cuando: {tocar: nota}
+  dice:
+    - Una nota llena de pelusa verde. A ver qué pone…
+    - «Regalos había, regalos no hay. Los tengo yo. ¡Guay, guay, guay!»
+    - «Firmado, nadie. (El Pelusón no ha sido)».
+    - Mmm… Para mí que ha sido el Pelusón.
+
+nota_otra_vez:
+  cuando: {tocar: nota}
+  repite: true
+  dice:
+    - «Regalos había, regalos no hay. Los tengo yo. ¡Guay, guay, guay!»
+    - «Firmado, nadie. (El Pelusón no ha sido)».

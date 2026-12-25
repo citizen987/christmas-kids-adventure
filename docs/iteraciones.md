@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 10 — El regalo rojo (0.10.0)
+
+**Entregado**
+
+- La nota del Pelusón, bajo el árbol del salón.
+- El regalo rojo de principio a fin: Zuco está sentado encima, Elisa da permiso para coger la galleta y Zuco se levanta a cambio.
+- El otro niño da siempre la pista del siguiente paso.
+- Respuestas propias al ofrecer la galleta a Elisa, Siro o el Pelusón.
+- Para llegar al final provisional también hace falta el regalo rojo.
+- Partidas anteriores a la versión 0.7: las escenas con condiciones ya no se dan por vistas, porque dejarían el puzle sin salida.
+
+**Para probar**
+
+- Jugar sin ayuda desde el principio. ¿Se entiende que hay que pedir permiso?
+- Volver a hablar con el otro niño tras cada paso. ¿Ayudan las pistas o dicen demasiado?
+
 ## Iteración 9.1 — Letra más fácil de leer (0.9.1)
 
 **Análisis:** la letra pixel encaja con el juego, pero cuesta leerla en frases. Se compararon ocho opciones en el diálogo real, a tamaño de móvil.

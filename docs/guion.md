@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion general aprobado, sin implementar todavía.** Los textos finales se afinan al hacer cada parte. Hasta entonces, los diálogos de `data/guion/saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
+**Estado: guion general aprobado. Hechos la nota y el regalo rojo** (`inicio`, `regalo_rojo` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 
@@ -27,6 +27,15 @@ Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El P
 | **Azul** | Piscina: Siro duerme abrazado a él | Su pelota está en el salón, junto a la cama de los perros. Al lanzarla, Siro sale patinando |
 | **Dorado** | Jardín: el muñeco de nieve lo tiene de sombrero | Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda, en el cuarto de los tíos, y Sira da permiso |
 | **Morado** | Baño grande: flota en la bañera, bajo la espuma | Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón |
+
+### El regalo rojo, paso a paso
+
+1. Zuco está sentado encima del regalo y mira la galleta de la mesa.
+2. La galleta es de Elisa: sin su permiso no se coge. Para pedirlo, basta con haber hablado con Zuco o haber tocado la galleta.
+3. Con la galleta en la mano, se le da a Zuco. Se la come y se aparta.
+4. Se coge el regalo. En el lazo hay un pelo verde.
+
+El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`.
 
 Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del Pelusón y una broma, para que visitarlas tenga gracia.
 

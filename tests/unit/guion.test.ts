@@ -60,8 +60,10 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   sources['guion/puzle.yaml'] = parseSource(chapter, 'guion/puzle.yaml', []);
   sources['juego.yaml'] = { ...(sources['juego.yaml'] as object), capitulos: ['puzle', 'saludos', 'respuestas'] };
   // Fuera lo que depende del guion real: así reescribirlo no rompe estos tests.
-  for (const f of ['guion/muestra.yaml', 'guion/muebles.yaml']) delete sources[f];
-  delete (sources['juego.yaml'] as Record<string, unknown>).colecciones;
+  for (const f of Object.keys(sources)) if (f.startsWith('guion/') && !/puzle|saludos|respuestas/.test(f)) delete sources[f];
+  const rules = sources['juego.yaml'] as Record<string, object>;
+  delete rules.colecciones;
+  rules.final = { ...rules.final, si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
   const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;
   for (const p of Object.values(people)) delete p.estados;
   sources['objetos.yaml'] = { galleta: { nombre: 'Galleta', descripcion: 'Rica.', lugar: [460, 438] } };

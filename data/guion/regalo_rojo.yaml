@@ -1,0 +1,86 @@
+# El regalo rojo: Zuco está sentado encima. Elisa da permiso para coger la galleta y Zuco se levanta a cambio.
+#   quiere_galleta    ya sabe que le hace falta
+#   galleta_permiso   Elisa ha dicho que sí
+#   zuco_se_aparta    Zuco se la ha comido y el regalo está libre
+
+zuco_sentado:
+  cuando: {hablar: zuco}
+  si: [{no: {marca: zuco_se_aparta}}, {no: {tiene: galleta}}]
+  dice:
+    - ¡Guau! (Zuco está sentado encima de un regalo rojo).
+    - yo: Zuco, ¿me lo das?
+    - (Zuco mira la galleta de la mesa. Te mira a ti. Mira la galleta).
+    - yo: Vale. Ya sé cuánto cuesta.
+  hace: [{marcar: quiere_galleta}]
+
+zuco_huele:
+  cuando: {hablar: zuco}
+  si: [{no: {marca: zuco_se_aparta}}, {tiene: galleta}]
+  repite: true
+  dice:
+    - ¡Snif, snif! (Zuco ha olido tu galleta. Empieza a llover baba).
+
+zuco_no_se_mueve:
+  cuando: {hablar: zuco}
+  si: [{no: {marca: zuco_se_aparta}}]
+  repite: true
+  dice:
+    - Prrrf. (Ha sido Zuco. El regalo aguanta como puede).
+
+galleta_sin_permiso:
+  cuando: {coger: galleta}
+  si: [{no: {marca: galleta_permiso}}]
+  repite: true
+  dice:
+    - ¡Qué bien huele! Pero es de la abuela Elisa. Primero se pide permiso.
+  hace: [{marcar: quiere_galleta}]
+
+elisa_permiso:
+  cuando: {hablar: elisa}
+  si: [{marca: quiere_galleta}, {no: {tiene: galleta}}, {no: {marca: zuco_se_aparta}}]
+  dice:
+    - yo: Abuela, ¿puedo coger la galleta? Es una emergencia.
+    - ¿Una emergencia de canela? Son las más serias. Cógela, {hero}.
+    - ¿No quieres más? Entonces te pongo solo un poco más.
+  hace: [{marcar: galleta_permiso}]
+
+elisa_despues:
+  cuando: {hablar: elisa}
+  si: [{alguna: [{marca: galleta_permiso}, {marca: zuco_se_aparta}]}]
+  repite: true
+  dice:
+    - Te veo con cara de no haber merendado. Ya sé que es por la mañana.
+
+galleta_con_zuco:
+  cuando: {usar: galleta, con: zuco}
+  dice:
+    - ¡Ñam! (De un bocado. Masticar es para otros perros).
+    - (Zuco se levanta muy despacio, como si fuera idea suya).
+    - yo: ¡El regalo rojo! Está calentito.
+  hace: [{quitar: galleta}, {marcar: zuco_se_aparta}]
+
+# Dársela a quien no es.
+galleta_con_elisa:
+  cuando: {usar: galleta, con: elisa}
+  repite: true
+  dice:
+    - Guárdala para tu emergencia. Yo ya he probado doce, por si acaso.
+
+galleta_con_siro:
+  cuando: {usar: galleta, con: siro}
+  repite: true
+  dice:
+    - (Siro la huele, estornuda y mira a otro lado. Prefiere las pelotas).
+
+galleta_con_peluson:
+  cuando: {usar: galleta, con: peluson}
+  repite: true
+  dice:
+    - Los cojines no comemos galletas. ¿Es de canela? No, no. Soy un cojín.
+
+coge_regalo_rojo:
+  cuando: {coger: regalo_rojo}
+  dice:
+    - ¡El regalo rojo ya es nuestro! En el lazo hay un pelo verde.
+    - Y una marca redonda del culo de Zuco.
+  hace: [{dar: regalo_rojo}]

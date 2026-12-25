@@ -44,6 +44,8 @@ export class Actor {
   goTo(next: Placement, walks: boolean): void {
     this.next = next;
     this.walks = walks;
+    // Quien va andando cambia de postura al echar a andar, no al llegar.
+    if (walks && this.visible && !next.hidden) this.look = next.look ?? next.id;
   }
 
   /** Avanza hacia su nuevo sitio, si lo tiene. Devuelve si va andando. */

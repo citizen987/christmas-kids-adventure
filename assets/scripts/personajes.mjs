@@ -1,7 +1,8 @@
 /** Personajes: 3 vistas (de frente, de espaldas, de lado) × 4 fotogramas (quieto, paso, paso, parpadeo). */
 import { Lienzo, azar } from './lienzo.mjs';
+import { regalo } from './efectos.mjs';
 import { P } from './paleta.mjs';
-import { iluminar } from './volumen.mjs';
+import { M, iluminar } from './volumen.mjs';
 
 const W = 34;
 const H = 46;
@@ -249,6 +250,18 @@ function peluson(dir, n) {
   return c.outline(P.linea);
 }
 
+/** Zuco sentado encima del regalo rojo, que no se ve bien hasta que se levanta. */
+function zucoSentado(dir, n) {
+  const c = new Lienzo(24, 34);
+  c.paste(regalo(M.rojo, M.oro), 4, 18);
+  const zuco = perro(PERROS.zuco, dir, n);
+  for (let y = 0; y < zuco.h; y++) for (let x = 0; x < zuco.w; x++) {
+    const i = (y * zuco.w + x) * 4;
+    if (zuco.data[i + 3]) c.data.set(zuco.data.subarray(i, i + 4), i + zuco.w * 4);
+  }
+  return c;
+}
+
 /** Una hoja por personaje: filas de frente, de espaldas y de lado; cuatro fotogramas por fila. */
 function hoja(dibujos) {
   const { w, h } = dibujos[0];
@@ -264,6 +277,7 @@ export function personajes() {
     for (let n = 0; n < 4; n++) {
       for (const [id, o] of Object.entries(GENTE)) (out[id] ??= []).push(persona(o, dir, n));
       for (const [id, o] of Object.entries(PERROS)) (out[id] ??= []).push(perro(o, dir, n));
+      (out.zuco_sentado ??= []).push(zucoSentado(dir, n));
       (out.peluson ??= []).push(peluson(dir, n));
     }
   }

@@ -1,0 +1,44 @@
+# Lo que dice el otro niño después de saludar: siempre el siguiente paso. De lo último a lo primero.
+
+regalo_rojo_conseguido:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: regalo_rojo}]
+  repite: true
+  dice:
+    - ¡Un regalo a salvo! Zuco lo ha incubado como si fuera un huevo.
+    - Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
+
+coger_regalo_rojo:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: zuco_se_aparta}]
+  repite: true
+  dice:
+    - ¿Zuco se ha levantado? ¡Corre, coge el regalo rojo antes de que vuelva a sentarse!
+
+dar_galleta:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: galleta}]
+  repite: true
+  dice:
+    - Por esa galleta, Zuco se levanta seguro. Toca la galleta y luego toca a Zuco.
+
+coger_galleta:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: galleta_permiso}]
+  repite: true
+  dice:
+    - ¿La abuela te deja? ¡Pues coge la galleta de la cocina, antes de que lo haga yo!
+
+pedir_galleta:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: quiere_galleta}]
+  repite: true
+  dice:
+    - Zuco solo se mueve por comida. Pídele la galleta a la abuela Elisa.
+
+mirar_a_zuco:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {vista: inicio.nota}]
+  repite: true
+  dice:
+    - Zuco está en la cocina, sentado muy alto. Demasiado alto para ser Zuco.

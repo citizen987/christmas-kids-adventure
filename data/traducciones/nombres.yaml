@@ -60,14 +60,26 @@
   ca: Fa olor de canyella. Li falta un peu, però somriu igual.
   en: It smells of cinnamon. It's missing a foot, but it's still smiling.
 
-- es: ¡Lo has recorrido todo!
-  ca: Ho has recorregut tot!
-  en: You've been everywhere!
+- es: ¡El regalo rojo está a salvo!
+  ca: El regal vermell està fora de perill!
+  en: The red present is safe!
 
-- es: Has visitado todas las estancias y has saludado a todo el mundo. El guion y los regalos llegarán en las próximas versiones.
-  ca: Has visitat tots els espais i has saludat tothom. El guió i els regals arribaran en les properes versions.
-  en: You've visited every room and said hello to everyone. The story and the presents are coming in future versions.
+- es: Has recorrido toda la casa y has saludado a todo el mundo. Los otros tres regalos llegarán en las próximas versiones.
+  ca: Has recorregut tota la casa i has saludat tothom. Els altres tres regals arribaran en les properes versions.
+  en: You've explored the whole house and said hello to everyone. The other three presents are coming in future versions.
 
 - es: Seguir paseando
   ca: Continua passejant
   en: Keep exploring
+
+- es: Regalos
+  ca: Regals
+  en: Presents
+
+- es: Regalo rojo
+  ca: Regal vermell
+  en: Red present
+
+- es: No suena al agitarlo. Pero huele un poco a perro.
+  ca: No fa soroll quan el sacseges. Però fa una mica d'olor de gos.
+  en: It doesn't rattle when you shake it. But it smells a bit of dog.

@@ -5,13 +5,13 @@ acompanante_saludo:
   cuando: {hablar: acompanante}
   dice:
     - ¡{hero}, despierta del todo! He mirado bajo el árbol y no hay ni un regalo.
-    - Solo había pelusa. Pelusa verde.
+    - Solo hay pelusa verde y una nota. No la he leído, por si era una factura.
 
 acompanante_despues:
   cuando: {hablar: acompanante}
   repite: true
   dice:
-    - Yo vigilo el cuarto. Vigilar tumbándose también es vigilar.
+    - La nota está en el salón, bajo el árbol. Yo vigilo desde aquí, que es más blandito.
 
 roman_saludo:
   cuando: {hablar: roman}

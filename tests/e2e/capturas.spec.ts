@@ -33,6 +33,15 @@ test('capturas', async ({ page }) => {
   await foto(page, '03-cuarto-ninos');
   await en(page, 180, 300);
   await foto(page, '04-salon');
+  const nota = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('nota')[0])!);
+  await page.touchscreen.tap(nota.x, nota.y);
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  await expect(page.locator('.escribiendo')).toHaveCount(0);
+  await page.waitForTimeout(400);
+  await page.getByTestId('dialog').tap();
+  await expect(page.getByTestId('dialog')).toContainText('Guay');
+  await expect(page.locator('.escribiendo')).toHaveCount(0);
+  await foto(page, '20-nota');
   await en(page, 376, 434, 'right');
   const elisa = await page.evaluate(() => window.__juego.screenOf({ x: 394, y: 416 })!);
   await page.touchscreen.tap(elisa.x, elisa.y);
@@ -64,6 +73,7 @@ test('capturas', async ({ page }) => {
   await foto(page, '18-zuco-se-aparta');
   const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items()[0])!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
+  await leerDialogo(page);
   await expect(page.getByTestId('collections')).toContainText('1/1');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');

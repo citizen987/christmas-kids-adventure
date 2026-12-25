@@ -1,0 +1,77 @@
+# Diálogos de guion/regalo_rojo.yaml.
+
+- es: ¡Guau! (Zuco está sentado encima de un regalo rojo).
+  ca: Bub! (En Zuco està assegut sobre un regal vermell).
+  en: Woof! (Zuco is sitting on a red present.)
+
+- es: Zuco, ¿me lo das?
+  ca: Zuco, me'l dones?
+  en: Zuco, can I have it?
+
+- es: (Zuco mira la galleta de la mesa. Te mira a ti. Mira la galleta).
+  ca: (En Zuco mira la galeta de la taula. Et mira a tu. Mira la galeta).
+  en: (Zuco looks at the biscuit on the table. Looks at you. Looks at the biscuit.)
+
+- es: Vale. Ya sé cuánto cuesta.
+  ca: D'acord. Ja sé quant costa.
+  en: OK. Now I know the price.
+
+- es: ¡Snif, snif! (Zuco ha olido tu galleta. Empieza a llover baba).
+  ca: Snif, snif! (En Zuco ha olorat la teva galeta. Comença a ploure bava).
+  en: Sniff, sniff! (Zuco has smelled your biscuit. It starts raining drool.)
+
+- es: Prrrf. (Ha sido Zuco. El regalo aguanta como puede).
+  ca: Prrrf. (Ha estat en Zuco. El regal aguanta com pot).
+  en: Prrrf. (That was Zuco. The present is being very brave.)
+
+- es: ¡Qué bien huele! Pero es de la abuela Elisa. Primero se pide permiso.
+  ca: Que bé que fa olor! Però és de l'àvia Elisa. Primer es demana permís.
+  en: It smells so good! But it's Grandma Elisa's. I should ask first.
+
+- es: Abuela, ¿puedo coger la galleta? Es una emergencia.
+  ca: Àvia, puc agafar la galeta? És una emergència.
+  en: Grandma, can I take the biscuit? It's an emergency.
+
+- es: ¿Una emergencia de canela? Son las más serias. Cógela, {hero}.
+  ca: Una emergència de canyella? Són les més serioses. Agafa-la, {hero}.
+  en: A cinnamon emergency? Those are the most serious. Take it, {hero}.
+
+- es: ¿No quieres más? Entonces te pongo solo un poco más.
+  ca: No en vols més? Doncs te'n poso només una mica més.
+  en: You don't want any more? Then I'll give you just a little more.
+
+- es: Te veo con cara de no haber merendado. Ya sé que es por la mañana.
+  ca: Fas cara de no haver berenat. Ja sé que és al matí.
+  en: You look like you haven't had your afternoon snack. Yes, I know it's morning.
+
+- es: ¡Ñam! (De un bocado. Masticar es para otros perros).
+  ca: Nyam! (D'una mossegada. Mastegar és per a altres gossos).
+  en: Yum! (In one bite. Chewing is for other dogs.)
+
+- es: (Zuco se levanta muy despacio, como si fuera idea suya).
+  ca: (En Zuco s'aixeca molt a poc a poc, com si fos idea seva).
+  en: (Zuco gets up very slowly, as if it were his own idea.)
+
+- es: ¡El regalo rojo! Está calentito.
+  ca: El regal vermell! Està calentó.
+  en: The red present! It's nice and warm.
+
+- es: Guárdala para tu emergencia. Yo ya he probado doce, por si acaso.
+  ca: Guarda-la per a la teva emergència. Jo ja n'he tastat dotze, per si de cas.
+  en: Keep it for your emergency. I've already tested twelve, just in case.
+
+- es: (Siro la huele, estornuda y mira a otro lado. Prefiere las pelotas).
+  ca: (En Siro l'olora, esternuda i mira cap a una altra banda. Prefereix les pilotes).
+  en: (Siro sniffs it, sneezes and looks away. Siro prefers balls.)
+
+- es: Los cojines no comemos galletas. ¿Es de canela? No, no. Soy un cojín.
+  ca: Els coixins no mengem galetes. És de canyella? No, no. Soc un coixí.
+  en: Cushions don't eat biscuits. Is it cinnamon? No, no. I'm a cushion.
+
+- es: ¡El regalo rojo ya es nuestro! En el lazo hay un pelo verde.
+  ca: El regal vermell ja és nostre! Al llaç hi ha un pèl verd.
+  en: The red present is ours! There's a green hair on the ribbon.
+
+- es: Y una marca redonda del culo de Zuco.
+  ca: I una marca rodona del cul d'en Zuco.
+  en: And a round dent from Zuco's bottom.

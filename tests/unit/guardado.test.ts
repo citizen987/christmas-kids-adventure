@@ -12,7 +12,7 @@ const manager = (text?: string) => {
   return new SaveManager(store, game);
 };
 /** Escenas que se dan por vistas tras haber saludado a alguien. */
-const greeted = (id: string, hero = 'nora') => game.storyFor(hero).on({ on: 'hablar', id }).filter((s) => !s.repeat).slice(0, 1).map((s) => s.id);
+const greeted = (id: string, hero = 'nora') => game.storyFor(hero).on({ on: 'hablar', id }).filter((s) => !s.repeat && s.when.length === 0).slice(0, 1).map((s) => s.id);
 
 describe('partida guardada', () => {
   it('guarda y recupera', () => {

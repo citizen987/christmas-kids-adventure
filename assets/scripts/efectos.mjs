@@ -4,7 +4,7 @@ import { P } from './paleta.mjs';
 import { M, dibujo, esfera } from './volumen.mjs';
 
 /** Paquete con lazo: tapa clara, frente medio y lado derecho oscuro. */
-const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
+export const regalo = (papel, lazo) => dibujo(16, 16, (c) => {
   c.rect(2, 7, 12, 8, papel[3]).rect(11, 7, 3, 8, papel[2]).rect(2, 13, 12, 2, papel[1]);
   c.rect(1, 4, 14, 4, papel[4]).rect(1, 4, 13, 1, papel[5]).rect(12, 5, 3, 3, papel[3]).rect(2, 8, 12, 1, papel[1]);
   c.rect(6, 4, 3, 11, lazo[3]).rect(6, 4, 1, 11, lazo[5]).rect(8, 8, 1, 7, lazo[2]);
