@@ -68,6 +68,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, borrar partida.
 - **Pausa:** progreso, sonidos, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Vibra si se lleva un rato sin avanzar.
 - **Campanita:** en el lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos: normal (dos ondas), suave (una) o nada (un aspa).
 - **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
 - **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. Sale al encontrar el primero. Las diez pelusas verdes, opcionales, se cuentan igual.

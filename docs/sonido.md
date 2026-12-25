@@ -42,6 +42,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | `elegir` | Protagonista y opciones de Ajustes |
 | `pausa` | La bola del árbol |
 | `campana` | Cambiar el volumen; suena ya con el nuevo |
+| `walkie` | Pedir una pista, y el aviso de que se puede pedir |
 | `sacar`, `guardar` | Elegir o soltar un objeto del inventario |
 | `carta`, `pasar` | Empieza un diálogo; se completa o pasa una frase |
 | `objeto`, `tesoro` | Se consigue un objeto o algo de una colección |

@@ -59,7 +59,7 @@ Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El P
 
 Livia cuenta que ese baño era para ella. Es el único motivo por el que no tiene prisa.
 
-El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`: primero, lo que esté a medias.
+El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`: primero, lo que esté a medias. Se le pregunta en persona o por el **walkie-talkie**, desde cualquier sitio, y cada vez que se repite la pregunta ayuda más.
 
 Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del Pelusón y una broma, para que visitarlas tenga gracia.
 
@@ -82,7 +82,8 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 ## Ayudas para los 7 años
 
 - Frases de una o dos líneas. Lo importante no depende de entender un chiste.
-- El otro niño da siempre una pista del siguiente paso, cada vez más clara.
+- El otro niño da siempre una pista del siguiente paso, en persona o por el walkie-talkie. La primera es vaga; la segunda dice dónde y enciende una estrella en la puerta; la tercera dice qué hacer. Los pasos fáciles tienen solo dos.
+- Tras 75 segundos sin que pase nada nuevo, el walkie vibra y dice «¿Krrr?». No se abre solo: contestar es cosa de quien juega.
 - No se puede perder ni quedarse atascado. Un objeto mal usado da una respuesta graciosa.
 - Pocos objetos a la vez en el inventario: tres si se va regalo a regalo, cuatro si se empiezan todos.
 

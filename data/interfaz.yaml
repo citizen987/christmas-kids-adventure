@@ -71,5 +71,8 @@ game:
   lookFar: Ver la casa desde lejos
   lookNear: Ver de cerca
   using: Toca a alguien o algo para usarlo.
+walkie:
+  call: Pedir ayuda por el walkie-talkie
+  nudge: ¿Krrr?
 dialog:
   next: Toca para seguir

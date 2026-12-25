@@ -10,6 +10,10 @@ acompanante_saludo:
 acompanante_despues:
   cuando: {hablar: acompanante}
   repite: true
+  donde: salon
+  pistas:
+    - Los detectives empiezan por las pruebas. Y las pruebas, por el árbol.
+    - En el salón hay un papel en el suelo. En esta casa eso es raro. Bueno, no tanto.
   dice:
     - La nota está en el salón, bajo el árbol. Yo vigilo desde aquí, que es más blandito.
 

@@ -38,7 +38,7 @@ export class Play {
       // Phaser pesa: se descarga al jugar, no al abrir el menú.
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
-      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar() });
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call() });
       this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
@@ -88,6 +88,13 @@ export class Play {
     }));
   }
 
+  /** Pide ayuda al otro niño. */
+  private call(): void {
+    if (!this.session || this.paused || this.hud?.talking) return;
+    this.handle(this.session.call());
+    this.view?.refreshBeacon();
+  }
+
   /** Lo que se lleva encima y lo que se va reuniendo. */
   private showBelongings(hud: Hud, state: GameState): void {
     hud.setInventory(usable(game, state));
@@ -133,8 +140,10 @@ export class Play {
         });
       }
       if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
+      if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
+    hud.setNudge(session.stuck);
     const next = () => {
       const lines = scenes.shift();
       if (!lines) return after.forEach((show) => show());

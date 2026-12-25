@@ -1,5 +1,5 @@
 /** Guion: un archivo por capítulo en `data/guion/`. Formato en `docs/escribir-el-guion.md`. */
-import { ANY, HERO, type ArgKind, type Happening, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
+import { ANY, COMPANION, HERO, type ArgKind, type Happening, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
 import { matches } from '../../src/logic/story/matches.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
@@ -7,7 +7,7 @@ import type { SoundReader } from './sounds.ts';
 
 /** Lo que cabe en la caja de diálogo del móvil, y lo que lee sin cansarse un niño de 7 años. */
 export const MAX_LINE = 140;
-const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble', reunir: 'coleccion' };
+const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble', reunir: 'coleccion', llamar: 'personaje' };
 
 export function compileStory(chapters: [id: string, node: Node][], ending: Node, clauses: ClauseReader, sounds: SoundReader, texts: Record<string, string>): StoryData {
   const { known, people, furniture } = clauses;
@@ -15,12 +15,13 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
   const trigger = (node: Node): Trigger => {
     const on = Object.keys(TRIGGERS).find((k) => typeof node.value === 'object' && node.value !== null && k in node.value) as TriggerKind | undefined;
     if (!on) {
-      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {tocar: mueble}, {usar: objeto, con: personaje, objeto o mueble}, {entrar: estancia} o {reunir: colección}');
+      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {tocar: mueble}, {usar: objeto, con: personaje, objeto o mueble}, {entrar: estancia}, {reunir: colección} o {llamar: acompanante}');
       return { on: 'hablar', id: '' };
     }
     const f = node.fields({ usar: ['usar', 'con', 'en'], tocar: ['tocar', 'en'] }[on as string] ?? [on]);
     if (on === 'reunir') return { on, ...clauses.collection(f[on]) };
     const id = clauses.ref(f[on], TRIGGERS[on], on === 'usar' ? ANY : undefined);
+    if (on === 'llamar' && id !== COMPANION) f[on].fail(`solo se puede llamar a «${COMPANION}»`);
     const result: Trigger = { on, id };
     if (!f.con.missing) {
       result.with = (Array.isArray(f.con.value) ? f.con.list() : [f.con]).map((target) => {
@@ -74,17 +75,21 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
 
   const scenes = chapters.flatMap(([chapter, node]) => Object.entries(node.fields()).map(([name, scene]): [Scene, Node] => {
     const id = `${chapter}.${name}`;
-    const f = scene.fields(['cuando', 'si', 'dice', 'hace', 'repite']);
+    const f = scene.fields(['cuando', 'si', 'pistas', 'donde', 'dice', 'hace', 'repite']);
     const on = trigger(f.cuando);
     // Con varios destinatarios no se sabe a quién se ha tocado: habla quien juega, salvo que se diga otra cosa.
-    const target = on.on === 'hablar' ? on.id : on.with?.length === 1 ? on.with[0] : undefined;
+    const target = on.on === 'hablar' || on.on === 'llamar' ? on.id : on.with?.length === 1 ? on.with[0] : undefined;
     const speaker = target && people.includes(target) ? target : HERO;
     if (f.dice.missing && f.hace.missing) scene.fail('no dice ni hace nada');
+    if (!f.pistas.missing && (f.dice.missing || !f.hace.missing || !f.repite.flag())) f.pistas.fail('solo en una escena con «dice», con «repite: true» y sin «hace»');
+    if (!f.donde.missing && f.pistas.missing) f.donde.fail('solo sirve junto a «pistas»');
     return [{
       id,
       trigger: on,
       when: clauses.conditions(f.si),
       lines: lines(f.dice, speaker, id),
+      ...(!f.pistas.missing && { hints: lines(f.pistas, speaker, `${id}.pista`) }),
+      ...(!f.donde.missing && { place: clauses.ref(f.donde, 'estancia') }),
       effects: clauses.effects(f.hace),
       repeat: f.repite.flag(),
     }, scene];
