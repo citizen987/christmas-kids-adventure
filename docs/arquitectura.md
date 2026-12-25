@@ -47,6 +47,7 @@ Tres reglas mantienen las piezas separadas:
 | | `hud/` | Indicadores, inventario, colecciones, caja de diálogo, walkie-talkie y vuelo de lo que se consigue (`flight`) |
 | | `confetti` | Confeti del final |
 | | `page` | Que el navegador no amplíe la página |
+| | `back` | El botón Atrás del móvil: pulsa el de volver de cada pantalla |
 | | `bell` | Campanita del volumen, en Ajustes y Pausa |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
 | | `overlay` | Capa de pausa y preguntas |
