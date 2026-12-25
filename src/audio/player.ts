@@ -2,11 +2,12 @@
  * Hace sonar los sonidos con Web Audio. No sabe quién los pide ni cómo son: eso está en `data/sonidos.yaml`.
  * Si el navegador no puede, el juego sigue en silencio.
  */
+import type { Device } from './device.ts';
+import { GAIN } from './levels.ts';
 import { render } from '../logic/sound/synth.ts';
 import type { Cue, Level, SoundData, Syllable, Vowel } from '../logic/sound/types.ts';
 import { renderVowel } from '../logic/sound/voice.ts';
 
-const GAIN: Record<Level, number> = { normal: 1, suave: 0.35, no: 0 };
 /** Dos toques casi a la vez suenan como uno. */
 const GAP_MS = 50;
 /** Si el móvil tarda más en despertar el audio, el sonido ya no viene a cuento. */
@@ -27,14 +28,13 @@ export class Player {
   level: Level = 'normal';
   /** Lo último que ha sonado, para las pruebas. */
   readonly recent: string[] = [];
-  private context: AudioContext | null = null;
   /** Quien habla ahora. Cada frase tiene la suya, para callarla entera. */
   private speech: { gain?: GainNode } | null = null;
   private readonly loops = new Map<string, Loop>();
   private readonly buffers = new Map<string, AudioBuffer>();
   private readonly playedAt = new Map<string, number>();
 
-  constructor(private readonly data: SoundData) {}
+  constructor(private readonly data: SoundData, private readonly device: Device) {}
 
   /** Un momento de la interfaz. */
   play(cue: Cue): void {
@@ -48,7 +48,7 @@ export class Player {
 
   /** Pone cada ambiente a su fuerza, de 0 a 1. Los que no están en `mix` se apagan. */
   ambience(mix: Record<string, number>): void {
-    const { context, loops } = this;
+    const { loops, device: { context } } = this;
     // Nunca abre ni despierta el audio: para eso hace falta un toque.
     if (context?.state !== 'running') return;
     const now = context.currentTime;
@@ -85,7 +85,7 @@ export class Player {
   playWorld(cue: string): void {
     const asked = performance.now();
     if (this.level === 'no' || document.hidden || asked - (this.playedAt.get(cue) ?? -Infinity) < GAP_MS) return;
-    const context = this.open();
+    const context = this.device.open();
     if (!context) return;
     this.playedAt.set(cue, asked);
     if (context.state === 'running') return this.start(context, cue);
@@ -96,7 +96,7 @@ export class Player {
   /** El balbuceo de una frase, con la voz de `who`, dentro de `delay` segundos. Calla al que estuviera hablando. */
   speak(who: string, syllables: Syllable[], delay = 0): void {
     this.hush();
-    const context = this.level === 'no' || document.hidden || !syllables.length ? null : this.open();
+    const context = this.level === 'no' || document.hidden || !syllables.length ? null : this.device.open();
     if (!context) return;
     const speech: { gain?: GainNode } = this.speech = {};
     const asked = performance.now();
@@ -120,33 +120,13 @@ export class Player {
   }
 
   hush(): void {
-    const { context, speech } = this;
+    const { speech, device: { context } } = this;
     this.speech = null;
     if (!context || !speech?.gain) return;
     const { gain } = speech;
     gain.gain.setTargetAtTime(0, context.currentTime, HUSH_SECONDS);
     // Suelta también las sílabas que faltaban.
     setTimeout(() => gain.disconnect(), HUSH_SECONDS * 8000);
-  }
-
-  /** Al cambiar de app. El siguiente sonido lo despierta. */
-  sleep(): void {
-    this.hush();
-    if (this.context?.state === 'running') this.context.suspend().catch(() => {});
-  }
-
-  /** El audio se abre con el primer toque: antes, los navegadores no lo permiten. */
-  private open(): AudioContext | null {
-    if (this.context || !('AudioContext' in window) || navigator.userActivation?.hasBeenActive === false) return this.context;
-    try {
-      // En iPhone: respeta el interruptor de silencio y no corta la música que ya suene.
-      const { audioSession } = navigator as { audioSession?: { type: string } };
-      if (audioSession) audioSession.type = 'ambient';
-      this.context = new AudioContext({ latencyHint: 'interactive' });
-    } catch {
-      // Sin audio disponible: se juega en silencio.
-    }
-    return this.context;
   }
 
   private start(context: AudioContext, cue: string): void {

@@ -1,4 +1,5 @@
 /** Menú principal, elección de protagonista y ajustes. */
+import { music } from '../audio/sounds.ts';
 import { game, translator } from '../content.ts';
 import type { GameState } from '../logic/save/state.ts';
 import { heroScreen } from '../ui/screens/hero.ts';
@@ -17,6 +18,7 @@ export class Menus {
     const loaded = saves.load();
     const save = loaded.status === 'ok' ? loaded.state : null;
     overlay.close();
+    music.play('menu');
     layer.replaceChildren(menuScreen({
       save, damaged: loaded.status === 'damaged', persistent,
       totalRooms: game.content.map.rooms.length,

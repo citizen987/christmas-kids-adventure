@@ -1,6 +1,6 @@
 /** El sonido del mundo: pasos, puertas y ambientes, según por dónde anda el protagonista. */
 import { frames } from 'virtual:atlas';
-import { sounds } from '../audio/sounds.ts';
+import { music, sounds } from '../audio/sounds.ts';
 import type { Session } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { ambienceAt, doorBetween, groundAt } from '../logic/world/soundscape.ts';
@@ -10,6 +10,8 @@ import { defOf } from '../logic/world/things.ts';
 const EVERY = 0.2;
 /** Mientras alguien habla, el ambiente se retira. */
 const TALKING = 0.4;
+/** Al aire libre, la música llega desde la casa. */
+const OUTSIDE = 0.45;
 
 export class Soundscape {
   private last: Point;
@@ -31,6 +33,7 @@ export class Soundscape {
     const mix = ambienceAt(world, pos, this.zone);
     if (talking) for (const id of Object.keys(mix)) mix[id] *= TALKING;
     sounds.ambience(mix);
+    music.soften((world.isOpen(pos) ? OUTSIDE : 1) * (talking ? TALKING : 1));
   }
 
   /** Tras moverse: `step` si acaba de apoyar un pie. */
@@ -46,6 +49,8 @@ export class Soundscape {
     this.wait = 0;
     sounds.ambience({});
     sounds.hush();
+    // En la pausa se oye a su volumen: ahí es donde se elige.
+    music.soften(1);
   }
 
   private ground(p: Point): string {

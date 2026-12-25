@@ -10,6 +10,8 @@ const SEMITONES: Record<string, number> = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, 
 const OCTAVES = [4, 5, 6, 7];
 /** Una voz lleva muchos agudos encima de su nota: puede ser más grave. */
 const VOICE_OCTAVES = [3, 4, 5];
+/** Los graves de la música solo acompañan: si un altavoz no los da, queda la melodía. */
+const MUSIC_OCTAVES = [3, 4, 5, 6];
 const MAX_SECONDS = 2.5;
 const MAX_LOOP = 8;
 /** Pisar una alfombra suena igual en cualquier estancia. */
@@ -37,8 +39,7 @@ function readInstrument(node: Node): Instrument {
 }
 
 /** `sol5` → 783,99. La nota tiene que ser de la escala: así todo suena bien junto. */
-function readPitch(node: Node, scale: string[], octaves = OCTAVES): number {
-  const text = node.text();
+function readPitch(node: Node, scale: string[], octaves = OCTAVES, text = node.text()): number {
   const [, name, octave] = /^([a-z]+)(\d)$/.exec(text) ?? [];
   if (!scale.includes(name) || !octaves.includes(Number(octave))) {
     if (text) node.fail(`«${text}» no vale. Es una nota de la escala (${scale.join(', ')}) y una octava del ${octaves[0]} al ${octaves.at(-1)}, como ${scale[0]}5`);
@@ -108,6 +109,15 @@ export class SoundReader {
   one(node: Node, loop = false): string {
     const { sounds } = this.data;
     return node.one(Object.keys(sounds).filter((k) => !!sounds[k].loop === loop), loop ? 'el sonido con «bucle»' : 'el sonido sin «bucle»');
+  }
+
+  instrument(node: Node): string {
+    return node.one(Object.keys(this.data.instruments).filter((i) => this.data.instruments[i].partials.length), 'el instrumento que da notas');
+  }
+
+  /** Una nota de la partitura que hay en `node`. */
+  musicPitch(node: Node, name: string): number {
+    return readPitch(node, readScale(this.file), MUSIC_OCTAVES, name);
   }
 
   /** `voz` de un personaje. */

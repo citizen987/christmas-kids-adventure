@@ -1,5 +1,5 @@
 /** La partida en pantalla: une la sesión, el motor gráfico y los indicadores, y guarda. */
-import { sounds } from '../audio/sounds.ts';
+import { music, sounds } from '../audio/sounds.ts';
 import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
@@ -40,6 +40,7 @@ export class Play {
   async start(state: GameState): Promise<void> {
     const { overlay, layer, stage, settings } = this.app;
     overlay.close();
+    music.play('casa');
     layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', { class: 'cargando' }, t('game.loading'))));
     try {
       // Phaser pesa: se descarga al jugar, no al abrir el menú.
@@ -92,7 +93,10 @@ export class Play {
     }));
     overlay.show(pausePanel({
       rooms, people, collections,
-      sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
+      volumes: {
+        sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
+        music: { level: settings.current.music, onLevel: (level) => settings.change({ ...settings.current, music: level }) },
+      },
       ...(missingRooms.length + missingPeople.length > 0 && { onPending: showPending }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
