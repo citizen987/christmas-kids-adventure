@@ -77,7 +77,7 @@ describe.each(HEROES)('recorrido con %s', (hero) => {
         if (!w.isFree(p) || !w.roomAt(p)) continue;
         const near = reach.nearestTo(p);
         // Se toleran rendijas más estrechas que el protagonista.
-        expect(Math.hypot(near.x - x, near.y - y), `${x},${y}`).toBeLessThan(20);
+        expect(Math.hypot(near.x - x, near.y - y), `${x},${y}`).toBeLessThan(14);
       }
     }
   });
