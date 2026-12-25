@@ -55,8 +55,10 @@ export async function cabe(page: Page, cual: string) {
     alto: Math.max(0, s.scrollHeight - s.clientHeight),
     ancho: Math.max(0, s.scrollWidth - s.clientWidth),
     pequenos: [...s.querySelectorAll('button')].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).map((b) => b.textContent),
+    // El botón Atrás del móvil pulsa el de volver.
+    volver: s.querySelectorAll('[data-back]').length,
     mudos: [...s.querySelectorAll<HTMLElement>('button:not([data-sound])')].map((b) => b.textContent),
-  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], mudos: [] });
+  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], volver: cual === 'menu' ? 0 : 1, mudos: [] });
 }
 
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;

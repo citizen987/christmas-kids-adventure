@@ -1,6 +1,6 @@
 /* Encima del juego */
 .hud { position: absolute; inset: 0; pointer-events: none; --arriba: max(12px, env(safe-area-inset-top)); }
-.hud > button, .inventario > button { pointer-events: auto; }
+.hud > button, .colecciones > button, .inventario > button { pointer-events: auto; }
 
 /* Cartel de madera colgado del borde de la pantalla */
 .estancia {

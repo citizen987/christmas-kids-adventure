@@ -1,6 +1,6 @@
 import { t } from '../../content.ts';
 import type { Settings } from '../../logic/save/storage.ts';
-import { button, el } from '../dom.ts';
+import { backButton, button, el } from '../dom.ts';
 import { volumes } from '../volume.ts';
 
 export function settingsScreen(o: {
@@ -31,5 +31,5 @@ export function settingsScreen(o: {
       choice('text', settings.text, [{ value: 'normal', label: t('settings.text.normal') }, { value: 'grande', label: t('settings.text.grande') }]),
       choice('speed', settings.speed, [{ value: 'normal', label: t('settings.speed.normal') }, { value: 'rapida', label: t('settings.speed.rapida') }]),
       o.hasSave && button(t('settings.delete'), o.onDelete, 'peligro'),
-      button(t('settings.back'), o.onBack, 'principal', 'volver')));
+      backButton(t('settings.back'), o.onBack, 'principal')));
 }

@@ -1,4 +1,5 @@
 import type { Game } from '../game.ts';
+import { caseSheet } from '../story/casefile.ts';
 import type { Facing, Point } from '../types.ts';
 
 /** Al subirla, añade la migración en `parse.ts` y un test con una partida antigua. */
@@ -52,21 +53,18 @@ export function newState(game: Game, hero: string, name: unknown): GameState {
 
 export interface Count { done: number; total: number }
 
-/** Lo que se lleva hecho y lo que queda. */
+/** Lo que se lleva hecho. */
 export function progress(game: Game, state: GameState) {
   const { map, collections } = game.content;
   const people = game.peopleFor(state.hero);
-  const missingRooms = map.rooms.map((r) => r.id).filter((id) => !state.visitedRooms.includes(id));
-  const missingPeople = people.filter((id) => !state.talks[id]);
+  const open = caseSheet(game, state)?.collection;
   return {
-    rooms: { done: map.rooms.length - missingRooms.length, total: map.rooms.length },
-    people: { done: people.length - missingPeople.length, total: people.length },
-    missingRooms,
-    missingPeople,
-    /** Solo las empezadas, para no desvelar las demás. */
+    rooms: { done: map.rooms.filter((r) => state.visitedRooms.includes(r.id)).length, total: map.rooms.length },
+    people: { done: people.filter((id) => state.talks[id]).length, total: people.length },
+    /** Solo las empezadas y la del caso abierto, para no desvelar las demás. */
     collections: collections
       .map(({ id, items }) => ({ id, icon: map.items.find((i) => i.id === items[0])?.look ?? items[0], done: items.filter((i) => state.inventory.includes(i)).length, total: items.length }))
-      .filter((c) => c.done > 0),
+      .filter((c) => c.done > 0 || c.id === open),
   };
 }
 

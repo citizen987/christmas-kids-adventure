@@ -4,12 +4,13 @@ import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
+import { caseSheet } from '../logic/story/casefile.ts';
 import type { Line } from '../logic/story/types.ts';
 import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
+import { casefilePanel } from '../ui/screens/casefile.ts';
 import { pausePanel } from '../ui/screens/pause.ts';
-import { pendingPanel } from '../ui/screens/pending.ts';
 import type { AppContext } from './context.ts';
 
 /** Píxeles del escenario por segundo. */
@@ -28,6 +29,8 @@ export class Play {
   view: GameView | null = null;
   private hud: Hud | null = null;
   private coachTimer = 0;
+  /** Hay partida, aunque aún se esté cargando. */
+  active = false;
 
   constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
 
@@ -39,6 +42,7 @@ export class Play {
 
   async start(state: GameState): Promise<void> {
     const { overlay, layer, stage, settings } = this.app;
+    this.active = true;
     overlay.close();
     music.play('casa');
     layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', { class: 'cargando' }, t('game.loading'))));
@@ -47,7 +51,7 @@ export class Play {
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
       const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
-      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call() });
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call(), onCase: () => this.showCase(() => overlay.close()) });
       this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
@@ -85,19 +89,14 @@ export class Play {
     if (!session) return;
     this.save();
     if (overlay.isOpen) return;
-    const { rooms, people, collections, missingRooms, missingPeople } = progress(game, session.state);
-    const showPending = () => overlay.show(pendingPanel({
-      people: missingPeople.map((id) => ({ id, name: t(`char.${id}`) })),
-      rooms: missingRooms.map((id) => t(`room.${id}`)),
-      onBack: () => { overlay.close(); this.pause(); },
-    }));
+    const { rooms, people, collections } = progress(game, session.state);
     overlay.show(pausePanel({
       rooms, people, collections,
       volumes: {
         sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
         music: { level: settings.current.music, onLevel: (level) => settings.change({ ...settings.current, music: level }) },
       },
-      ...(missingRooms.length + missingPeople.length > 0 && { onPending: showPending }),
+      ...(caseSheet(game, session.state) && { onCase: () => this.showCase(() => { overlay.close(); this.pause(); }) }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
         const { hero, heroName } = session.state;
@@ -106,6 +105,12 @@ export class Play {
       }, () => this.pause()),
       onExit: () => { this.stop(); this.onExit(); },
     }));
+  }
+
+  /** Enseña qué se sabe de cada regalo. */
+  private showCase(onBack: () => void): void {
+    const sheet = this.session && caseSheet(game, this.session.state);
+    if (sheet && !this.hud?.talking) this.app.overlay.show(casefilePanel(sheet, onBack));
   }
 
   /** Pide ayuda al otro niño. */
@@ -118,7 +123,7 @@ export class Play {
   /** Lo que se lleva encima y lo que se va reuniendo. */
   private showBelongings(hud: Hud, state: GameState): void {
     hud.setInventory(usable(game, state));
-    hud.setCollections(progress(game, state).collections);
+    hud.setCollections(progress(game, state).collections, caseSheet(game, state)?.collection);
   }
 
   private get paused(): boolean {
@@ -135,6 +140,7 @@ export class Play {
     this.view?.destroy();
     this.view = null;
     this.session = null;
+    this.active = false;
     this.hud = null;
   }
 
@@ -160,7 +166,7 @@ export class Play {
           if (!events.some((e) => e.type === 'finished')) sounds.play(treasure ? 'tesoro' : 'objeto');
         });
       }
-      if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
+      if (['gained', 'lost', 'scene'].includes(event.type)) this.showBelongings(hud, session.state);
       if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }

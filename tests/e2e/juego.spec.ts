@@ -217,6 +217,53 @@ test('la música cambia con el sitio y tiene su propio volumen', async ({ page }
   await pieza(null);
 });
 
+test('el botón Atrás del móvil abre la pausa, cierra lo que haya abierto y no se sale del juego', async ({ page }) => {
+  const atras = () => page.evaluate(() => history.back());
+  const paginas = () => page.evaluate(() => (history.state as { depth?: number } | null)?.depth ?? 0);
+  await page.goto('./');
+  await boton(page, 'Ajustes').tap();
+  await atras();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await boton(page, 'Nueva partida').tap();
+  await atras();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  // En el menú no queda nada que cerrar: ahí Atrás sale, como en cualquier página.
+  await expect.poll(paginas).toBe(0);
+
+  await empezar(page);
+  await atras();
+  await expect(page.getByTestId('pause')).toBeVisible();
+  // Otra vez, sin tocar nada entre medias.
+  await atras();
+  await expect(page.getByTestId('pause')).toHaveCount(0);
+  await expect(page.getByTestId('hud')).toBeVisible();
+  await atras();
+  await boton(page, 'Reiniciar').tap();
+  await atras();
+  await expect(page.getByTestId('confirm')).toHaveCount(0);
+  await expect(page.getByTestId('pause')).toBeVisible();
+  await boton(page, 'Salir').tap();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await expect.poll(paginas).toBe(0);
+  // Al recargar en plena partida se vuelve al menú, sin páginas de sobra.
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await expect.poll(paginas).toBe(0);
+});
+
+test('Atrás en mitad de una conversación la deja esperando', async ({ page }) => {
+  await empezar(page);
+  const { x, y } = (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'aleix')!;
+  await tocar(page, { x, y: y - 10 });
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  await page.evaluate(() => history.back());
+  await expect(page.getByTestId('pause')).toBeVisible();
+  await boton(page, 'Reanudar').tap();
+  await leerDialogo(page);
+});
+
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
   await page.goto('./');
   await page.evaluate((k) => localStorage.setItem(k, '{"version":1,'), SAVE);
@@ -295,17 +342,26 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await hablar(page, 'zuco');
 });
 
-test('la pausa dice quién y qué falta', async ({ page }) => {
+test('la hoja del caso se abre al leer la nota y apunta lo que se descubre', async ({ page }) => {
   await empezar(page);
-  await hablar(page, 'aleix');
   await boton(page, 'Pausar').tap();
-  await boton(page, '¿Qué me falta?').tap();
-  const panel = page.getByTestId('pending');
-  await expect(panel.getByRole('img', { name: 'Elisa' })).toBeVisible();
-  await expect(panel).toContainText('Cocina');
-  await expect(panel.getByRole('img', { name: 'Aleix' })).toHaveCount(0);
-  await expect(panel).not.toContainText('Cuarto de los niños');
+  await expect(boton(page, 'El caso de los regalos')).toHaveCount(0);
+  await boton(page, 'Reanudar').tap();
+  await tocar(page, (await page.evaluate(() => window.__juego.furniture('nota')))[0]);
+  await leerDialogo(page);
+  // Desde el cartelito.
+  const sign = boton(page, 'Regalos: 0 / 4');
+  await sign.tap();
+  const red = page.getByTestId('casefile').locator('[data-item="regalo_rojo"]');
+  await expect(red).toContainText('Sin noticias');
   await boton(page, 'Volver').tap();
+  await expect(page.getByTestId('casefile')).toHaveCount(0);
+  await hablar(page, 'zuco');
+  // Desde la pausa, a la que se vuelve.
+  await boton(page, 'Pausar').tap();
+  await boton(page, 'El caso de los regalos').tap();
+  await expect(red).toContainText('Zuco lo usa de cojín');
+  await page.evaluate(() => history.back());
   await boton(page, 'Reanudar').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
 });
@@ -496,14 +552,14 @@ for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) 
       await empezar(page);
       // Con un regalo y una pelusa, la pausa lleva dos renglones más.
       await page.goto('./');
-      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'] })), SAVE);
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'], flags: ['quiere_arreglar', 'quiere_baston', 'siro_se_despierta'] })), SAVE);
       await page.reload();
       await boton(page, 'Continuar').tap();
       await boton(page, 'Pausar').tap();
       await expect(page.getByTestId('pause')).toContainText('Regalos');
       await cabe(page, 'pause');
-      await boton(page, '¿Qué me falta?').tap();
-      await cabe(page, 'pending');
+      await boton(page, 'El caso de los regalos').tap();
+      await cabe(page, 'casefile');
       await boton(page, 'Volver').tap();
       await boton(page, 'Reiniciar').tap();
       await cabe(page, 'confirm');

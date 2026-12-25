@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 29 — Sorpresas (0.29.0)
+## Iteración 31 — Sorpresas (0.31.0)
 
 **Entregado**
 
@@ -16,6 +16,35 @@
 - ¿Molesta alguno de los sonidos?
 
 **Resultado de la 26:** los personajes con vida gustan. El Pelusón no se asomará: se queda en secreto.
+
+## Iteración 30 — El botón Atrás (0.30.0)
+
+**Entregado**
+
+- El botón o gesto Atrás del móvil ya no se sale del juego: jugando abre la pausa y, en las demás pantallas, hace lo mismo que su botón de volver.
+- Desde el menú sale, como en cualquier página.
+
+**Para probar**
+
+- En el navegador de Samsung y en Chrome: Atrás jugando, en plena conversación y en Ajustes.
+- Varias veces seguidas sin tocar nada: alterna entre pausa y juego. A partir de la quinta el navegador puede salir; la partida queda guardada.
+- En iPhone, deslizar desde el borde izquierdo hace lo mismo.
+
+**Resultado de la 27:** dejar el dedo quieto funciona bien.
+
+## Iteración 29 — El caso de los regalos (0.29.0)
+
+**Entregado**
+
+- Una hoja de detective con los cuatro regalos: qué se sabe de cada uno, la cara de quien lo tiene y un lacre al recuperarlo. Al pie, el sospechoso.
+- Se abre desde la pausa o tocando el cartelito de los regalos, que ahora sale al leer la nota.
+- Sustituye a «¿Qué me falta?». La pausa sigue contando estancias y personajes, sin decir cuáles faltan.
+
+**Para probar**
+
+- ¿Descubren que el cartelito se puede tocar?
+- ¿Les ayuda a decidir a por qué regalo ir?
+- ¿Alguien echa de menos la lista de a quién le falta saludar?
 
 ## Iteración 28 — La música (0.28.0)
 

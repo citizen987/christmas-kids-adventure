@@ -21,6 +21,7 @@ export class Hud {
   private readonly magnifier: Magnifier;
   private readonly walkie: Walkie;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
+  private readonly onCase: () => void;
   private dialog: HTMLElement | null = null;
   /** Quien está diciendo una frase, mientras se escribe. */
   speaking: string | undefined;
@@ -28,8 +29,9 @@ export class Hud {
   private message: string | null = null;
   private hint: HintedGesture | null = null;
 
-  constructor({ onPause, onLook, onCall }: { onPause: () => void; onLook: () => void; onCall: () => void }) {
+  constructor({ onPause, onLook, onCall, onCase }: { onPause: () => void; onLook: () => void; onCall: () => void; onCase: () => void }) {
     this.walkie = new Walkie(onCall);
+    this.onCase = onCase;
     this.magnifier = new Magnifier(onLook);
     const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), sound: 'pausa', onClick: onPause });
     this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, this.walkie.root, pause, this.magnifier.root, this.collections, this.toastBox, this.inventory.root);
@@ -75,8 +77,9 @@ export class Hud {
     this.inventory.set(ids);
   }
 
-  setCollections(counts: CollectionCount[]): void {
-    this.collections.replaceChildren(...collectionList(counts));
+  /** `openable`: la colección cuyo cartelito abre la hoja del caso. */
+  setCollections(counts: CollectionCount[], openable?: string): void {
+    this.collections.replaceChildren(...collectionList(counts, openable, this.onCase));
   }
 
   /** Un objeto va a llegar volando: hasta entonces no se ve en su hueco. Se dice antes de `setInventory`. */
@@ -125,10 +128,12 @@ export class Hud {
   /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */
   talk(speeches: Speech[], onEnd: () => void): void {
     this.walkie.busy = true;
+    this.collections.inert = true;
     this.dialog = dialogBox(speeches, (character) => { this.speaking = character; }, () => {
       this.dialog?.remove();
       this.dialog = null;
       this.walkie.busy = false;
+      this.collections.inert = false;
       onEnd();
     });
     this.root.append(this.dialog);
