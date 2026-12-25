@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 24 — Personajes con vida (0.24.0)
+## Iteración 25 — Personajes con vida (0.25.0)
 
 **Entregado**
 
