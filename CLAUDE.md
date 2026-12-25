@@ -41,6 +41,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **`src/logic/` no importa Phaser ni toca el DOM.** Las reglas del juego van ahí, con test.
 - **Todo texto visible** va en `data/`: los de la interfaz en `interfaz.yaml`, también las etiquetas de accesibilidad; los demás, junto a su personaje, objeto, estancia o escena.
 - **Tres idiomas:** se escribe en castellano y todo texto nuevo o cambiado se traduce al catalán y al inglés en `data/traducciones/`, en la misma entrega.
+- **Los gestos y la cámara** se deciden en `src/logic/view/`, sin Phaser ni página. Un dedo que se arrastra nunca hace andar.
 - **Sin controles de movimiento en pantalla.** Zonas táctiles de 44 px como mínimo.
 - Si cambia el formato de la partida, sube `SAVE_VERSION`, añade la migración en `src/logic/save/parse.ts` y un test con una partida antigua.
 - `tools/` y lo que importa de `src/logic/` lo ejecuta Node directamente: importaciones con `.ts` y sin propiedades en el constructor (`private readonly x` como parámetro).

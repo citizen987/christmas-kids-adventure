@@ -77,11 +77,10 @@ export function compileSounds(file: Node): SoundData {
   return data;
 }
 
-/** Quién usa cada sonido del mundo. Los datos los nombran en muchos sitios y aquí se comprueba que existan. */
+/** Sonidos del mundo. Los datos los nombran en muchos sitios y aquí se comprueba que existan. */
 export class SoundReader {
   private readonly data: SoundData;
   private readonly file: Node;
-  private readonly used = new Set<string>(CUES);
 
   constructor(file: Node) {
     this.file = file;
@@ -95,9 +94,7 @@ export class SoundReader {
   /** `loop`: hace falta uno que se repita, para un ambiente. */
   one(node: Node, loop = false): string {
     const { sounds } = this.data;
-    const id = node.one(Object.keys(sounds).filter((k) => !!sounds[k].loop === loop), loop ? 'el sonido con «bucle»' : 'el sonido sin «bucle»');
-    this.used.add(id);
-    return id;
+    return node.one(Object.keys(sounds).filter((k) => !!sounds[k].loop === loop), loop ? 'el sonido con «bucle»' : 'el sonido sin «bucle»');
   }
 
   /** `pisadas`: un sonido para cada suelo de las estancias, los del jardín y las alfombras. */
@@ -107,9 +104,5 @@ export class SoundReader {
     const steps = Object.fromEntries(Object.entries(node.fields(grounds)).map(([ground, sound]) => [ground, this.one(sound)]));
     for (const g of grounds) if (!(g in steps)) node.fail(`falta el suelo «${g}»`);
     return steps;
-  }
-
-  finish(): void {
-    for (const id of Object.keys(this.data.sounds)) if (!this.used.has(id)) this.file.fail(`nadie usa el sonido «${id}»`);
   }
 }

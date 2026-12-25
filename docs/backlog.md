@@ -1,6 +1,11 @@
 # Backlog
 
-## Siguiente: por decidir
+## Siguiente: gestos, segunda parte
+
+1. **Pellizcar** para acercar y alejar. La cámara ya admite distancias intermedias.
+2. **Mantener el dedo** para que destelle lo que se puede tocar, y una pista breve de los gestos la primera vez.
+
+## Después: por decidir
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
@@ -21,4 +26,5 @@ La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y a
 
 ## Problemas conocidos
 
+- Dos regalos se ven de lejos sin haber visitado su zona, porque son parte del dibujo del mueble: el morado, en la bañera, y el dorado, en el sombrero del muñeco de nieve.
 - El protagonista puede quedar tapado detrás de un mueble alto o un abeto.

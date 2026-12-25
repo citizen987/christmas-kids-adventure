@@ -71,7 +71,7 @@ export class FurnitureSprites {
   /** Vuelve a mirar cuáles brillan. Basta con hacerlo cuando pasa algo. */
   refresh(): void {
     this.session.world.map.furniture.forEach((f, index) => {
-      const isNew = this.session.furnitureReaction(index) === 'new';
+      const isNew = this.session.furnitureReaction(index) === 'new' && this.session.discovered({ x: f.x, y: f.y - 1 });
       const shine = this.shines.get(index);
       if (isNew && !shine) {
         const { w, h } = sizeOf(f);

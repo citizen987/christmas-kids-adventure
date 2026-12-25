@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
+import { CUES } from '../../src/logic/sound/types.ts';
 import { newState } from '../../src/logic/save/state.ts';
 import { ambienceAt, doorBetween, groundAt } from '../../src/logic/world/soundscape.ts';
 
@@ -44,10 +45,12 @@ describe('lo que se oye', () => {
     expect(doorBetween(world, { x: 60, y: y - 24 }, { x: 60, y: y - 16 })).toBeUndefined();
   });
 
-  it('las frases del guion llevan su sonido', () => {
-    const lines = game.content.story.scenes.flatMap((s) => s.lines);
-    const loud = lines.filter((l) => l.sound);
-    expect(loud.length).toBeGreaterThan(0);
-    for (const l of loud) expect(game.content.sounds.sounds[l.sound!]).toBeDefined();
+  it('no sobra ningún sonido', () => {
+    const { story, steps, sounds, map, furniture: defs } = game.content;
+    const used = new Set<string | undefined>([
+      ...CUES, ...Object.values(steps), ...map.zones.map((z) => z.ambience), ...Object.values(defs).flatMap((d) => [d.ambience, d.passing]),
+      ...story.scenes.flatMap((s) => s.lines.map((l) => l.sound)),
+    ]);
+    expect(Object.keys(sounds.sounds).filter((id) => !used.has(id))).toEqual([]);
   });
 });

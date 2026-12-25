@@ -31,6 +31,9 @@ test('capturas', async ({ page }) => {
   await empezar(page);
   await page.waitForTimeout(400);
   await foto(page, '03-cuarto-ninos');
+  await page.getByTestId('magnifier').tap();
+  await page.waitForTimeout(1000);
+  await foto(page, '34-de-lejos');
   await en(page, 180, 300);
   await foto(page, '04-salon');
   const nota = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('nota')[0])!);

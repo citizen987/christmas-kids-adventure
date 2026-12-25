@@ -75,7 +75,7 @@ principal:
 - Con `bucle: 4000` el sonido se repite cada cuatro segundos, sin que se note el corte.
 - `desliza: [0.65, 1.5]`, en un instrumento, hace resbalar la nota: gotas, ladridos.
 - Los instrumentos se definen arriba, en el mismo archivo: cambiar `campanilla` cambia todos los sonidos que la usan.
-- `npm run datos` avisa de notas fuera de la escala, instrumentos que no existen, sonidos que faltan, que nadie usa o que duran demasiado.
+- `npm run datos` avisa de notas fuera de la escala, instrumentos que no existen, sonidos que faltan y los que duran demasiado. Los que no usa nadie los descubre `npm test`.
 - `npm run sonidos` los guarda en WAV en `test-results/sonidos/`, para oírlos sin abrir el juego.
 
 ## Ponerlo en un componente

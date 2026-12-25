@@ -1,21 +1,23 @@
-/** El escenario en pantalla: coloca los dibujos, los mueve y convierte los toques en objetivos. */
+/** El escenario en pantalla: coloca los dibujos, los mueve y responde a los gestos. */
 import * as Phaser from 'phaser';
 import { frames, url as atlasUrl } from 'virtual:atlas';
+import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
-import { facingFor, type Target } from '../logic/session.ts';
+import { facingFor } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
+import { Breath } from './breath.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
-import { Breath } from './breath.ts';
+import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
 import { Snow } from './snow.ts';
 import { Soundscape } from './soundscape.ts';
+import { targetAt } from './targets.ts';
+import { listenTouches } from './touch.ts';
 
-/** Tamaño mínimo de la zona táctil, en píxeles CSS. */
-const MIN_TOUCH = 44;
 /** Hasta esta distancia, un personaje que cambia de sitio va andando. */
 const WALK_MAX = 150;
 
@@ -26,6 +28,7 @@ export class WorldScene extends Phaser.Scene {
   furniture!: FurnitureSprites;
   private items!: ItemSprites;
   private lighting!: Lighting;
+  lens!: Lens;
   readonly ambient = new Ambient();
   soundscape!: Soundscape;
   private snow!: Snow;
@@ -43,66 +46,53 @@ export class WorldScene extends Phaser.Scene {
     this.load.once('loaderror', this.onFail);
     this.load.atlas('atlas', atlasUrl, { frames });
     this.load.image('background', backgroundUrl);
+    this.load.image('surroundings', surroundingsUrl);
   }
 
   create(): void {
-    const { session } = this.options;
+    const { session, parent, frozen, onFar } = this.options;
     if (!this.textures.exists('atlas') || !this.textures.exists('background')) return;
     this.cameras.main.setBackgroundColor('#1c2440');
+    this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
     this.items = new ItemSprites(this, this.lighting);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient);
     for (const c of session.world.map.characters) {
-      const actor = new Actor(this, c, c.facing ?? 'down');
+      const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c));
       this.actors.set(c.id, actor);
       this.lighting.add(actor.sprite, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
       this.bubbles.set(c.id, bubble);
     }
-    this.items.sync(session.itemsInWorld);
+    this.items.sync(session.itemsInSight);
     this.hero = new Actor(this, { id: session.state.hero, ...session.position }, session.state.facing);
     this.soundscape = new Soundscape(session);
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
-    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.tap(pointer));
+    this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
+    const release = listenTouches(parent, {
+      onTap: (at) => { if (!frozen()) this.tap(at); },
+      onDrag: (by) => { if (!frozen()) this.lens.drag(by); },
+      onRelease: (velocity) => { if (!frozen()) this.lens.fling(velocity); },
+    });
+    this.events.once('destroy', release);
     this.lighting.update(session.state.pos, Infinity);
-    this.follow();
+    this.lens.update(0, this.focus);
     this.onReady();
   }
 
-  private tap(pointer: Phaser.Input.Pointer): void {
-    const { session, frozen } = this.options;
-    if (frozen()) return;
-    const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
-    const target = this.targetAt(point.x, point.y);
-    const at = session.tap(target);
+  private tap(finger: Point): void {
+    const { session, using } = this.options;
+    const { lens, actors, furniture } = this;
+    const point = lens.worldAt(finger);
+    // Desde lejos todo es pequeño para el dedo: se va hasta allí y ya se tocará de cerca.
+    const at = session.tap(lens.far ? { kind: 'floor', ...point } : targetAt(point, lens.zoom, { session, actors, furniture, using: using() }));
+    lens.comeBack(this.focus);
     this.tweens.killTweensOf(this.marker);
     this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
     this.tweens.add({ targets: this.marker, alpha: 0, scale: 0.5, duration: 600 });
-  }
-
-  /** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. Las zonas táctiles nunca bajan de 44 px. */
-  private targetAt(x: number, y: number): Target {
-    const { session } = this.options;
-    const using = this.options.using();
-    const min = MIN_TOUCH / this.scale.zoom / 2;
-    let best: Target = { kind: 'floor', x, y };
-    let bestGap = Infinity;
-    const consider = (cx: number, cy: number, height: number, target: Target) => {
-      const inX = Math.abs(x - cx) <= Math.max(10, min);
-      const inY = Math.abs(y - cy) <= Math.max(height / 2, min);
-      const gap = Math.hypot(x - cx, y - cy);
-      if (inX && inY && gap < bestGap) {
-        best = target;
-        bestGap = gap;
-      }
-    };
-    for (const [id, actor] of this.actors) if (actor.visible) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
-    for (const item of session.itemsInWorld) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
-    if (best.kind !== 'floor') return best;
-    return this.furniture.at(x, y, min) ?? best;
   }
 
   update(_time: number, delta: number): void {
@@ -115,6 +105,8 @@ export class WorldScene extends Phaser.Scene {
     this.soundscape.listen(seconds, frozen());
     if (frozen()) {
       for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
+      for (const actor of this.actors.values()) actor.brighten(seconds);
+      this.lens.update(seconds, this.focus);
       return;
     }
     // Con el juego en marcha no hay ninguna conversación abierta.
@@ -128,8 +120,11 @@ export class WorldScene extends Phaser.Scene {
     this.soundscape.move(this.hero.animate(this.clock, walking && session.moving));
 
     for (const event of events) {
-      if (event.type === 'gained') this.items.keep(session.itemsInWorld);
+      if (event.type === 'gained') this.items.keep(session.itemsInSight);
       if (event.type === 'changed') this.outdated = true;
+      if (event.type === 'room' && event.first) this.discover();
+      // Quien habla tiene que verse.
+      if (event.type === 'scene') this.lens.comeBack(this.focus);
       const actor = event.type === 'scene' && event.id && this.actors.get(event.id);
       if (actor) {
         actor.facing = facingFor(this.hero.sprite.x - actor.sprite.x, this.hero.sprite.y - actor.sprite.y);
@@ -137,7 +132,7 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const actor of this.actors.values()) actor.animate(this.clock, actor.advance(seconds));
     if (events.length) this.furniture.refresh();
-    this.follow();
+    this.lens.update(seconds, this.focus);
     if (events.length) onEvents(events);
   }
 
@@ -157,34 +152,30 @@ export class WorldScene extends Phaser.Scene {
     this.breath.update(this.clock, this.hero, this.actors.values());
   }
 
+  /** Se entra por primera vez en una estancia: aparece quien está en ella y lo que se puede coger. */
+  private discover(): void {
+    const { session } = this.options;
+    for (const c of session.world.map.characters) this.actors.get(c.id)!.known = session.discovered(c);
+    // Si además algo ha cambiado de sitio, los objetos se colocan tras el diálogo, con el resto.
+    if (!this.outdated) this.items.sync(session.itemsInSight);
+  }
+
   private showChanges(): void {
     const { session } = this.options;
     this.outdated = false;
     this.furniture.sync();
-    this.items.sync(session.itemsInWorld);
+    this.items.sync(session.itemsInSight);
     for (const c of session.world.map.characters) {
       const actor = this.actors.get(c.id)!;
       const at = { x: actor.sprite.x, y: actor.sprite.y - 3 };
+      actor.known = session.discovered(c);
       actor.goTo(c, Math.hypot(c.x - at.x, c.y - at.y) <= WALK_MAX && session.world.clearLine(at, c, true));
       this.lighting.add(actor.sprite, c);
     }
   }
 
-  private follow(): void {
-    const { world } = this.options.session;
-    const camera = this.cameras.main;
-    const axis = (center: number, view: number, size: number) =>
-      Math.round(view >= size ? (size - view) / 2 : Phaser.Math.Clamp(center - view / 2, 0, size - view));
-    const { x, y } = this.hero.sprite;
-    camera.setScroll(axis(x, camera.width, world.width), axis(y - 12, camera.height, world.height));
-  }
-
-  screenOf(p: Point): Point {
-    const camera = this.cameras.main;
-    const rect = this.game.canvas.getBoundingClientRect();
-    return {
-      x: rect.left + (p.x - camera.scrollX) * this.scale.zoom,
-      y: rect.top + (p.y - camera.scrollY) * this.scale.zoom,
-    };
+  /** Lo que la cámara tiene que enseñar: el protagonista, a media altura. */
+  private get focus(): Point {
+    return { x: this.hero.sprite.x, y: this.hero.sprite.y - 12 };
   }
 }

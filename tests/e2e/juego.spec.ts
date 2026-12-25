@@ -147,6 +147,10 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
 
 test('el mundo suena: pasos, puerta, ambientes y perros', async ({ page }) => {
   await empezar(page);
+  // A velocidad normal: con la de las pruebas, un paseo corto acaba antes del primer paso.
+  await page.goto('./?debug');
+  await boton(page, 'Continuar').tap();
+  await expect(page.getByTestId('room')).not.toBeEmpty();
   const oido = () => page.evaluate(() => window.__juego.sounds());
   const ambiente = () => page.evaluate(() => window.__juego.around().sort());
   await tocar(page, { x: 140, y: 176 });

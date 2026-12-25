@@ -93,7 +93,6 @@ export function compile(sources: Sources = readSources()): Content {
   const story = compileStory(order.filter((id) => id in chapters).map((id) => [id, chapters[id]]), end.si, clauses, sounds, texts);
   clauses.finish(itemFile);
   const steps = sounds.steps(map.floors.map((f) => f.type));
-  sounds.finish();
   const languages = Object.entries(game.idiomas.fields()).map(([id, name]) => ({ id, name: name.text() }));
   if (languages.length === 0) game.idiomas.fail('hace falta al menos un idioma');
   const { texts: translated, missing } = compileTranslations(Object.values(folder('traducciones')), texts, languages.map((l) => l.id));
