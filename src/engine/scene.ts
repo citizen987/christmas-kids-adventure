@@ -7,11 +7,13 @@ import { facingFor } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
+import { Breath } from './breath.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
+import { Snow } from './snow.ts';
 import { targetAt } from './targets.ts';
 import { listenTouches } from './touch.ts';
 
@@ -27,6 +29,8 @@ export class WorldScene extends Phaser.Scene {
   private lighting!: Lighting;
   lens!: Lens;
   readonly ambient = new Ambient();
+  private snow!: Snow;
+  private breath!: Breath;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
@@ -61,6 +65,8 @@ export class WorldScene extends Phaser.Scene {
     }
     this.items.sync(session.itemsInSight);
     this.hero = new Actor(this, { id: session.state.hero, ...session.position }, session.state.facing);
+    this.snow = new Snow(this, session.world, this.lighting);
+    this.breath = new Breath(this, session.world);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
     const release = listenTouches(parent, {
@@ -91,7 +97,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.hero || paused()) return;
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
-    this.breathe();
+    this.breathe(seconds);
     if (frozen()) {
       for (const actor of [this.hero, ...this.actors.values()]) actor.animate(this.clock, false);
       for (const actor of this.actors.values()) actor.brighten(seconds);
@@ -126,7 +132,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** Lo que sigue en marcha aunque alguien esté hablando. */
-  private breathe(): void {
+  private breathe(seconds: number): void {
     const { talks } = this.options.session.state;
     const bob = Math.round(Math.sin(this.clock * 4));
     for (const [id, bubble] of this.bubbles) {
@@ -135,7 +141,10 @@ export class WorldScene extends Phaser.Scene {
     }
     this.furniture.animate(this.clock);
     this.items.animate(this.clock);
-    this.ambient.animate(this.clock, this.cameras.main.worldView);
+    const view = this.cameras.main.worldView;
+    this.ambient.animate(this.clock, view);
+    this.snow.update(seconds, view);
+    this.breath.update(this.clock, this.hero, this.actors.values());
   }
 
   /** Se entra por primera vez en una estancia: aparece quien está en ella y lo que se puede coger. */

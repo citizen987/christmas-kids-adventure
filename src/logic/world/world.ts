@@ -90,6 +90,12 @@ export class World {
     return this.map.zones.find((z) => z.rects.some(([a, b, w, h]) => contains(['rect', a, b, w, h], { x, y })))?.id;
   }
 
+  /** ¿Está al aire libre? */
+  isOpen(p: Point): boolean {
+    const id = this.zoneAt(p);
+    return !!this.map.zones.find((z) => z.id === id)?.open;
+  }
+
   roomAt(p: Point): RoomDef | undefined {
     return this.map.rooms.find((room) => room.shapes.some((s) => contains(s, p)));
   }

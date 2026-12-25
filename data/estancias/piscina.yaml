@@ -3,3 +3,8 @@ forma: [rect, 350, 602, 142, 154]
 luz_de: jardin # se iluminan a la vez
 muebles:
   - escalerilla: [384, 630]
+  - reflejo: [400, 662]
+  - reflejo: [456, 650]
+  - reflejo: [390, 706]
+  - reflejo: [443, 734]
+  - reflejo: [462, 694]

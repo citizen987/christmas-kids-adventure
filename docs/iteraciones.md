@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 18 — Mirar alrededor (0.18.0)
+## Iteración 19 — Mirar alrededor (0.19.0)
 
 **Análisis:** al enseñar el juego, la gente intenta desplazar y ampliar con los dedos. Cada intento hacía andar al protagonista, y pellizcar en el menú o en un diálogo ampliaba la página hasta cinco veces y dejaba el juego inutilizable.
 
@@ -19,6 +19,23 @@
 - ¿Se entiende la lupa?
 - ¿Se echa de menos ver a la familia a través de las puertas antes de entrar?
 - En iPhone: pellizcar en el menú, en la casa y en un diálogo.
+
+## Iteración 18 — Jardín vivo (0.18.0)
+
+**Entregado**
+
+- Nieva en el jardín, con copos de tres tamaños. Dentro de casa, nunca; desde dentro se ve caer fuera.
+- La fuente tiene agua: cae de taza en taza y hace ondas.
+- Las farolas respiran, con halo. El hielo de la piscina lanza reflejos. Sale humo de la chimenea de la cabaña.
+- A quien está fuera se le ve el aliento.
+- Tras probar la 15: el fuego y las luces del árbol van más lentos y con cambios más suaves.
+- Con «menos movimiento» en el móvil no hay nieve ni vaho.
+
+**Para probar**
+
+- El jardín entero: ¿la nieve ambienta o estorba para ver lo que se puede tocar?
+- La chimenea del salón y el árbol: ¿ahora van al ritmo que gusta?
+- ¿Va fluido el jardín en el móvil?
 
 ## Iteración 17 — El Pelusín (0.17.0)
 
@@ -69,6 +86,8 @@
 - ¿Se siguen distinguiendo los brillos de lo que se puede tocar?
 - Un diálogo largo junto a la chimenea.
 - ¿El móvil se calienta o gasta más que antes?
+
+**Resultado:** gusta. Se piden más lentos o suaves el fuego y las luces del árbol, y seguir con el jardín.
 
 ## Iteración 14.1 — Repaso del final (0.14.1)
 

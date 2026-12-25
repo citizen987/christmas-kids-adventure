@@ -36,7 +36,8 @@ Tres reglas mantienen las piezas separadas:
 | | `touch`, `targets` | Llevar los dedos a `gestures`; qué hay bajo un punto |
 | | `lens` | Llevar la cámara a Phaser: tamaño del lienzo y desplazamiento |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
-| | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces |
+| | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
+| | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | `src/audio/` | `player`, `sounds` | Hacer sonar una onda en el navegador; punto único para pedirlo |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |

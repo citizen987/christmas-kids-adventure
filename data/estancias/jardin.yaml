@@ -1,5 +1,6 @@
 nombre: Jardín
 forma: [rect, 28, 516, 492, 380]
+aire_libre: true # nieva y se ve el aliento
 luz:
   - [0, 0, 542, 48]
   - [0, 48, 162, 16]

@@ -14,6 +14,7 @@ huellas: {plano: suelo}
 huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
 escalerilla: {plano: suelo}
+reflejo: {plano: suelo, ritmo: 4}
 porton: {plano: suelo}
 cuadro: {plano: pared}
 cuadro_perro: {plano: pared}
@@ -51,8 +52,8 @@ aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
 banera: {base: [rect, 48, 22]}
 banera_vacia: {base: [rect, 48, 22]}
-chimenea: {base: [rect, 54, 14], ritmo: 8, resplandor: true}
-chimenea_piedra: {base: [rect, 54, 14], ritmo: 8, resplandor: true}
+chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true}
+chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true}
 sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
 banco: {base: [rect, 38, 10]}
@@ -70,7 +71,7 @@ pelusin: {base: [ellipse, 10, 6], ritmo: 6}
 isla_cocina: {base: [rect, 60, 20]}
 mesa_centro: {base: [rect, 40, 16], ritmo: 5}
 billar: {base: [rect, 80, 36]}
-arbol: {base: [ellipse, 30, 16], ritmo: 3}
+arbol: {base: [ellipse, 30, 16], ritmo: 2}
 sillon: {base: [ellipse, 28, 18]}
 sillon_izquierda: {base: [ellipse, 28, 18]}
 sillon_rojo: {base: [ellipse, 28, 18]}
@@ -90,10 +91,10 @@ puf: {base: [ellipse, 16, 10]}
 cama_perro: {base: [ellipse, 36, 18]}
 perchero: {base: [ellipse, 10, 7]}
 lampara: {base: [ellipse, 10, 7]}
-farola: {base: [ellipse, 10, 7]}
+farola: {base: [ellipse, 10, 7], ritmo: 3}
 seto: {base: [rect, 56, 16]}
 lenera: {base: [rect, 62, 20]}
-fuente: {base: [ellipse, 80, 38]}
+fuente: {base: [ellipse, 80, 38], ritmo: 8}
 abeto_grande: {base: [ellipse, 22, 12]}
 abeto: {base: [ellipse, 18, 10]}
 muneco_nieve: {base: [ellipse, 18, 10]}

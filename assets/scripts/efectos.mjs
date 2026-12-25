@@ -78,6 +78,15 @@ export const efectos = () => ({
     }
     return c;
   })(),
+  /** Copos de tres tamaños. La sombra azul los separa de la nieve del suelo. */
+  ...Object.fromEntries([['ww.', 'wws', '.ss'], ['.ww..', 'wwww.', 'wwwws', '.wwss', '..ss.'], ['.www..', 'wwwww.', 'wwwwws', 'wwwwws', '.wwwss', '..sss.']].map((filas, i) => [`copo_${i + 1}`,
+    new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, { w: '#ffffff', s: '#7d95c6' })])),
+  ...Object.fromEntries([[1, 6, 5], [2, 9, 7]].map(([n, w, h]) => [`vaho_${n}`, (() => {
+    const c = new Lienzo(w, h);
+    c.ellipse((w - 1) / 2, (h - 1) / 2, w / 2 - 0.4, h / 2 - 0.4, '#ffffff');
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (c.alpha(x, y)) c.px(x, y, x / w + y / h > 1.15 ? '#7f93c0' : '#ffffff', n === 1 ? 235 : 190);
+    return c;
+  })()])),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
   brillo: plano(9, 9, (c) => c.rect(4, 0, 1, 9, P.blanco).rect(0, 4, 9, 1, P.blanco).rect(3, 3, 3, 3, '#ffe9a8'), false),

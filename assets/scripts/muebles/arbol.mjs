@@ -2,7 +2,7 @@
 import { ruido } from '../lienzo.mjs';
 import { barra, bloque, bola, girar, llevar, retrato, torno } from '../modelo.mjs';
 import { animar } from './animado.mjs';
-import { M } from '../volumen.mjs';
+import { M, mezcla } from '../volumen.mjs';
 
 /** Regalo con lazo. `x, y` es el centro de su base. */
 const paquete = (papel, cinta, [x, y], [w, f, h], grados) => llevar(girar([
@@ -49,18 +49,19 @@ const BRILLO = ['#94562a', '#e8a030', '#ffc84a', '#ffe08a', '#fff8d8'];
 /** Las luces se avivan y se apagan por turnos, sin parpadeos: cada grupo va un cuarto de vuelta detrás del anterior. */
 const encender = (base) => {
   const luces = [];
+  const color = (x, y) => { const o = (y * base.w + x) * 4; return `#${[...base.data.subarray(o, o + 3)].map((v) => v.toString(16).padStart(2, '0')).join('')}`; };
   for (let y = 0; y < base.h; y++) for (let x = 0; x < base.w; x++) {
-    const o = (y * base.w + x) * 4;
-    const grupo = GRUPOS.indexOf(`#${[...base.data.subarray(o, o + 3)].map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+    const grupo = GRUPOS.indexOf(color(x, y));
     if (grupo >= 0) luces.push([x, y, grupo]);
   }
   const es = (x, y) => luces.some(([i, j]) => i === x && j === y);
   const centro = luces.map(([x, y]) => es(x - 1, y) && es(x + 1, y) && es(x, y - 1) && es(x, y + 1));
   return animar(base, (c, n, a) => luces.forEach(([x, y, grupo], i) => {
     const fuerza = 0.5 + 0.5 * Math.cos(a - (grupo * Math.PI) / 2);
-    // En lo más alto, un halo de un píxel sobre las ramas
-    if (fuerza > 0.8) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!es(x + i, y + j) && base.alpha(x + i, y + j)) c.px(x + i, y + j, '#f0b850');
-    c.px(x, y, BRILLO[Math.min(4, Math.round(fuerza * 3) + (centro[i] ? 1 : 0))]);
+    // Al avivarse, un halo de un píxel sobre las ramas
+    if (fuerza > 0.4) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!es(x + i, y + j) && base.alpha(x + i, y + j)) c.px(x + i, y + j, mezcla(color(x + i, y + j), '#f0b850', (fuerza - 0.4) * 1.2));
+    const nivel = fuerza * 3 + (centro[i] ? 1 : 0);
+    c.px(x, y, mezcla(BRILLO[Math.floor(nivel)], BRILLO[Math.min(4, Math.floor(nivel) + 1)], nivel % 1));
   }));
 };
 
