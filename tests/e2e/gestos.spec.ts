@@ -44,7 +44,7 @@ test('pellizcar no hace andar ni amplía la página', async ({ page }) => {
 
 test('la lupa aleja la vista; al tocar un sitio se va hasta allí y se acerca', async ({ page }) => {
   await empezar(page);
-  const ancho = () => page.evaluate(() => window.__juego.screenOf({ x: 100, y: 0 })!.x - window.__juego.screenOf({ x: 0, y: 0 })!.x);
+  const ancho = () => page.evaluate(() => Math.round(window.__juego.screenOf({ x: 100, y: 0 })!.x - window.__juego.screenOf({ x: 0, y: 0 })!.x));
   const cerca = await ancho();
   await boton(page, 'Ver la casa desde lejos').tap();
   await expect.poll(ancho).toBeLessThan(cerca * 0.7);
