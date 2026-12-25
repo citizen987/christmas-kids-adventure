@@ -12,10 +12,11 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm run dev` | Servidor de desarrollo |
 | `npm run check` | Todo: tipos, tests, compilación y pruebas en móvil |
 | `npm run datos` | Comprobar `data/` en un segundo. Dice archivo y lugar de cada fallo |
-| `npm test` | Tests de la lógica (menos de un segundo) |
+| `npm test` | Tests de la lógica (unos 15 segundos) |
 | `npm run test:e2e -- --project=vertical` | Pruebas con toques reales (`vertical` u `horizontal`) |
 | `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/estancias/`, `data/escenario.yaml` o `data/mobiliario.yaml`, porque el fondo lleva las sombras de los muebles |
 | `npm run assets -- roman sofa` | Redibujar solo esos |
+| `npm run sonidos` | Guardar los sonidos en WAV para oírlos |
 | `npm run capturas` | Rehacer `docs/capturas/` |
 
 `@playwright/test` está fijado a la versión del Chromium preinstalado en las sesiones en la nube. No la subas sin comprobarlo.
@@ -31,6 +32,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos. Los muebles y objetos con cuerpo se modelan con `modelo.mjs`, que da la perspectiva exacta.
 - **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con una sola letra, pixel y gruesa. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
+- **Los sonidos son recetas** en `data/sonidos.yaml`, sin grabaciones. Todo botón suena, y nada importante se dice solo con sonido. Ver `docs/sonido.md`.
 - **Ninguna pantalla se desplaza:** todo cabe en 360 × 603 (móvil con las barras del navegador), también con texto grande y tumbado. Lo comprueba `cabe()` en las pruebas.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
@@ -55,6 +57,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 |---|---|
 | Reglas, controles o pantallas | `docs/diseno.md` |
 | Historia, diálogos o puzles | `docs/guion.md` |
+| Sonidos | `docs/sonido.md` |
 | Lo que se puede escribir en una escena | `docs/escribir-el-guion.md` |
 | Estructura del código o de los datos | `docs/arquitectura.md`, `data/README.md` |
 | Una decisión con alternativas | `docs/decisiones.md` |

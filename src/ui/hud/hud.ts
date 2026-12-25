@@ -21,7 +21,7 @@ export class Hud {
 
   constructor({ onPause, onLook }: { onPause: () => void; onLook: () => void }) {
     this.magnifier = new Magnifier(onLook);
-    const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), onClick: onPause });
+    const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), sound: 'pausa', onClick: onPause });
     this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.magnifier.root, this.collections, this.toastBox, this.inventory.root);
   }
 

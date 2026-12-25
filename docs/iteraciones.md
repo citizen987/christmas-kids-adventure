@@ -1,8 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 17 — Mirar alrededor (0.17.0)
-
-La 16 es la de los sonidos, que lleva otra sesión.
+## Iteración 18 — Mirar alrededor (0.18.0)
 
 **Análisis:** al enseñar el juego, la gente intenta desplazar y ampliar con los dedos. Cada intento hacía andar al protagonista, y pellizcar en el menú o en un diálogo ampliaba la página hasta cinco veces y dejaba el juego inutilizable.
 
@@ -12,7 +10,7 @@ La 16 es la de los sonidos, que lleva otra sesión.
 - Lupa bajo la bola de pausa: se ve casi toda la casa. Al tocar un sitio desde lejos, se va hasta allí y la vista se acerca.
 - El toque cuenta al levantar el dedo y admite un poco de temblor.
 - Pellizcar ya no amplía la página ni hace andar.
-- Las personas y los objetos de las zonas sin visitar no se ven hasta entrar.
+- Las personas, los objetos y las pelusas de las zonas sin visitar no se ven hasta entrar.
 - De lejos, el escenario continúa con nieve por los lados.
 
 **Para probar**
@@ -21,6 +19,39 @@ La 16 es la de los sonidos, que lleva otra sesión.
 - ¿Se entiende la lupa?
 - ¿Se echa de menos ver a la familia a través de las puertas antes de entrar?
 - En iPhone: pellizcar en el menú, en la casa y en un diálogo.
+
+## Iteración 17 — El Pelusín (0.17.0)
+
+**Entregado**
+
+- Diez pelusas verdes repartidas por la casa y el jardín. Son opcionales, se cuentan aparte y se pueden coger desde el principio.
+- Después del final, el Pelusón las pide. Con las diez hace un Pelusín, que se queda dando saltitos a su lado en el comedor y contesta al tocarlo.
+- Damián y Elisa tienen frase nueva para el Pelusín.
+- Después del final, el otro niño dice en qué estancia queda alguna.
+- En el guion: `{reunir: [pelusas, 5]}`, para decir algo a mitad de una colección.
+
+**Para probar**
+
+- ¿Se ven las pelusas sin estorbar para jugar a lo principal?
+- ¿Apetece buscarlas después del final? ¿Bastan las pistas del otro niño?
+- ¿Hace gracia el Pelusín?
+
+## Iteración 16 — Sonidos de la interfaz (0.16.0)
+
+**Análisis:** cómo lo hacen otros juegos y guías de estilo, y qué se toma de cada uno, en [sonido](sonido.md).
+
+**Entregado**
+
+- 14 sonidos propios para botones, inventario, diálogos, objetos, regalos y final: madera, papel, cristal, campanillas y cascabeles.
+- Campanita en Ajustes y Pausa para dejarlos normales, suaves o en silencio. Se recuerda.
+- Cada sonido es una receta en `data/sonidos.yaml`; no hay grabaciones ni nada que descargar.
+- Cada componente trae su sonido, y las pruebas avisan si un botón se queda mudo.
+
+**Para probar**
+
+- Con el volumen del móvil a la mitad: ¿alguno cansa, molesta o casi no se oye?
+- ¿Se nota la diferencia entre avanzar y volver? ¿Hace ilusión coger un regalo?
+- En iPhone: con el interruptor de silencio no debería sonar, y al volver de otra app debería seguir sonando.
 
 ## Iteración 15 — Casa encendida (0.15.0)
 

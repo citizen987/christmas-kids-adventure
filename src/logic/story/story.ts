@@ -1,12 +1,14 @@
 import { castClauses, holds, type ConditionContext } from './conditions.ts';
 import { EFFECTS, type StoryEvent } from './effects.ts';
 import { matches } from './matches.ts';
-import { COMPANION, HERO, type Clause, type Scene, type Happening, type StoryData } from './types.ts';
+import { ANY, COMPANION, HERO, type Clause, type Scene, type Happening, type StoryData } from './types.ts';
 
 /** El guion con los papeles repartidos: ya se sabe quién es `yo` y quién `acompanante`. */
 export class Story {
   readonly scenes: Scene[];
   private readonly ending: Clause[];
+  /** Las mismas, según a qué responden. Se consulta mucho: así no se recorre todo el guion. */
+  private readonly index = new Map<string, Scene[]>();
 
   constructor(data: StoryData, cast: { hero: string; companion: string }) {
     const name = (id: string) => (id === HERO ? cast.hero : id === COMPANION ? cast.companion : id);
@@ -21,7 +23,10 @@ export class Story {
 
   /** Escenas que responden a algo, se cumplan o no sus condiciones. */
   on(trigger: Happening): Scene[] {
-    return this.scenes.filter((s) => matches(s.trigger, trigger));
+    const key = `${trigger.on} ${trigger.id}`;
+    let list = this.index.get(key);
+    if (!list) this.index.set(key, list = this.scenes.filter((s) => s.trigger.on === trigger.on && (s.trigger.id === trigger.id || s.trigger.id === ANY)));
+    return list.filter((s) => matches(s.trigger, trigger));
   }
 
   /** La primera que encaje. Las que no se repiten salen una sola vez. */

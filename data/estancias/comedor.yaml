@@ -23,5 +23,10 @@ muebles:
   - silla_espalda: [419, 339]
   - silla_espalda: [439, 339]
   - banqueta: [461, 342]
+  - pelusin: # Al lado del Pelusón, cuando se le devuelven las diez pelusas.
+      lugar: [484, 350]
+      estados:
+        - si: [{no: {marca: pelusin}}]
+          oculto: true
   - columna: [290, 238]
   - columna: [290, 351]

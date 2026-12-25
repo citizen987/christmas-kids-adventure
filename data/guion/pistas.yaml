@@ -2,13 +2,6 @@
 # Primero lo que esté a medias, de lo último a lo primero; luego, por dónde empezar otro regalo.
 
 # El final. Vale también para quien no le haya saludado: a estas alturas, el saludo ya no viene a cuento.
-despues_del_final:
-  cuando: {hablar: acompanante}
-  si: [{marca: fin}]
-  repite: true
-  dice:
-    - ¡Once en la mesa! Y a ti te toca la silla de la pieza que sobró.
-
 dar_paquete:
   cuando: {hablar: acompanante}
   si: [{tiene: paquete}]

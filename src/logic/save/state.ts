@@ -62,7 +62,7 @@ export function progress(game: Game, state: GameState) {
     missingPeople,
     /** Solo las empezadas, para no desvelar las demás. */
     collections: collections
-      .map(({ id, items }) => ({ id, icon: items[0], done: items.filter((i) => state.inventory.includes(i)).length, total: items.length }))
+      .map(({ id, items }) => ({ id, icon: map.items.find((i) => i.id === items[0])?.look ?? items[0], done: items.filter((i) => state.inventory.includes(i)).length, total: items.length }))
       .filter((c) => c.done > 0),
   };
 }

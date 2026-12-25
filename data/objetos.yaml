@@ -57,3 +57,19 @@ paquete:
   estados:
     - si: [{marca: invitado}]
       lugar: [419, 307]
+# Opcionales. El juego las llama pelusa_1, pelusa_2… en este orden; las pistas de guion/pelusas.yaml van igual.
+pelusa:
+  nombre: Pelusa verde
+  descripcion: Está calentita y hace cosquillas.
+  coleccion: pelusas
+  lugares:
+    - [52, 174] # cuarto de los niños
+    - [256, 140] # cuarto de los padres
+    - [372, 174] # cuarto de los abuelos
+    - [398, 134] # cuarto de los tíos
+    - [218, 408] # sala de juegos
+    - [298, 436] # recibidor
+    - [52, 346] # salón
+    - [507, 690] # jardín
+    - [372, 742] # piscina
+    - [84, 670] # cabaña

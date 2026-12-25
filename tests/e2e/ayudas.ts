@@ -8,6 +8,7 @@ interface Debug {
   items(): { id: string; x: number; y: number }[];
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
+  sounds(): string[];
   frame(type: string): number | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
@@ -41,14 +42,15 @@ export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?
   await expect(page.getByTestId('room')).toHaveText('Cuarto de los niños');
 }
 
-/** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien. */
+/** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien y suenan. */
 export async function cabe(page: Page, cual: string) {
   await expect(page.getByTestId(cual)).toBeVisible();
   await expect.poll(() => page.getByTestId(cual).evaluate((s) => ({
     alto: Math.max(0, s.scrollHeight - s.clientHeight),
     ancho: Math.max(0, s.scrollWidth - s.clientWidth),
     pequenos: [...s.querySelectorAll('button')].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).map((b) => b.textContent),
-  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [] });
+    mudos: [...s.querySelectorAll<HTMLElement>('button:not([data-sound])')].map((b) => b.textContent),
+  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], mudos: [] });
 }
 
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;
@@ -72,7 +74,8 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
         .some((c) => Math.abs(c.x - p.x) < 20 && Math.abs(c.y - 10 - p.y) < 20 && !game.discovered(c));
       // En una estancia sin visitar aún no se ve a nadie: el primer toque solo lleva hasta allí.
       if (visible(target)) return { at: game.screenOf(target)!, last: !escondido(target) };
-      const alone = (p: { x: number; y: number }) => game.characters().every((c) => Math.abs(c.x - p.x) > 16 || Math.abs(c.y - 14 - p.y) > 28);
+      const alone = (p: { x: number; y: number }) => game.characters().every((c) => Math.abs(c.x - p.x) > 16 || Math.abs(c.y - 14 - p.y) > 28)
+        && game.items().every((i) => Math.hypot(i.x - p.x, i.y - 8 - p.y) > 18);
       let from = game.state()!.pos;
       const points = game.route(target).flatMap((to) => {
         const n = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 6);

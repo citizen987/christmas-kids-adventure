@@ -1,4 +1,5 @@
 /** La partida en pantalla: une la sesión, el motor gráfico y los indicadores, y guarda. */
+import { sounds } from '../audio/sounds.ts';
 import { game, t } from '../content.ts';
 import type { GameView } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
@@ -59,7 +60,7 @@ export class Play {
 
   pause(): void {
     const { session } = this;
-    const { overlay } = this.app;
+    const { overlay, settings } = this.app;
     if (!session) return;
     this.save();
     if (overlay.isOpen) return;
@@ -71,6 +72,7 @@ export class Play {
     }));
     overlay.show(pausePanel({
       rooms, people, collections,
+      sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
       ...(missingRooms.length + missingPeople.length > 0 && { onPending: showPending }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
@@ -114,7 +116,14 @@ export class Play {
       if (event.type === 'room') hud.setRoom(t(`room.${event.id}`));
       if (event.type === 'used') hud.stopUsing();
       if (event.type === 'scene') scenes.push(event.lines);
-      if (event.type === 'gained') after.push(() => hud.toast(t('game.picked', { item: t(`item.${event.id}`) })));
+      if (event.type === 'gained') {
+        const treasure = game.content.collections.some((c) => c.items.includes(event.id));
+        after.push(() => {
+          hud.toast(t('game.picked', { item: t(`item.${event.id}`) }));
+          // Si con esto se acaba, ya suena el final.
+          if (!events.some((e) => e.type === 'finished')) sounds.play(treasure ? 'tesoro' : 'objeto');
+        });
+      }
       if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
@@ -132,6 +141,7 @@ export class Play {
   }
 
   private showEnding(): void {
+    sounds.play('final');
     this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art });
   }
 }

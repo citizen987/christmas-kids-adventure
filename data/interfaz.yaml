@@ -28,6 +28,11 @@ settings:
     label: Velocidad al caminar
     normal: Normal
     rapida: Rápida
+  sound:
+    label: Sonidos
+    normal: Normal
+    suave: Suave
+    no: "No"
   delete: Borrar partida
   back: Volver
 pause:

@@ -25,7 +25,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{hablar: elisa}` | tocar a un personaje |
 | `{coger: galleta}` | tocar un objeto. Sin escena, se coge y ya está; con escena, solo se coge si `hace` lo da |
 | `{entrar: cocina}` | entrar en una estancia |
-| `{reunir: regalos}` | conseguir lo último que faltaba de una colección |
+| `{reunir: regalos}` | conseguir lo último que faltaba de una colección. `{reunir: [pelusas, 5]}`, al llegar a cinco |
 | `{tocar: reloj}` | tocar un mueble. Si hay varios iguales, `{tocar: planta, en: bano}` elige la estancia |
 | `{usar: galleta, con: zuco}` | usar un objeto con un personaje, otro objeto o un mueble (también admite `en`). Si vale con varios: `con: [bruno, muneco_nieve]` |
 | `{usar: cualquiera}` | usar cualquier objeto donde no hay nada previsto |
@@ -122,6 +122,8 @@ pelusa:
   coleccion: pelusas
   lugares: [[80, 470], [330, 176], [462, 840]]
 ```
+
+Para saber cuál falta, `{no: {tiene: pelusa_3}}`. Así da pistas el otro niño en `pelusas.yaml`: van en el mismo orden que `lugares`.
 
 ## Que nadie se quede atascado
 

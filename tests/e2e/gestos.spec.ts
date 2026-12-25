@@ -75,10 +75,11 @@ test('a quien está en una estancia sin visitar no se le ve ni se le puede tocar
 
 test('tocar el suelo pegado a un botón no pulsa el botón', async ({ page }) => {
   await empezar(page);
-  const { x, y, width, height } = (await page.getByTestId('magnifier').boundingBox())!;
-  for (const [a, b] of [[x - 5, y + height / 2], [x + width / 2, y + height + 5]]) {
-    await page.touchscreen.tap(a, b);
-    await page.waitForTimeout(300);
-    await expect(boton(page, 'Ver la casa desde lejos')).toBeVisible();
+  const lupa = page.getByTestId('magnifier');
+  const { x, y, height } = (await lupa.boundingBox())!;
+  for (const lejos of [2, 5, 8, 11, 14, 20]) {
+    await page.touchscreen.tap(x - lejos, y + height / 2);
+    await page.waitForTimeout(100);
+    await expect(lupa, `a ${lejos} px`).not.toHaveClass(/lejos/, { timeout: 500 });
   }
 });

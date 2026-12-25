@@ -176,6 +176,9 @@ todas:
 completa:
   cuando: {reunir: bolas}
   dice: [No falta ninguna]
+primera:
+  cuando: {reunir: [bolas, 1]}
+  dice: [Una bola]
 `;
   const lejos = [{ marca: 'lejos' }];
   const change = {
@@ -227,9 +230,11 @@ completa:
 
   it('las colecciones se cuentan aparte del inventario', () => {
     const s = start('nora', game);
-    for (const id of ['bola_1', 'bola_2', 'galleta']) go(s, { kind: 'item', id });
+    expect(said(go(s, { kind: 'item', id: 'bola_1' }), game)).toEqual(['Una bola']);
+    expect(said(go(s, { kind: 'item', id: 'bola_2' }), game)).toBeUndefined();
+    go(s, { kind: 'item', id: 'galleta' });
     expect(usable(game, s.state)).toEqual(['galleta']);
-    expect(progress(game, s.state).collections).toEqual([{ id: 'bolas', icon: 'bola_1', done: 2, total: 3 }]);
+    expect(progress(game, s.state).collections).toEqual([{ id: 'bolas', icon: 'bola', done: 2, total: 3 }]);
     expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).toEqual(['Qué bien']);
     expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).not.toEqual(['Están todas']);
     // Al coger la última sale la escena de `reunir`, y ninguna antes.
@@ -249,6 +254,10 @@ completa:
 
   it('pedir más de los que hay en una colección', () => {
     expect(problems(chapter.replace('[bolas, 2]', '[bolas, 9]'), change as never)).toContain('entre 1 y 3');
+  });
+
+  it('una escena de `reunir` con más de los que hay', () => {
+    expect(problems(chapter.replace('[bolas, 1]', '[bolas, 9]'), change as never)).toContain('entre 1 y 3');
   });
 
   it('la partida que juega sola vuelve a una estancia ya visitada si allí pasa algo nuevo', () => {

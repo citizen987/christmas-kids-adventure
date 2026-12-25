@@ -1,5 +1,6 @@
 import type { Game } from '../game.ts';
 import { parseState } from './parse.ts';
+import { LEVELS, type Level } from '../sound/types.ts';
 import type { GameState } from './state.ts';
 
 export const SAVE_KEY = 'christmas-kids-adventure:partida';
@@ -8,6 +9,7 @@ export const SETTINGS_KEY = 'christmas-kids-adventure:ajustes';
 export interface Settings {
   text: 'normal' | 'grande';
   speed: 'normal' | 'rapida';
+  sound: Level;
   /** Sin elegir, se usa el del móvil. */
   language?: string;
 }
@@ -78,6 +80,7 @@ export class SaveManager {
     return {
       text: raw?.text === 'grande' ? 'grande' : 'normal',
       speed: raw?.speed === 'rapida' ? 'rapida' : 'normal',
+      sound: LEVELS.find((l) => l === raw?.sound) ?? 'normal',
       ...(this.game.languages.includes(raw?.language ?? '') && { language: raw!.language }),
     };
   }

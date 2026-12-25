@@ -17,7 +17,7 @@ export function listenTouches(element: HTMLElement, handlers: GestureHandlers): 
   on('pointermove', (e) => gestures.move(e.pointerId, at(e), e.timeStamp));
   on('pointerup', (e) => gestures.up(e.pointerId, at(e), e.timeStamp));
   on('pointercancel', (e) => gestures.cancel(e.pointerId));
-  // Sin esto, el navegador da por pulsado también el botón más cercano al dedo.
-  for (const type of ['touchstart', 'touchend'] as const) element.addEventListener(type, (e) => { if (e.cancelable) e.preventDefault(); }, { signal: stop.signal, passive: false });
+  // Un elemento que no atiende a los clics no cuenta para el navegador: le daría el toque al botón más cercano al dedo.
+  element.addEventListener('click', () => undefined, { signal: stop.signal });
   return () => stop.abort();
 }

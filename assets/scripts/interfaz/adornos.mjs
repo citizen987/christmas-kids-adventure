@@ -26,7 +26,33 @@ const lupa = (acerca) => dibujo(24, 26, (c) => {
 
 const LUCES = [M.rojo, M.oro, M.azul, M.naranja];
 
+/** Campanita dorada: con dos ondas, con una o tachada. La forma dice el volumen, no el color. */
+const campana = (ondas) => dibujo(26, 24, (c) => {
+  const medio = 12.5;
+  c.rect(11, 1, 4, 1, M.oro[4]).rect(10, 2, 1, 2, M.oro[4]).rect(15, 2, 1, 2, M.oro[2]).rect(11, 4, 4, 1, M.oro[2]);
+  const anchos = [2, 3, 3.5, 4, 4, 4, 4.5, 4.5, 4.5, 5, 5.5, 6.5, 6.5];
+  anchos.forEach((r, j) => {
+    for (let x = Math.ceil(medio - r); x <= medio + r; x++) {
+      const n = (x - medio) / r;
+      const v = j === 11 ? 0.95 - 0.3 * n : j === 12 ? 0.3 : 0.72 - 0.42 * n - (n < -0.7 ? 0.25 : 0);
+      c.px(x, 5 + j, tono(M.oro, v, x, j));
+    }
+  });
+  esfera(c, medio, 19.5, 2, 2, M.rojo, 0.1);
+  c.rect(10, 8, 1, 5, '#fff6d6');
+  for (const [lejos, alto] of [[0, 3], [4, 7]].slice(0, ondas)) for (const s of [-1, 1]) {
+    const x = s < 0 ? 5 - lejos : 20 + lejos;
+    c.rect(x, 10 - Math.floor(alto / 2), 1, alto, PAPEL[4]).px(x - s, 9 - Math.floor(alto / 2), PAPEL[4]).px(x - s, 10 + Math.ceil(alto / 2), PAPEL[4]);
+  }
+  // El aspa, junto a la campana, como en los mandos de volumen.
+  if (!ondas) for (let i = 0; i < 5; i++) c.px(20 + i, 8 + i, PAPEL[4]).px(24 - i, 8 + i, PAPEL[4]);
+});
+
 export const adornos = () => ({
+  campana_normal: campana(2),
+  campana_suave: campana(1),
+  campana_no: campana(0),
+
   acebo: dibujo(30, 16, (c) => {
     hoja(c, 1, 1, 1); hoja(c, 28, 1, -1);
     for (const [x, y] of [[12, 7], [17.5, 7], [14.7, 11.5]]) { esfera(c, x, y, 2.7, 2.7, M.rojo, 0.05); c.px(x - 1, y - 1, '#ffe3d0'); }

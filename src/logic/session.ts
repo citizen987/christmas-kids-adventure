@@ -228,12 +228,13 @@ export class Session {
     this.checkFinished(events);
   }
 
-  /** Si lo que se acaba de coger completa una colección, sale su escena. */
+  /** Al coger algo de una colección, sale la escena de los que se llevan, si la hay. */
   private checkCollections(events: GameEvent[]): void {
     const gained = events.flatMap((e) => (e.type === 'gained' ? [e.id] : []));
     for (const { id, items } of this.game.content.collections) {
-      if (!items.some((i) => gained.includes(i)) || !items.every((i) => this.state.inventory.includes(i))) continue;
-      this.play(this.story.find({ on: 'reunir', id }, this.context), events);
+      const fresh = items.filter((i) => gained.includes(i)).length;
+      const have = items.filter((i) => this.state.inventory.includes(i)).length;
+      for (let count = have - fresh + 1; count <= have; count++) this.play(this.story.find({ on: 'reunir', id, count }, this.context), events);
     }
   }
 

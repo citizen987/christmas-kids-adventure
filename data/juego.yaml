@@ -15,10 +15,10 @@ acompanante:
       dibujo: acompanante_sentado
 
 # Objetos que se cuentan juntos y no ocupan inventario. Cada uno dice de cuál es en objetos.yaml.
-colecciones: {regalos: Regalos}
+colecciones: {regalos: Regalos, pelusas: Pelusas}
 
 # Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
-capitulos: [final, inicio, regalo_rojo, regalo_azul, regalo_dorado, regalo_morado, pistas, saludos, muebles, respuestas]
+capitulos: [pelusas, final, inicio, regalo_rojo, regalo_azul, regalo_dorado, regalo_morado, pistas, saludos, muebles, respuestas]
 
 # Cuándo se acaba y qué se dice.
 final:

@@ -6,7 +6,7 @@ export class Magnifier {
   readonly root: HTMLButtonElement;
 
   constructor(onLook: () => void) {
-    this.root = el('button', { type: 'button', class: 'lupa', 'data-testid': 'magnifier', onClick: onLook });
+    this.root = el('button', { type: 'button', class: 'lupa', 'data-testid': 'magnifier', sound: 'elegir', onClick: onLook });
     this.far = false;
   }
 

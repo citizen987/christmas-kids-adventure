@@ -31,6 +31,9 @@ test('capturas', async ({ page }) => {
   await empezar(page);
   await page.waitForTimeout(400);
   await foto(page, '03-cuarto-ninos');
+  await page.getByTestId('magnifier').tap();
+  await page.waitForTimeout(1000);
+  await foto(page, '34-de-lejos');
   await en(page, 180, 300);
   await foto(page, '04-salon');
   const nota = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('nota')[0])!);
@@ -139,4 +142,9 @@ test('capturas', async ({ page }) => {
   await page.getByTestId('message').getByRole('button').tap();
   await page.waitForTimeout(1000);
   await foto(page, '31-peluson-peinado');
+  const tufts = Array.from({ length: 10 }, (_, i) => `pelusa_${i + 1}`);
+  await en(page, 246, 164, 'right', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
+  await foto(page, '32-pelusas');
+  await en(page, 440, 346, 'up', [...gifts, ...tufts], { taken: [...gifts, ...tufts], flags: ['invitado', 'fin', 'pelusin'], finished: true });
+  await foto(page, '33-pelusin');
 });

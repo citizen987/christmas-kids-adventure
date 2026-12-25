@@ -66,6 +66,7 @@ silla_izquierda: {base: [rect, 14, 12]}
 silla_espalda: {base: [rect, 14, 8]}
 banqueta: {base: [rect, 14, 28]}
 regalos_arbol: {base: [rect, 32, 10]}
+pelusin: {base: [ellipse, 10, 6], ritmo: 6}
 isla_cocina: {base: [rect, 60, 20]}
 mesa_centro: {base: [rect, 40, 16], ritmo: 5}
 billar: {base: [rect, 80, 36]}
