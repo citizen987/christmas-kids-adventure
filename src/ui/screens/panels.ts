@@ -11,8 +11,8 @@ export function confirmPanel(o: { title: string; text: string; ok: string; onOk:
       button(o.ok, o.onOk, 'peligro')));
 }
 
-export function messagePanel(o: { title: string; text: string; ok: string; character: string; onOk: () => void }): HTMLElement {
+export function messagePanel(o: { title: string; text: string; ok: string; characters: string[]; onOk: () => void }): HTMLElement {
   return el('section', { class: 'velo', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title, 'data-testid': 'message' },
     el('div', { class: 'panel carta' },
-      picture(portrait(o.character), 4), el('h2', {}, o.title), el('p', {}, o.text), button(o.ok, o.onOk, 'principal')));
+      o.characters.length > 1 ? el('div', { class: 'foto' }, ...o.characters.map((c) => picture(portrait(c), 2))) : picture(portrait(o.characters[0]), 4), el('h2', {}, o.title), el('p', {}, o.text), button(o.ok, o.onOk, 'principal')));
 }

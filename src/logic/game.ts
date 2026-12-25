@@ -74,8 +74,10 @@ export class Game {
     let map = this.maps.get(hero);
     if (!map) {
       const name = (id: string) => (id === COMPANION ? this.companionOf(hero) : id);
+      // «acompanante_sentado» es la postura de quien acompañe.
+      const look = (id: string) => (id.startsWith(`${COMPANION}_`) ? this.companionOf(hero) + id.slice(COMPANION.length) : id);
       const cast = <T extends Thing>(thing: T): T =>
-        (thing.states ? { ...thing, states: thing.states.map((s) => ({ ...s, when: castClauses(s.when, name) })) } : thing);
+        (thing.states ? { ...thing, states: thing.states.map((s) => ({ ...s, when: castClauses(s.when, name), ...(s.look && { look: look(s.look) }) })) } : thing);
       const { characters, items, furniture } = this.content.map;
       this.maps.set(hero, map = {
         ...this.content.map,

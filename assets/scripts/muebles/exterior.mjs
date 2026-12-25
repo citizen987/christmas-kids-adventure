@@ -1,10 +1,10 @@
 /** Muebles: jardín, piscina y cabaña, menos las plantas. */
 import { regaloDorado } from '../efectos.mjs';
-import { Lienzo, ruido } from '../lienzo.mjs';
-import { barra, bloque, bola, girar, llevar, mullido, pintar, retrato, torno, vaciar, veta } from '../modelo.mjs';
-import { M, contorno } from '../volumen.mjs';
+import { ruido } from '../lienzo.mjs';
+import { barra, bloque, bola, girar, llevar, mullido, retrato, torno, vaciar, veta } from '../modelo.mjs';
+import { M } from '../volumen.mjs';
 import { PANTALLA } from './dormitorios.mjs';
-import { fuego } from './piezas.mjs';
+import { animar, hoguera, llama } from './animado.mjs';
 
 const mod = (a, n) => ((a % n) + n) % n;
 const NEGRO = M.carbon.map(() => '#1a0f1c');
@@ -91,7 +91,7 @@ const chimenea = () => {
   return [
     vaciar(bloque(M.piedra, [0, 0, 0], [50, 17, 42], 1.4, canto), boca, NEGRO), { m: M.piedra, d: (x, y, z) => Math.max(boca.d(x, 9, z) - 2.8, -boca.d(x, 9, z), Math.abs(y - 8.4) - 1.2) * 0.8, tono: () => 0.22 },
     bloque(M.piedra, [0, -4, 42], [24, 10, 32], 1.4, canto), bloque(M.madera, [0, 1, 41], [55, 20, 4], 1.6, { tono: veta }), bloque(M.piedra, [0, 10, 0], [40, 6, 2], 0.7), nieve([0, -4, 74], [14.4, 7.4, 3.4], 4),
-    torno(M.oro, [-20, 3, 45], 1.2, 2.8), torno(M.rojo, [-20, 3, 46], 9, 1.7), bola(PANTALLA, [-20, 3, 57.6], [0.9, 0.9, 1.9], { tono: () => 0.4 }), bola(M.azul, [19, 3, 50], 4.6), bola(M.oro, [19, 3, 55], 1.1),
+    torno(M.oro, [-20, 3, 45], 1.2, 2.8), torno(M.rojo, [-20, 3, 46], 9, 1.7), bola(M.azul, [19, 3, 50], 4.6), bola(M.oro, [19, 3, 55], 1.1),
   ];
 };
 
@@ -108,5 +108,5 @@ export const exterior = () => ({
   piedra: retrato(30, 28, [rugosa(mullido(M.piedra, [0, 0, 5], [13, 10, 9], 2.6), 0.9, 0.42), rugosa(mullido(M.piedra, [-8, 5, 3], [6, 5, 5], 2.6), 0.6, 0.6), nieve([-1, -2, 12.6], [8.6, 6.4, 2.6])], 10),
   escalerilla: retrato(24, 38, [...[-8, 8].flatMap((x) => [barra(M.metal, [x, 0, 0], [x, 0, 34], 1.3), barra(M.metal, [x, 0, 34], [x, -4, 38], 1.3), barra(M.metal, [x, -4, 38], [x, -8, 34], 1.3)]), ...[6, 15, 24].map((z) => bloque(M.metal, [0, 0.4, z], [15, 3.4, 1.8], 0.6))], 3),
   cajas: retrato(42, 48, [...caja(20, 15, 18, [-8.4, 0, 0], 4), ...caja(17, 14, 15, [10.6, 1, 0], -9), ...caja(18, 13, 14, [-2, -1, 18], -14)], 9),
-  chimenea_piedra: contorno((() => { const c = pintar(new Lienzo(60, 70), chimenea(), 30, 59); fuego(c, 29.5, 54, 1.05); return c; })()),
+  chimenea_piedra: animar(retrato(60, 70, chimenea(), 11), (c, n, a) => { hoguera(c, 29, 58, 1, a); llama(c, 9, 20, a); }),
 });

@@ -60,17 +60,17 @@
   ca: Fa olor de canyella. Li falta un peu, però somriu igual.
   en: It smells of cinnamon. It's missing a foot, but it's still smiling.
 
-- es: ¡Tres regalos a salvo!
-  ca: Tres regals fora de perill!
-  en: Three presents are safe!
+- es: ¡Feliz Navidad!
+  ca: Bon Nadal!
+  en: Merry Christmas!
 
-- es: Has recorrido toda la casa y has saludado a todo el mundo. El último regalo llegará en las próximas versiones.
-  ca: Has recorregut tota la casa i has saludat tothom. L'últim regal arribarà en les properes versions.
-  en: You've explored the whole house and said hello to everyone. The last present is coming in a future version.
+- es: Los regalos, bajo el árbol. La familia, en la mesa. Y el Pelusón, por fin, peinado.
+  ca: Els regals, sota l'arbre. La família, a taula. I el Pelusón, per fi, pentinat.
+  en: The presents are under the tree. The family is at the table. And Pelusón has finally combed his hair.
 
-- es: Seguir paseando
-  ca: Continua passejant
-  en: Keep exploring
+- es: Quedarse a la sobremesa
+  ca: Quedar-se a la sobretaula
+  en: Stay a bit longer
 
 - es: Regalos
   ca: Regals
@@ -123,3 +123,27 @@
 - es: Todavía tiene un poco de nieve. Ha sido un gran sombrero.
   ca: Encara té una mica de neu. Ha estat un gran barret.
   en: There's still some snow on it. It made a great hat.
+
+- es: Bastón de Román
+  ca: Bastó d'en Román
+  en: Román's walking stick
+
+- es: Sirve para andar, para señalar y para que nadie se siente en su sillón.
+  ca: Serveix per caminar, per assenyalar i perquè ningú no segui a la seva butaca.
+  en: Good for walking, for pointing and for keeping people out of his armchair.
+
+- es: Regalo morado
+  ca: Regal lila
+  en: Purple present
+
+- es: Huele a champú de fresa. Es el regalo más limpio del mundo.
+  ca: Fa olor de xampú de maduixa. És el regal més net del món.
+  en: It smells of strawberry shampoo. It's the cleanest present in the world.
+
+- es: Paquete pequeño
+  ca: Paquet petit
+  en: Little parcel
+
+- es: En la etiqueta pone «Para el Pelusón». Pesa poco y hace ras, ras.
+  ca: A l'etiqueta hi diu «Per al Pelusón». Pesa poc i fa ras, ras.
+  en: The label says "For Pelusón". It's light and makes a scratchy sound.

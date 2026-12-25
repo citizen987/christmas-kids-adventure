@@ -5,6 +5,9 @@ import { el } from './dom.ts';
 /** Un personaje de frente. */
 export const portrait = (character: string) => `personaje/${character}/down/0`;
 
+/** Su cara, para los diálogos. */
+export const face = (character: string) => picture(`retrato/${character}`, 2);
+
 const sheet = new Image();
 sheet.src = atlasUrl;
 const sheetReady = sheet.decode().catch(() => undefined);

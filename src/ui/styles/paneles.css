@@ -10,6 +10,9 @@
   border: 0 solid transparent;
 }
 .panel .dibujo { margin: 0 auto; }
+/* Foto de grupo, con el mismo marco que la portada. */
+.foto { flex-wrap: wrap; row-gap: 4px; }
+.foto > .dibujo { margin: 0; }
 
 .libro {
   padding: 22px 32px 34px 28px;
@@ -140,12 +143,12 @@ h3 { font-size: 1em; color: var(--rojo); }
 .sitios li:not(:last-child)::after { content: ' · '; color: var(--rojo); }
 
 .secundarios { display: grid; gap: inherit; }
-@media (max-height: 520px) { .falta { gap: 0; line-height: 1.15; } .caras .dibujo { zoom: 0.75; } .caras { gap: 2px; } }
+@media (max-height: 520px) { .panel > .foto { margin-top: 0; padding: 4px; } .foto > .dibujo { zoom: 0.5; } .falta { gap: 0; line-height: 1.15; } .caras .dibujo { zoom: 0.75; } .caras { gap: 2px; } }
 
 /* Con el móvil tumbado, el papel se ensancha y el contenido va en dos columnas. */
 @media (orientation: landscape) and (max-height: 520px) {
   .panel { width: min(100%, 31em); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; align-items: end; }
-  .panel > :is(h2, p, .secundarios, .dibujo, .progreso, .ajuste:first-of-type, .boton:only-of-type) { grid-column: 1 / -1; }
+  .panel > :is(h2, p, .foto, .secundarios, .dibujo, .progreso, .ajuste:first-of-type, .boton:only-of-type) { grid-column: 1 / -1; }
   .libro { padding: 14px 28px 26px 24px; }
   .libro h2 { margin: -28px -36px 0 -32px; }
   .ajuste { gap: 0; }

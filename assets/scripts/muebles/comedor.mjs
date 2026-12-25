@@ -1,6 +1,7 @@
-/** Muebles: la mesa del comedor, puesta para la cena, con sus sillas. */
-import { girar, pintar } from '../modelo.mjs';
+/** Muebles: la mesa del comedor, puesta para la comida, y sus once asientos. Van aparte para que alguien se siente entre medias. */
+import { girar, retrato } from '../modelo.mjs';
 import { M, cilindro, cojin, dibujo, esfera, tono } from '../volumen.mjs';
+import { animar, llama } from './animado.mjs';
 import { banqueta, silla } from './asientos.mjs';
 
 const plato = (c, x, y) => c.ellipse(x + 1, y + 1.5, 6, 4, M.blanco[2]).ellipse(x, y, 6, 4, M.verde[3]).ellipse(x, y, 5, 3.2, M.blanco[5]).ellipse(x, y, 3.2, 1.9, M.blanco[2]).ellipse(x, y + 0.4, 2.8, 1.4, M.blanco[4]);
@@ -21,20 +22,21 @@ const cena = (c, x, y) => {
   plato(c, x + 9, y + 19); plato(c, x + 91, y + 19);
   c.ellipse(x + 50, y + 22, 12, 5, M.rojo[1]).ellipse(x + 49, y + 20, 12, 5.5, M.metal[4]).ellipse(x + 49, y + 19.5, 9.5, 4, M.metal[2]);
   esfera(c, x + 49, y + 14, 9, 6.5, M.pino); esfera(c, x + 40, y + 17, 3, 2.4, M.pino, 0.1); esfera(c, x + 58, y + 17, 3, 2.4, M.pino, 0.05);
-  for (const i of [27, 69]) { c.ellipse(x + i + 1, y + 21, 4, 2, M.oro[2]).ellipse(x + i + 1, y + 20, 4, 2, M.oro[4]); cilindro(c, x + i, y + 11, 3, 9, M.crema); c.rect(x + i + 1, y + 7, 1, 4, '#ffc84a').px(x + i + 1, y + 7, '#fff3c4'); }
+  for (const i of [27, 69]) { c.ellipse(x + i + 1, y + 21, 4, 2, M.oro[2]).ellipse(x + i + 1, y + 20, 4, 2, M.oro[4]); cilindro(c, x + i, y + 11, 3, 9, M.crema); }
 };
 
+const asiento = (piezas, grados = 0) => retrato(30, 42, girar(piezas, grados), 10);
+
 export const comedor = () => ({
-  mesa_comedor: dibujo(142, 95, (c) => {
-    const [x, y] = [20, 24];
-    // Casi rectas: alguien se ha levantado sin recogerla.
-    const poner = (cx, cy, grados) => pintar(c, girar(silla(), grados), cx, cy);
-    [[38, 0], [58, -9], [78, 0], [98, 7]].forEach(([cx, g]) => poner(cx, 28, g));
-    poner(13, 61, 90); poner(128, 61, -90);
-    c.rect(x + 9, y + 42, 84, 12, M.oscura[0]);
-    mantel(c, x, y); cena(c, x, y);
-    [[38, 180], [58, 180], [78, 170], [98, 180]].forEach(([cx, g]) => poner(cx, 88, g));
-    // La banqueta que nadie recuerda haber comprado
-    pintar(c, banqueta, 119, 87);
-  }),
+  mesa_comedor: animar(dibujo(105, 56, (c) => {
+    c.rect(11, 43, 84, 12, M.oscura[0]);
+    mantel(c, 2, 1); cena(c, 2, 1);
+  }), (c, n, a) => { llama(c, 30, 11, a); llama(c, 72, 11, a, 2); }),
+  silla: asiento(silla()),
+  silla_torcida: asiento(silla(), -9),
+  silla_derecha: asiento(silla(), 90),
+  silla_izquierda: asiento(silla(), -90),
+  silla_espalda: asiento(silla(), 180),
+  // La que nadie recuerda haber comprado
+  banqueta: asiento(banqueta),
 });

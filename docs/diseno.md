@@ -9,7 +9,7 @@ Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha esc
 ## Reglas
 
 - **Un único escenario**, sin niveles ni fases: casa de una planta y jardín, conectados y accesibles desde el principio.
-- **Para terminar** hay que visitar todas las estancias y hablar al menos una vez con todos los personajes, perros incluidos. El guion añadirá los regalos y los puzles.
+- **Para terminar** hay que recuperar los cuatro regalos, hablar con el Pelusón en su cabaña y darle su paquete en la comida. Visitar todas las estancias y saludar a todos es opcional; la pausa dice lo que falta.
 - **Protagonista** a elegir, Aleix o Nora, con nombre editable (12 caracteres). El otro aparece como personaje.
 
 ## Escenario
@@ -25,7 +25,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 ### Cómo se distingue una estancia de otra
 
-- **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel.
+- **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel. La de casa tiene además dos hojas rojas, abiertas contra la fachada: nunca ocupan el paso.
 - **Qué estancia es:** cada una tiene su suelo; los dormitorios, además, su color de pared. Salón y comedor comparten espacio: los separan dos columnas, un listón y distinto parqué.
 - **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos, los bocadillos y los brillos no se atenúan, porque indican a dónde ir. El nombre de la estancia salta al cambiar.
 - Salón y comedor se iluminan juntos; jardín y piscina, también.
@@ -106,6 +106,9 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Rampas de seis tonos** por material (`assets/scripts/volumen.mjs`): las sombras tiran a violeta y los brillos a amarillo.
 - **Contorno teñido** del color de cada objeto, no negro.
 - **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
+- **Ambiente vivo:** fuego, velas, vapor, luces del árbol y péndulo se mueven en bucles cortos y lentos, también durante los diálogos. En pausa, todo quieto. Nada parpadea con fuerza: el destello blanco queda reservado para lo que se puede tocar. Si el móvil pide menos movimiento, no se mueve.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 
-Cada personaje tiene su cuerpo: Román es bajito y muy barrigón; Elisa, menuda; Damián, alto y con barba cerrada; Bruno, ancho y con barba larga; Livia, mediana; Sira, alta y delgada; Nora, de la estatura de Aleix.
+Cada personaje tiene su cuerpo y su cara: Román, corpulento, calvo, con barba gris y gafas oscuras; Elisa, melena corta granate, gafas claras y delantal; Damián, alto, pelo corto y barba cerrada negros; Livia, media melena castaña con flequillo y gafas claras; Sira, melena larga y lisa y gafas negras; Bruno, ancho, cabeza rapada, barba corta y gafas finas; Aleix, flequillo castaño claro; Nora, melena ondulada con lazo, de la estatura de Aleix.
+
+La cámara de las personas es más baja que la de los muebles (20° en vez de 43°): se les ve la cara y no la coronilla. En los diálogos, todos salen con un retrato más detallado. Zuco es canela, con antifaz negro y pechera blanca; Siro, blanco, con ojeras y los dientes de abajo fuera.

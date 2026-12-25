@@ -188,7 +188,7 @@ export class Reach {
    * y a ser posible de lado, para no taparlo.
    */
   besides(p: Point): Point | undefined {
-    for (const radius of [17, 23, 30, 38]) {
+    for (const radius of [17, 23, 30, 38, 48]) {
       let best: Point | undefined;
       let bestCost = Infinity;
       for (let k = 0; k < AROUND; k++) {

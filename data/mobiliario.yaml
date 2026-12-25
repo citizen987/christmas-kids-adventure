@@ -1,6 +1,8 @@
 # Tipos de mueble. Cada uno tiene su dibujo en assets/graficos/mueble/.
 #   base: hueco que ocupa en el suelo, [forma, ancho, alto], apoyado en su punto.
 #   plano: no estorba. "suelo" y "pared" van pintados en el fondo; "dintel" es un marco por el que se pasa.
+#   ritmo: se mueve solo, a tantos dibujos por segundo. Su tira de ocho está en assets/graficos/animacion/.
+#   resplandor: alumbra el suelo con la luz viva del fuego.
 alfombra_grande: {plano: suelo}
 alfombra_comedor: {plano: suelo}
 alfombra_oro: {plano: suelo}
@@ -9,6 +11,7 @@ alfombra_juegos: {plano: suelo}
 alfombrilla: {plano: suelo}
 nota: {plano: suelo}
 huellas: {plano: suelo}
+huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
 escalerilla: {plano: suelo}
 porton: {plano: suelo}
@@ -18,15 +21,12 @@ espejo: {plano: pared}
 diana: {plano: pared}
 calcetines: {plano: pared}
 banderines: {plano: pared}
-aplique: {plano: pared}
+aplique: {plano: pared, ritmo: 6}
 ventana_cortina: {plano: pared}
 ventana: {plano: pared}
 ventana_luz: {plano: pared}
 tacos: {plano: pared}
 campana: {plano: pared}
-corona: {plano: pared}
-puerta_izquierda: {plano: pared}
-puerta_derecha: {plano: pared}
 puerta_ninos: {plano: dintel}
 puerta_padres: {plano: dintel}
 puerta_abuelos: {plano: dintel}
@@ -37,6 +37,8 @@ puerta_recibidor: {plano: dintel}
 puerta_cocina: {plano: dintel}
 puerta_casa: {plano: dintel}
 puerta_cabana: {plano: dintel}
+hoja_izquierda: {base: [rect, 20, 8]}
+hoja_derecha: {base: [rect, 20, 8]}
 columna: {base: [ellipse, 12, 8]}
 litera: {base: [rect, 48, 24]}
 cama_doble: {base: [rect, 50, 46]}
@@ -48,28 +50,37 @@ armario: {base: [rect, 32, 12]}
 aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
 banera: {base: [rect, 48, 22]}
-chimenea: {base: [rect, 54, 14]}
-chimenea_piedra: {base: [rect, 54, 14]}
+banera_vacia: {base: [rect, 48, 22]}
+chimenea: {base: [rect, 54, 14], ritmo: 8, resplandor: true}
+chimenea_piedra: {base: [rect, 54, 14], ritmo: 8, resplandor: true}
 sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
 banco: {base: [rect, 38, 10]}
 trineo: {base: [rect, 38, 10]}
-mesa_comedor: {base: [rect, 128, 54]}
+mesa_comedor: {base: [rect, 104, 40], ritmo: 6}
+# La base de cada asiento decide quién se ve delante: el respaldo, la persona o la mesa.
+silla: {base: [rect, 14, 22]}
+silla_torcida: {base: [rect, 14, 22]}
+silla_derecha: {base: [rect, 14, 12]}
+silla_izquierda: {base: [rect, 14, 12]}
+silla_espalda: {base: [rect, 14, 8]}
+banqueta: {base: [rect, 14, 28]}
+regalos_arbol: {base: [rect, 32, 10]}
 isla_cocina: {base: [rect, 60, 20]}
-mesa_centro: {base: [rect, 40, 16]}
+mesa_centro: {base: [rect, 40, 16], ritmo: 5}
 billar: {base: [rect, 80, 36]}
-arbol: {base: [ellipse, 30, 16]}
+arbol: {base: [ellipse, 30, 16], ritmo: 3}
 sillon: {base: [ellipse, 28, 18]}
 sillon_izquierda: {base: [ellipse, 28, 18]}
 sillon_rojo: {base: [ellipse, 28, 18]}
 nevera: {base: [rect, 20, 12]}
 encimera: {base: [rect, 16, 14]}
-horno: {base: [rect, 16, 14]}
+horno: {base: [rect, 16, 14], ritmo: 5}
 fregadero: {base: [rect, 16, 14]}
 mesilla: {base: [rect, 16, 11]}
 lavabo: {base: [rect, 16, 11]}
 vater: {base: [rect, 16, 11]}
-reloj: {base: [rect, 16, 11]}
+reloj: {base: [rect, 16, 11], ritmo: 5}
 maletas: {base: [rect, 28, 12]}
 cajas_juegos: {base: [rect, 28, 12]}
 planta: {base: [ellipse, 16, 10]}

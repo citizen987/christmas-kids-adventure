@@ -1,0 +1,133 @@
+# Diálogos de guion/final.yaml.
+
+- es: ¡Los cuatro regalos! Ya están todos. Pero… ¿quién los escondió?
+  ca: Els quatre regals! Ja hi són tots. Però… qui els va amagar?
+  en: All four presents! That's the lot. But… who hid them?
+
+- es: Hay huellas redondas en la nieve. Van de la fuente a la cabaña.
+  ca: Hi ha petjades rodones a la neu. Van de la font a la cabana.
+  en: There are round footprints in the snow. They go from the fountain to the cabin.
+
+- es: ¡Ji, ji! Aquí no hay nadie. Solo un cojín.
+  ca: Hi, hi! Aquí no hi ha ningú. Només un coixí.
+  en: Hee, hee! There's nobody here. Just a cushion.
+
+- es: Los cojines no sudan.
+  ca: Els coixins no suen.
+  en: Cushions don't sweat.
+
+- es: Soy un cojín nervioso.
+  ca: Soc un coixí nerviós.
+  en: I'm a nervous cushion.
+
+- es: Pelusón… ¿por qué escondiste los regalos?
+  ca: Pelusón… per què vas amagar els regals?
+  en: Pelusón… why did you hide the presents?
+
+- es: Cada Navidad oigo la fiesta desde aquí. Y nunca hay un paquete para mí.
+  ca: Cada Nadal sento la festa des d'aquí. I mai no hi ha cap paquet per a mi.
+  en: Every Christmas I hear the party from here. And there's never a parcel for me.
+
+- es: Quería saber qué se siente al tener un regalo. No he abierto ninguno. Bueno, uno lo he olido.
+  ca: Volia saber què se sent quan tens un regal. No n'he obert cap. Bé, un l'he ensumat.
+  en: I wanted to know how it feels to have a present. I didn't open any. Well, I sniffed one.
+
+- es: ¿Y si vienes a comer? En la mesa sobra una banqueta verde.
+  ca: I si vens a dinar? A la taula sobra un tamboret verd.
+  en: Why don't you come to lunch? There's a spare green stool at the table.
+
+- es: ¡Es la mía! La dejé hace tres años, por si algún día me invitabais.
+  ca: És el meu! El vaig deixar fa tres anys, per si algun dia em convidàveu.
+  en: That's mine! I left it there three years ago, in case you ever invited me.
+
+- es: ¡Pues corre al comedor, que la abuela ya está sirviendo!
+  ca: Doncs corre cap al menjador, que l'àvia ja està servint!
+  en: Then hurry to the dining room! Grandma's already serving!
+
+- es: ¡Once sillas y once a comer! ¡Lo sabía! Llevo desde el día 23 diciendo que sobraba una.
+  ca: Onze cadires i onze a dinar! Ho sabia! Des del dia 23 que dic que en sobrava una.
+  en: Eleven chairs and eleven for lunch! I knew it! I've been saying there was a spare one since the 23rd.
+
+- es: ¡A la mesa! He hecho poca cosa. Solo cuatro primeros.
+  ca: A taula! He fet poca cosa. Només quatre primers.
+  en: Lunch is ready! I only made a little something. Just four starters.
+
+- es: En mi plato hay un paquete pequeño. Tiene una etiqueta…
+  ca: Al meu plat hi ha un paquet petit. Té una etiqueta…
+  en: There's a little parcel on my plate. It has a label…
+
+- es: Pone «Para el Pelusón». ¡Se lo doy ahora mismo!
+  ca: Hi diu «Per al Pelusón». L'hi dono ara mateix!
+  en: It says "For Pelusón". I'll give it to him right now!
+
+- es: ¿Para mí? ¿Seguro que no es para otro cojín?
+  ca: Per a mi? Segur que no és per a un altre coixí?
+  en: For me? Are you sure it's not for some other cushion?
+
+- es: (Lo abre muy despacio y guarda el papel. La abuela asiente, orgullosa).
+  ca: (L'obre molt a poc a poc i guarda el paper. L'àvia fa que sí amb el cap, orgullosa).
+  en: (He opens it very slowly and keeps the wrapping paper. Grandma nods proudly).
+
+- es: ¡Un peine! ¡Es lo más bonito que me han regalado! Y lo único.
+  ca: Una pinta! És el més bonic que m'han regalat mai! I l'únic.
+  en: A comb! It's the nicest present I've ever had! And the only one.
+
+- es: ¡Feliz Navidad, Pelusón!
+  ca: Bon Nadal, Pelusón!
+  en: Merry Christmas, Pelusón!
+
+- es: ¡Feliz Navidad! El año que viene no escondo nada. Bueno… el turrón.
+  ca: Bon Nadal! L'any que ve no amagaré res. Bé… els torrons.
+  en: Merry Christmas! Next year I won't hide anything. Well… maybe the chocolates.
+
+- es: La etiqueta lo dice bien claro. «Para el Pelusón».
+  ca: L'etiqueta ho diu ben clar. «Per al Pelusón».
+  en: The label is very clear. "For Pelusón".
+
+- es: ¿Se me nota el peinado? Ahora soy un cojín de gala.
+  ca: Se'm nota el pentinat? Ara soc un coixí de gala.
+  en: Do you like my new hairstyle? I'm a very fancy cushion now.
+
+- es: ¿Eso que llevas es un paquete? Qué lazo tan bonito. No lo miro. Lo estoy mirando.
+  ca: Això que portes és un paquet? Quin llaç tan bonic. No el miro. L'estic mirant.
+  en: Is that a parcel you've got there? What a lovely bow. I'm not looking. I'm looking.
+
+- es: ¡Así que esto es la fiesta por dentro! Desde fuera no olía tan bien.
+  ca: Així que això és la festa per dins! Des de fora no feia tan bona olor.
+  en: So this is what the party is like from the inside! It didn't smell this good from out there.
+
+- es: Me siento cerca del pan. La experiencia es un grado, {hero}.
+  ca: M'assec a prop del pa. L'experiència és un grau, {hero}.
+  en: I always sit near the bread. That's what experience teaches you, {hero}.
+
+- es: Come, {hero}, que esto es solo para abrir boca. Lo que sobre, al táper.
+  ca: Menja, {hero}, que això és només per obrir la gana. El que sobri, a la carmanyola.
+  en: Eat up, {hero}, this is just to get you started. You can take the leftovers home.
+
+- es: Tu silla venía con instrucciones. Me sobró una pieza. Tú siéntate despacio.
+  ca: La teva cadira venia amb instruccions. Em va sobrar una peça. Tu seu a poc a poc.
+  en: Your chair came with instructions. I had one piece left over. Just sit down slowly.
+
+- es: Estoy sentada y mi plato aún está caliente. Que nadie se mueva.
+  ca: Estic asseguda i el meu plat encara és calent. Que ningú es mogui.
+  en: I'm sitting down and my food is still hot. Nobody move.
+
+- es: Yo solo venía a merendar. Eso fue el lunes.
+  ca: Jo només venia a berenar. Això va ser dilluns.
+  en: I only came round for tea. That was on Monday.
+
+- es: He invitado al muñeco de nieve. Dice que en las comidas familiares se derrite.
+  ca: He convidat el ninot de neu. Diu que als dinars familiars es fon.
+  en: I invited the snowman. He says family lunches make him melt.
+
+- es: (Zuco mira el pavo. El pavo no se atreve a mirar a Zuco).
+  ca: (En Zuco mira el gall dindi. El gall dindi no gosa mirar en Zuco).
+  en: (Zuco is staring at the turkey. The turkey doesn't dare look at Zuco).
+
+- es: (Siro ha traído la pelota. La ha dejado en la sopa del tío Bruno).
+  ca: (En Siro ha portat la pilota. L'ha deixada a la sopa del tiet Bruno).
+  en: (Siro has brought his ball. He dropped it in Uncle Bruno's soup).
+
+- es: Los cuatro regalos, en su sitio. Se abren después de comer. Lo dice la ley de la abuela.
+  ca: Els quatre regals, al seu lloc. S'obren després de dinar. Ho diu la llei de l'àvia.
+  en: All four presents, back where they belong. We open them after lunch. Grandma's law.

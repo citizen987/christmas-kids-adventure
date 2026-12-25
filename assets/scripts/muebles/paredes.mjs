@@ -1,16 +1,9 @@
 /** Muebles: paredes. */
-import { M, cajon, cilindro, cojin, dibujo, esfera, mueble, tono } from '../volumen.mjs';
+import { M, cilindro, cojin, dibujo, esfera, mueble, tono } from '../volumen.mjs';
+import { animar } from './animado.mjs';
 import { libro } from './piezas.mjs';
 
 const LIBROS = [M.rojo, M.azul, M.oro, M.verde, M.morado, M.naranja];
-
-const puerta = (izquierda) => dibujo(18, 44, (c) => {
-  const x = izquierda ? 1 : 3;
-  cilindro(c, x, 1, 14, 41, M.madera);
-  cajon(c, x + 2, 4, 10, 15, M.madera, null); cajon(c, x + 2, 22, 10, 17, M.madera, null);
-  c.rect(izquierda ? 15 : 1, 2, 2, 40, M.madera[izquierda ? 1 : 5]);
-  esfera(c, izquierda ? 13 : 5, 21, 1.6, 1.6, M.oro);
-});
 
 const marco = (w, h, pinta) => dibujo(w, h, (c) => {
   c.rect(1, 1, w - 2, h - 2, M.oro[3]).rect(1, 1, w - 2, 1, M.oro[5]).rect(1, 1, 1, h - 2, M.oro[4]).rect(1, h - 2, w - 2, 1, M.oro[1]).rect(w - 2, 1, 1, h - 2, M.oro[1]);
@@ -35,10 +28,10 @@ export const paredes = (r) => {
       c.rect(x, y, 9, 1, M.crema[2]);
       for (let j = 0; j < 8; j++) for (let k = Math.floor(j / 2); k < 7 - Math.floor(j / 2); k++) c.px(x + k, y + 1 + j, m[k < 3 ? 4 : k > 4 ? 2 : 3]);
     }), false),
-    aplique: dibujo(18, 26, (c) => {
+    aplique: animar(dibujo(18, 26, (c) => {
       cilindro(c, 7, 13, 4, 9, M.oro); c.rect(5, 21, 8, 2, M.oro[2]); cilindro(c, 5, 12, 8, 2, M.oro);
-      c.ellipse(8.5, 7, 4, 6, '#ffb84a').ellipse(8.5, 8, 3, 4.5, '#ffe08a').ellipse(8.5, 9, 1.5, 3, '#fffbe6');
-    }, false),
+      c.ellipse(8.5, 7, 4, 6, '#ffb84a');
+    }, false), (c, n, a) => { const k = Math.sin(a * 2) * 0.6; c.ellipse(8.5, 8 - k, 3, 4.5 + k, '#ffe08a').ellipse(8.5 + Math.sin(a) * 0.6, 9, 1.5, 3 + k, '#fffbe6'); }),
     ventana_cortina: dibujo(48, 32, (c) => {
       mueble(c, 9, 24, 30, 3, 3, M.pino);
       c.rect(10, 3, 28, 22, M.oscura[2]).rect(12, 5, 24, 18, '#86b9e2').rect(12, 5, 24, 9, '#b7ddf4').rect(12, 5, 24, 2, '#5b82b4').rect(12, 5, 2, 18, '#6a94c6');
@@ -56,12 +49,5 @@ export const paredes = (r) => {
     estante: dibujo(36, 24, (c) => { lomos(c, 4, 4, 21, 12); esfera(c, 29, 12, 3.5, 4, M.azul); mueble(c, 1, 16, 34, 3, 3, M.madera); }, false),
     tacos: dibujo(22, 28, (c) => { for (const y of [4, 21]) mueble(c, 1, y, 20, 2, 3, M.oscura); for (const x of [5, 10, 15]) { cilindro(c, x, 0, 2, 14, M.crema); cilindro(c, x, 13, 2, 13, M.madera); } }, false),
     campana: dibujo(24, 26, (c) => { cilindro(c, 7, 0, 10, 16, M.metal); for (let j = 0; j < 7; j++) cilindro(c, 5 - Math.floor(j / 2), 14 + j, 14 + Math.floor(j / 2) * 2, 1, M.metal); c.rect(1, 21, 22, 3, M.metal[3]).rect(1, 21, 22, 1, M.metal[5]).rect(1, 24, 22, 1, M.metal[0]); }, false),
-    corona: dibujo(20, 22, (c) => {
-      for (let t = 0; t < 6.3; t += 0.35) esfera(c, 9.5 + Math.cos(t) * 6, 9 + Math.sin(t) * 6, 2.8, 2.8, M.hoja, -0.1 - 0.12 * Math.sin(t + 0.8));
-      for (const [x, y] of [[4, 6], [14, 7], [6, 14], [10, 3]]) c.rect(x, y, 2, 2, M.oro[4]);
-      cojin(c, 4, 14, 6, 4, 2, M.rojo, 2); cojin(c, 10, 14, 6, 4, 2, M.rojo, 2); c.rect(7, 18, 2, 3, M.rojo[2]).rect(11, 18, 2, 3, M.rojo[2]);
-    }),
-    puerta_izquierda: puerta(true),
-    puerta_derecha: puerta(false),
   };
 };

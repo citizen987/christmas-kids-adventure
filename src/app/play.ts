@@ -42,7 +42,8 @@ export class Play {
         session,
         speed: () => SPEED[settings.current.speed] * this.haste,
         using: () => this.hud?.using ?? undefined,
-        frozen: () => this.frozen,
+        frozen: () => this.paused || !!this.hud?.talking,
+        paused: () => this.paused,
         onEvents: (events) => this.handle(events),
       });
       this.session = session;
@@ -52,7 +53,7 @@ export class Play {
       console.error(error);
       this.stop();
       this.onExit();
-      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), character: game.content.ending.art });
+      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), characters: game.content.cover });
     }
   }
 
@@ -88,8 +89,8 @@ export class Play {
     hud.setCollections(progress(game, state).collections);
   }
 
-  private get frozen(): boolean {
-    return !this.session || !!this.hud?.talking || this.app.overlay.isOpen;
+  private get paused(): boolean {
+    return !this.session || this.app.overlay.isOpen;
   }
 
   private save(): void {
@@ -140,6 +141,6 @@ export class Play {
 
   private showEnding(): void {
     sounds.play('final');
-    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), character: game.content.ending.art });
+    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art });
   }
 }

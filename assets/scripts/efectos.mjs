@@ -26,6 +26,20 @@ export const objetos = () => ({
   regalo_rojo: regalo(M.rojo, M.oro),
   regalo_azul: regalo(M.azul, M.blanco),
   regalo_dorado: regaloDorado(),
+  regalo_morado: regalo(M.morado, M.oro),
+  /** El del Pelusón: papel de estraza, lazo verde y etiqueta. */
+  paquete: dibujo(16, 16, (c) => {
+    c.rect(2, 8, 11, 6, M.carton[3]).rect(11, 8, 2, 6, M.carton[2]).rect(2, 13, 11, 1, M.carton[1]).rect(2, 6, 11, 2, M.carton[4]).rect(2, 6, 10, 1, M.carton[5]);
+    c.rect(6, 6, 2, 8, M.verde[3]).rect(6, 6, 1, 8, M.verde[5]).rect(2, 10, 11, 1, M.verde[3]);
+    esfera(c, 5, 4.6, 2, 1.4, M.verde); esfera(c, 9, 4.6, 2, 1.4, M.verde); c.rect(6, 5, 2, 1, M.verde[1]);
+    c.rect(11, 9, 4, 3, M.crema[5]).rect(12, 10, 2, 1, M.verde[2]);
+  }),
+  baston: dibujo(16, 16, (c) => {
+    for (let i = 0; i <= 11; i++) c.rect(9 - Math.round(i * 0.45), 4 + i, 2, 1, M.madera[4]).px(10 - Math.round(i * 0.45), 4 + i, M.madera[2]);
+    c.rect(4, 14, 2, 1, M.carbon[2]);
+    for (const [x, y] of [[9, 3], [10, 2], [11, 1], [12, 1], [13, 2], [14, 3], [14, 4]]) c.rect(x, y, 2 - (x > 13), 1, M.madera[x > 12 ? 3 : 5]).px(x, y + 1, M.madera[2]);
+    c.rect(8, 6, 3, 1, M.oro[4]);
+  }),
   zanahoria: dibujo(16, 16, (c) => {
     for (let i = 0; i <= 10; i++) { const r = 2.7 - i * 0.2; esfera(c, 10 - i * 0.75, 5.5 + i * 0.75, r, r, M.naranja, 0.15); }
     c.rect(7, 8, 2, 1, M.naranja[1]).rect(5, 11, 2, 1, M.naranja[1]).rect(9, 5, 2, 1, M.naranja[1]);
@@ -51,6 +65,15 @@ export const efectos = () => ({
     const c = new Lienzo(20, 8);
     c.ellipse(9.5, 3.5, 9.5, 3.5, P.linea);
     for (let i = 3; i < c.data.length; i += 4) if (c.data[i]) c.data[i] = 80;
+    return c;
+  })(),
+  /** Luz del fuego en el suelo, en tres anillos. */
+  resplandor: (() => {
+    const c = new Lienzo(80, 68);
+    for (let y = 0; y < 68; y++) for (let x = 0; x < 80; x++) {
+      const d = Math.hypot((x - 39.5) / 40, (y - 33.5) / 34) + ((x + y) % 2) * 0.04;
+      if (d < 1) c.px(x, y, '#ffa040', d < 0.4 ? 48 : d < 0.7 ? 28 : 12);
+    }
     return c;
   })(),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),

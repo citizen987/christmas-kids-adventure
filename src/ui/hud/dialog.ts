@@ -2,7 +2,7 @@
 import { sounds } from '../../audio/sounds.ts';
 import { t } from '../../content.ts';
 import { el } from '../dom.ts';
-import { picture, portrait } from '../picture.ts';
+import { face } from '../picture.ts';
 
 /** Evita que el mismo toque que abre un diálogo lo pase sin leer. */
 const GUARD_MS = 300;
@@ -15,7 +15,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   let index = 0;
   let shownAt = 0;
   let writing = false;
-  const face = el('span', { class: 'retrato' });
+  const stamp = el('span', { class: 'retrato' });
   const name = el('strong');
   // La frase entera está siempre: así no baila al escribirse y un lector de pantalla la lee de una vez.
   const written = el('span');
@@ -36,7 +36,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
   };
   const show = () => {
     const speech = speeches[index];
-    if (speech.character !== speeches[index - 1]?.character) face.replaceChildren(picture(portrait(speech.character), 4, 20));
+    if (speech.character !== speeches[index - 1]?.character) stamp.replaceChildren(face(speech.character));
     name.textContent = speech.name;
     shownAt = performance.now();
     write(instant ? Infinity : 0);
@@ -52,7 +52,7 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
     else onEnd();
   };
   const root = el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next },
-    el('span', { class: 'caja' }, face, name, text, el('span', { class: 'seguir', role: 'img', 'aria-label': t('dialog.next') })));
+    el('span', { class: 'caja' }, stamp, name, text, el('span', { class: 'seguir', role: 'img', 'aria-label': t('dialog.next') })));
   show();
   sounds.play('carta');
   return root;

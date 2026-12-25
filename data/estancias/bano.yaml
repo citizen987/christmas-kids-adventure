@@ -8,7 +8,11 @@ suelo:
     - [42, 356, 107, 122]
     - [94, 352, 36, 40]
 muebles:
-  - banera: [70, 470]
+  - banera: # Con espuma y el regalo asomando, hasta que se quita el tapón.
+      lugar: [70, 470]
+      estados:
+        - si: [{marca: banera_vacia}]
+          dibujo: banera_vacia
   - vater: [56, 400]
   - lavabo: [80, 398]
   - espejo: [80, 378]

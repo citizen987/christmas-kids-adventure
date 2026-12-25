@@ -10,7 +10,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `objetos.yaml` | Nombre, descripción, lugar, estados y colección de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |
-| `mobiliario.yaml` | Tipos de mueble y el hueco que ocupan |
+| `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan y si se mueven solos |
 | `interfaz.yaml` | Textos de menús y botones |
 | `sonidos.yaml` | Instrumentos y sonidos. [Guía](../docs/sonido.md) |
 | `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |

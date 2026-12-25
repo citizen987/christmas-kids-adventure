@@ -6,7 +6,7 @@ import type { ClauseReader } from './clauses.ts';
 
 /** Lo que cabe en la caja de diálogo del móvil, y lo que lee sin cansarse un niño de 7 años. */
 export const MAX_LINE = 140;
-const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble' };
+const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble', reunir: 'coleccion' };
 
 export function compileStory(chapters: [id: string, node: Node][], ending: Node, clauses: ClauseReader, texts: Record<string, string>): StoryData {
   const { known, people, furniture } = clauses;
@@ -14,7 +14,7 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
   const trigger = (node: Node): Trigger => {
     const on = Object.keys(TRIGGERS).find((k) => typeof node.value === 'object' && node.value !== null && k in node.value) as TriggerKind | undefined;
     if (!on) {
-      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {tocar: mueble}, {usar: objeto, con: personaje, objeto o mueble} o {entrar: estancia}');
+      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {tocar: mueble}, {usar: objeto, con: personaje, objeto o mueble}, {entrar: estancia} o {reunir: colección}');
       return { on: 'hablar', id: '' };
     }
     const f = node.fields({ usar: ['usar', 'con', 'en'], tocar: ['tocar', 'en'] }[on as string] ?? [on]);

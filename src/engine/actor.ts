@@ -16,9 +16,12 @@ export class Actor {
   private next: Placement | null = null;
   private walks = false;
   private look: string;
+  /** Hacia dónde mira cuando nadie le habla. */
+  private rest?: Facing;
 
   constructor(scene: Phaser.Scene, at: Placement, public facing: Facing) {
     this.look = at.look ?? at.id;
+    this.rest = at.facing;
     this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
     this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${this.look}/down/0`).setOrigin(0.5, 1);
     this.blinkOffset = at.x * 0.023 + at.y * 0.038;
@@ -40,9 +43,15 @@ export class Actor {
     this.sprite.setPosition(x, y + 3).setDepth(y);
   }
 
+  /** Vuelve a mirar hacia donde solía, tras una conversación. */
+  settle(): void {
+    if (this.rest) this.facing = this.rest;
+  }
+
   /** Cambia de sitio: andando en línea recta o, si no puede, desvaneciéndose para aparecer allí. */
   goTo(next: Placement, walks: boolean): void {
     this.next = next;
+    this.rest = next.facing;
     this.walks = walks;
     // Quien va andando cambia de postura al echar a andar, no al llegar.
     if (walks && this.visible && !next.hidden) this.look = next.look ?? next.id;
@@ -67,6 +76,7 @@ export class Actor {
     }
     this.look = next.look ?? next.id;
     this.place(next);
+    this.settle();
     if (!next.hidden) this.fade(Math.max(this.sprite.alpha, 0.01));
     this.next = null;
     return false;

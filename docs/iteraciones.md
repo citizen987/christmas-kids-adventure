@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 12.1 — Sonidos de la interfaz (0.12.1)
+## Iteración 16 — Sonidos de la interfaz (0.16.0)
 
 **Análisis:** cómo lo hacen otros juegos y guías de estilo, y qué se toma de cada uno, en [sonido](sonido.md).
 
@@ -16,6 +16,126 @@
 - Con el volumen del móvil a la mitad: ¿alguno cansa, molesta o casi no se oye?
 - ¿Se nota la diferencia entre avanzar y volver? ¿Hace ilusión coger un regalo?
 - En iPhone: con el interruptor de silencio no debería sonar, y al volver de otra app debería seguir sonando.
+
+## Iteración 15 — Casa encendida (0.15.0)
+
+**Entregado**
+
+- Arden las chimeneas del salón y de la cabaña, con chispas y una luz viva en el suelo.
+- Las luces del árbol se avivan por turnos. Se mueven las llamas de las velas y del aplique, y el péndulo del reloj.
+- Sale vapor de la olla de la cocina y de la taza del salón.
+- Durante las conversaciones sigue todo en marcha: fuego, luces, globos y parpadeo de los personajes. En la pausa se para.
+- Si el móvil pide menos movimiento, el ambiente se queda quieto.
+
+**Para probar**
+
+- El salón, la cocina, la cabaña y el comedor. ¿Se nota la vida sin distraer?
+- ¿Se siguen distinguiendo los brillos de lo que se puede tocar?
+- Un diálogo largo junto a la chimenea.
+- ¿El móvil se calienta o gasta más que antes?
+
+## Iteración 14.1 — Repaso del final (0.14.1)
+
+**Corregido**
+
+- El Pelusón ya no tapa a Damián en la mesa.
+- Tras la confesión se dice adónde ir: «¡Pues corre al comedor, que la abuela ya está sirviendo!».
+- El otro niño da las pistas del final aunque no se le haya saludado antes. Decía que no había regalos, con los cuatro ya encontrados.
+- Si el juego falla al cargar, el aviso ya no enseña la foto del final.
+
+**Para probar**
+
+- La confesión en la cabaña y la llegada al comedor.
+
+## Iteración 14 — El final (0.14.0)
+
+**Entregado**
+
+- La historia completa: huellas hasta la cabaña, confesión del Pelusón, comida con toda la familia sentada a la mesa y un regalo para él.
+- Cada uno tiene su sitio y su frase en la mesa. La banqueta verde era la del Pelusón y los regalos vuelven bajo el árbol.
+- Foto final con los once. El Pelusón se queda peinado, también en el escenario.
+- El otro niño da pistas hasta el último paso.
+- La mesa, las diez sillas y la banqueta son ahora muebles aparte: la gente se sienta entre la silla y el mantel, con las posturas de la 13.3.
+- En el guion: `reunir`, para cuando se completa una colección; `mira`, hacia dónde mira un personaje; y varios personajes en la imagen del final.
+- Para terminar ya no hace falta visitar todo ni saludar a todos. Las partidas que tenían los cuatro regalos pueden seguir y ver el final.
+
+**Para probar**
+
+- Partida entera, a poder ser con niños: ¿cuánto dura? ¿Dónde se paran?
+- ¿Se entiende que hay que ir a la cabaña y luego al comedor?
+- ¿Se hace larga la confesión?
+
+## Iteración 13.3 — Todos a la mesa, en dibujo (0.13.3)
+
+**Entregado**
+
+- Postura sentada de las ocho personas, los dos perros y el Pelusón, de frente, de espaldas y de lado. Se verá en la comida final; la escena llega con la iteración 14.
+
+**Para probar**
+
+- Nada todavía: el juego se ve igual que en la 13.2.
+
+## Iteración 13.2 — Perros y Pelusón (0.13.2)
+
+**Entregado**
+
+- Zuco y Siro, rehechos en volumen como bulldogs franceses: Zuco, canela con antifaz y orejas negros y pechera blanca; Siro, blanco con ojeras, orejas moteadas y los dientes de abajo asomando.
+- Sus posturas: sentado en el regalo, dormido y con la pelota.
+- El Pelusón, con mechones, ojos saltones y bufanda con punta.
+- Retrato propio de los tres en los diálogos. Icono del juego con el Pelusón nuevo.
+
+**Para probar**
+
+- Hablar con los perros antes y después de sus regalos, y con el Pelusón.
+
+**Resultado:** se pide dibujar a la familia sentada para la comida final.
+
+## Iteración 13.1 — Personajes con cara propia (0.13.1)
+
+**Entregado**
+
+- Las ocho personas de la familia, rehechas en volumen: peinado, barba, gafas, cuerpo y ropa de cada cual, de frente, de espaldas y de lado.
+- Retrato propio en los diálogos, con el doble de detalle: ojos, cejas, gafas y sonrisa.
+
+**Para probar**
+
+- Hablar con todos. ¿Se reconoce a cada cual en pequeño y en el retrato?
+- Andar en las cuatro direcciones con Aleix y con Nora.
+
+**Resultado:** visto bueno para seguir con los perros y el Pelusón.
+
+## Iteración 13 — El regalo morado (0.13.0)
+
+**Entregado**
+
+- El regalo morado de principio a fin: flota en la bañera, bajo la espuma. Román deja su bastón, que está en el cuarto de los abuelos, y con él se quita el tapón.
+- La bañera se vacía a la vista y el patito se queda en seco.
+- Livia cuenta de quién era ese baño. Respuestas propias al usar el bastón con los perros, Román o el Pelusón, y al mojar la galleta o la pelota.
+- Pistas para los cuatro regalos. El final provisional los pide todos; quien ya lo había visto puede seguir su partida.
+- Hecho solo con contenido y dibujos, sin tocar el código del juego.
+
+**Para probar**
+
+- ¿Se ve el regalo en la bañera al entrar en el baño?
+- ¿Se entiende que hace falta el bastón y dónde está?
+- Partida entera con los cuatro regalos: ¿cuánto dura?
+
+## Iteración 12.1 — Árbol del salón y puerta de casa (0.12.1)
+
+**Análisis:** las dos hojas de la puerta estaban pintadas dentro del hueco de paso, así que se andaba por encima de ellas.
+
+**Entregado**
+
+- Puerta roja de dos hojas, abierta de par en par contra la fachada, con una corona en cada una. El paso queda libre y las hojas estorban como cualquier mueble. Sale luz de casa a los escalones.
+- Farolas de la entrada, un poco más separadas para no tapar la puerta.
+- Árbol de Navidad en volumen: ramas sueltas, bolas, guirnaldas con luces, estrella y macetero con lazo.
+
+**Para probar**
+
+- Entrar y salir de casa varias veces, también pegado a los lados.
+- Pasar por delante y por detrás del árbol.
+
+**Resultado:** visto bueno para seguir con los personajes.
 
 ## Iteración 12 — El regalo dorado (0.12.0)
 
@@ -43,6 +163,8 @@
 **Para probar**
 
 - Una vuelta por toda la casa y el jardín. ¿Se reconoce cada mueble? ¿Alguno desentona?
+
+**Resultado:** muy bien. Se pide mejorar el árbol del salón y la puerta de casa.
 
 ## Iteración 11 — El regalo azul (0.11.0)
 

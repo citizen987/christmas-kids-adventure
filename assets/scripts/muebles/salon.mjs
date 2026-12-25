@@ -2,7 +2,7 @@
 import { barra, bloque, bola, girar, llevar, puerta, retrato, torno, vaciar, veta } from '../modelo.mjs';
 import { M } from '../volumen.mjs';
 import { PANTALLA, cuerpo } from './dormitorios.mjs';
-import { fuego } from './piezas.mjs';
+import { animar, conAire, hoguera, llama, vapor } from './animado.mjs';
 
 const NEGRO = M.carbon.map(() => '#1a0f1c');
 const mod = (a, n) => ((a % n) + n) % n;
@@ -13,7 +13,7 @@ const ladrillo = {
   tono: (x, y, z) => { const fila = Math.floor(z / 5); return mod(z, 5) < 0.9 || mod(x + (fila % 2) * 4.5, 9) < 0.9 ? -0.2 : 0.1; },
 };
 
-const vela = ([x, y, z], h = 9) => [torno(M.oro, [x, y, z], 1.2, 2.8), torno(M.rojo, [x, y, z + 1], h, 1.7), bola(PANTALLA, [x, y, z + h + 2.6], [0.9, 0.9, 1.9], { tono: () => 0.4 })];
+const vela = ([x, y, z], h = 9) => [torno(M.oro, [x, y, z], 1.2, 2.8), torno(M.rojo, [x, y, z + 1], h, 1.7)];
 
 const chimenea = () => {
   const boca = { d: (x, y, z) => Math.max(Math.abs(x) - 13, Math.hypot(Math.max(0, Math.abs(x) - 3), Math.max(0, z - 19)) - 10, -z, 2 - y) };
@@ -54,7 +54,7 @@ const aparador = () => [
 
 const reloj = () => [
   bloque(M.madera, [0, 0, 0], [18, 12, 9], 0.9, { tono: veta }), vaciar(bloque(M.madera, [0, 0, 8], [13, 9, 34], 0.8, { tono: veta }), bloque(M.oscura, [0, 4, 13], [8, 6, 25], 0.6), M.oscura),
-  barra(M.oro, [0, 2.4, 21], [0, 2.4, 40], 0.6), bola(M.oro, [0, 3, 20], [2.6, 1, 2.6]), bloque(M.madera, [0, 0, 41], [17.4, 11.6, 18], 0.9, { tono: veta }),
+  bloque(M.madera, [0, 0, 41], [17.4, 11.6, 18], 0.9, { tono: veta }),
   { m: M.madera, d: (x, y, z) => Math.max(Math.hypot(x, (z - 57) * 1.2) - 8.7, Math.abs(y) - 5.8, 57 - z) * 0.7 }, bola(M.oro, [0, 0, 66], 1.6),
   { m: M.oro, d: (x, y, z) => Math.max(Math.hypot(x, z - 50) - 6.8, Math.abs(y - 6) - 0.8) * 0.8, color: (x, y, z) => { const [i, j] = [x, z - 50]; if (Math.hypot(i, j) > 5.6) return null; return (Math.abs(i) < 0.6 && j > -0.6 && j < 4.4) || (Math.abs(j) < 0.6 && i > -0.6 && i < 3.2) ? NEGRO : M.crema; }, tono: () => 0.2 },
 ];
@@ -74,12 +74,19 @@ const camaPerro = () => {
   return [{ m: M.cuero, d: (x, y, z) => Math.max(aro(x, y, z), y > 6 && Math.abs(x) < 7 ? (z - 5.6) * 0.8 : -9) * 0.66, tono: (x, y) => (Math.abs(mod((Math.atan2(y, x) / Math.PI) * 6, 1) - 0.5) < 0.05 ? -0.2 : 0) }, torno(M.crema, [0, 0, 0], 4.6, 15, { color: (x, y) => (hueso(x, y) ? M.pino : null) }, 0.68)];
 };
 
+/** El péndulo, dentro de la caja del reloj. */
+const pendulo = (c, a) => {
+  const x = 10.5 + 1.6 * Math.sin(a);
+  for (let y = 29; y < 41; y++) c.px(10.5 + ((x - 10.5) * (y - 29)) / 12, y, M.oro[3]);
+  c.ellipse(x, 42, 2.1, 2.1, M.oro[2]).ellipse(x - 0.3, 41.6, 1.2, 1.2, M.oro[4]);
+};
+
 export const salon = () => ({
-  chimenea: retrato(62, 72, chimenea(), 11, (c) => fuego(c, 30.5, 55, 1.15)),
-  mesa_centro: retrato(46, 34, mesita(), 11),
+  chimenea: animar(retrato(62, 72, chimenea(), 11), (c, n, a) => { hoguera(c, 30, 60, 1.1, a); llama(c, 7, 19, a); llama(c, 53, 19, a, 2); }),
+  mesa_centro: animar(conAire(retrato(46, 34, mesita(), 11), 8), (c, n, a) => vapor(c, 33, 13, 10, a, 1.1)),
   vitrina: retrato(48, 68, vitrina(), 8),
   aparador: retrato(38, 44, aparador(), 8),
-  reloj: retrato(22, 62, reloj(), 7),
+  reloj: animar(retrato(22, 62, reloj(), 7), (c, n, a) => pendulo(c, a)),
   planta: retrato(24, 44, planta(), 7),
   lampara: retrato(22, 56, [torno(M.oro, [0, 0, 0], 3, (t) => 6.6 - 3 * t), torno(M.oro, [0, 0, 2], 46, 1.1), bola(M.oro, [0, 0, 22], 1.8), torno(PANTALLA, [0, 0, 44], 17, (t) => 9 - 4 * t, { tono: () => 0 }), barra(M.oro, [5, 6, 38], [5, 6, 45], 0.5), bola(M.oro, [5, 6, 37], 0.9)], 7),
   cama_perro: retrato(44, 28, camaPerro(), 12),

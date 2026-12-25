@@ -2,16 +2,62 @@
 # Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
 aleix: {nombre: Aleix, protagonista: true}
 nora: {nombre: Nora, protagonista: true}
-roman: {nombre: Román, lugar: [150, 272]}
-elisa: {nombre: Elisa, lugar: [394, 428]}
-damian: {nombre: Damián, lugar: [324, 276]}
-livia: {nombre: Livia, lugar: [250, 174]}
-sira: {nombre: Sira, lugar: [258, 424]}
-bruno: {nombre: Bruno, lugar: [362, 838]}
+roman:
+  nombre: Román
+  lugar: [150, 272]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [356, 307]
+      mira: derecha
+      dibujo: roman_sentado
+elisa:
+  nombre: Elisa
+  lugar: [394, 428]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [419, 275]
+      mira: abajo
+      dibujo: elisa_sentado
+damian:
+  nombre: Damián
+  lugar: [324, 276]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [467, 302]
+      mira: izquierda
+      dibujo: damian_sentado
+livia:
+  nombre: Livia
+  lugar: [250, 174]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [379, 275]
+      mira: abajo
+      dibujo: livia_sentado
+sira:
+  nombre: Sira
+  lugar: [258, 424]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [439, 275]
+      mira: abajo
+      dibujo: sira_sentado
+bruno:
+  nombre: Bruno
+  lugar: [362, 838]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [399, 324]
+      mira: arriba
+      dibujo: bruno_sentado
 zuco:
   nombre: Zuco
   lugar: [402, 467]
   estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [399, 269]
+      mira: abajo
+      dibujo: zuco_en_silla
     - si: [{no: {marca: zuco_se_aparta}}]
       dibujo: zuco_sentado
     - si: [{marca: zuco_se_aparta}]
@@ -20,9 +66,24 @@ siro:
   nombre: Siro
   lugar: [424, 680]
   estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [439, 322]
+      mira: arriba
+      dibujo: siro_en_silla
     - si: [{no: {marca: siro_se_despierta}}]
       dibujo: siro_dormido
     - si: [{marca: siro_se_despierta}]
       lugar: [466, 728]
       dibujo: siro_con_pelota
-peluson: {nombre: Pelusón, lugar: [118, 644]}
+peluson:
+  nombre: Pelusón
+  lugar: [118, 644]
+  estados:
+    - si: [{marca: fin}]
+      lugar: [461, 329]
+      mira: abajo
+      dibujo: peluson_peinado
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [461, 329]
+      mira: abajo
+      dibujo: peluson_sentado

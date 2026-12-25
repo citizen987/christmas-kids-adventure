@@ -6,7 +6,16 @@ muebles:
   - chimenea: [78, 238]
   - reloj: [178, 234]
   - arbol: [265, 246]
-  - nota: [240, 263]
+  - nota: # Al final la sustituyen los regalos.
+      lugar: [240, 263]
+      estados:
+        - si: [{marca: invitado}]
+          oculto: true
+  - regalos_arbol:
+      lugar: [238, 266]
+      estados:
+        - si: [{no: {marca: invitado}}]
+          oculto: true
   - aplique: [196, 212]
   - alfombra_grande: [112, 316]
   - sofa_espalda: [112, 334]

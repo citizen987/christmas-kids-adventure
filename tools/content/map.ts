@@ -13,13 +13,18 @@ function shape(node: Node): Shape {
 }
 const area = ({ shapes }: RoomDef) => shapes.reduce((sum, [kind, , , c, d]) => sum + c * d * (kind === 'rect' ? 1 : Math.PI), 0);
 
+/** Más rápido cansaría la vista y gastaría batería. */
+const MAX_FPS = 12;
+
 export function compileFurniture(node: Node): Record<string, FurnitureDef> {
   return Object.fromEntries(Object.entries(node.fields()).map(([id, def]) => {
-    const { base, plano } = def.fields(['base', 'plano']);
-    if (!plano.missing) return [id, { shape: 'rect', w: 0, h: 0, flat: plano.one(['suelo', 'pared', 'dintel'], 'el tipo') }];
+    const { base, plano, ritmo, resplandor } = def.fields(['base', 'plano', 'ritmo', 'resplandor']);
+    if (!ritmo.missing && !(Number(ritmo.value) > 0 && Number(ritmo.value) <= MAX_FPS)) ritmo.fail(`se esperaba un número de dibujos por segundo, hasta ${MAX_FPS}`);
+    const alive = { ...(!ritmo.missing && { fps: Number(ritmo.value) }), ...(!resplandor.missing && resplandor.flag() && { glow: true }) };
+    if (!plano.missing) return [id, { shape: 'rect', w: 0, h: 0, flat: plano.one(['suelo', 'pared', 'dintel'], 'el tipo'), ...alive }];
     const [kind, w, h] = Array.isArray(base.value) ? base.value : [];
     if (!SHAPES.includes(kind) || !Number.isFinite(w) || !Number.isFinite(h)) base.fail('se esperaba [rect o ellipse, ancho, alto]');
-    return [id, { shape: kind, w, h }];
+    return [id, { shape: kind, w, h, ...alive }];
   }));
 }
 

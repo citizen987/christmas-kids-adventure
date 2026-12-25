@@ -1,0 +1,139 @@
+# El final: el rastro lleva a la cabaña, el Pelusón confiesa y se le invita a comer con todos.
+#   invitado   el Pelusón viene a comer. Toda la familia está ya en la mesa
+#   fin        ha abierto su regalo
+
+cuatro_regalos:
+  cuando: {reunir: regalos}
+  dice:
+    - ¡Los cuatro regalos! Ya están todos. Pero… ¿quién los escondió?
+    - Hay huellas redondas en la nieve. Van de la fuente a la cabaña.
+
+confesion:
+  cuando: {hablar: peluson}
+  si: [{coleccion: regalos}]
+  dice:
+    - ¡Ji, ji! Aquí no hay nadie. Solo un cojín.
+    - yo: Los cojines no sudan.
+    - Soy un cojín nervioso.
+    - yo: Pelusón… ¿por qué escondiste los regalos?
+    - Cada Navidad oigo la fiesta desde aquí. Y nunca hay un paquete para mí.
+    - Quería saber qué se siente al tener un regalo. No he abierto ninguno. Bueno, uno lo he olido.
+    - yo: ¿Y si vienes a comer? En la mesa sobra una banqueta verde.
+    - ¡Es la mía! La dejé hace tres años, por si algún día me invitabais.
+    - yo: ¡Pues corre al comedor, que la abuela ya está sirviendo!
+  hace: [{marcar: invitado}]
+
+# En el comedor.
+a_comer:
+  cuando: {entrar: comedor}
+  si: [{marca: invitado}]
+  dice:
+    - damian: ¡Once sillas y once a comer! ¡Lo sabía! Llevo desde el día 23 diciendo que sobraba una.
+    - elisa: ¡A la mesa! He hecho poca cosa. Solo cuatro primeros.
+    - yo: En mi plato hay un paquete pequeño. Tiene una etiqueta…
+
+coge_paquete:
+  cuando: {coger: paquete}
+  dice:
+    - Pone «Para el Pelusón». ¡Se lo doy ahora mismo!
+  hace: [{dar: paquete}]
+
+paquete_con_peluson:
+  cuando: {usar: paquete, con: peluson}
+  dice:
+    - ¿Para mí? ¿Seguro que no es para otro cojín?
+    - (Lo abre muy despacio y guarda el papel. La abuela asiente, orgullosa).
+    - ¡Un peine! ¡Es lo más bonito que me han regalado! Y lo único.
+    - yo: ¡Feliz Navidad, Pelusón!
+    - ¡Feliz Navidad! El año que viene no escondo nada. Bueno… el turrón.
+  hace: [{quitar: paquete}, {marcar: fin}]
+
+paquete_con_otro:
+  cuando: {usar: paquete}
+  repite: true
+  dice:
+    - La etiqueta lo dice bien claro. «Para el Pelusón».
+
+# Lo que cuenta cada uno en la mesa.
+peluson_peinado:
+  cuando: {hablar: peluson}
+  si: [{marca: fin}]
+  repite: true
+  dice:
+    - ¿Se me nota el peinado? Ahora soy un cojín de gala.
+
+peluson_ve_paquete:
+  cuando: {hablar: peluson}
+  si: [{tiene: paquete}]
+  repite: true
+  dice:
+    - ¿Eso que llevas es un paquete? Qué lazo tan bonito. No lo miro. Lo estoy mirando.
+
+peluson_en_la_mesa:
+  cuando: {hablar: peluson}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - ¡Así que esto es la fiesta por dentro! Desde fuera no olía tan bien.
+
+roman_en_la_mesa:
+  cuando: {hablar: roman}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - Me siento cerca del pan. La experiencia es un grado, {hero}.
+
+elisa_en_la_mesa:
+  cuando: {hablar: elisa}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - Come, {hero}, que esto es solo para abrir boca. Lo que sobre, al táper.
+
+damian_en_la_mesa:
+  cuando: {hablar: damian}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - Tu silla venía con instrucciones. Me sobró una pieza. Tú siéntate despacio.
+
+livia_en_la_mesa:
+  cuando: {hablar: livia}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - Estoy sentada y mi plato aún está caliente. Que nadie se mueva.
+
+sira_en_la_mesa:
+  cuando: {hablar: sira}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - Yo solo venía a merendar. Eso fue el lunes.
+
+bruno_en_la_mesa:
+  cuando: {hablar: bruno}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - He invitado al muñeco de nieve. Dice que en las comidas familiares se derrite.
+
+zuco_en_la_mesa:
+  cuando: {hablar: zuco}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - (Zuco mira el pavo. El pavo no se atreve a mirar a Zuco).
+
+siro_en_la_mesa:
+  cuando: {hablar: siro}
+  si: [{marca: invitado}]
+  repite: true
+  dice:
+    - (Siro ha traído la pelota. La ha dejado en la sopa del tío Bruno).
+
+regalos_en_su_sitio:
+  cuando: {tocar: regalos_arbol}
+  repite: true
+  dice:
+    - Los cuatro regalos, en su sitio. Se abren después de comer. Lo dice la ley de la abuela.

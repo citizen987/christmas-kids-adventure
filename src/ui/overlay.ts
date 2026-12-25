@@ -26,7 +26,7 @@ export class Overlay {
     }));
   }
 
-  message(o: { title: string; text: string; ok: string; character: string }): void {
+  message(o: { title: string; text: string; ok: string; characters: string[] }): void {
     this.show(messagePanel({ ...o, onOk: () => this.close() }));
   }
 }

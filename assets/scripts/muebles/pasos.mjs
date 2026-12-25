@@ -1,6 +1,6 @@
 /** Muebles: pasos entre estancias. */
 import { M, cilindro, cojin, dibujo, esfera, mueble } from '../volumen.mjs';
-import { hueco } from './piezas.mjs';
+import { barra, bloque, bola, girar, retrato } from '../modelo.mjs';
 
 /** Dibujos de los carteles: dicen a dónde lleva cada puerta sin tener que leer. */
 const CARTELES = {
@@ -35,9 +35,24 @@ const portal = (id, hueco, nieve = false) => dibujo(hueco + 10, 41, (c) => {
   c.sprite(x + 4, 2 + Math.round((12 - filas.length) / 2), filas, TINTAS);
 });
 
+/** Hoja de la puerta de casa, abierta del todo contra la fachada. `i` es -1 para la izquierda y 1 para la derecha. */
+const hoja = (i) => retrato(28, 42, girar([
+  bloque(M.rojo, [0, 0, 0], [22, 2.8, 42], 0.6, { tono: (x, y, z) => {
+    const [a, b] = [Math.abs(x), Math.min(Math.abs(z - 9), Math.abs(z - 28) - 5)];
+    return a > 6.6 && a < 7.8 && z > 3 && z < 39 && Math.abs(z - 16.5) > 1.4 ? -0.24 : a < 7 && (Math.abs(z - 3.4) < 0.7 || Math.abs(z - 15.4) < 0.7 || Math.abs(z - 17.6) < 0.7 || Math.abs(z - 38.6) < 0.7) ? -0.24 : b < 0 ? 0.08 : 0.04;
+  } }),
+  bloque(M.oro, [0, 1.6, 0.6], [21, 0.8, 2.4], 0.3),
+  bola(M.oro, [i * 8.8, 2.8, 18], 1.6, { fino: true }),
+  // Corona de acebo con su lazo
+  ...Array.from({ length: 14 }, (_, k) => { const a = (k / 14) * Math.PI * 2; return bola(M.hoja, [Math.cos(a) * 5.2, 2.8, 28 + Math.sin(a) * 5.6], [2, 1.6, 2]); }),
+  ...[20, 75, 130, 165, 340].map((g) => bola(M.rojo, [Math.cos((g * Math.PI) / 180) * 5.2, 4.6, 28 + Math.sin((g * Math.PI) / 180) * 5.6], 1, { fino: true, tono: () => 0.2 })),
+  ...[-1, 1].flatMap((k) => [bola(M.oro, [k * 2.4, 5, 22.6], [2.2, 1.2, 1.7]), barra(M.oro, [k * 0.8, 5, 22], [k * 2.4, 5, 18.4], 0.8)]),
+], i * -26), 8);
+
 export const pasos = () => ({
   puerta_ninos: portal('ninos', 36), puerta_padres: portal('padres', 36), puerta_abuelos: portal('abuelos', 36), puerta_tios: portal('tios', 36),
   puerta_bano: portal('bano', 36), puerta_juegos: portal('juegos', 36), puerta_recibidor: portal('recibidor', 50), puerta_cocina: portal('cocina', 36),
+  hoja_izquierda: hoja(-1), hoja_derecha: hoja(1),
   puerta_casa: portal('casa', 46, true), puerta_cabana: portal('cabana', 36, true),
   columna: dibujo(20, 54, (c) => {
     mueble(c, 2, 43, 16, 4, 6, M.clara); cilindro(c, 5, 9, 10, 35, M.clara); for (const x of [8, 11]) c.rect(x, 12, 1, 30, M.clara[2]);

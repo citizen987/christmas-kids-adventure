@@ -75,13 +75,15 @@ describe('partida guardada', () => {
     const done = {
       ...base, finished: true, visitedRooms: game.content.map.rooms.map((r) => r.id),
       talks: Object.fromEntries(game.peopleFor('nora').map((id) => [id, 1])), inventory: gifts, taken: gifts,
+      flags: game.content.story.ending.flatMap((c) => (c.op === 'marca' ? [c.arg] : [])),
     };
     const finished = (raw: object) => {
       const loaded = manager(JSON.stringify(raw)).load();
       return loaded.status === 'ok' && loaded.state.finished;
     };
     expect(finished(done)).toBe(true);
-    expect(finished({ ...done, inventory: gifts.slice(1), taken: gifts.slice(1) })).toBe(false);
+    // Como las de antes de la 0.14.0, que acababan con los regalos.
+    expect(finished({ ...done, flags: [] })).toBe(false);
   });
 
   it('sigue funcionando si el navegador bloquea el guardado', () => {

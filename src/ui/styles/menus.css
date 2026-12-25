@@ -63,7 +63,7 @@ h1 {
   text-shadow: 0 2px 0 #c9802c, 0 4px 0 var(--rojo-o), 2px 4px 0 var(--rojo-o), -2px 2px 0 var(--rojo-o), 2px 0 0 var(--rojo-o), 0 -2px 0 var(--rojo-o);
 }
 .lema { margin-top: 8px; text-shadow: 0 var(--px) 0 var(--rojo-o); }
-.reparto {
+.reparto, .foto {
   display: flex;
   justify-content: center;
   align-items: flex-end;

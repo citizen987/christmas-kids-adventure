@@ -65,8 +65,6 @@ piscina: [350, 602, 142, 154]
 
 # Bosque y fachada, donde no se camina.
 alrededores:
-  - corona: [278, 508]
-  - corona: [356, 508]
   - ventana_luz: [84, 508]
   - ventana_luz: [150, 508]
   - ventana_luz: [216, 508]

@@ -7,12 +7,12 @@ test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 const foto = (page: Page, name: string) => page.screenshot({ path: `docs/capturas/${name}.png` });
 
 /** Coloca la partida guardada en un punto del mapa para retratarlo. */
-async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta']) {
+async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta'], more: object = {}) {
   await page.goto('./?debug');
-  await page.evaluate(([x, y, facing, inventory]) => {
+  await page.evaluate(([x, y, facing, inventory, more]) => {
     const key = 'christmas-kids-adventure:partida';
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory }));
-  }, [x, y, facing, inventory] as const);
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory, ...more }));
+  }, [x, y, facing, inventory, more] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
@@ -74,7 +74,7 @@ test('capturas', async ({ page }) => {
   const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items().find((i) => i.id === 'regalo_rojo')!)!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
   await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/3');
+  await expect(page.getByTestId('collections')).toContainText('1/4');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');
   await en(page, 392, 690, 'right', ['pelota']);
@@ -95,6 +95,14 @@ test('capturas', async ({ page }) => {
   }
   await page.waitForTimeout(600);
   await foto(page, '24-muneco-elegante');
+  await en(page, 106, 452, 'left', ['baston']);
+  await foto(page, '25-banera');
+  await page.getByTestId('inventory').getByRole('button').tap();
+  const banera = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('banera')[0])!);
+  await page.touchscreen.tap(banera.x, banera.y);
+  await leerDialogo(page);
+  await page.waitForTimeout(600);
+  await foto(page, '26-banera-vacia');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');
@@ -104,9 +112,31 @@ test('capturas', async ({ page }) => {
   await page.goto('./');
   await boton(page, 'Configuració').tap();
   await boton(page, 'Castellano').tap();
+  const vertical = page.viewportSize()!;
   await page.setViewportSize({ width: 740, height: 300 });
   await en(page, 200, 800, 'left');
   await foto(page, '09-horizontal');
   await en(page, 270, 290);
   await foto(page, '10-salon-horizontal');
+  // Al final: la partida queda terminada.
+  await page.setViewportSize(vertical);
+  const gifts = ['regalo_rojo', 'regalo_azul', 'regalo_dorado', 'regalo_morado'];
+  const guest = { version: 5, taken: gifts, flags: ['invitado'], seen: ['final.a_comer'] };
+  await en(page, 186, 746, 'left', gifts, { taken: gifts });
+  await foto(page, '27-huellas');
+  await en(page, 406, 346, 'up', gifts, guest);
+  await foto(page, '28-todos-a-la-mesa');
+  await en(page, 258, 300, 'up', gifts, guest);
+  await foto(page, '29-regalos-en-su-sitio');
+  await en(page, 440, 346, 'up', [...gifts, 'paquete'], { ...guest, taken: [...gifts, 'paquete'] });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  const invitado = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'peluson')!)!);
+  await page.touchscreen.tap(invitado.x, invitado.y - 12);
+  await leerDialogo(page);
+  await expect(page.getByTestId('message')).toBeVisible();
+  await page.waitForTimeout(400);
+  await foto(page, '30-final');
+  await page.getByTestId('message').getByRole('button').tap();
+  await page.waitForTimeout(1000);
+  await foto(page, '31-peluson-peinado');
 });

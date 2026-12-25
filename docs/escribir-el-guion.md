@@ -25,6 +25,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{hablar: elisa}` | tocar a un personaje |
 | `{coger: galleta}` | tocar un objeto. Sin escena, se coge y ya está; con escena, solo se coge si `hace` lo da |
 | `{entrar: cocina}` | entrar en una estancia |
+| `{reunir: regalos}` | conseguir lo último que faltaba de una colección |
 | `{tocar: reloj}` | tocar un mueble. Si hay varios iguales, `{tocar: planta, en: bano}` elige la estancia |
 | `{usar: galleta, con: zuco}` | usar un objeto con un personaje, otro objeto o un mueble (también admite `en`). Si vale con varios: `con: [bruno, muneco_nieve]` |
 | `{usar: cualquiera}` | usar cualquier objeto donde no hay nada previsto |
@@ -100,7 +101,8 @@ muebles:
 |---|---|
 | `lugar: [x, y]` | lo pone ahí. Si no estaba, aparece |
 | `oculto: true` | lo quita |
-| `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura |
+| `mira: arriba` | hacia dónde mira un personaje si nadie le habla: `arriba`, `abajo`, `izquierda` o `derecha` |
+| `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura. Para quien acompaña, `acompanante_sentado` vale sea quien sea |
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
 - No hace falta deshacer nada: si deja de cumplirse, vuelve a como estaba. La partida guardada no apunta posiciones, solo lo que ha pasado.
@@ -151,7 +153,7 @@ Se escribe en castellano y se juega también en catalán y en inglés. Cada trad
 | Un objeto | Una entrada en `data/objetos.yaml` y su dibujo en `assets/scripts/efectos.mjs` |
 | Un personaje | Una entrada en `data/personajes.yaml`, su dibujo y su frase de siempre |
 | Un mueble | Su tipo en `data/mobiliario.yaml`, su dibujo y colocarlo en la estancia |
-| Otro final | `final` en `data/juego.yaml` |
+| Otro final | `final` en `data/juego.yaml`. En `imagen`, una lista de personajes o de sus posturas; con más de uno, sale una foto de grupo |
 | Una condición o un efecto nuevos | Una entrada en `src/logic/story/conditions.ts` o `effects.ts`, y su fila en esta guía |
 
 Cambiar el nombre de una escena o una marca no rompe las partidas guardadas: lo que ya no existe se olvida.

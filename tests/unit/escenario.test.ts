@@ -53,7 +53,7 @@ describe('datos del escenario', () => {
     for (const f of Object.keys(furniture)) expect(frames).toContain(`mueble/${f}`);
     for (const i of map.items) for (const look of looks(i, i.id)) expect(frames).toContain(`objeto/${look}`);
     for (const i of items) if (!map.items.some((p) => p.id === i)) expect(frames).toContain(`objeto/${i}`);
-    const people = new Set([...characters, ...map.characters.flatMap((c) => looks(c))]);
+    const people = new Set([...characters, ...game.heroes.flatMap((h) => game.worldFor(newState(game, h, '')).map.characters.flatMap((c) => looks(c, c.id)))]);
     for (const c of people) for (const dir of ['down', 'up', 'side']) for (const n of [0, 1, 2, 3]) expect(frames).toContain(`personaje/${c}/${dir}/${n}`);
   });
 });

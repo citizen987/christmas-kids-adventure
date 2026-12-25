@@ -132,7 +132,14 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** gráficos de otros juegos o paquetes (son de terceros y no casan con la paleta); retocar los dibujos a mano (la perspectiva seguiría siendo a ojo).
 **Coste:** plantas, puertas, paredes y alfombras siguen dibujadas en plano; conviven los dos sistemas.
 
-## 22. Sonidos fabricados por el móvil, con receta propia
+## 22. El ambiente, con tiras de ocho dibujos
+
+**Por qué:** el escenario parecía una foto. El fuego y las luces dan vida sin tocar el guion.
+**Cómo:** cada mueble animado tiene ocho dibujos completos en bucle y un ritmo en `data/`. El motor solo cambia uno por otro.
+**Alternativas:** partículas (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
+**Coste:** el atlas crece; como los ocho dibujos se parecen mucho, comprimidos ocupan poco.
+
+## 23. Sonidos fabricados por el móvil, con receta propia
 
 **Por qué:** encaja con «nada de terceros», no descarga nada y se afinan cambiando un número en `data/sonidos.yaml`. Todos comparten instrumentos y escala, así que suenan a lo mismo.
 **Alternativas:** grabaciones o bancos de sonidos (de terceros); archivos generados al compilar (más descarga y dos formatos que mantener); el audio de Phaser (se descarga al jugar, y los menús suenan antes).
