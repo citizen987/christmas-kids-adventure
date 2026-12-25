@@ -1,6 +1,6 @@
 {
   "name": "christmas-kids-adventure",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "Aventura navideña point and click en 2D, para jugar en familia desde el móvil.",
   "type": "module",
@@ -23,6 +23,7 @@
     "phaser": "4.3.0"
   },
   "devDependencies": {
+    "@fontsource/andika": "6.0.0",
     "@playwright/test": "1.63.0",
     "@types/node": "22.20.8",
     "@types/pngjs": "6.0.5",

@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 9.1 — Letra más fácil de leer (0.9.1)
+
+**Análisis:** la letra pixel encaja con el juego, pero cuesta leerla en frases. Se compararon ocho opciones en el diálogo real, a tamaño de móvil.
+
+**Entregado**
+
+- Diálogos, avisos, opciones y listas, en Andika, una letra pensada para aprender a leer.
+- La letra pixel queda para títulos, botones y carteles, siempre en negrita.
+
+**Para probar**
+
+- Leer varios diálogos seguidos, también con los niños.
+- ¿Se leen bien los botones y carteles, que siguen en pixel?
+
 ## Iteración 9 — Un escenario que cambia (0.9.0)
 
 **Análisis:** se escribió en borrador el guion aprobado y se pasó por el comprobador. Los puzles cabían, pero el escenario no podía cambiar: ni Zuco levantarse, ni aparecer huellas, ni reunirse todos al final.
@@ -34,6 +48,8 @@
 
 - Que ninguna pantalla se corta, tampoco al girar el móvil.
 - ¿Va bien la velocidad a la que se escribe el texto?
+
+**Resultado:** todo correcto. La letra pixel cuesta leerla en los diálogos.
 
 ## Iteración 8 — Interfaz de cuento de Navidad (0.8.0)
 

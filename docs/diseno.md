@@ -86,7 +86,7 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 
 - El botón principal es rojo y tiene nieve; los demás son verdes. Los que borran algo son de papel, con letra roja.
 - Lo elegido lleva marco dorado y una estrella: no depende solo del color.
-- La letra, «Cuento», es propia. Debajo de un texto largo, siempre papel liso.
+- **Dos letras:** Andika, pensada para quien aprende a leer, en diálogos, avisos y opciones; «Cuento», la letra pixel propia, solo en títulos, botones y carteles. Debajo de un texto largo, siempre papel liso.
 - **Todo cabe sin desplazar.** Se diseña para 360 × 603, lo que dejan las barras del navegador. Con más sitio, la portada crece; si falta, se encogen a la vez dibujos y letra.
 - **Botones:** entre 44 y 48 px de alto.
 - **Diálogos** como en los RPG japoneses: cara a la izquierda, nombre en una placa y texto que se escribe solo. El primer toque lo completa y el segundo lo pasa. El lacre late cuando se puede seguir.

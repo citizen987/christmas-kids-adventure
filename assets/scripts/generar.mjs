@@ -51,7 +51,6 @@ guardar('public/icono.png', icono);
 for (const [id, dibujo] of Object.entries(interfaz())) guardar(`assets/interfaz/${id}.png`, dibujo);
 if (!pedidos.length || pedidos.includes('letra')) {
   const gorda = Object.fromEntries(Object.entries(GLIFOS).map(([letra, glifo]) => [letra, negrita(letra, glifo)]));
-  writeFileSync(new URL('assets/interfaz/cuento.ttf', raiz), ttf(GLIFOS, { familia: 'Cuento', peso: 400 }));
   writeFileSync(new URL('assets/interfaz/cuento-negrita.ttf', raiz), ttf(gorda, { familia: 'Cuento', peso: 700 }));
 }
 console.log(`${total} dibujos guardados`);

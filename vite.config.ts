@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     // Los marcos y la letra de la interfaz van dentro del CSS: el menú aparece ya vestido.
-    assetsInlineLimit: (file) => file.includes('/interfaz/'),
+    assetsInlineLimit: (file) => /\/(interfaz|@fontsource)\//.test(file),
     // Phaser ocupa ~1,5 MB sin comprimir y se carga aparte, al empezar a jugar.
     chunkSizeWarningLimit: 1700,
   },

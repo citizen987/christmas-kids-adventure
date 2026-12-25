@@ -26,11 +26,11 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Sin pull requests.** Se trabaja y se entrega directamente en `main`. Cada subida pasa las pruebas en GitHub y solo se publica si están en verde. Antes de subir, `npm run check` completo.
 - **El guion se decide con la persona responsable** antes de implementarlo.
 - **Repositorio público:** solo los nombres inventados del README. Nada personal en código, datos, commits o capturas.
-- **Nada de terceros** en arte, sonido o textos. El pixel art se dibuja en `assets/scripts/`, un PNG por dibujo. Si alguno se retoca a mano, quita antes su dibujo del script para que no lo pise.
+- **Nada de terceros** en arte, sonido o textos. Única excepción: la letra de lectura, Andika (decisión 20). El pixel art se dibuja en `assets/scripts/`, un PNG por dibujo. Si alguno se retoca a mano, quita antes su dibujo del script para que no lo pise.
 - **Público:** niños de 7 años acompañados de sus padres. Textos cortos, con guiños para adultos. Partida de 15 minutos como máximo, sin contar lo opcional.
 - **Sin aspecto de cuadrícula:** posiciones en píxeles, formas redondeadas y caminos en línea recta.
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos.
-- **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con letra propia. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
+- **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con letra pixel propia en títulos, botones y carteles. Lo que se lee va en Andika. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
 - **Ninguna pantalla se desplaza:** todo cabe en 360 × 603 (móvil con las barras del navegador), también con texto grande y tumbado. Lo comprueba `cabe()` en las pruebas.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
