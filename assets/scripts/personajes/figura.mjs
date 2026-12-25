@@ -3,8 +3,10 @@ import { ruido, Lienzo } from '../lienzo.mjs';
 import { barra, bola, bloque, girar, pintar, torno } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, mezcla } from '../volumen.mjs';
-import { C, CAMARA, GRADOS, S } from './camara.mjs';
+import { C, CAMARA, GRADOS, S, UN_PIXEL } from './camara.mjs';
 import { PIEL, cabeza } from './cabeza.mjs';
+import { GESTOS } from './gestos.mjs';
+import { AIRE, HABLA_A, HABLA_B, PARPADEO } from './posturas.mjs';
 
 const [W, H] = [38, 50];
 
@@ -14,9 +16,10 @@ export const centro = (o) => o.pierna + o.cuerpo + o.cabeza[2] - 0.6;
 /** Material de la ropa en cada punto: grecas, solapas, delantal o flores. */
 const tela = (o) => (x, y, z) => {
   const t = (z - o.pierna) / o.cuerpo;
-  if (o.greca && t > 0.42 && t < 0.72) {
+  const g = (z - o.pierna - (o.sube ?? 0)) / (o.cuerpo - (o.sube ?? 0)); // La greca sube entera al respirar
+  if (o.greca && g > 0.42 && g < 0.72) {
     const i = Math.round(Math.atan2(x, y) * o.hombros * 0.9);
-    const fila = Math.floor((t - 0.42) * o.cuerpo);
+    const fila = Math.floor((g - 0.42) * (o.cuerpo - (o.sube ?? 0)));
     if ((i + fila) % 2 === 0) return o.greca;
   }
   if (o.chaleco && (y < 0 || abs(x) > 1.6 + 2.2 * max(0, t - 0.45))) return o.chaleco;
@@ -25,14 +28,17 @@ const tela = (o) => (x, y, z) => {
   if (o.delantal && y > 0 && abs(x) < (t > 0.55 ? 2.8 : 4.6) && t < 0.86) return o.delantal;
   return null;
 };
-const { abs, max } = Math;
+const { abs, hypot, max } = Math;
 
 /** La misma persona sentada: el tronco baja hasta el asiento, que queda a esta altura. */
 const ASIENTO = 9;
 export const sentada = (o) => ({ ...o, pierna: ASIENTO, sentada: true, falda: null, muslo: o.falda ?? o.pantalon });
 
-/** Piezas del cuerpo. `izq` y `der`, cuánto adelanta cada pie. */
-export function cuerpo(o, izq = 0, der = 0) {
+/** Coge aire: el tronco crece y sube la cabeza un píxel. */
+const inspira = (o) => ({ ...o, cuerpo: o.cuerpo + UN_PIXEL, sube: UN_PIXEL });
+
+/** Piezas del cuerpo. `izq` y `der`, cuánto adelanta cada pie; `gesto`, dónde van las manos si no están en reposo. */
+export function cuerpo(o, izq = 0, der = 0, gesto = {}) {
   const { pierna, cuerpo: alto, hombros, barriga } = o;
   const cadera = barriga * 0.42;
   const grueso = max(1.7, barriga * 0.36);
@@ -49,8 +55,12 @@ export function cuerpo(o, izq = 0, der = 0) {
   ];
   const brazo = (i, d) => {
     const [x, z] = [i * (hombros + 0.3), pierna + alto - 2.4];
-    const mano = o.sentada ? [i * hombros * 0.75, barriga * 0.74 + 3, pierna + alto * 0.36] : [i * (max(hombros, barriga * 0.92) + 1.5), d * paso * 0.9 + 0.8, pierna + alto * 0.24];
-    return [barra(manga, [x, 0, z], mano, o.nino ? 1.5 : 1.75), bola(PIEL, [mano[0], mano[1] + 0.2, mano[2] - 1.7], o.nino ? 1.45 : 1.6)];
+    const lado = gesto[i < 0 ? 'izq' : 'der'];
+    const mano = lado ? [i * lado[0] * hombros, barriga * 0.3 + lado[1], pierna + alto * lado[2] + 1.7] : o.sentada ? [i * hombros * 0.75, barriga * 0.74 + 3, pierna + alto * 0.36] : [i * (max(hombros, barriga * 0.92) + 1.5), d * paso * 0.9 + 0.8, pierna + alto * 0.24];
+    // En un gesto, la mano sigue la línea del brazo; en reposo, cuelga.
+    const largo = hypot(mano[0] - x, mano[1], mano[2] - z) / 2.2;
+    const dedos = lado ? [mano[0] + (mano[0] - x) / largo, mano[1] + mano[1] / largo, mano[2] + (mano[2] - z) / largo] : [mano[0], mano[1] + 0.2, mano[2] - 1.7];
+    return [barra(manga, [x, 0, z], mano, o.nino ? 1.5 : 1.75), bola(PIEL, dedos, (o.nino ? 1.45 : 1.6) + (lado ? 0.25 : 0))];
   };
   // Hombros redondeados arriba; las barrigas se recogen por abajo.
   const silueta = (t) => (barriga + (hombros - barriga) * Math.min(1, t * 1.1) ** 1.6) * (t > 0.8 ? 1 - 1.9 * (t - 0.8) ** 1.4 * 1.6 : t < 0.18 ? 0.86 + 0.8 * t : 1);
@@ -64,18 +74,24 @@ export function cuerpo(o, izq = 0, der = 0) {
 }
 
 export function persona(quien, dir, n, asiento = false) {
-  const o = asiento ? sentada(quien) : quien;
+  const postura = asiento ? sentada(quien) : quien;
+  const o = n === AIRE ? inspira(postura) : postura;
   const c = new Lienzo(W, H);
   const pie = H - 3;
-  const [izq, der] = asiento ? [0, 0] : [[0, 0], [1, -1], [-1, 1], [0, 0]][n];
+  const [izq, der] = asiento ? [0, 0] : [[0, 0], [1, -1], [-1, 1]][n] ?? [0, 0];
   const bote = izq ? 1 : 0;
-  pintar(c, girar(cuerpo(o, izq, der), GRADOS[dir]), W / 2, pie - bote, CAMARA);
-  if (dir !== 'up') cara(c, o, dir === 'side', pie - bote, n === 3);
+  const gesto = GESTOS[o.gesto][[HABLA_A, HABLA_B].indexOf(n)] ?? {};
+  // De perfil se ve el brazo de este lado: que sea el que se mueve.
+  const visto = dir === 'side' ? { izq: gesto.der, der: gesto.izq } : gesto;
+  pintar(c, girar(cuerpo(o, izq, der, visto), GRADOS[dir]), W / 2, pie - bote, CAMARA);
+  if (dir !== 'up') cara(c, o, dir === 'side', pie - bote, n);
   return contorno(c);
 }
 
 /** Ojos, gafas y boca, píxel a píxel: a este tamaño no pueden salir del modelo. */
-function cara(c, o, lado, pie, parpadeo) {
+function cara(c, o, lado, pie, n) {
+  const parpadeo = n === PARPADEO;
+  const abierta = n === HABLA_A;
   const [rx, ry, rz] = o.cabeza;
   const y = Math.round(pie + ry * 0.95 * S - (centro(o) - rz * 0.02) * C) - 1;
   const cx = W / 2;
@@ -94,8 +110,10 @@ function cara(c, o, lado, pie, parpadeo) {
   }
   if (o.gafas && !lado) c.rect(cx - 1, y, 2, 1, o.gafas);
   const by = y + (o.nino ? 4 : 5);
-  if (lado) { c.rect(cx + Math.round(ry) - 3, by, 2, 1, o.barba ? '#e08a80' : o.labios ?? P.rojoO); return; }
+  // La boca abierta: un hueco oscuro bajo el labio.
+  const boca = (x) => { c.rect(x, by, 2, 1, o.barba ? '#f0a898' : o.labios ?? P.rojoO); if (abierta) c.rect(x, by, 2, 2, '#5a1626').px(x, by + 1, '#e8788a').px(x + 1, by + 1, '#e8788a'); };
+  if (lado) return boca(cx + Math.round(ry) - 3);
   if (o.nino) for (const x of [cx - 6, cx + 4]) c.rect(x, y + 2, 2, 1, mezcla(PIEL[3], '#e8606a', 0.42));
-  c.rect(cx - 1, by, 2, 1, o.barba ? '#f0a898' : o.labios ?? P.rojoO);
+  boca(cx - 1);
   if (o.nino) c.px(cx - 2, by - 1, PIEL[1]).px(cx + 1, by - 1, PIEL[1]);
 }

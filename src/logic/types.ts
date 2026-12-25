@@ -14,17 +14,19 @@ export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
 export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y se ve el aliento. */ open?: boolean; /** Lo que se oye en toda ella. */ ambience?: string }
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
-export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing }
+export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing; roams?: number }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
 export interface Thing extends Point {
   /** Dibujo, si no es el que le toca por su nombre. */
   look?: string;
   hidden?: boolean;
-  /** Hacia dónde mira cuando nadie le habla. Sin él, se queda como estuviera. */
+  /** Hacia dónde mira cuando nadie le habla. Sin él, de frente. */
   facing?: Facing;
+  /** Pasea alrededor de su sitio, como mucho a estos píxeles. */
+  roams?: number;
   states?: ThingState[];
 }
-export interface Placement extends Thing { id: string }
+export interface Placement extends Thing { id: string; /** Mueve la cola cuando se acerca el protagonista. */ wags?: boolean }
 export interface FurniturePlacement extends Thing { type: string; /** Sin ella está fuera de alcance. */ room?: string }
 /**
  * Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base).

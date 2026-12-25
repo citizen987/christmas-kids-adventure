@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 26 — Dejar el dedo quieto (0.26.0)
+## Iteración 27 — Dejar el dedo quieto (0.27.0)
 
 **Entregado**
 
@@ -15,6 +15,24 @@
 - ¿Se ven bien las estrellas de lejos?
 
 **Resultado de la 23:** pellizcar funciona en el navegador de Samsung.
+
+## Iteración 26 — Personajes con vida (0.26.0)
+
+**Entregado**
+
+- Toda la familia respira, cada uno a su ritmo.
+- Al hablar mueven la boca y cada uno hace su gesto, también sentados a la mesa.
+- Los perros mueven la cola y sacan la lengua al acercarse el protagonista. Despiertos, dan paseos cortos; Siro, empujando su pelota.
+- Tras una conversación, cada uno vuelve a mirar de frente cuando el protagonista se va.
+- Con «menos movimiento» en el móvil, solo parpadean.
+
+**Para probar**
+
+- Hablar con cada uno: ¿se reconoce su gesto? ¿Alguno cansa?
+- Alejarse después de hablar: ¿vuelven a su postura en el momento justo?
+- Tocar a un perro mientras pasea: ¿es fácil acertar?
+
+**Resultado de la 21:** los saltitos, el vuelo y el confeti gustan.
 
 ## Iteración 25 — El walkie-talkie (0.25.0)
 

@@ -9,12 +9,12 @@ const MIN_TOUCH = 44;
 
 interface Touchables { session: Session; actors: ReadonlyMap<string, Actor>; furniture: FurnitureSprites; using?: string }
 
-/** El centro de todo lo que ahora responde al tocarlo. No tiene en cuenta el objeto elegido: sería chivar la solución. */
-export function touchables({ session, actors, furniture }: Touchables): Point[] {
+/** Dónde está, en cada momento, el centro de todo lo que ahora responde al tocarlo: hay quien pasea. No tiene en cuenta el objeto elegido: sería chivar la solución. */
+export function touchables({ session, actors, furniture }: Touchables): (() => Point)[] {
   return [
-    ...[...actors.values()].filter((a) => a.visible).map(({ sprite, tall }) => ({ x: sprite.x, y: sprite.y - tall / 2 })),
-    ...session.itemsInSight.map(({ x, y }) => ({ x, y: y - 8 })),
-    ...furniture.responsive,
+    ...[...actors.values()].filter((a) => a.visible).map(({ sprite, tall }) => () => ({ x: sprite.x, y: sprite.y - tall / 2 })),
+    ...session.itemsInSight.map(({ x, y }) => () => ({ x, y: y - 8 })),
+    ...furniture.responsive.map((p) => () => p),
   ];
 }
 
@@ -32,7 +32,11 @@ export function targetAt({ x, y }: Point, zoom: number, { session, actors, furni
       bestGap = gap;
     }
   };
-  for (const [id, actor] of actors) if (actor.visible) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
+  for (const [id, { visible, sprite, tall, home }] of actors) {
+    if (!visible) continue;
+    // Quien pasea también vale donde estaba hace un momento, que es adonde va a volver.
+    for (const at of home.roams ? [sprite, home] : [sprite]) consider(at.x, at.y - tall / 2, tall, { kind: 'character', id, using });
+  }
   for (const item of session.itemsInSight) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
   if (best.kind !== 'floor') return best;
   return furniture.at(x, y, min) ?? best;

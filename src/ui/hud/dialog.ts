@@ -14,7 +14,8 @@ const VOICE_DELAY = { paper: 0.06, sound: 0.35 };
 
 export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string }
 
-export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
+/** `onSpeak` dice quién habla mientras se escribe su frase, y `undefined` al terminarla. */
+export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => void, onEnd: () => void): HTMLElement {
   const instant = calm.matches;
   let index = 0;
   let shownAt = 0;
@@ -32,6 +33,9 @@ export function dialogBox(speeches: Speech[], onEnd: () => void): HTMLElement {
     pending.textContent = all.slice(letters).join('');
     writing = letters < all.length;
     root.classList.toggle('escribiendo', writing);
+    // Lo que cuenta el narrador va entre paréntesis: ahí nadie mueve la boca.
+    const aloud = writing && !speeches[index].text.startsWith('(');
+    onSpeak(aloud ? speeches[index].character : undefined);
   };
   const tick = () => {
     if (!writing || !root.isConnected) return;

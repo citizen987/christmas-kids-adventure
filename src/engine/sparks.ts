@@ -14,7 +14,7 @@ const TWINKLE = 0.35;
 /** Lo que mide en la página la estrella más grande, como poco. De lejos se agranda para que se vea. */
 const SEEN = 24;
 
-interface Spark { image: Phaser.GameObjects.Image; age: number }
+interface Spark { image: Phaser.GameObjects.Image; where: () => Point; age: number }
 
 export class Sparks {
   private sparks: Spark[] = [];
@@ -25,13 +25,14 @@ export class Sparks {
     return this.sparks.length;
   }
 
-  /** `zoom`: píxeles de la página por píxel del escenario. */
-  show(points: Point[], from: Point, zoom: number): void {
+  /** Cada estrella sigue a su sitio, por si se mueve. `zoom`: píxeles de la página por píxel del escenario. */
+  show(places: (() => Point)[], from: Point, zoom: number): void {
     this.clear();
     const scale = Math.ceil(SEEN / (frames['efecto/destello_3'].frame.w * zoom));
-    this.sparks = points.map(({ x, y }) => ({
-      image: this.scene.add.image(Math.round(x), Math.round(y), 'atlas', 'efecto/destello_1').setDepth(10_001).setScale(scale).setVisible(false),
-      age: calm.matches ? 0 : (-Math.hypot(x - from.x, y - from.y) * zoom) / WAVE,
+    this.sparks = places.map((where) => ({
+      where,
+      image: this.scene.add.image(0, 0, 'atlas', 'efecto/destello_1').setDepth(10_001).setScale(scale).setVisible(false),
+      age: calm.matches ? 0 : (-Math.hypot(where().x - from.x, where().y - from.y) * zoom) / WAVE,
     }));
   }
 
@@ -43,9 +44,10 @@ export class Sparks {
   update(seconds: number): void {
     this.sparks = this.sparks.filter((spark) => {
       spark.age += seconds;
-      const { image, age } = spark;
+      const { image, where, age } = spark;
       if (age >= LASTS) { image.destroy(); return false; }
-      image.setVisible(age >= 0).setFrame(`efecto/destello_${sizeAt(age)}`);
+      const { x, y } = where();
+      image.setPosition(Math.round(x), Math.round(y)).setVisible(age >= 0).setFrame(`efecto/destello_${sizeAt(age)}`);
       return true;
     });
   }

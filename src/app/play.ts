@@ -53,6 +53,7 @@ export class Play {
         session,
         speed: () => SPEED[settings.current.speed] * this.haste,
         using: () => this.hud?.using ?? undefined,
+        speaking: () => this.hud?.speaking,
         frozen: () => this.paused || !!this.hud?.talking,
         paused: () => this.paused,
         onEvents: (events) => this.handle(events),

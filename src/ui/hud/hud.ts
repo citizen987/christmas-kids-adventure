@@ -22,6 +22,8 @@ export class Hud {
   private readonly walkie: Walkie;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
   private dialog: HTMLElement | null = null;
+  /** Quien está diciendo una frase, mientras se escribe. */
+  speaking: string | undefined;
   private toastTimer = 0;
   private message: string | null = null;
   private hint: HintedGesture | null = null;
@@ -123,7 +125,7 @@ export class Hud {
   /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */
   talk(speeches: Speech[], onEnd: () => void): void {
     this.walkie.busy = true;
-    this.dialog = dialogBox(speeches, () => {
+    this.dialog = dialogBox(speeches, (character) => { this.speaking = character; }, () => {
       this.dialog?.remove();
       this.dialog = null;
       this.walkie.busy = false;

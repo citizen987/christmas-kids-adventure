@@ -12,15 +12,16 @@ export class ThingReader {
   /** `looks`: dibujos posibles, si se saben. Sin `lugar`, no está hasta que un estado se lo dé. */
   read(place: Node, states: Node, looks?: string[]): Thing {
     const list = states.list().map((node): ThingState => {
-      const { si, lugar, oculto, dibujo, mira } = node.fields(['si', 'lugar', 'oculto', 'dibujo', 'mira']);
+      const { si, lugar, oculto, dibujo, mira, pasea } = node.fields(['si', 'lugar', 'oculto', 'dibujo', 'mira', 'pasea']);
       if (si.list().length === 0) node.fail('falta «si»: cuándo está así');
-      if (lugar.missing && oculto.missing && dibujo.missing && mira.missing) node.fail('no cambia nada. Puede llevar lugar, oculto, dibujo o mira');
+      if (lugar.missing && oculto.missing && dibujo.missing && mira.missing && pasea.missing) node.fail('no cambia nada. Puede llevar lugar, oculto, dibujo, mira o pasea');
       const state: ThingState = {
         when: [],
         ...(!lugar.missing && lugar.point()),
         ...(!oculto.missing && { hidden: oculto.flag() }),
         ...(!dibujo.missing && { look: looks ? dibujo.one(looks, 'el dibujo') : dibujo.text() }),
         ...(!mira.missing && { facing: FACINGS[mira.one(Object.keys(FACINGS), 'la dirección')] }),
+        ...(!pasea.missing && { roams: pasea.number() }),
       };
       this.waiting.push({ state, si });
       return state;

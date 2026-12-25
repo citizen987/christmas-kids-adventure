@@ -11,6 +11,7 @@ import { escenario } from './escenario/index.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes, retratos } from './personajes/index.mjs';
+import { POSTURAS } from './personajes/posturas.mjs';
 import { tira } from './muebles/animado.mjs';
 import { muebles } from './muebles/index.mjs';
 
@@ -44,7 +45,7 @@ guardar('assets/graficos/alrededores.png', alrededores());
 // Icono de la página: el Pelusón ampliado sobre fondo rojo.
 const icono = new Lienzo(192, 192).rect(0, 0, 192, 192, '#c8323c');
 const hoja = grupos.personaje.peluson;
-const [w, h] = [hoja.w / 4, hoja.h / 3];
+const [w, h] = [hoja.w / POSTURAS, hoja.h / 3];
 for (let j = 0; j < h * 5; j++) for (let i = 0; i < w * 5; i++) {
   const o = (Math.floor(j / 5) * hoja.w + Math.floor(i / 5)) * 4;
   if (hoja.data[o + 3]) icono.data.set(hoja.data.subarray(o, o + 4), ((j + 6) * 192 + i + 16) * 4);

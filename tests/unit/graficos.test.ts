@@ -5,6 +5,8 @@ import { expect, it } from 'vitest';
 import { escenario } from '../../assets/scripts/escenario/index.mjs';
 // @ts-expect-error: igual.
 import { FOTOGRAMAS } from '../../assets/scripts/muebles/animado.mjs';
+// @ts-expect-error: igual.
+import { POSTURAS } from '../../assets/scripts/personajes/posturas.mjs';
 import { compile } from '../../tools/content/compile.ts';
 
 it('el fondo guardado corresponde al mapa actual (si falla: npm run assets)', () => {
@@ -21,5 +23,18 @@ it('cada mueble con ritmo tiene su tira de dibujos, y ninguna sobra (si falla: n
   for (const id of moving) {
     const [w, h] = size(`assets/graficos/mueble/${id}.png`);
     expect(size(`assets/graficos/animacion/${id}.png`), id).toEqual([w * FOTOGRAMAS, h]);
+  }
+});
+
+it('cada personaje tiene todas sus posturas en las tres vistas (si falla: npm run assets)', () => {
+  for (const file of readdirSync('assets/graficos/personaje')) {
+    const { width, height, data } = PNG.sync.read(readFileSync(`assets/graficos/personaje/${file}`));
+    const [w, h] = [width / POSTURAS, height / 3];
+    expect(Number.isInteger(w) && Number.isInteger(h), file).toBe(true);
+    for (let view = 0; view < 3; view++) for (let n = 0; n < POSTURAS; n++) {
+      let painted = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[((view * h + y) * width + n * w + x) * 4 + 3]) painted++;
+      expect(painted, `${file}, vista ${view}, postura ${n}`).toBeGreaterThan(150);
+    }
   }
 });
