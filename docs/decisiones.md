@@ -125,7 +125,7 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas probadas en el diálogo real:** la propia en negrita o suavizada, Andika pasada a píxeles, Pixelify Sans, Jersey 15 y 20, VT323 y varias sin píxeles.
 **Coste:** solo tiene un grosor; se destaca con el color y el tamaño.
 
-## 21. Los asientos, modelados en volumen
+## 21. Asientos y camas, modelados en volumen
 
 **Por qué:** dibujados a mano por partes, cada uno tenía su propia perspectiva. Un sofá de espaldas o una silla de perfil salían mal, y girarlos obligaba a empezar de cero.
 **Cómo:** se describen con piezas sencillas y un script calcula, píxel a píxel, qué se ve, con la luz y los seis tonos de siempre. Tarda un par de segundos y solo ocurre al generar los dibujos.

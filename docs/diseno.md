@@ -97,7 +97,7 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, cálida, en contraste con la nieve.
 
 - **Una sola luz**, arriba a la izquierda. Cada mueble tiene tapa clara, frente medio y lado derecho oscuro.
-- **Perspectiva única:** los asientos se modelan en volumen y se ven con la misma cámara. Pueden ir girados respecto a las paredes: se entienden mejor y la casa parece vivida.
+- **Perspectiva única:** los asientos y las camas se modelan en volumen y se ven con la misma cámara. Pueden ir girados respecto a las paredes: se entienden mejor y la casa parece vivida.
 - **Rampas de seis tonos** por material (`assets/scripts/volumen.mjs`): las sombras tiran a violeta y los brillos a amarillo.
 - **Contorno teñido** del color de cada objeto, no negro.
 - **Sombra en el suelo** de muros y muebles, hacia abajo y a la derecha, y resplandor cálido de lámparas, ventanas y fuegos.
