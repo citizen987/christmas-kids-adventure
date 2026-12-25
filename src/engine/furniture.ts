@@ -5,6 +5,7 @@ import type { Session, Target } from '../logic/session.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
+import { hop, rest } from './hop.ts';
 import type { Lighting } from './lighting.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
@@ -36,7 +37,7 @@ export class FurnitureSprites {
       const key = f.hidden ? '' : `${f.x},${f.y},${picture(f)}`;
       const before = this.shown.get(index);
       if (before?.key === key) return;
-      before?.images.forEach((image) => image.destroy());
+      before?.images.forEach((image) => { rest(this.scene, image); image.destroy(); });
       this.shines.get(index)?.destroy();
       this.shines.delete(index);
       this.shown.set(index, { key, images: f.hidden ? [] : this.draw(f, index) });
@@ -85,6 +86,27 @@ export class FurnitureSprites {
 
   animate(time: number): void {
     for (const shine of this.shines.values()) shine.setVisible(time % 1.2 < 0.6);
+  }
+
+  /** Se ha tocado un mueble: da un saltito, tenga o no algo que decir. Lo plano no se mueve. */
+  bounce(index: number): void {
+    const f = this.session.world.map.furniture[index];
+    const image = this.shown.get(index)?.images[0];
+    if (image && !defOf(f, this.session.world.furnitureDefs).flat) hop(this.scene, image, f.y);
+  }
+
+  /** El mueble que está pintado justo en ese punto, el de más adelante. */
+  drawnAt({ x, y }: Point): number | undefined {
+    const { furniture } = this.session.world.map;
+    let best: number | undefined;
+    furniture.forEach((f, index) => {
+      const { w, h } = sizeOf(f);
+      const [px, py] = [Math.floor(x - f.x + w / 2), Math.floor(y - f.y + h)];
+      if (f.hidden || px < 0 || py < 0 || px >= w || py >= h) return;
+      if (best !== undefined && furniture[best].y >= f.y) return;
+      if (this.scene.textures.getPixelAlpha(px, py, 'atlas', picture(f))) best = index;
+    });
+    return best;
   }
 
   /** El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. */

@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 21 — Todo responde (0.21.0)
+
+**Entregado**
+
+- El mueble que se toca da un saltito. Los altos, como el reloj o el árbol, solo se estiran.
+- Al andar se levanta polvo dentro de casa y nieve fuera. También con la familia, cuando cambia de sitio.
+- Lo que se consigue asoma sobre la cabeza del protagonista y vuela al inventario o al contador de regalos o pelusas.
+- Confeti en el final.
+- Con «menos movimiento» en el móvil, nada de esto.
+
+**Para probar**
+
+- Tocar muebles por toda la casa. ¿Se entiende que los que brillan tienen algo que decir y los demás no?
+- Coger una pelusa y un objeto. ¿El vuelo gusta o se hace largo?
+- El final entero, por el confeti.
+
 ## Iteración 19 — Mirar alrededor (0.19.0)
 
 **Análisis:** al enseñar el juego, la gente intenta desplazar y ampliar con los dedos. Cada intento hacía andar al protagonista, y pellizcar en el menú o en un diálogo ampliaba la página hasta cinco veces y dejaba el juego inutilizable.

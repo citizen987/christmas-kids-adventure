@@ -107,6 +107,11 @@
 .hueco[aria-pressed='true'] { background-image: url('../../../assets/interfaz/hueco_elegido.png'); transform: translateY(-6px); }
 .hueco:active { transform: translateY(var(--px)); }
 
+.hueco.esperando > .dibujo { visibility: hidden; }
+
+/* Lo que se acaba de conseguir, camino de su hueco */
+.vuelo { position: absolute; top: 0; left: 0; z-index: 1; }
+
 /* Etiqueta de regalo con el aviso */
 .globo-aviso {
   position: absolute;

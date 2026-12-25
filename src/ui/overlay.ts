@@ -1,5 +1,6 @@
 /** Capa de pausa, confirmaciones y avisos. Mientras hay algo en ella, el juego se detiene. */
 import { t } from '../content.ts';
+import { confetti } from './confetti.ts';
 import { el } from './dom.ts';
 import { confirmPanel, messagePanel } from './screens/panels.ts';
 
@@ -26,7 +27,10 @@ export class Overlay {
     }));
   }
 
-  message(o: { title: string; text: string; ok: string; characters: string[] }): void {
+  /** `party`: con confeti. */
+  message({ party, ...o }: { title: string; text: string; ok: string; characters: string[]; party?: boolean }): void {
     this.show(messagePanel({ ...o, onOk: () => this.close() }));
+    const paper = party && confetti();
+    if (paper) this.root.firstElementChild!.append(paper);
   }
 }
