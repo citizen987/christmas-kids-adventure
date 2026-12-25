@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 7 — Usar, tocar y tres idiomas (0.7.0)
+
+**Entregado**
+
+- Usar objetos del inventario con personajes, muebles u otros objetos, con respuesta cuando no sirven.
+- Muebles que responden al tocarlos y brillan mientras tienen algo nuevo. De muestra, la nevera y el reloj, con las frases ya aprobadas.
+- Juego completo en castellano, catalán e inglés: usa el idioma del móvil y se cambia en Ajustes.
+- Comprobación automática de traducciones que faltan, sobran o se han quedado viejas.
+
+**Para probar**
+
+- ¿Se entiende cómo usar la galleta? Zuco tiene una respuesta propia.
+- ¿Suenan naturales las frases en catalán y en inglés?
+
 ## Iteración 6 — Todo por piezas (0.6.0)
 
 **Análisis:** cambiar una frase tocaba dos archivos, un puzle solo cabía en el código, el mapa era un único JSON con 153 muebles y varios archivos mezclaban tareas.
@@ -16,6 +30,8 @@
 **Para probar**
 
 - Que todo sigue como estaba y la partida guardada continúa donde se dejó.
+
+**Resultado:** aprobada. Se piden ya las dos funciones que faltaban y poder jugar en catalán e inglés.
 
 ## Iteración 5 — Puertas y estancias que se distinguen (0.5.0)
 

@@ -1,18 +1,23 @@
 /** Guion: un archivo por capítulo en `data/guion/`. Formato en `docs/escribir-el-guion.md`. */
 import { CONDITIONS } from '../../src/logic/story/conditions.ts';
 import { EFFECTS } from '../../src/logic/story/effects.ts';
-import { COMPANION, HERO, type ArgKind, type Clause, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
+import { ANY, COMPANION, HERO, type ArgKind, type Clause, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
+import { matches } from '../../src/logic/story/matches.ts';
+import type { FurniturePlacement } from '../../src/logic/types.ts';
 import type { Node } from './check.ts';
 
 /** Lo que cabe en la caja de diálogo del móvil, y lo que lee sin cansarse un niño de 7 años. */
-const MAX_LINE = 140;
-const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia' };
-const NAMES: Record<ArgKind, string> = { personaje: 'el personaje', objeto: 'el objeto', estancia: 'la estancia', escena: 'la escena', marca: 'la marca' };
+export const MAX_LINE = 140;
+const TRIGGERS: Record<TriggerKind, ArgKind> = { hablar: 'personaje', coger: 'objeto', usar: 'objeto', entrar: 'estancia', tocar: 'mueble' };
+const NAMES: Record<ArgKind, string> = { personaje: 'el personaje', objeto: 'el objeto', estancia: 'la estancia', escena: 'la escena', marca: 'la marca', mueble: 'el mueble' };
 
-export interface Known { characters: string[]; heroes: string[]; items: string[]; placedItems: string[]; rooms: string[] }
+export interface Known { characters: string[]; heroes: string[]; items: string[]; placedItems: string[]; rooms: string[]; furniture: FurniturePlacement[] }
 
 export function compileStory(chapters: [id: string, node: Node][], ending: Node, known: Known, texts: Record<string, string>): StoryData {
   const people = [...known.characters.filter((c) => !known.heroes.includes(c)), COMPANION];
+  /** Los que están en alguna estancia: a los de alrededor no se llega. */
+  const reachable = known.furniture.filter((f) => f.room);
+  const furniture = [...new Set(reachable.map((f) => f.type))];
   const sceneIds = chapters.flatMap(([chapter, node]) => Object.keys(node.fields()).map((id) => `${chapter}.${id}`));
   const marks = new Set<string>();
   const given = new Set(known.placedItems);
@@ -26,7 +31,7 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
       node.fail(`«${node.value}» puede ser quien juega. Usa «${COMPANION}» para el otro niño`);
       return '';
     }
-    const ids = { personaje: people, objeto: known.items, estancia: known.rooms, escena: sceneIds }[kind];
+    const ids = { personaje: people, objeto: known.items, estancia: known.rooms, escena: sceneIds, mueble: furniture }[kind];
     return node.one(all ? [...ids, all] : ids, NAMES[kind]);
   };
 
@@ -60,13 +65,23 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
   const trigger = (node: Node): Trigger => {
     const on = Object.keys(TRIGGERS).find((k) => typeof node.value === 'object' && node.value !== null && k in node.value) as TriggerKind | undefined;
     if (!on) {
-      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {usar: objeto, con: personaje u objeto} o {entrar: estancia}');
+      node.fail('se esperaba {hablar: personaje}, {coger: objeto}, {tocar: mueble}, {usar: objeto, con: personaje, objeto o mueble} o {entrar: estancia}');
       return { on: 'hablar', id: '' };
     }
-    const f = node.fields(on === 'usar' ? ['usar', 'con'] : [on]);
-    const id = ref(f[on], TRIGGERS[on]);
-    if (on !== 'usar') return { on, id };
-    return { on, id, with: known.items.includes(f.con.value as string) ? f.con.text() : ref(f.con, 'personaje') };
+    const f = node.fields({ usar: ['usar', 'con', 'en'], tocar: ['tocar', 'en'] }[on as string] ?? [on]);
+    const id = ref(f[on], TRIGGERS[on], on === 'usar' ? ANY : undefined);
+    const result: Trigger = { on, id };
+    if (!f.con.missing) {
+      const kinds = [people, known.items, furniture].filter((list) => list.includes(f.con.value as string));
+      if (kinds.length > 1) f.con.fail(`«${f.con.value}» es a la vez un objeto y un mueble. Cambia el nombre de uno`);
+      result.with = known.heroes.includes(f.con.value as string) ? ref(f.con, 'personaje') : f.con.one([...people, ...known.items, ...furniture], 'el personaje, objeto o mueble');
+    }
+    if (!f.en.missing) {
+      const type = on === 'tocar' ? id : result.with;
+      result.room = ref(f.en, 'estancia');
+      if (!reachable.some((p) => p.type === type && p.room === result.room)) f.en.fail(`en «${result.room}» no hay ningún mueble «${type}»`);
+    }
+    return result;
   };
 
   /** `texto` lo dice quien se ha tocado, o el protagonista si no hay nadie; `personaje: texto`, ese personaje. */
@@ -104,16 +119,17 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
   }));
 
   // Lo que está detrás de una escena que siempre encaja no saldría nunca.
-  const closed = new Map<string, string>();
+  const closed: Scene[] = [];
+  const blockerOf = (t: Trigger) => closed.find((s) => matches(s.trigger, t));
   for (const [scene, node] of scenes) {
-    const key = JSON.stringify(scene.trigger);
-    const blocker = closed.get(key);
-    if (blocker) node.fail(`no saldrá nunca, porque «${blocker}» va antes, se repite y no tiene condiciones`);
-    else if (scene.repeat && scene.when.length === 0) closed.set(key, scene.id);
+    const blocker = blockerOf(scene.trigger);
+    if (blocker) node.fail(`no saldrá nunca, porque «${blocker.id}» va antes, se repite y no tiene condiciones`);
+    else if (scene.repeat && scene.when.length === 0) closed.push(scene);
   }
   for (const id of people) {
-    if (!closed.has(JSON.stringify({ on: 'hablar', id }))) ending.fail(`falta en data/guion/ una escena para hablar con «${id}» con «repite: true» y sin condiciones: es lo que dice cuando no hay nada nuevo`);
+    if (!blockerOf({ on: 'hablar', id })) ending.fail(`falta en data/guion/ una escena para hablar con «${id}» con «repite: true» y sin condiciones: es lo que dice cuando no hay nada nuevo`);
   }
+  if (known.items.length && !blockerOf({ on: 'usar', id: ANY })) ending.fail(`falta en data/guion/ una escena {usar: ${ANY}} con «repite: true» y sin condiciones: es lo que se dice cuando un objeto no sirve`);
   const end = ending.list().flatMap((c) => condition(c));
   if (end.length === 0) ending.fail('hace falta al menos una condición');
   for (const node of readMarks) if (!marks.has(node.value as string)) node.fail(`ninguna escena hace {marcar: ${node.value}}`);

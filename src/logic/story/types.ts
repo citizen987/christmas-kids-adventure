@@ -4,9 +4,15 @@
 export const HERO = 'yo';
 export const COMPANION = 'acompanante';
 
-export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar';
-/** `id` es el personaje, objeto o estancia. En `usar`, `id` es el objeto y `with`, sobre quién o qué. */
-export interface Trigger { on: TriggerKind; id: string; with?: string }
+/** En `usar`, cualquier objeto. */
+export const ANY = 'cualquiera';
+
+export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar';
+/**
+ * `id` es el personaje, objeto, estancia o mueble. En `usar`, `id` es el objeto y `with`, sobre
+ * quién o qué. `room` distingue muebles iguales en estancias distintas.
+ */
+export interface Trigger { on: TriggerKind; id: string; with?: string; room?: string }
 /** Una condición o un efecto: su nombre y a qué se refiere. */
 export interface Clause { op: string; arg: string; not?: boolean }
 /** `text` es una clave de texto. */
@@ -29,4 +35,4 @@ export interface StoryData {
 }
 
 /** A qué se puede referir una condición o un efecto. */
-export type ArgKind = 'personaje' | 'objeto' | 'estancia' | 'escena' | 'marca';
+export type ArgKind = 'personaje' | 'objeto' | 'estancia' | 'escena' | 'marca' | 'mueble';

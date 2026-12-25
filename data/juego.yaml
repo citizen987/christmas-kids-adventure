@@ -1,3 +1,6 @@
+# Idiomas en los que se puede jugar. El primero es en el que se escribe el juego.
+idiomas: {es: Castellano, ca: Català, en: English}
+
 # Personajes que se ven en la portada.
 portada: [aleix, peluson, nora]
 
@@ -6,7 +9,7 @@ inicio: [100, 166]
 acompanante: [140, 152]
 
 # Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
-capitulos: [saludos]
+capitulos: [saludos, muebles, respuestas]
 
 # Cuándo se acaba y qué se dice.
 final:

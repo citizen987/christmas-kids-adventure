@@ -86,4 +86,8 @@ it('ajustes dañados vuelven a los normales', () => {
   }
   m.saveSettings({ text: 'grande', speed: 'rapida' });
   expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida' });
+  m.saveSettings({ text: 'normal', speed: 'normal', language: 'ca' });
+  expect(m.loadSettings().language).toBe('ca');
+  store.setItem(SETTINGS_KEY, '{"language":"klingon"}');
+  expect(m.loadSettings()).not.toHaveProperty('language');
 });

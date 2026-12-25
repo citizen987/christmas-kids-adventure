@@ -13,12 +13,18 @@ export class Game {
     return this.content.heroes;
   }
 
+  /** El primero es el original. */
+  get languages(): string[] {
+    return this.content.languages.map((l) => l.id);
+  }
+
   companionOf(hero: string): string {
     return this.heroes.find((h) => h !== hero)!;
   }
 
+  /** Los nombres propios son iguales en todos los idiomas. */
   defaultName(hero: string): string {
-    return this.content.texts[`char.${hero}`];
+    return this.content.texts[this.languages[0]][`char.${hero}`];
   }
 
   worldFor(hero: string): World {

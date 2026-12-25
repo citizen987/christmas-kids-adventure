@@ -39,6 +39,7 @@ export class Play {
         parent: stage,
         session,
         speed: () => SPEED[settings.current.speed] * this.haste,
+        using: () => this.hud?.using ?? undefined,
         frozen: () => this.frozen,
         onEvents: (events) => this.handle(events),
       });
@@ -97,6 +98,7 @@ export class Play {
     const after: (() => void)[] = [];
     for (const event of events) {
       if (event.type === 'room') hud.setRoom(t(`room.${event.id}`));
+      if (event.type === 'used') hud.stopUsing();
       if (event.type === 'scene') scenes.push(event.lines);
       if (event.type === 'gained') after.push(() => hud.toast(t('game.picked', { item: t(`item.${event.id}`) })));
       if (event.type === 'gained' || event.type === 'lost') hud.setInventory(session.state.inventory);

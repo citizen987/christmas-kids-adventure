@@ -20,5 +20,5 @@ export function go(session: Session, target: Target): GameEvent[] {
 /** Textos de la primera conversación que haya entre los eventos. */
 export const said = (events: GameEvent[], g: Game = game) => {
   const scene = events.find((e) => e.type === 'scene');
-  return scene?.lines.map((l) => g.content.texts[l.text]);
+  return scene?.lines.map((l) => g.content.texts.es[l.text]);
 };

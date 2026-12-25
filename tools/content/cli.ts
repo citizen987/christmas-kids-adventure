@@ -2,8 +2,9 @@
 import { compile } from './compile.ts';
 
 try {
-  const { map, characters, items, story, texts } = compile();
-  console.log(`data/ está bien: ${map.rooms.length} estancias, ${characters.length} personajes, ${items.length} objetos, ${story.scenes.length} escenas y ${Object.keys(texts).length} textos.`);
+  const { map, characters, items, story, texts, languages, untranslated } = compile();
+  console.log(`data/ está bien: ${map.rooms.length} estancias, ${characters.length} personajes, ${items.length} objetos, ${story.scenes.length} escenas y ${Object.keys(texts[languages[0].id]).length} textos en ${languages.length} idiomas.`);
+  if (untranslated.length) console.log(`Falta traducir ${untranslated.length} textos (los tests no pasan hasta entonces):\n${untranslated.map((u) => `  - ${u}`).join('\n')}`);
 } catch (error) {
   console.error((error as Error).message);
   process.exitCode = 1;

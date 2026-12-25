@@ -43,12 +43,23 @@ llega_a_cocina:
   si: [{visitada: salon}]
   dice:
     - Huele a canela.
+planta_del_bano:
+  cuando: {tocar: planta, en: bano}
+  dice:
+    - Es de plástico.
+regar:
+  cuando: {usar: galleta, con: banera}
+  dice:
+    - ¡Al agua!
 `;
 /** Los datos reales con otro capítulo delante y, si se quiere, algún archivo cambiado. */
 function build(chapter: string, change: Record<string, (text: Record<string, unknown>) => unknown> = {}) {
   const sources = structuredClone(readSources());
   sources['guion/puzle.yaml'] = parseSource(chapter, 'guion/puzle.yaml', []);
-  sources['juego.yaml'] = { ...(sources['juego.yaml'] as object), capitulos: ['puzle', 'saludos'] };
+  sources['juego.yaml'] = { ...(sources['juego.yaml'] as object), capitulos: ['puzle', 'saludos', 'respuestas'] };
+  delete sources['guion/muebles.yaml'];
+  // Las traducciones se prueban aparte.
+  for (const f of Object.keys(sources)) if (f.startsWith('traducciones/')) delete sources[f];
   for (const [file, fn] of Object.entries(change)) sources[file] = fn(sources[file] as Record<string, unknown>);
   return compile(sources);
 }
@@ -79,8 +90,11 @@ describe('un puzle escrito solo con datos', () => {
     expect(got).toContainEqual({ type: 'gained', id: 'galleta' });
     expect(s.itemsInWorld).toEqual([]);
 
-    // Usar algo donde no toca es como tocar a esa persona.
-    expect(said(talk('roman', 'galleta'), game)).toEqual(said([{ type: 'scene', lines: game.storyFor('nora').on({ on: 'hablar', id: 'roman' })[0].lines }], game));
+    // Usar algo donde no sirve tiene su respuesta, y no cuenta como saludo.
+    const wrong = talk('roman', 'galleta');
+    expect(wrong).toContainEqual({ type: 'used', id: 'galleta' });
+    expect(said(wrong, game)).toEqual(['Mmm… Aquí esto no pega ni con cola.']);
+    expect(s.state.talks.roman).toBeUndefined();
     expect(s.state.inventory).toEqual(['galleta']);
     expect(talk('zuco', 'galleta')).toContainEqual({ type: 'lost', id: 'galleta' });
     expect(s.state.inventory).toEqual([]);
@@ -88,6 +102,25 @@ describe('un puzle escrito solo con datos', () => {
 
     // La partida guardada recuerda el puzle.
     expect(parseState(JSON.parse(JSON.stringify(s.state)), game)).toEqual(s.state);
+  });
+
+  it('los muebles responden según el tipo, la estancia y el objeto que se use', () => {
+    const s = start('nora', game);
+    const { furniture } = s.world.map;
+    const index = (type: string, room: string) => furniture.findIndex((f) => f.type === type && f.room === room);
+    const plant = index('planta', 'bano');
+    expect(s.furnitureReaction(plant)).toBe('new');
+    expect(s.furnitureReaction(index('planta', 'comedor'))).toBeUndefined();
+    expect(said(go(s, { kind: 'furniture', index: plant }), game)).toEqual(['Es de plástico.']);
+    expect(s.world.roomAt(s.state.pos)?.id).toBe('bano');
+    expect(s.furnitureReaction(plant)).toBeUndefined();
+
+    // Con un objeto en la mano responden todos, menos lo que se pisa y lo de fuera de alcance.
+    s.state.inventory.push('galleta');
+    expect(s.furnitureReaction(index('billar', 'sala_juegos'), 'galleta')).toBe('new');
+    expect(s.furnitureReaction(index('alfombrilla', 'bano'), 'galleta')).toBeUndefined();
+    expect(s.furnitureReaction(furniture.findIndex((f) => !f.room), 'galleta')).toBeUndefined();
+    expect(said(go(s, { kind: 'furniture', index: index('banera', 'bano'), using: 'galleta' }), game)).toEqual(['¡Al agua!']);
   });
 
   it('olvida lo que ya no existe en el guion', () => {
@@ -113,6 +146,10 @@ describe('errores en los datos', () => {
     ['frase demasiado larga', scene(`  dice: [${'a'.repeat(141)}]`), 'el máximo es 140'],
     ['hueco de texto que no existe', scene('  dice: ["Hola, {nombre}"]'), '«{nombre}» no existe'],
     ['protagonista por su nombre', scene('  si: [{saludado: aleix}]\n  dice: [Hola]'), 'Usa «acompanante»'],
+    ['mueble que no existe', 'prueba:\n  cuando: {tocar: nevara}\n  dice: [Hola]', 'no existe el mueble «nevara»'],
+    ['mueble que no está ahí', 'prueba:\n  cuando: {tocar: nevera, en: bano}\n  dice: [Hola]', 'en «bano» no hay ningún mueble «nevera»'],
+    ['usar con algo que no existe', 'prueba:\n  cuando: {usar: galleta, con: nadie}\n  dice: [Hola]', 'mueble «nadie»'],
+    ['respuesta general por delante de una concreta', 'uno:\n  cuando: {usar: cualquiera}\n  repite: true\n  dice: [No]\ndos:\n  cuando: {usar: galleta, con: zuco}\n  dice: [Sí]', '«puzle.uno» va antes'],
     ['escena que nunca saldría', `uno:\n  cuando: {hablar: elisa}\n  repite: true\n  dice: [Hola]\ndos:\n  cuando: {hablar: elisa}\n  dice: [Adiós]`, '«puzle.uno» va antes'],
   ])('%s', (_, chapter, message) => expect(problems(chapter)).toContain(message));
 
@@ -122,7 +159,24 @@ describe('errores en los datos', () => {
     expect(problems(PUZZLE, { 'personajes.yaml': (p) => ({ ...p, vecino: { nombre: 'Vecino', lugar: [1, 1] } }) })).toContain('hablar con «vecino»');
   });
 
-  it('mueble que no existe', () => {
+  it('nada que decir al usar mal un objeto', () => {
+    expect(problems(PUZZLE, { 'juego.yaml': (j) => ({ ...j, capitulos: ['puzle', 'saludos'] }), 'guion/respuestas.yaml': () => ({}) })).toContain('falta en data/guion/ una escena {usar: cualquiera}');
+  });
+
+  it('traducciones: avisa de lo que falta, lo que sobra y los huecos perdidos', () => {
+    const chapter = scene('  dice: ["Hola, {hero}"]');
+    const withRow = (row: object) => ({ 'traducciones/x.yaml': () => [row] });
+    const done = build(chapter, withRow({ es: 'Hola, {hero}', ca: 'Hola, {hero}!', en: 'Hi, {hero}' }));
+    expect(done.texts.en['guion.puzle.prueba.1']).toBe('Hi, {hero}');
+    expect(done.untranslated.some((u) => u.includes('Hola, {hero}'))).toBe(false);
+    const half = build(chapter, withRow({ es: 'Hola, {hero}', ca: 'Hola, {hero}!' }));
+    expect(half.untranslated).toContain('en: Hola, {hero}');
+    expect(half.texts.en['guion.puzle.prueba.1']).toBe('Hola, {hero}');
+    expect(problems(chapter, withRow({ es: 'Hola, {hero}', en: 'Hi' }))).toContain('los mismos huecos que el original: {hero}');
+    expect(problems(chapter, withRow({ es: 'Frase antigua', en: 'Old line' }))).toContain('ya no se usa o ha cambiado');
+  });
+
+  it('mueble mal colocado', () => {
     expect(problems(PUZZLE, { 'estancias/bano.yaml': (r) => ({ ...r, muebles: [{ jacuzzi: [70, 470] }] }) })).toContain('no existe el mueble «jacuzzi»');
   });
 

@@ -31,6 +31,7 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 - Toca el suelo para caminar.
 - Toca objetos para recogerlos o accionarlos.
 - Toca a la familia o a los perros para interactuar.
+- Toca los muebles que brillan: tienen algo que decir.
 - Usa los objetos del inventario para resolver puzles y conseguir pistas.
 
 ## Jugar
@@ -54,4 +55,4 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Estado
 
-Iteración 6: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 7: se puede jugar en castellano, catalán e inglés. Se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

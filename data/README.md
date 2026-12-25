@@ -4,16 +4,17 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 
 | Archivo | Contenido |
 |---|---|
-| `juego.yaml` | Portada, punto de inicio, orden de los capítulos y final |
+| `juego.yaml` | Idiomas, portada, punto de inicio, orden de los capítulos y final |
 | `guion/` | Un archivo por capítulo: diálogos, condiciones y efectos. [Guía para escribirlo](../docs/escribir-el-guion.md) |
 | `personajes.yaml` | Nombre y lugar de cada uno, y cuáles son protagonistas |
 | `objetos.yaml` | Nombre, descripción y lugar de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina y bosque |
 | `mobiliario.yaml` | Tipos de mueble y el hueco que ocupan |
-| `textos/es.yaml` | Textos de menús y botones |
+| `interfaz.yaml` | Textos de menús y botones |
+| `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |
 
-Cada nombre y cada frase está junto a lo que describe. El juego les pone una clave (`char.elisa`, `room.cocina`, `guion.saludos.elisa_saludo.1`), así que para traducir bastará con un archivo de claves y textos.
+Cada nombre y cada frase está junto a lo que describe. El juego les pone una clave (`char.elisa`, `room.cocina`, `guion.saludos.elisa_saludo.1`) y la busca en el idioma elegido.
 
 ## Escenario
 

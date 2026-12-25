@@ -5,6 +5,7 @@ import { ContentError, Node, type Problems } from './check.ts';
 import { compileFurniture, compileMap } from './map.ts';
 import { readSources, type Sources } from './read.ts';
 import { compileStory } from './story.ts';
+import { compileTranslations } from './translations.ts';
 
 /** `{menu: {new: "…"}}` → `{"menu.new": "…"}` */
 function flatten(node: Node, prefix: string, out: Record<string, string>): void {
@@ -20,8 +21,8 @@ export function compile(sources: Sources = readSources()): Content {
   const folder = (name: string) => Object.fromEntries(Object.keys(sources).filter((f) => f.startsWith(`${name}/`)).map((f) => [f.slice(name.length + 1, -'.yaml'.length), file(f)]));
 
   const texts: Record<string, string> = {};
-  flatten(file('textos/es.yaml'), '', texts);
-  const game = file('juego.yaml').fields(['portada', 'inicio', 'acompanante', 'capitulos', 'final']);
+  flatten(file('interfaz.yaml'), '', texts);
+  const game = file('juego.yaml').fields(['idiomas', 'portada', 'inicio', 'acompanante', 'capitulos', 'final']);
 
   const heroes: string[] = [];
   const placedCharacters = [{ id: COMPANION, ...game.acompanante.point() }];
@@ -64,11 +65,14 @@ export function compile(sources: Sources = readSources()): Content {
   const story = compileStory(
     order.filter((id) => id in chapters).map((id) => [id, chapters[id]]),
     end.si,
-    { characters, heroes, items, placedItems: placedItems.map((i) => i.id), rooms: Object.keys(rooms) },
+    { characters, heroes, items, placedItems: placedItems.map((i) => i.id), rooms: Object.keys(rooms), furniture: map.furniture },
     texts,
   );
+  const languages = Object.entries(game.idiomas.fields()).map(([id, name]) => ({ id, name: name.text() }));
+  if (languages.length === 0) game.idiomas.fail('hace falta al menos un idioma');
+  const { texts: translated, missing } = compileTranslations(Object.values(folder('traducciones')), texts, languages.map((l) => l.id));
   const content: Content = {
-    texts, map, furniture, heroes, characters, items,
+    languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
     ending: { art: end.imagen.one(characters, 'el personaje') },

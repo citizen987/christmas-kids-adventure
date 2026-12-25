@@ -20,16 +20,17 @@ Tres reglas mantienen las piezas separadas:
 | Carpeta | Archivo | Responsabilidad |
 |---|---|---|
 | `tools/content/` | `read`, `check` | Leer los YAML y explicar los errores con archivo y lugar |
-| | `map`, `story`, `compile` | Convertirlos en un solo `Content` |
+| | `map`, `story`, `translations`, `compile` | Convertirlos en un solo `Content` |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
-| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`) y `story` (cuál sale) |
+| | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
+| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
-| | `actor`, `items`, `lighting` | Personajes, objetos y luz de las estancias |
+| | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, avisos |
 | | `hud/` | Indicadores, inventario y caja de diálogo |
 | | `overlay` | Capa de pausa y preguntas |
@@ -39,10 +40,10 @@ Tres reglas mantienen las piezas separadas:
 
 ## Cómo fluye un toque
 
-1. `engine/scene.ts` decide qué hay bajo el dedo: suelo, personaje u objeto.
+1. `engine/scene.ts` decide qué hay bajo el dedo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 2. `Session.tap()` calcula el camino.
 3. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, o al entrar en una estancia, pregunta a `Story` qué escena toca y aplica sus efectos.
-4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `finished`.
+4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `finished`.
 5. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
 
 ## Guardado

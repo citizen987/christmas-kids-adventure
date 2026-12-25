@@ -13,7 +13,7 @@ export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
 export interface ZoneDef { id: string; rects: Rect[] }
 export interface Placement extends Point { id: string }
-export interface FurniturePlacement extends Point { type: string }
+export interface FurniturePlacement extends Point { type: string; /** Sin ella está fuera de alcance. */ room?: string }
 /**
  * Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base).
  * `flat`: `suelo` y `pared` van pintados en el fondo; `dintel` es un marco por el que se pasa.
@@ -42,9 +42,14 @@ export interface MapData {
   pool: Rect;
 }
 
-/** Todo el contenido del juego. Los textos se piden por clave. */
+/** Todo el contenido del juego. */
 export interface Content {
-  texts: Record<string, string>;
+  /** El primero es el original. */
+  languages: { id: string; name: string }[];
+  /** Textos de cada idioma, por clave. */
+  texts: Record<string, Record<string, string>>;
+  /** Lo que falta por traducir. */
+  untranslated: string[];
   map: MapData;
   furniture: Record<string, FurnitureDef>;
   heroes: string[];

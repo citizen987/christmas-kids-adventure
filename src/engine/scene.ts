@@ -6,6 +6,7 @@ import { facingFor, type Target } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import type { GameOptions } from './game.ts';
+import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
 import { Lighting } from './lighting.ts';
 
@@ -16,6 +17,7 @@ export class WorldScene extends Phaser.Scene {
   private hero!: Actor;
   private readonly actors = new Map<string, Actor>();
   private readonly bubbles = new Map<string, Phaser.GameObjects.Image>();
+  furniture!: FurnitureSprites;
   private items!: ItemSprites;
   private lighting!: Lighting;
   private marker!: Phaser.GameObjects.Image;
@@ -38,7 +40,7 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
     this.items = new ItemSprites(this);
-    this.addFurniture();
+    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting);
     for (const c of session.world.characters) {
       const actor = new Actor(this, c.id, c, 'down');
       this.actors.set(c.id, actor);
@@ -55,18 +57,6 @@ export class WorldScene extends Phaser.Scene {
     this.onReady();
   }
 
-  private addFurniture(): void {
-    const { world } = this.options.session;
-    for (const f of world.map.furniture) {
-      // Lo plano (alfombras, cuadros) ya va pintado en el fondo; el resto se ordena por su base.
-      const { flat, h } = world.furnitureDefs[f.type];
-      if (flat === 'suelo' || flat === 'pared') continue;
-      const image = this.add.image(f.x, f.y, 'atlas', `mueble/${f.type}`).setOrigin(0.5, 1).setDepth(f.y - h / 2);
-      // Los marcos de las puertas nunca se atenúan: señalan las salidas.
-      if (flat !== 'dintel') this.lighting.add(image, { x: f.x, y: f.y - 1 });
-    }
-  }
-
   private tap(pointer: Phaser.Input.Pointer): void {
     const { session, frozen } = this.options;
     if (frozen()) return;
@@ -78,9 +68,10 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: this.marker, alpha: 0, scale: 0.5, duration: 600 });
   }
 
-  /** Lo más cercano al dedo gana; las zonas táctiles nunca bajan de 44 px. */
+  /** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. Las zonas táctiles nunca bajan de 44 px. */
   private targetAt(x: number, y: number): Target {
     const { session } = this.options;
+    const using = this.options.using();
     const min = MIN_TOUCH / this.scale.zoom / 2;
     let best: Target = { kind: 'floor', x, y };
     let bestGap = Infinity;
@@ -93,9 +84,10 @@ export class WorldScene extends Phaser.Scene {
         bestGap = gap;
       }
     };
-    for (const [id, actor] of this.actors) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id });
-    for (const item of session.itemsInWorld) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id });
-    return best;
+    for (const [id, actor] of this.actors) consider(actor.sprite.x, actor.sprite.y - actor.tall / 2, actor.tall, { kind: 'character', id, using });
+    for (const item of session.itemsInWorld) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
+    if (best.kind !== 'floor') return best;
+    return this.furniture.at(x, y, min) ?? best;
   }
 
   update(_time: number, delta: number): void {
@@ -123,6 +115,8 @@ export class WorldScene extends Phaser.Scene {
       const { sprite, tall } = this.actors.get(id)!;
       bubble.setVisible(!session.state.talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
     }
+    if (events.length) this.furniture.refresh();
+    this.furniture.animate(this.clock);
     this.items.animate(this.clock);
     this.follow();
     if (events.length) onEvents(events);

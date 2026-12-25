@@ -8,6 +8,8 @@ export const SETTINGS_KEY = 'christmas-kids-adventure:ajustes';
 export interface Settings {
   text: 'normal' | 'grande';
   speed: 'normal' | 'rapida';
+  /** Sin elegir, se usa el del móvil. */
+  language?: string;
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -76,6 +78,7 @@ export class SaveManager {
     return {
       text: raw?.text === 'grande' ? 'grande' : 'normal',
       speed: raw?.speed === 'rapida' ? 'rapida' : 'normal',
+      ...(this.game.languages.includes(raw?.language ?? '') && { language: raw!.language }),
     };
   }
 

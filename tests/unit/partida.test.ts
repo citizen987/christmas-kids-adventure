@@ -1,7 +1,7 @@
 /** La partida real, con el guion de `data/`. No depende de lo que digan los diálogos. */
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
-import { createTranslate } from '../../src/logic/i18n.ts';
+import { pickLanguage, Translator } from '../../src/logic/i18n.ts';
 import { cleanName } from '../../src/logic/save/state.ts';
 import type { GameEvent } from '../../src/logic/session.ts';
 import { center, go, said, start } from './ayudas.ts';
@@ -29,7 +29,27 @@ it.each(game.heroes)('con %s, todos siguen teniendo algo que decir por mucho que
   for (const c of s.world.characters) for (let i = 0; i < 4; i++) expect(said(go(s, { kind: 'character', id: c.id })), c.id).toBeDefined();
 });
 
+it('todo está traducido (si falla: npm run datos dice qué falta)', () => {
+  expect(game.content.untranslated).toEqual([]);
+});
+
 describe('nombre y textos', () => {
+  it('elige el idioma del móvil, o el original si no está', () => {
+    const available = ['es', 'ca', 'en'];
+    expect(pickLanguage(['ca-ES', 'es-ES'], available)).toBe('ca');
+    expect(pickLanguage(['fr-FR', 'en-GB'], available)).toBe('en');
+    expect(pickLanguage(['de'], available)).toBe('es');
+    expect(pickLanguage([], available)).toBe('es');
+  });
+
+  it('cambia de idioma sobre la marcha', () => {
+    const tr = new Translator({ es: { a: 'Hola' }, ca: { a: 'Bon dia' } }, 'es');
+    const { t } = tr;
+    expect(t('a')).toBe('Hola');
+    tr.language = 'ca';
+    expect(t('a')).toBe('Bon dia');
+  });
+
   it('limpia el nombre', () => {
     expect(cleanName('  Ana   Mar ', 'Nora')).toBe('Ana Mar');
     expect(cleanName('   ', 'Aleix')).toBe('Aleix');
@@ -38,7 +58,7 @@ describe('nombre y textos', () => {
   });
 
   it('sustituye parámetros y muestra las claves que faltan', () => {
-    const t = createTranslate({ saludo: 'Hola, {hero}' });
+    const { t } = new Translator({ es: { saludo: 'Hola, {hero}' } }, 'es');
     expect(t('saludo', { hero: '$& X' })).toBe('Hola, $& X');
     expect(t('no.existe')).toBe('no.existe');
   });

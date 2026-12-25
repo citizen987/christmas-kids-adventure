@@ -1,6 +1,6 @@
 /** Genera las capturas de `docs/capturas/`. Solo se ejecuta con `npm run capturas`. */
 import type { Page } from '@playwright/test';
-import { boton, empezar, expect, quieto, test } from './ayudas';
+import { boton, empezar, expect, test } from './ayudas';
 
 test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 
@@ -14,7 +14,7 @@ async function en(page: Page, x: number, y: number, facing = 'down') {
     localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory: ['galleta'] }));
   }, [x, y, facing]);
   await page.reload();
-  await boton(page, 'Continuar').tap();
+  await page.locator('.boton.principal').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
   await expect(page.getByTestId('room')).not.toBeEmpty();
   await page.waitForTimeout(400);
@@ -48,7 +48,19 @@ test('capturas', async ({ page }) => {
   await foto(page, '12-comedor');
   await en(page, 254, 384, 'up');
   await foto(page, '13-puerta');
-  await quieto(page);
+  await en(page, 376, 434, 'right');
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await page.waitForTimeout(400);
+  await foto(page, '14-usar-objeto');
+  await page.goto('./');
+  await boton(page, 'Ajustes').tap();
+  await foto(page, '15-ajustes');
+  await boton(page, 'Català').tap();
+  await en(page, 180, 300);
+  await foto(page, '16-catalan');
+  await page.goto('./');
+  await boton(page, 'Configuració').tap();
+  await boton(page, 'Castellano').tap();
   await page.setViewportSize({ width: 839, height: 412 });
   await en(page, 200, 800, 'left');
   await foto(page, '09-horizontal');

@@ -1,0 +1,13 @@
+# Muebles que contestan. Brillan hasta que se tocan por primera vez.
+
+nevera:
+  cuando: {tocar: nevera}
+  repite: true
+  dice:
+    - Dentro hay táperes de tres Navidades. Uno ha saludado.
+
+reloj:
+  cuando: {tocar: reloj}
+  repite: true
+  dice:
+    - Va cinco minutos adelantado para que la familia llegue solo media hora tarde.

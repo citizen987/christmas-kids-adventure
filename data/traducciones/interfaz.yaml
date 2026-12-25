@@ -1,0 +1,173 @@
+# Menús, botones y avisos.
+
+- es: Christmas Kids Adventure
+  ca: Christmas Kids Adventure
+  en: Christmas Kids Adventure
+
+- es: ¡El Pelusón ha escondido los regalos!
+  ca: El Pelusón ha amagat els regals!
+  en: Pelusón has hidden the presents!
+
+- es: Continuar
+  ca: Continua
+  en: Continue
+
+- es: "{name} · Estancias: {rooms} de {total}"
+  ca: "{name} · Espais: {rooms} de {total}"
+  en: "{name} · Rooms: {rooms} of {total}"
+
+- es: Nueva partida
+  ca: Partida nova
+  en: New game
+
+- es: Ajustes
+  ca: Configuració
+  en: Settings
+
+- es: La partida guardada estaba dañada y no se puede recuperar.
+  ca: La partida desada estava malmesa i no es pot recuperar.
+  en: The saved game was damaged and can't be recovered.
+
+- es: Este navegador no permite guardar. Podrás jugar, pero la partida se perderá al cerrar.
+  ca: Aquest navegador no permet desar. Podràs jugar, però la partida es perdrà en tancar.
+  en: This browser doesn't allow saving. You can play, but your game will be lost when you close it.
+
+- es: Versión {version} · provisional
+  ca: Versió {version} · provisional
+  en: Version {version} · work in progress
+
+- es: ¿Quién eres?
+  ca: Qui ets?
+  en: Who are you?
+
+- es: Tu nombre
+  ca: El teu nom
+  en: Your name
+
+- es: ¡A jugar!
+  ca: A jugar!
+  en: Let's play!
+
+- es: Volver
+  ca: Torna
+  en: Back
+
+- es: Idioma
+  ca: Idioma
+  en: Language
+
+- es: Tamaño del texto
+  ca: Mida del text
+  en: Text size
+
+- es: Normal
+  ca: Normal
+  en: Normal
+
+- es: Grande
+  ca: Gran
+  en: Large
+
+- es: Velocidad al caminar
+  ca: Velocitat en caminar
+  en: Walking speed
+
+- es: Rápida
+  ca: Ràpida
+  en: Fast
+
+- es: Borrar partida
+  ca: Esborra la partida
+  en: Delete game
+
+- es: Pausa
+  ca: Pausa
+  en: Paused
+
+- es: Pausar
+  ca: Posa en pausa
+  en: Pause
+
+- es: Reanudar
+  ca: Reprèn
+  en: Resume
+
+- es: Reiniciar
+  ca: Reinicia
+  en: Restart
+
+- es: Salir
+  ca: Surt
+  en: Quit
+
+- es: Estancias
+  ca: Espais
+  en: Rooms
+
+- es: Personajes
+  ca: Personatges
+  en: Characters
+
+- es: ¿Empezar de cero?
+  ca: Vols començar de zero?
+  en: Start from scratch?
+
+- es: Ya hay una partida guardada. Se borrará al empezar la nueva.
+  ca: Ja hi ha una partida desada. S'esborrarà quan comencis la nova.
+  en: There is already a saved game. It will be deleted when you start the new one.
+
+- es: Sí, partida nueva
+  ca: Sí, partida nova
+  en: Yes, new game
+
+- es: ¿Reiniciar la partida?
+  ca: Vols reiniciar la partida?
+  en: Restart the game?
+
+- es: Volverás al principio y perderás todo lo conseguido.
+  ca: Tornaràs al principi i perdràs tot el que has aconseguit.
+  en: You'll go back to the beginning and lose all your progress.
+
+- es: Sí, reiniciar
+  ca: Sí, reinicia
+  en: Yes, restart
+
+- es: ¿Borrar la partida?
+  ca: Vols esborrar la partida?
+  en: Delete the game?
+
+- es: Se perderá todo lo conseguido. No se puede deshacer.
+  ca: Es perdrà tot el que has aconseguit. No es pot desfer.
+  en: All your progress will be lost. This can't be undone.
+
+- es: Sí, borrar
+  ca: Sí, esborra
+  en: Yes, delete
+
+- es: Cancelar
+  ca: Cancel·la
+  en: Cancel
+
+- es: Cargando…
+  ca: S'està carregant…
+  en: Loading…
+
+- es: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
+  ca: No s'ha pogut carregar el joc. Comprova la connexió i torna-ho a provar.
+  en: The game couldn't be loaded. Check your connection and try again.
+
+- es: "Has cogido: {item}"
+  ca: "Has agafat: {item}"
+  en: "You got: {item}"
+
+- es: Inventario
+  ca: Inventari
+  en: Inventory
+
+- es: Toca a alguien o algo para usarlo.
+  ca: Toca algú o alguna cosa per fer-ho servir.
+  en: Tap someone or something to use it.
+
+- es: Toca para seguir
+  ca: Toca per continuar
+  en: Tap to continue

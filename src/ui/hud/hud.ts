@@ -10,9 +10,10 @@ export class Hud {
   readonly root: HTMLElement;
   private readonly room = el('p', { class: 'estancia', 'data-testid': 'room' });
   private readonly toastBox = el('p', { class: 'globo-aviso', role: 'status', 'data-testid': 'toast' });
-  private readonly inventory = new Inventory((id) => this.toast(t(`item.${id}.desc`)));
+  private readonly inventory = new Inventory(() => this.paintToast());
   private dialog: HTMLElement | null = null;
   private toastTimer = 0;
+  private message: string | null = null;
 
   constructor(onPause: () => void) {
     const pause = button('', onPause, 'pausa');
@@ -22,6 +23,15 @@ export class Hud {
 
   get talking(): boolean {
     return this.dialog !== null;
+  }
+
+  /** Objeto del inventario elegido para usarlo. */
+  get using(): string | null {
+    return this.inventory.selected;
+  }
+
+  stopUsing(): void {
+    if (this.using) this.inventory.choose(null);
   }
 
   setRoom(name: string): void {
@@ -37,10 +47,18 @@ export class Hud {
   }
 
   toast(text: string): void {
-    this.toastBox.textContent = text;
-    this.toastBox.classList.add('visible');
+    this.message = text;
     clearTimeout(this.toastTimer);
-    this.toastTimer = window.setTimeout(() => this.toastBox.classList.remove('visible'), TOAST_MS);
+    this.toastTimer = window.setTimeout(() => { this.message = null; this.paintToast(); }, TOAST_MS);
+    this.paintToast();
+  }
+
+  /** Un aviso dura un momento; mientras hay un objeto elegido, se lee qué es y cómo se usa. */
+  private paintToast(): void {
+    const { message, using } = this;
+    this.toastBox.classList.toggle('visible', !!message || !!using);
+    if (message) this.toastBox.replaceChildren(message);
+    else if (using) this.toastBox.replaceChildren(t(`item.${using}.desc`), el('small', {}, t('game.using')));
   }
 
   /** Muestra una conversación. `onEnd` se llama al pasar la última frase. */

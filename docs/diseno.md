@@ -54,15 +54,20 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
-- Tocar el inventario: descripción del objeto. Usarlo sobre algo llegará con los puzles.
-- Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger.
+- Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Los demás muebles son parte del paisaje.
+- **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
+- Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger y los muebles con algo nuevo.
 
 ## Pantallas
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
-- **Ajustes:** tamaño del texto, velocidad al caminar, borrar partida.
+- **Ajustes:** idioma, tamaño del texto, velocidad al caminar, borrar partida.
 - **Pausa:** progreso, Reanudar, Reiniciar, Salir. Se abre sola al cambiar de app.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
+
+## Idiomas
+
+Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno de los tres; se cambia en Ajustes, donde cada idioma aparece con su propio nombre. La partida guardada sirve para todos.
 
 ## Estilo
 

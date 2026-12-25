@@ -1,5 +1,5 @@
 /** Menú principal, elección de protagonista y ajustes. */
-import { game } from '../content.ts';
+import { game, translator } from '../content.ts';
 import type { GameState } from '../logic/save/state.ts';
 import { heroScreen } from '../ui/screens/hero.ts';
 import { menuScreen } from '../ui/screens/menu.ts';
@@ -43,8 +43,14 @@ export class Menus {
     const { saves, overlay, layer, settings } = this.app;
     layer.replaceChildren(settingsScreen({
       settings: settings.current,
+      languages: game.content.languages,
+      language: translator.language,
       hasSave: saves.load().status !== 'empty',
-      onChange: settings.change,
+      onChange: (changed) => {
+        const before = translator.language;
+        settings.change(changed);
+        if (translator.language !== before) this.showSettings();
+      },
       onDelete: () => overlay.confirm('delete', () => { saves.clear(); this.showSettings(); }),
       onBack: () => this.showMain(),
     }));

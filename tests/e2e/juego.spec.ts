@@ -143,6 +143,62 @@ test('girar el móvil no rompe el juego', async ({ page }) => {
   expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
 });
 
+test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page }) => {
+  await page.goto('./?debug=4');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 376, y: 434 }, facing: 'right',
+    visitedRooms: ['cocina'], talks: {}, taken: ['galleta'], inventory: ['galleta'], seen: [], flags: [], finished: false,
+  })), SAVE);
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  const slot = page.getByTestId('inventory').getByRole('button');
+  const toast = page.getByTestId('toast');
+  await slot.tap();
+  await expect(slot).toHaveAttribute('aria-pressed', 'true');
+  await expect(toast).toContainText('Toca a alguien o algo para usarlo.');
+  await slot.tap();
+  await expect(slot).toHaveAttribute('aria-pressed', 'false');
+  await expect(toast).not.toHaveClass(/visible/);
+  await slot.tap();
+  await hablar(page, 'zuco');
+  // Usar algo no es saludar, y al terminar el objeto vuelve a su sitio.
+  await expect(slot).toHaveAttribute('aria-pressed', 'false');
+  expect(await estado(page)).toMatchObject({ talks: {}, inventory: ['galleta'], seen: ['respuestas.galleta_con_zuco'] });
+});
+
+test('tocar un mueble que tiene algo que decir', async ({ page }) => {
+  await empezar(page);
+  const [clock] = await page.evaluate(() => window.__juego.furniture('reloj'));
+  await tocar(page, clock);
+  await expect(page.getByTestId('dialog')).toContainText('Nora');
+  await leerDialogo(page);
+  const state = await estado(page);
+  expect(state.seen).toEqual(['muebles.reloj']);
+  expect(state.visitedRooms).toContain('salon');
+});
+
+for (const [locale, language, start, room, change] of [
+  ['ca-ES', 'ca', 'Partida nova', 'Habitació dels nens', 'Configuració'],
+  ['en-GB', 'en', 'New game', "Kids' bedroom", 'Settings'],
+]) {
+  test.describe(`móvil en ${language}`, () => {
+    test.use({ locale });
+    test('se juega en su idioma y se puede cambiar', async ({ page }) => {
+      await page.goto('./?debug=4');
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await boton(page, start).tap();
+      await page.locator('button[type=submit]').tap();
+      await expect(page.getByTestId('room')).toHaveText(room);
+      await page.goto('./');
+      await boton(page, change).tap();
+      await boton(page, 'Castellano').tap();
+      await expect(page.getByTestId('settings')).toContainText('Ajustes');
+      await page.reload();
+      await expect(boton(page, 'Nueva partida')).toBeVisible();
+    });
+  });
+}
+
 test('partida completa solo con toques: todo el escenario y todos los personajes', async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto('./');

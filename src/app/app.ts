@@ -1,5 +1,6 @@
 /** Arranque: prepara lo común y pasa de los menús a la partida y al revés. */
-import { game } from '../content.ts';
+import { game, t, translator } from '../content.ts';
+import { pickLanguage } from '../logic/i18n.ts';
 import { openStore, SaveManager } from '../logic/save/storage.ts';
 import { el } from '../ui/dom.ts';
 import { Overlay } from '../ui/overlay.ts';
@@ -12,7 +13,13 @@ export class App {
   constructor(root: HTMLElement) {
     const { store, persistent } = openStore(() => window.localStorage);
     const saves = new SaveManager(store, game);
-    const applySettings = () => { document.documentElement.dataset.text = context.settings.current.text; };
+    const applySettings = () => {
+      const { text, language } = context.settings.current;
+      translator.language = language ?? pickLanguage(navigator.languages, game.languages);
+      document.documentElement.lang = translator.language;
+      document.documentElement.dataset.text = text;
+      document.title = t('app.title');
+    };
     const context: AppContext = {
       stage: el('div', { class: 'escenario' }),
       layer: el('div', { class: 'capa' }),

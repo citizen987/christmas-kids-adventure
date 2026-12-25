@@ -22,13 +22,13 @@ export function compileFurniture(node: Node): Record<string, FurnitureDef> {
   }));
 }
 
-function placements(node: Node, types: string[]): FurniturePlacement[] {
+function placements(node: Node, types: string[], room?: string): FurniturePlacement[] {
   return node.list().flatMap((f) => {
     const pair = f.pair();
     if (!pair) return [];
     const [type, at] = pair;
     if (!types.includes(type)) f.fail(`no existe el mueble «${type}» en mobiliario.yaml`);
-    return [{ type, ...at.point() }];
+    return [{ type, ...at.point(), ...(room && { room }) }];
   });
 }
 
@@ -52,7 +52,7 @@ export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture
     if (r.luz.missing === r.luz_de.missing) node.fail('hace falta «luz» o «luz_de», una de las dos');
     if (!r.luz.missing) zones.push({ id, rects: r.luz.list().map((z) => z.rect()) });
     if (!r.suelo.missing) floors.push(floor(r.suelo));
-    placed.push(...placements(r.muebles, types));
+    placed.push(...placements(r.muebles, types, id));
     return { id, zone: r.luz_de.missing ? id : r.luz_de.one(Object.keys(rooms), 'la estancia'), shapes: [shape(r.forma)] };
   });
   return {

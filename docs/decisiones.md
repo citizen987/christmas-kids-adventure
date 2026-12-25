@@ -84,3 +84,15 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué:** cuatro desencadenantes, cinco condiciones y tres efectos cubren lo básico de los puzles y se aprenden en una tabla. Cada uno es una entrada en un archivo, así que se amplía cuando una escena lo pida, no antes.
 **Una sola regla:** sale la primera escena que encaje. Es fácil de razonar y permite detectar las que no saldrían nunca.
 **Alternativa:** guiones en TypeScript, con toda la libertad; cualquier cambio de historia sería un cambio de código.
+
+## 15. Traducciones con el original al lado
+
+**Por qué:** cada traducción se busca por la frase en castellano. Si la frase cambia, se detecta sola que la traducción es vieja, y al traducir se ve qué se está traduciendo.
+**Alternativas:** los tres idiomas dentro de cada escena (triplica el guion y cuesta leerlo); un archivo de claves por idioma (una traducción vieja pasa desapercibida).
+**Coste:** dos frases iguales en castellano comparten traducción.
+
+## 16. Elegir el objeto y luego tocar
+
+**Por qué:** son dos toques sencillos, sin precisión ni gestos escondidos, y mientras tanto se lee qué hacer.
+**Alternativa:** arrastrar el objeto. En el móvil el dedo tapa el destino y no se puede llevar algo a otra estancia sin soltarlo.
+**Solo responden los muebles con escena:** si contestaran todos, tocar el suelo cerca de uno interrumpiría el paseo.

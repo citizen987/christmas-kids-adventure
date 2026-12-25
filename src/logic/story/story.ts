@@ -1,5 +1,6 @@
 import { CONDITIONS, type ConditionContext } from './conditions.ts';
 import { EFFECTS, type StoryEvent } from './effects.ts';
+import { matches } from './matches.ts';
 import { COMPANION, HERO, type Clause, type Scene, type StoryData, type Trigger } from './types.ts';
 
 /** El guion con los papeles repartidos: ya se sabe quién es `yo` y quién `acompanante`. */
@@ -21,7 +22,7 @@ export class Story {
 
   /** Escenas que responden a algo, se cumplan o no sus condiciones. */
   on(trigger: Trigger): Scene[] {
-    return this.scenes.filter(({ trigger: t }) => t.on === trigger.on && t.id === trigger.id && t.with === trigger.with);
+    return this.scenes.filter((s) => matches(s.trigger, trigger));
   }
 
   /** La primera que encaje. Las que no se repiten salen una sola vez. */

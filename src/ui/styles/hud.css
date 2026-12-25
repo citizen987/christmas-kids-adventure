@@ -30,9 +30,11 @@
   gap: 8px;
 }
 .hueco { width: 60px; height: 60px; display: grid; place-items: center; background: var(--papel); border: 3px solid var(--tinta); box-shadow: 0 0 0 3px var(--oro); }
+.hueco[aria-pressed='true'] { background: #fff; border-color: var(--rojo); box-shadow: 0 0 0 4px var(--rojo); transform: translateY(-6px); }
+.globo-aviso small { display: block; color: var(--oro); }
 .globo-aviso {
   position: absolute;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px);
   left: 50%;
   width: max-content;
   max-width: min(90%, 26rem);

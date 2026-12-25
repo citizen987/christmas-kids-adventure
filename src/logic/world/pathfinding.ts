@@ -1,4 +1,4 @@
-import type { Point } from '../types.ts';
+import type { FurniturePlacement, Point } from '../types.ts';
 import type { World } from './world.ts';
 
 /** Separación de los puntos que se exploran. El recorrido final no se ajusta a ellos. */
@@ -162,6 +162,22 @@ export class Reach {
       if (!Number.isFinite(this.dist[i])) continue;
       const g = gap(this.node(i), p) + this.dist[i] * DETOUR;
       if (g < bestGap) { best = this.node(i); bestGap = g; }
+    }
+    return best;
+  }
+
+  /** Sitio de la misma estancia más cercano a un mueble, mejor por delante que por detrás. */
+  nextTo(f: FurniturePlacement): Point | undefined {
+    const { w, h } = this.world.furnitureDefs[f.type];
+    let best: Point | undefined;
+    let bestCost = Infinity;
+    for (let i = 0; i < this.dist.length; i++) {
+      if (!Number.isFinite(this.dist[i])) continue;
+      const p = this.node(i);
+      const dx = Math.max(Math.abs(p.x - f.x) - w / 2, 0);
+      const dy = Math.max(p.y - f.y, f.y - h - p.y, 0);
+      const cost = Math.hypot(dx, dy) + Math.abs(p.x - f.x) * 0.1 + (p.y < f.y ? 6 : 0) + this.dist[i] * DETOUR;
+      if (cost < bestCost && this.world.roomAt(p)?.id === f.room) { best = p; bestCost = cost; }
     }
     return best;
   }

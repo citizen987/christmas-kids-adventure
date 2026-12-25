@@ -1,4 +1,4 @@
-# Textos de la interfaz. Los nombres y diálogos están junto a cada personaje, objeto, estancia y escena.
+# Textos de la interfaz, en castellano. Las traducciones están en traducciones/. Los nombres y diálogos están junto a cada personaje, objeto, estancia y escena.
 # Lo que va entre {llaves} lo rellena el juego.
 app:
   title: Christmas Kids Adventure
@@ -18,6 +18,8 @@ hero:
   back: Volver
 settings:
   title: Ajustes
+  language:
+    label: Idioma
   text:
     label: Tamaño del texto
     normal: Normal
@@ -55,5 +57,6 @@ game:
   error: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
   picked: "Has cogido: {item}"
   inventory: Inventario
+  using: Toca a alguien o algo para usarlo.
 dialog:
   next: Toca para seguir
