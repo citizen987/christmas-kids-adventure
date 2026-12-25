@@ -266,9 +266,14 @@ for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) 
       await boton(page, 'Nueva partida').tap();
       await boton(page, 'Sí, partida nueva').tap();
       await cabe(page, 'hero');
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo'], taken: ['regalo_rojo'], flags: ['invitado', 'fin'] })), SAVE);
       const [aleix, nora] = await Promise.all(['aleix', 'nora'].map((id) => page.getByTestId(`hero-${id}`).boundingBox()));
       expect(Math.abs(aleix!.width - nora!.width)).toBeLessThan(1);
       expect(aleix!.height).toBe(nora!.height);
+      await page.goto('./');
+      await boton(page, 'Continuar').tap();
+      await expect(page.getByTestId('message')).toBeVisible();
+      await cabe(page, 'message');
     });
   }
 }

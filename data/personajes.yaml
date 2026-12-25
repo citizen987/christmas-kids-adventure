@@ -9,6 +9,7 @@ roman:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [356, 307]
       mira: derecha
+      dibujo: roman_sentado
 elisa:
   nombre: Elisa
   lugar: [394, 428]
@@ -16,6 +17,7 @@ elisa:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [419, 275]
       mira: abajo
+      dibujo: elisa_sentado
 damian:
   nombre: Damián
   lugar: [324, 276]
@@ -23,6 +25,7 @@ damian:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [467, 307]
       mira: izquierda
+      dibujo: damian_sentado
 livia:
   nombre: Livia
   lugar: [250, 174]
@@ -30,6 +33,7 @@ livia:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [379, 275]
       mira: abajo
+      dibujo: livia_sentado
 sira:
   nombre: Sira
   lugar: [258, 424]
@@ -37,6 +41,7 @@ sira:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [439, 275]
       mira: abajo
+      dibujo: sira_sentado
 bruno:
   nombre: Bruno
   lugar: [362, 838]
@@ -44,6 +49,7 @@ bruno:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [399, 324]
       mira: arriba
+      dibujo: bruno_sentado
 zuco:
   nombre: Zuco
   lugar: [402, 467]
@@ -51,6 +57,7 @@ zuco:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [399, 269]
       mira: abajo
+      dibujo: zuco_en_silla
     - si: [{no: {marca: zuco_se_aparta}}]
       dibujo: zuco_sentado
     - si: [{marca: zuco_se_aparta}]
@@ -62,6 +69,7 @@ siro:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [439, 322]
       mira: arriba
+      dibujo: siro_en_silla
     - si: [{no: {marca: siro_se_despierta}}]
       dibujo: siro_dormido
     - si: [{marca: siro_se_despierta}]
@@ -78,3 +86,4 @@ peluson:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [460, 325]
       mira: abajo
+      dibujo: peluson_sentado

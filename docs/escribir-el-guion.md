@@ -102,7 +102,7 @@ muebles:
 | `lugar: [x, y]` | lo pone ahí. Si no estaba, aparece |
 | `oculto: true` | lo quita |
 | `mira: arriba` | hacia dónde mira un personaje si nadie le habla: `arriba`, `abajo`, `izquierda` o `derecha` |
-| `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura |
+| `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura. Para quien acompaña, `acompanante_sentado` vale sea quien sea |
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
 - No hace falta deshacer nada: si deja de cumplirse, vuelve a como estaba. La partida guardada no apunta posiciones, solo lo que ha pasado.

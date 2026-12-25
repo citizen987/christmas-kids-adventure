@@ -8,7 +8,7 @@
 - Cada uno tiene su sitio y su frase en la mesa. La banqueta verde era la del Pelusón y los regalos vuelven bajo el árbol.
 - Foto final con los once. El Pelusón se queda peinado, también en el escenario.
 - El otro niño da pistas hasta el último paso.
-- La mesa, las diez sillas y la banqueta son ahora muebles aparte: la gente se ve entre la silla y el mantel.
+- La mesa, las diez sillas y la banqueta son ahora muebles aparte: la gente se sienta entre la silla y el mantel, con las posturas de la 13.3.
 - En el guion: `reunir`, para cuando se completa una colección; `mira`, hacia dónde mira un personaje; y varios personajes en la imagen del final.
 - Para terminar ya no hace falta visitar todo ni saludar a todos. Las partidas que tenían los cuatro regalos pueden seguir y ver el final.
 
@@ -17,6 +17,16 @@
 - Partida entera, a poder ser con niños: ¿cuánto dura? ¿Dónde se paran?
 - ¿Se entiende que hay que ir a la cabaña y luego al comedor?
 - ¿Se hace larga la confesión?
+
+## Iteración 13.3 — Todos a la mesa, en dibujo (0.13.3)
+
+**Entregado**
+
+- Postura sentada de las ocho personas, los dos perros y el Pelusón, de frente, de espaldas y de lado. Se verá en la comida final; la escena llega con la iteración 14.
+
+**Para probar**
+
+- Nada todavía: el juego se ve igual que en la 13.2.
 
 ## Iteración 13.2 — Perros y Pelusón (0.13.2)
 
@@ -30,6 +40,8 @@
 **Para probar**
 
 - Hablar con los perros antes y después de sus regalos, y con el Pelusón.
+
+**Resultado:** se pide dibujar a la familia sentada para la comida final.
 
 ## Iteración 13.1 — Personajes con cara propia (0.13.1)
 

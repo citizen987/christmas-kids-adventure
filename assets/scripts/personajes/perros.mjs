@@ -97,6 +97,9 @@ function zucoSentado(dir, n) {
   return encima(c, perro(PERROS.zuco, dir, n, sentado(PERROS.zuco)), 0, 1);
 }
 
+/** Sentado en una silla, con el lomo a la altura de los demás. */
+const enSilla = (o, dir, n) => encima(new Lienzo(W, 36), perro(o, dir, n, sentado(o)), 0, 1);
+
 /** Siro dormido de lado, abrazado al regalo azul. Igual desde cualquier lado. */
 function siroDormido() {
   const o = PERROS.siro;
@@ -123,6 +126,7 @@ function siroConPelota(dir, n) {
 /** Una postura de cada uno: vista y fotograma. */
 export const perros = (dir, n) => ({
   zuco: perro(PERROS.zuco, dir, n), siro: perro(PERROS.siro, dir, n),
+  zuco_en_silla: enSilla(PERROS.zuco, dir, n), siro_en_silla: enSilla(PERROS.siro, dir, n),
   zuco_sentado: zucoSentado(dir, n), siro_dormido: siroDormido(), siro_con_pelota: siroConPelota(dir, n),
 });
 

@@ -12,6 +12,7 @@ acompanante:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [379, 324]
       mira: arriba
+      dibujo: acompanante_sentado
 
 # Objetos que se cuentan juntos y no ocupan inventario. Cada uno dice de cuál es en objetos.yaml.
 colecciones: {regalos: Regalos}
