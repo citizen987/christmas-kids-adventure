@@ -76,6 +76,9 @@ export class WorldScene extends Phaser.Scene {
       onTap: (at) => { if (!frozen()) this.tap(at); },
       onDrag: (by) => { if (!frozen()) this.lens.drag(by); },
       onRelease: (velocity) => { if (!frozen()) this.lens.fling(velocity); },
+      onPinch: (pinch) => { if (!frozen()) this.lens.pinch(pinch); },
+      // Aunque haya empezado una conversación: la vista no puede quedarse a medias.
+      onPinchEnd: () => this.lens.pinchEnd(),
     });
     this.events.once('destroy', release);
     this.lighting.update(session.state.pos, Infinity);

@@ -6,10 +6,13 @@ import { boton, deslizar, empezar, estado, expect, hablar, quieto, test, tocar }
 const heroe = (page: Page) => page.evaluate(() => window.__juego.screenOf(window.__juego.state()!.pos)!);
 const ampliada = (page: Page) => page.evaluate(() => visualViewport!.scale);
 const centro = (page: Page) => { const { width, height } = page.viewportSize()!; return { x: width / 2, y: height / 2 }; };
-const pellizcar = async (page: Page) => {
+/** Separa dos dedos en el centro de la pantalla, o los junta. */
+const pellizcar = async (page: Page, desde = 30, hasta = 130) => {
   const { x, y } = centro(page);
-  await deslizar(page, [[x - 30, y], [x - 130, y]], [[x + 30, y], [x + 130, y]]);
+  await deslizar(page, [[x - desde, y], [x - hasta, y]], [[x + desde, y], [x + hasta, y]]);
 };
+/** Lo que miden en pantalla cien píxeles del escenario. */
+const ancho = (page: Page) => page.evaluate(() => Math.round(window.__juego.screenOf({ x: 100, y: 0 })!.x - window.__juego.screenOf({ x: 0, y: 0 })!.x));
 
 test('arrastrar mueve la vista sin andar, y al tocar vuelve', async ({ page }) => {
   await empezar(page);
@@ -42,20 +45,37 @@ test('pellizcar no hace andar ni amplía la página', async ({ page }) => {
   expect(await ampliada(page)).toBe(1);
 });
 
+test('pellizcar acerca y aleja; de cerca se conserva la distancia al andar', async ({ page }) => {
+  await empezar(page);
+  const normal = await ancho(page);
+  await pellizcar(page);
+  await expect.poll(() => ancho(page)).toBeGreaterThan(normal * 1.2);
+  await page.waitForTimeout(500);
+  const cerca = await ancho(page);
+  await tocar(page, { x: 140, y: 176 });
+  expect((await estado(page)).pos).toEqual({ x: 140, y: 176 });
+  expect(await ancho(page)).toBe(cerca);
+  // Del todo lejos es lo mismo que con la lupa, y la lupa lo sabe.
+  await pellizcar(page, 150, 20);
+  await expect(boton(page, 'Ver de cerca')).toBeVisible();
+  await expect.poll(() => ancho(page)).toBeLessThan(normal * 0.7);
+  await boton(page, 'Ver de cerca').tap();
+  await expect.poll(() => ancho(page)).toBe(normal);
+});
+
 test('la lupa aleja la vista; al tocar un sitio se va hasta allí y se acerca', async ({ page }) => {
   await empezar(page);
-  const ancho = () => page.evaluate(() => Math.round(window.__juego.screenOf({ x: 100, y: 0 })!.x - window.__juego.screenOf({ x: 0, y: 0 })!.x));
-  const cerca = await ancho();
+  const cerca = await ancho(page);
   await boton(page, 'Ver la casa desde lejos').tap();
-  await expect.poll(ancho).toBeLessThan(cerca * 0.7);
+  await expect.poll(() => ancho(page)).toBeLessThan(cerca * 0.7);
   await boton(page, 'Ver de cerca').tap();
-  await expect.poll(ancho).toBe(cerca);
+  await expect.poll(() => ancho(page)).toBe(cerca);
   await boton(page, 'Ver la casa desde lejos').tap();
-  await expect.poll(ancho).toBeLessThan(cerca * 0.7);
+  await expect.poll(() => ancho(page)).toBeLessThan(cerca * 0.7);
   await page.waitForTimeout(400);
   const alli = await page.evaluate(() => window.__juego.screenOf({ x: 220, y: 300 })!);
   await page.touchscreen.tap(alli.x, alli.y);
-  await expect.poll(ancho).toBe(cerca);
+  await expect.poll(() => ancho(page)).toBe(cerca);
   await quieto(page);
   const { pos, visitedRooms } = await estado(page);
   expect(Math.hypot(pos.x - 220, pos.y - 300)).toBeLessThan(12);

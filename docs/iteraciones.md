@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 22 — Pellizcar (0.22.0)
+
+**Entregado**
+
+- Dos dedos acercan y alejan la vista, y la mueven a la vez. Se puede acercar más que antes, para ver los detalles.
+- Al soltar se queda en la distancia nítida más próxima y se conserva al andar. Desde lo más lejos, tocar un sitio sigue acercando la vista.
+- La lupa y el pellizco van de acuerdo.
+
+**Para probar**
+
+- Pellizcar por toda la casa: ¿va fluido? ¿Se nota el ajuste al soltar?
+- Andar un rato con la vista más cerca o más lejos de lo normal. ¿Conviene que vuelva sola a la de siempre?
+- Pellizcar con la palma apoyada, o mientras se anda.
+
+**Resultado de la 19:** los regalos de la bañera y del muñeco de nieve se quedan a la vista desde el principio.
+
 ## Iteración 21 — Todo responde (0.21.0)
 
 **Entregado**
