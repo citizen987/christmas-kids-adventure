@@ -71,6 +71,37 @@
 .lupa.lejos { background-image: url('../../../assets/interfaz/lupa_mas.png'); }
 .lupa:active { transform: rotate(8deg); }
 
+/* Walkie-talkie, bajo el cartel de la estancia */
+.walkie {
+  position: absolute;
+  top: calc(var(--arriba) + 46px);
+  left: max(12px, env(safe-area-inset-left));
+  width: calc(24 * var(--px));
+  height: calc(36 * var(--px));
+  background: url('../../../assets/interfaz/walkie.png') 0 0 / 100% 100%;
+  transform-origin: 50% 100%;
+}
+.walkie:active { transform: rotate(-6deg); }
+.krrr {
+  --relleno: #6d3e2c;
+  position: absolute;
+  top: calc(8 * var(--px));
+  left: calc(100% + 4px);
+  padding: 7px 12px;
+  font-weight: 700;
+  text-shadow: 0 var(--px) 0 #2a1420;
+  border: 0 solid transparent;
+  border-image: url('../../../assets/interfaz/cartel.png') 7 fill / calc(7 * var(--px)) round;
+  visibility: hidden;
+}
+.walkie.avisa .krrr { visibility: visible; }
+@keyframes vibrar {
+  0%, 40%, 100% { transform: none; }
+  5%, 15%, 25%, 35% { transform: rotate(-7deg); }
+  10%, 20%, 30% { transform: rotate(7deg); }
+}
+.walkie.avisa { animation: vibrar 1.6s infinite; }
+
 /* Cartelitos bajo la lupa: lo que se va reuniendo */
 .colecciones {
   position: absolute;

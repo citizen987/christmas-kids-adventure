@@ -90,6 +90,19 @@ export const adornos = () => ({
     for (const x of [7, 10, 13]) c.rect(x, 17, 1, 3, M.blanco[2]);
   }),
 
+  /** Walkie-talkie de juguete: antena de bastón de caramelo, rejilla dorada y nieve en el borde. */
+  walkie: dibujo(24, 36, (c) => {
+    for (let j = 0; j < 13; j++) for (let i = 0; i < 4; i++) c.px(16 + i, 1 + j, ((i + j) >> 1) % 3 ? M.blanco[[5, 5, 4, 3][i]] : M.rojo[[5, 4, 3, 2][i]]);
+    cilindro(c, 4, 9, 6, 4, M.oro);
+    cojin(c, 2, 12, 20, 23, 3, M.rojo, 3);
+    cojin(c, 5, 16, 14, 7, 2, M.oro, 2);
+    for (const y of [18, 20]) for (let x = 7; x < 17; x += 2) c.px(x, y, M.oro[0]);
+    esfera(c, 8, 29, 3, 3, M.verde, 0.1);
+    c.rect(14, 26, 5, 2, M.crema[4]).rect(14, 30, 5, 2, M.crema[4]);
+    // La nieve, con el borde desigual.
+    [2, 3, 3, 2, 2, 3, 4, 3, 2, 2, 3, 3, 2, 2, 3, 4, 3, 2].forEach((n, i) => { c.rect(3 + i, 11, 1, n, '#ffffff').px(3 + i, 10 + n, M.blanco[3]); });
+  }),
+
   lupa_menos: lupa(false),
   lupa_mas: lupa(true),
 

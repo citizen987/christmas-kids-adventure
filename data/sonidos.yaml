@@ -97,6 +97,10 @@ instrumentos:
     apagado: 170
     desliza: [0.8, 1.35]
 
+  # El walkie-talkie de juguete.
+  interferencia:
+    soplo: {de: 1500, a: 2600, fuerza: 1, ataque: 3, apagado: 45}
+
 # Un sonido por cada momento. volumen: de 0 a 1. variacion: cuánto cambia el tono cada vez, en %.
 # Cada nota: con qué instrumento, cuál, en qué momento (en) y con qué fuerza de 0 a 1.
 # «en» puede ser una lista, para repetirla. Con «bucle», el sonido vuelve a empezar cada tantas milésimas: son los ambientes.
@@ -150,6 +154,14 @@ sonidos:
       - {con: campanilla, nota: do6}
       - {con: cristal, nota: sol6, fuerza: 0.4}
       - {con: campanilla, nota: do6, en: 130, fuerza: 0.45}
+
+  # Krrr y pitido.
+  walkie:
+    volumen: 0.26
+    variacion: 2
+    notas:
+      - {con: interferencia, en: [0, 35, 70]}
+      - {con: cristal, nota: la5, en: 95, fuerza: 0.5}
 
   # — Inventario: sacar sube y guardar baja —
   sacar:

@@ -93,6 +93,8 @@ export const efectos = () => ({
     ['...www....', '.wwwwwmww.', 'wwwmmwwwms', 'wwmmmmmmms', 'smmmssmmss', '.ssss.sss.'],
     ['..ww...w..', '.wwms.wwm.', '.smss.smms', 'ww...w.ss.', 'smsswms.ws', '.ss.sss.s.'],
   ].map((filas, i) => [`${nombre}_${i + 1}`, new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, color)]))),
+  /** Estrella que señala por dónde ir. */
+  guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
   /** Estrella que señala lo que se puede tocar, en tres tamaños. */

@@ -11,6 +11,7 @@ interface Debug {
   sounds(): string[];
   around(): string[];
   sparks(): number;
+  beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;

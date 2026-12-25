@@ -58,7 +58,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Lupa, bajo la bola de pausa:** se ve casi toda la casa y, al tocarla otra vez, se vuelve. Desde lejos, tocar un sitio solo lleva hasta allí y acerca la vista: todo es demasiado pequeño para acertar.
 - **Pellizcar: acercar y alejar.** Lo que hay entre los dedos no se mueve de sitio. Al soltar, se ajusta a la distancia nítida más próxima, y esa se conserva al andar. Del todo lejos es lo mismo que la lupa. La página del navegador nunca se amplía.
 - **Dejar el dedo quieto medio segundo:** una ola de estrellas señala lo que se puede tocar en las zonas ya visitadas: personas, objetos y muebles que contestan. No hace andar. No depende del objeto elegido, para no chivar la solución de un puzle.
-- **Pistas de los gestos:** la primera vez que se juega en un móvil, una etiqueta con una manopla enseña a arrastrar, pellizcar y dejar el dedo quieto. De una en una, solo cuando no hay nada más que leer. Cada una se va al hacer el gesto o a los nueve segundos, y no vuelve. Lo que ya se ha descubierto no se enseña.
+- **Pistas de los gestos:** la primera vez que se juega en un móvil, una etiqueta con una manopla enseña a arrastrar, pellizcar y dejar el dedo quieto. De una en una, solo cuando no hay nada más que leer ni avisa el walkie-talkie. Cada una se va al hacer el gesto o a los nueve segundos, y no vuelve. Lo que ya se ha descubierto no se enseña.
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
@@ -70,6 +70,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, borrar partida.
 - **Pausa:** progreso, sonidos, Reanudar, ¿Qué me falta?, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Vibra si se lleva un rato sin avanzar.
 - **Campanita:** en el lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos: normal (dos ondas), suave (una) o nada (un aspa).
 - **¿Qué me falta?:** caras de quienes no se han saludado y estancias sin visitar. Desaparece cuando no queda nada.
 - **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. Sale al encontrar el primero. Las diez pelusas verdes, opcionales, se cuentan igual.

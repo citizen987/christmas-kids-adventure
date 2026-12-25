@@ -7,7 +7,7 @@ export const COMPANION = 'acompanante';
 /** En `usar`, cualquier objeto. */
 export const ANY = 'cualquiera';
 
-export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar' | 'reunir';
+export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar' | 'reunir' | 'llamar';
 /**
  * Lo que provoca una escena. `id` es el personaje, objeto, estancia, mueble o colección. En `usar`, `id` es
  * el objeto y `with`, sobre quién o qué: vale cualquiera de la lista. `room` distingue muebles
@@ -35,6 +35,10 @@ export interface Scene {
   trigger: Trigger;
   when: Clause[];
   lines: Line[];
+  /** Lo que se dice antes que `lines`, de más vago a más claro: una frase cada vez que se pregunta. */
+  hints?: Line[];
+  /** Estancia a la que hay que ir: se señala a la segunda pista. */
+  place?: string;
   effects: Clause[];
   repeat: boolean;
 }

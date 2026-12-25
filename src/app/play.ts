@@ -46,7 +46,7 @@ export class Play {
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
       const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
-      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar() });
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call() });
       this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
@@ -66,7 +66,7 @@ export class Play {
       layer.replaceChildren(this.hud.root);
       this.coachTimer = window.setInterval(() => {
         const { hud } = this;
-        hud?.setHint(coach.update(COACH_SECONDS, !this.paused && !hud.busy));
+        hud?.setHint(coach.update(COACH_SECONDS, !this.paused && !hud.busy && !session.stuck));
       }, COACH_SECONDS * 1000);
       if (document.hidden) this.pause();
     } catch (error) {
@@ -101,6 +101,13 @@ export class Play {
       }, () => this.pause()),
       onExit: () => { this.stop(); this.onExit(); },
     }));
+  }
+
+  /** Pide ayuda al otro niño. */
+  private call(): void {
+    if (!this.session || this.paused || this.hud?.talking) return;
+    this.handle(this.session.call());
+    this.view?.refreshBeacon();
   }
 
   /** Lo que se lleva encima y lo que se va reuniendo. */
@@ -149,8 +156,10 @@ export class Play {
         });
       }
       if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
+      if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
+    hud.setNudge(session.stuck);
     const next = () => {
       const lines = scenes.shift();
       if (!lines) return after.forEach((show) => show());

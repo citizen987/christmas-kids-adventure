@@ -28,6 +28,7 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 | `{reunir: regalos}` | conseguir lo último que faltaba de una colección. `{reunir: [pelusas, 5]}`, al llegar a cinco |
 | `{tocar: reloj}` | tocar un mueble. Si hay varios iguales, `{tocar: planta, en: bano}` elige la estancia |
 | `{usar: galleta, con: zuco}` | usar un objeto con un personaje, otro objeto o un mueble (también admite `en`). Si vale con varios: `con: [bruno, muneco_nieve]` |
+| `{llamar: acompanante}` | tocar el walkie-talkie. Lo que sale después es lo de `{hablar: acompanante}`; esta escena va delante, y si es de las que se repiten, en su lugar |
 | `{usar: cualquiera}` | usar cualquier objeto donde no hay nada previsto |
 
 ### `si`
@@ -70,6 +71,25 @@ Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntes
 - `{hero}` se cambia por el nombre elegido.
 - Si la frase lleva dos puntos o empieza por `{`, va entre comillas: `"Ojo: quema"`.
 - 140 letras como máximo.
+
+### Pistas por niveles
+
+Quien pregunta otra vez por lo mismo recibe más ayuda. Las `pistas` salen de una en una, de la más vaga a la más clara, y luego `dice`, que ya se repite. Si entretanto toca otra escena, se vuelve a empezar.
+
+```yaml
+pedir_galleta:
+  cuando: {hablar: acompanante}
+  si: [{marca: quiere_galleta}]
+  repite: true
+  donde: cocina                # opcional: a la segunda, una estrella señala el camino
+  pistas:
+    - Zuco no se mueve gratis. Tiene tarifas.
+    - En la cocina hay una galleta. Y una abuela que las cuenta.
+  dice:
+    - Zuco solo se mueve por comida. Pídele la galleta a la abuela Elisa.
+```
+
+Solo valen en escenas con `repite: true` y sin `hace`.
 
 ## Qué escena sale
 

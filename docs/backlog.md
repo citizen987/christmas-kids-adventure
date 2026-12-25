@@ -1,6 +1,10 @@
 # Backlog
 
-## Siguiente: por decidir
+## Ayudas para saber qué hacer
+
+El walkie-talkie ya está. Falta **la lista de los regalos**: una carta con los cuatro y, al descubrirlo, la cara de quien tiene o guarda cada uno. Sustituiría a «¿Qué me falta?».
+
+## Después: por decidir
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 

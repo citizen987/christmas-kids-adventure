@@ -155,3 +155,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Personas y objetos escondidos hasta entrar:** si no, desde lejos se verían los regalos y al Pelusón en el primer minuto.
 **Alternativas:** arrastrar para andar (tapa el camino con el dedo y no deja mirar); un mando en pantalla (descartado desde el principio).
 **Coste:** el navegador ya no puede ampliar la página. Para leer mejor está el texto grande de Ajustes.
+
+## 25. Pedir ayuda sin que lo resuelva todo
+
+**Por qué:** las pistas ya existían, pero había que volver al cuarto de los niños a buscarlas y decían la solución a la primera.
+**Cómo:** un walkie-talkie siempre a mano, pistas de vaga a clara y una estrella en la siguiente puerta solo cuando se pide ayuda dos veces. Si alguien se atasca, el walkie avisa pero no habla solo.
+**Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
+**Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.

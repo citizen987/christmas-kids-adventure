@@ -15,6 +15,8 @@ export interface GameView {
   touchable(type: string): Point[];
   /** Estrellas que señalan ahora lo que se puede tocar. */
   sparks(): number;
+  /** Vuelve a mirar qué puerta hay que señalar. */
+  refreshBeacon(): void;
   /** Dibujo en el que está un mueble que se mueve solo. */
   frameOf(type: string): number | undefined;
 }
@@ -45,7 +47,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, toggleFar, screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), sparks: () => scene.sparks.count }),
+      () => resolve({ destroy, toggleFar, refreshBeacon: () => scene.beacon.refresh(), screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), sparks: () => scene.sparks.count }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

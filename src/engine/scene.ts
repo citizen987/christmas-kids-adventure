@@ -7,6 +7,7 @@ import { facingFor, type Target } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
+import { Beacon } from './beacon.ts';
 import { Breath } from './breath.ts';
 import { Dust } from './dust.ts';
 import type { GameOptions } from './game.ts';
@@ -37,6 +38,7 @@ export class WorldScene extends Phaser.Scene {
   private breath!: Breath;
   private dust!: Dust;
   sparks!: Sparks;
+  beacon!: Beacon;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
@@ -76,6 +78,7 @@ export class WorldScene extends Phaser.Scene {
     this.breath = new Breath(this, session.world);
     this.dust = new Dust(this, session.world);
     this.sparks = new Sparks(this);
+    this.beacon = new Beacon(this, session);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
     const release = listenTouches(parent, {
@@ -150,7 +153,10 @@ export class WorldScene extends Phaser.Scene {
       }
     }
     for (const actor of this.actors.values()) this.walk(actor, actor.advance(seconds));
-    if (events.length) this.furniture.refresh();
+    if (events.length) {
+      this.furniture.refresh();
+      this.beacon.refresh();
+    }
     this.lens.update(seconds, this.focus);
     if (events.length) onEvents(events);
   }
@@ -172,6 +178,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.furniture.animate(this.clock);
     this.items.animate(this.clock);
+    this.beacon.animate(this.clock);
     const view = this.cameras.main.worldView;
     this.ambient.animate(this.clock, view);
     this.snow.update(seconds, view);
