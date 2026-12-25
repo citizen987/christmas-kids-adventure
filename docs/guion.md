@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion general aprobado. Hechos la nota y los cuatro regalos. Falta el final** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado`, `regalo_morado` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
+**Estado: guion completo, del principio al final** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado`, `regalo_morado`, `final` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 
@@ -65,11 +65,15 @@ Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del P
 
 ## Cómo termina
 
-1. Con los cuatro regalos, unas huellas redondas llevan de la fuente a la cabaña, donde el Pelusón ya no puede esconderse.
-2. El Pelusón se hace pasar por un cojín. No cuela.
-3. Confiesa: quería ver qué se siente al tener un regalo. No ha abierto ninguno. «Bueno, uno lo he olido».
-4. Se le invita a comer. Damián por fin cuadra los asientos.
-5. Escena final en el comedor: los once juntos. Hay un paquete pequeño con una etiqueta: «Para el Pelusón».
+1. Al coger el cuarto regalo, aparecen en la nieve unas huellas redondas con pelos verdes, de la fuente a la cabaña.
+2. El Pelusón se hace pasar por un cojín. No cuela: «Los cojines no sudan». «Soy un cojín nervioso».
+3. Confiesa: quería saber qué se siente al tener un regalo. No ha abierto ninguno. «Bueno, uno lo he olido».
+4. Se le invita a comer. La banqueta verde es suya: la dejó hace tres años, por si algún día le invitaban.
+5. En el comedor están todos sentados, y Damián por fin cuadra las sillas: once para once. Los regalos vuelven bajo el árbol.
+6. En el plato de quien juega hay un paquete: «Para el Pelusón». Al dárselo, sale un peine. «¡Es lo más bonito que me han regalado! Y lo único».
+7. Foto de grupo con los once, el Pelusón ya peinado. Después se puede seguir hablando con todos en la mesa.
+
+Para terminar no hace falta haber visitado todas las estancias ni saludado a todos.
 
 ## Duración
 
@@ -84,7 +88,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 
 ## Opcional, para alargar
 
-- **Diez pelusas verdes** escondidas. Al encontrarlas todas, el Pelusón sale peinado en la escena final.
+- **Diez pelusas verdes** escondidas. El premio está por decidir: el Pelusón ya sale peinado en el final.
 - **Muebles que contestan** al tocarlos.
 - **Acariciar a los perros** varias veces seguidas tiene premio.
 

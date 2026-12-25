@@ -71,6 +71,10 @@ peluson:
   nombre: Pelusón
   lugar: [118, 644]
   estados:
+    - si: [{marca: fin}]
+      lugar: [460, 325]
+      mira: abajo
+      dibujo: peluson_peinado
     - si: [{marca: invitado}] # En la mesa.
       lugar: [460, 325]
       mira: abajo

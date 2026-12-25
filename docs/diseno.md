@@ -9,7 +9,7 @@ Es la mañana de Navidad y no hay regalos bajo el árbol. El Pelusón los ha esc
 ## Reglas
 
 - **Un único escenario**, sin niveles ni fases: casa de una planta y jardín, conectados y accesibles desde el principio.
-- **Para terminar** hay que visitar todas las estancias y hablar al menos una vez con todos los personajes, perros incluidos. El guion añadirá los regalos y los puzles.
+- **Para terminar** hay que recuperar los cuatro regalos, hablar con el Pelusón en su cabaña y darle su paquete en la comida. Visitar todas las estancias y saludar a todos es opcional; la pausa dice lo que falta.
 - **Protagonista** a elegir, Aleix o Nora, con nombre editable (12 caracteres). El otro aparece como personaje.
 
 ## Escenario

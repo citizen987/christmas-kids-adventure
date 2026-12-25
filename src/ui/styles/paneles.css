@@ -10,9 +10,9 @@
   border: 0 solid transparent;
 }
 .panel .dibujo { margin: 0 auto; }
-/* Uno solo, o la foto de grupo: juntos, con los pies a la misma altura. */
-.reparto { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 4px 2px; }
-.reparto > .dibujo { margin: 0; }
+/* Foto de grupo, con el mismo marco que la portada. */
+.foto { flex-wrap: wrap; row-gap: 4px; }
+.foto > .dibujo { margin: 0; }
 
 .libro {
   padding: 22px 32px 34px 28px;

@@ -80,7 +80,12 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
     }, target);
     expect(step, `hay por dónde seguir hacia ${target.x},${target.y}`).not.toBeNull();
     await page.touchscreen.tap(step!.at.x, step!.at.y);
-    await quieto(page);
+    // Al entrar en una estancia puede empezar una conversación a medio camino: se lee y se sigue andando.
+    const andando = () => page.evaluate(() => window.__juego.moving());
+    while (await andando()) {
+      if (await page.getByTestId('dialog').isVisible() && await andando()) await leerDialogo(page);
+      else await page.waitForTimeout(50);
+    }
     if (step!.last) return;
   }
   throw new Error(`no se llega a ${target.x},${target.y}`);

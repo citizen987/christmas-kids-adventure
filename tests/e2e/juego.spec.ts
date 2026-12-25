@@ -348,11 +348,17 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   await hablar(page, 'bruno');
   await coger('regalo_dorado');
   await expect(page.getByTestId('collections')).toContainText('4/4');
-  await expect(page.getByTestId('message')).toHaveCount(0);
+  // El rastro lleva a la cabaña. Tras la confesión, toda la familia está en la mesa.
   await hablar(page, 'peluson');
-  await expect(page.getByTestId('message')).toContainText('¡Cuatro regalos a salvo!');
+  await expect(page.getByTestId('message')).toHaveCount(0);
+  await tocar(page, { x: 330, y: 344 });
+  expect((await estado(page)).seen).toContain('final.a_comer');
+  await coger('paquete');
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await hablar(page, 'peluson');
+  await expect(page.getByTestId('message')).toContainText('¡Feliz Navidad!');
   await cabe(page, 'message');
-  await boton(page, 'Seguir paseando').tap();
+  await boton(page, 'Quedarse a la sobremesa').tap();
   await quieto(page);
   const state = await estado(page);
   expect(state.finished).toBe(true);

@@ -18,7 +18,7 @@ export function personajes() {
   const out = {};
   for (const dir of ['down', 'up', 'side']) for (let n = 0; n < 4; n++) {
     for (const [id, o] of Object.entries(GENTE)) (out[id] ??= []).push(persona(o, dir, n));
-    for (const [id, d] of Object.entries({ ...perros(dir, n), peluson: peluson(dir, n) })) (out[id] ??= []).push(d);
+    for (const [id, d] of Object.entries({ ...perros(dir, n), peluson: peluson(dir, n), peluson_peinado: peluson(dir, n, true) })) (out[id] ??= []).push(d);
   }
   return Object.fromEntries(Object.entries(out).map(([id, dibujos]) => [id, hoja(dibujos)]));
 }

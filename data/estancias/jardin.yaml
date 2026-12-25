@@ -57,11 +57,15 @@ muebles:
   - ramas: [150, 870]
   - ramas: [370, 780]
   - ramas: [226, 790]
-  - huellas: [158, 778]
-  - huellas: [130, 752]
+  - huellas:
+      lugar: [158, 778]
+      estados: [{si: [{coleccion: regalos}], oculto: true}]
+  - huellas:
+      lugar: [130, 752]
+      estados: [{si: [{coleccion: regalos}], oculto: true}]
   - huellas: [196, 700]
   - huellas_redondas: # Del Pelusón, de la fuente a la cabaña, cuando ya están los cuatro regalos.
-      lugar: [106, 790]
+      lugar: [132, 812]
       estados:
         - si: [{no: {coleccion: regalos}}]
           oculto: true

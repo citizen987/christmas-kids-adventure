@@ -44,7 +44,7 @@ Tres reglas mantienen las piezas separadas:
 
 1. `engine/scene.ts` decide qué hay bajo el dedo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 2. `Session.tap()` calcula el camino.
-3. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, o al entrar en una estancia, pregunta a `Story` qué escena toca y aplica sus efectos.
+3. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
 4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
 5. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
 

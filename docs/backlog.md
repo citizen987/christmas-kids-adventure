@@ -1,10 +1,8 @@
 # Backlog
 
-## Siguiente: iteración 14 — El final
+## Siguiente: por decidir
 
-Con los cuatro regalos, unas huellas llevan a la cabaña. El Pelusón se hace pasar por un cojín, confiesa y se le invita a comer. Escena final en el comedor con los once y un paquete para él. Por decidir con la persona responsable: los diálogos y cómo se ve la comida. Por dibujar: el paquete pequeño y las posturas que se quieran.
-
-## Después (orden por decidir)
+La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
 - **Opcionales:** pelusas escondidas (son una colección con `lugares`) y más muebles que contestan (hay dos: la nevera y el reloj).
 - **Vida:** perros que pasean, patinar sobre el hielo, nieve cayendo, Pelusón que huye.

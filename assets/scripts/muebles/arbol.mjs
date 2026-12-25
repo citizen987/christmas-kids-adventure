@@ -1,7 +1,14 @@
 /** El árbol de Navidad del salón. Sin regalos debajo: se los han llevado. */
 import { ruido } from '../lienzo.mjs';
-import { barra, bloque, bola, llevar, retrato, torno } from '../modelo.mjs';
+import { barra, bloque, bola, girar, llevar, retrato, torno } from '../modelo.mjs';
 import { M } from '../volumen.mjs';
+
+/** Regalo con lazo. `x, y` es el centro de su base. */
+const paquete = (papel, cinta, [x, y], [w, f, h], grados) => llevar(girar([
+  bloque(papel, [0, 0, 0], [w, f, h], 0.6), bloque(papel, [0, 0, h - 2.4], [w + 1.4, f + 1.4, 3], 0.6, { tono: () => 0.06 }),
+  bloque(cinta, [0, 0, 0], [2.4, f + 2, h + 1], 0.4), bloque(cinta, [0, 0, 0], [w + 2, 2.4, h + 1], 0.4),
+  ...[-1, 1].map((i) => bola(cinta, [i * 2.4, 0, h + 1.8], [2.4, 1.5, 1.6])),
+], grados), [x, y, 0]);
 
 const LUZ = ['#e8a030', '#ffc84a', '#ffe08a', '#ffefb0', '#fff8d8', '#ffffff'];
 const BASE = 25;
@@ -63,6 +70,11 @@ const estrella = {
 };
 
 export const arbol = () => ({
+  /** Los cuatro, de vuelta en su sitio. */
+  regalos_arbol: retrato(50, 34, [
+    ...paquete(M.azul, M.blanco, [-6, -5], [12, 10, 11], 8), ...paquete(M.oro, M.verde, [8, -4], [11, 10, 13], -12),
+    ...paquete(M.rojo, M.oro, [-13, 4], [11, 9, 8], -10), ...paquete(M.morado, M.oro, [2, 6], [12, 9, 8], 6),
+  ], 10),
   arbol: retrato(64, 98, [
     torno(M.madera, [0, 0, 8], 24, 3.4),
     torno(M.rojo, [0, 0, 0], 15, (t) => 9.4 + 3 * t), torno(M.oro, [0, 0, 12.6], 3.4, 13.2),

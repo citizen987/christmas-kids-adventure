@@ -7,12 +7,12 @@ test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 const foto = (page: Page, name: string) => page.screenshot({ path: `docs/capturas/${name}.png` });
 
 /** Coloca la partida guardada en un punto del mapa para retratarlo. */
-async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta']) {
+async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta'], more: object = {}) {
   await page.goto('./?debug');
-  await page.evaluate(([x, y, facing, inventory]) => {
+  await page.evaluate(([x, y, facing, inventory, more]) => {
     const key = 'christmas-kids-adventure:partida';
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory }));
-  }, [x, y, facing, inventory] as const);
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory, ...more }));
+  }, [x, y, facing, inventory, more] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
@@ -103,6 +103,25 @@ test('capturas', async ({ page }) => {
   await leerDialogo(page);
   await page.waitForTimeout(600);
   await foto(page, '26-banera-vacia');
+  const gifts = ['regalo_rojo', 'regalo_azul', 'regalo_dorado', 'regalo_morado'];
+  const guest = { version: 5, taken: gifts, flags: ['invitado'], seen: ['final.a_comer'] };
+  await en(page, 186, 746, 'left', gifts, { taken: gifts });
+  await foto(page, '27-huellas');
+  await en(page, 406, 346, 'up', gifts, guest);
+  await foto(page, '28-todos-a-la-mesa');
+  await en(page, 258, 300, 'up', gifts, guest);
+  await foto(page, '29-regalos-en-su-sitio');
+  await en(page, 440, 346, 'up', [...gifts, 'paquete'], { ...guest, taken: [...gifts, 'paquete'] });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  const invitado = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'peluson')!)!);
+  await page.touchscreen.tap(invitado.x, invitado.y - 12);
+  await leerDialogo(page);
+  await expect(page.getByTestId('message')).toBeVisible();
+  await page.waitForTimeout(400);
+  await foto(page, '30-final');
+  await page.getByTestId('message').getByRole('button').tap();
+  await page.waitForTimeout(1000);
+  await foto(page, '31-peluson-peinado');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
   await foto(page, '15-ajustes');

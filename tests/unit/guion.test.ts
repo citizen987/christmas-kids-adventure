@@ -64,7 +64,7 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   const rules = sources['juego.yaml'] as Record<string, object>;
   delete rules.colecciones;
   rules.acompanante = (rules.acompanante as { lugar?: object }).lugar ?? rules.acompanante;
-  rules.final = { ...rules.final, si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
+  rules.final = { ...rules.final, imagen: ['peluson'], si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
   const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;
   for (const p of Object.values(people)) delete p.estados;
   for (const [f, source] of Object.entries(sources)) {

@@ -22,7 +22,7 @@ capitulos: [final, inicio, regalo_rojo, regalo_azul, regalo_dorado, regalo_morad
 # Cuándo se acaba y qué se dice.
 final:
   si: [{marca: fin}]
-  imagen: [damian, livia, bruno, sira, roman, elisa, zuco, aleix, peluson, nora, siro]
+  imagen: [damian, livia, bruno, sira, roman, elisa, zuco, aleix, peluson_peinado, nora, siro]
   titulo: ¡Feliz Navidad!
   texto: Los regalos, bajo el árbol. La familia, en la mesa. Y el Pelusón, por fin, peinado.
   boton: Quedarse a la sobremesa

@@ -54,14 +54,17 @@ export const jardin = () => ({
   }, false),
   ramas: dibujo(20, 16, (c) => { for (const [dx, dy] of [[-7, -10], [-3, -12], [0, -14], [4, -12], [8, -8]]) for (let t = 0; t <= 1; t += 0.05) c.px(9 + dx * t, 14 + dy * t, t > 0.6 ? M.clara[4] : M.madera[2]); c.ellipse(9, 14, 5, 1.4, M.nieve[5]); }, false),
   /** Redondas y muy juntas: no son de persona ni de perro. */
-  /** Pisadas redondas, por parejas, con algún pelo verde. */
-  huellas_redondas: dibujo(24, 66, (c) => {
-    for (let i = 0; i < 8; i++) {
-      const x = 12 + (i % 2 ? 4 : -4) + Math.round(Math.sin(i * 0.9) * 2);
-      const y = 61 - i * 8;
-      c.ellipse(x, y, 3.6, 2.8, '#ffffff').ellipse(x, y, 3, 2.3, '#7f9fca').ellipse(x + 0.5, y + 0.6, 2.2, 1.4, '#a4bfe0');
-      if (i % 3 === 0) c.px(x + 4, y - 2, '#6cc04a').px(x + 5, y - 3, '#438c3c').px(x + 5, y - 1, '#6cc04a');
-    }
+  /** Pisadas redondas, por parejas y con pelos verdes: rodean la fuente y acaban en la puerta. */
+  huellas_redondas: dibujo(72, 92, (c) => {
+    const ruta = [[62, 86], [64, 74], [62, 62], [55, 51], [46, 42], [36, 34], [26, 27], [16, 19], [10, 8]];
+    ruta.forEach(([a, b], i) => {
+      const [u, v] = ruta[i + 1] ?? [8, -2];
+      const l = Math.hypot(u - a, v - b);
+      const lado = i % 2 ? 3.4 : -3.4;
+      const [x, y] = [a - ((v - b) / l) * lado, b + ((u - a) / l) * lado];
+      c.ellipse(x, y, 5, 3.8, '#ffffff').ellipse(x, y, 4.2, 3.1, '#4a689e').ellipse(x + 0.6, y + 0.8, 3, 1.8, '#6d8fc4');
+      for (const [k, m, color] of [[5, -2, '#6cc04a'], [6, -3, '#438c3c'], [6, -2, '#98dd62'], [6, -1, '#6cc04a'], [7, -2, '#438c3c'], [7, -4, '#438c3c']]) c.px(Math.round(x) + k, Math.round(y) + m, color);
+    });
   }, false),
   huellas: dibujo(36, 24, (c) => { for (const [x, y] of [[4, 18], [10, 12], [17, 15], [22, 8], [29, 10], [31, 3]]) c.ellipse(x, y, 3, 2.2, '#ffffff').ellipse(x, y, 2.5, 1.8, '#a9c0de').ellipse(x + 0.5, y + 0.6, 1.8, 1, '#c6d7ec'); }, false),
   porton: dibujo(92, 76, (c) => {

@@ -77,6 +77,8 @@ export function compile(sources: Sources = readSources()): Content {
   const chapters = folder('guion');
   const order = game.capitulos.list().map((n) => n.one(Object.keys(chapters), 'el capítulo'));
   for (const id of Object.keys(chapters)) if (!order.includes(id)) game.capitulos.fail(`falta «${id}»: está en data/guion/ pero no se usaría`);
+  // En la imagen del final también valen las posturas que alguien tenga en sus estados.
+  const looks = placedCharacters.flatMap((c) => c.states?.flatMap((s) => s.look ?? []) ?? []);
   const end = game.final.fields(['si', 'imagen', 'titulo', 'texto', 'boton']);
   texts['end.title'] = end.titulo.text();
   texts['end.text'] = end.texto.text();
@@ -95,7 +97,7 @@ export function compile(sources: Sources = readSources()): Content {
     languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
-    ending: { art: end.imagen.list().map((n) => n.one(characters, 'el personaje')) },
+    ending: { art: end.imagen.list().map((n) => n.one([...characters, ...looks], 'el personaje')) },
   };
   if (problems.length) throw new ContentError(problems);
   return content;

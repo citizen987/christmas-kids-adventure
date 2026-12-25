@@ -26,12 +26,20 @@ const pelaje = {
   tono: (x, y, z) => (ruido(Math.round(atan2(x, y) * 7), Math.round((z + abs(x) * 0.25) / 2.4), 9) - 0.5) * 0.42 + 0.05,
 };
 
-const modelo = (a, b, cerrados = false) => [
-  pelaje,
+/** Recién peinado: pelo liso, con raya a un lado y surcos del peine. */
+const peinado = {
+  m: PELO,
+  d: (x, y, z) => (hypot(x, y, z - Z) - R * 0.98) * 0.9,
+  tono: (x, y, z) => (z > Z + 2 && abs(x + 3.6 - (Z + R - z) * 0.12) < 0.7 ? -0.3 : 0.05 + 0.13 * sin(atan2(x + 3.6, max(1, z - Z + 6)) * 17)),
+};
+const tupe = [bola(PELO, [2.6, 3.4, Z + R - 0.6], [6.4, 4.4, 2.8], { tono: (x) => 0.12 + 0.12 * sin(x * 2.2) }), bola(PELO, [8, 4.6, Z + R - 1.6], [2.4, 2.6, 2.6], { tono: () => 0.2 })];
+/** Mechones de la coronilla. */
+const mechones = [barra(PELO, [-1, 0, Z + R - 1], [-3.4, 0, Z + R + 6], 0.9), bola(PELO, [-3.8, 0, Z + R + 6.4], 1.5, { tono: () => 0.2 }), barra(PELO, [1, 0, Z + R - 1], [3, 0, Z + R + 3.6], 0.9), bola(PELO, [3.6, 0, Z + R + 4], 1.4, { tono: () => 0.2 })];
+
+const modelo = (a, b, cerrados = false, liso = false) => [
+  ...(liso ? [peinado, ...tupe] : [pelaje, ...mechones]),
   ...[[-1, a], [1, b]].flatMap(([i, d]) => [barra(PATA, [i * 4.2, d, 4], [i * 4.4, d, 1.4], 1.5), bola(PATA, [i * 4.6, d + 1.4, 1.2], [2.6, 3, 1.4])]),
   ...[[-1, b], [1, a]].map(([i, d]) => bola(PELO, [i * 11, d + 2.4, 9.6], [2, 2.2, 3], { tono: () => 0.08 })),
-  // Mechones de la coronilla
-  barra(PELO, [-1, 0, Z + R - 1], [-3.4, 0, Z + R + 6], 0.9), bola(PELO, [-3.8, 0, Z + R + 6.4], 1.5, { tono: () => 0.2 }), barra(PELO, [1, 0, Z + R - 1], [3, 0, Z + R + 3.6], 0.9), bola(PELO, [3.6, 0, Z + R + 4], 1.4, { tono: () => 0.2 }),
   ...OJOS.map((s) => bola(cerrados ? PELO : M.blanco, s, [3.5, 3.4, 3.9], { tono: () => 0.12 })),
   // Bufanda
   { m: M.morado, d: (x, y, z) => (hypot(max(0, abs(hypot(x, y) - 10.7) - 0.6), max(0, abs(z - 8.6 + 0.08 * y) - 0.7)) - 0.8) * 0.8, color: (x, y) => (((Math.round(atan2(x, y) * 4.4) % 2) + 2) % 2 ? M.oro : null) },
@@ -43,11 +51,11 @@ const boca = (c, x, y, k) => {
   c.rect(x - 4 * k, y, 8 * k, k, P.linea).rect(x - 5 * k, y - k, k, k, P.linea).rect(x + 4 * k, y - k, k, k, P.linea).rect(x - 3 * k, y + k, 6 * k, k, P.rojoO).rect(x - 3 * k, y + k, k, k, '#ffffff').rect(x + 2 * k, y + k, k, k, '#ffffff');
 };
 
-export function peluson(dir, n) {
+export function peluson(dir, n, liso = false) {
   const c = new Lienzo(W, H);
   const [a, b] = [[0, 0], [2.6, -2.6], [-2.6, 2.6], [0, 0]][n];
   const pie = [W / 2, H - 4];
-  pintar(c, girar(modelo(a, b, n === 3), GRADOS[dir]), ...pie, CAMARA);
+  pintar(c, girar(modelo(a, b, n === 3, liso), GRADOS[dir]), ...pie, CAMARA);
   if (dir === 'down') {
     for (const [x, y, z] of OJOS) {
       const [i, j] = proyectar([x * 0.82, y + 3.4, z], pie).map(Math.round);
