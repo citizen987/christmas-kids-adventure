@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 28 — La carta de los regalos (0.28.0)
+
+**Entregado**
+
+- Una carta con cuatro sellos. Al descubrir quién guarda un regalo, sale su dibujo y dónde está; al recogerlo, una estrella. Antes, solo una sombra.
+- Se abre desde la pausa o tocando el cartelito de los regalos, que ahora aparece con el primer descubrimiento.
+- Un aviso dice cuándo se apunta algo nuevo.
+- Sustituye a «¿Qué me falta?». Las estancias y los personajes se siguen contando en la pausa.
+
+**Para probar**
+
+- ¿Entienden los niños los sellos sin leer?
+- ¿Descubren que el cartelito se puede tocar?
+- ¿Se echa de menos saber a quién falta por saludar?
+
+**Resultado de la 27:** dejar el dedo quieto funciona bien.
+
 ## Iteración 27 — Dejar el dedo quieto (0.27.0)
 
 **Entregado**

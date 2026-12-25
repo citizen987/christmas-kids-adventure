@@ -1,6 +1,6 @@
 /** Convierte los archivos de `data/` en el contenido que usa el juego, y comprueba que todo encaja. */
 import { COMPANION } from '../../src/logic/story/types.ts';
-import type { Content } from '../../src/logic/types.ts';
+import type { Clue, Content } from '../../src/logic/types.ts';
 import { ContentError, Node, type Problems } from './check.ts';
 import { ClauseReader } from './clauses.ts';
 import { compileFurniture, compileMap } from './map.ts';
@@ -50,8 +50,14 @@ export function compile(sources: Sources = readSources()): Content {
   const placedItems: Content['map']['items'] = [];
   const items: string[] = [];
   const itemFile = file('objetos.yaml');
+  /** Las de la carta nombran escenas y estancias: se leen al final. */
+  const clues: { item: string; node: Node }[] = [];
   for (const [name, node] of Object.entries(itemFile.fields())) {
-    const i = node.fields(['nombre', 'descripcion', 'coleccion', 'lugar', 'lugares', 'estados']);
+    const i = node.fields(['nombre', 'descripcion', 'coleccion', 'carta', 'lugar', 'lugares', 'estados']);
+    if (!i.carta.missing) {
+      if (i.coleccion.missing || !i.lugares.missing) i.carta.fail('solo en un objeto con «coleccion» y sin «lugares»');
+      clues.push({ item: name, node: i.carta });
+    }
     // Con «lugares» hay varios iguales: pelusa_1, pelusa_2…
     const spots = i.lugares.list();
     if (spots.length && !(i.lugar.missing && i.estados.missing)) node.fail('con «lugares» no puede llevar «lugar» ni «estados»');
@@ -92,13 +98,20 @@ export function compile(sources: Sources = readSources()): Content {
   });
   things.finish(clauses);
   const story = compileStory(order.filter((id) => id in chapters).map((id) => [id, chapters[id]]), end.si, clauses, sounds, texts);
+  const letter = clues.map(({ item, node }): Clue => {
+    const c = node.fields(['dibujo', 'donde', 'si']);
+    const name = c.dibujo.one([...characters, ...looks, ...Object.keys(furniture)], 'el personaje, la postura o el mueble');
+    const when = clauses.conditions(c.si);
+    if (when.length === 0) node.fail('falta «si»: desde cuándo se sabe');
+    return { item, art: Object.hasOwn(furniture, name) ? `mueble/${name}` : `personaje/${name}/down/0`, room: clauses.ref(c.donde, 'estancia'), when };
+  });
   clauses.finish(itemFile);
   const steps = sounds.steps(map.floors.map((f) => f.type));
   const languages = Object.entries(game.idiomas.fields()).map(([id, name]) => ({ id, name: name.text() }));
   if (languages.length === 0) game.idiomas.fail('hace falta al menos un idioma');
   const { texts: translated, missing } = compileTranslations(Object.values(folder('traducciones')), texts, languages.map((l) => l.id));
   const content: Content = {
-    languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
+    languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections, letter,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
     sounds: sounds.compiled,

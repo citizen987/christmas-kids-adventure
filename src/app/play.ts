@@ -4,12 +4,14 @@ import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
+import { readLetter } from '../logic/story/letter.ts';
 import type { Line } from '../logic/story/types.ts';
+import type { Collection } from '../logic/types.ts';
 import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
+import { letterPanel } from '../ui/screens/letter.ts';
 import { pausePanel } from '../ui/screens/pause.ts';
-import { pendingPanel } from '../ui/screens/pending.ts';
 import type { AppContext } from './context.ts';
 
 /** Píxeles del escenario por segundo. */
@@ -23,11 +25,16 @@ const GESTURES: readonly LookGesture[] = ['drag', 'pinch', 'hold'];
 /** Cada cuánto se mira si toca enseñar alguno. */
 const COACH_SECONDS = 0.25;
 
+/** ¿Habla la carta de lo que hay en esta colección? */
+const inLetter = ({ items }: Collection) => game.content.letter.some((l) => items.includes(l.item));
+
 export class Play {
   session: Session | null = null;
   view: GameView | null = null;
   private hud: Hud | null = null;
   private coachTimer = 0;
+  /** De qué objetos de la carta se sabe ya algo. */
+  private noted: string[] = [];
 
   constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
 
@@ -46,7 +53,8 @@ export class Play {
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
       const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
-      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call() });
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call(), onOpen: this.openers });
+      this.noteClues(this.hud, state);
       this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
@@ -84,16 +92,11 @@ export class Play {
     if (!session) return;
     this.save();
     if (overlay.isOpen) return;
-    const { rooms, people, collections, missingRooms, missingPeople } = progress(game, session.state);
-    const showPending = () => overlay.show(pendingPanel({
-      people: missingPeople.map((id) => ({ id, name: t(`char.${id}`) })),
-      rooms: missingRooms.map((id) => t(`room.${id}`)),
-      onBack: () => { overlay.close(); this.pause(); },
-    }));
+    const { rooms, people, collections } = progress(game, session.state);
     overlay.show(pausePanel({
       rooms, people, collections,
       sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
-      ...(missingRooms.length + missingPeople.length > 0 && { onPending: showPending }),
+      onLetter: () => this.showLetter(() => { overlay.close(); this.pause(); }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
         const { hero, heroName } = session.state;
@@ -102,6 +105,31 @@ export class Play {
       }, () => this.pause()),
       onExit: () => { this.stop(); this.onExit(); },
     }));
+  }
+
+  /** La carta de los regalos. */
+  private showLetter(onBack: () => void): void {
+    if (this.session) this.app.overlay.show(letterPanel({ entries: readLetter(game, this.session.state), onBack }));
+  }
+
+  /** Los cartelitos de lo que está en la carta la abren al tocarlos. */
+  private get openers(): Record<string, () => void> {
+    const open = () => { if (!this.paused && !this.hud?.talking) this.showLetter(() => this.app.overlay.close()); };
+    return Object.fromEntries(game.content.collections.filter(inLetter).map(({ id }) => [id, open]));
+  }
+
+  /** Si se acaba de descubrir quién guarda algo, se dice que está apuntado. */
+  private noteClues(hud: Hud, state: GameState): (() => void) | undefined {
+    const known = readLetter(game, state).filter((l) => l.status !== 'unknown').map((l) => l.item);
+    const fresh = known.filter((id) => !this.noted.includes(id) && !state.taken.includes(id));
+    this.noted = known;
+    if (!fresh.length) return undefined;
+    this.showBelongings(hud, state);
+    return () => {
+      hud.toast(t('letter.noted'));
+      sounds.play('carta');
+      for (const c of game.content.collections) if (c.items.some((i) => fresh.includes(i))) hud.bumpCollection(c.id);
+    };
   }
 
   /** Pide ayuda al otro niño. */
@@ -160,6 +188,8 @@ export class Play {
       if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
+    const note = this.noteClues(hud, session.state);
+    if (note) after.push(note);
     hud.setNudge(session.stuck);
     const next = () => {
       const lines = scenes.shift();

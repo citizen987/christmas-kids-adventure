@@ -156,6 +156,17 @@ pelusa:
   lugares: [[80, 470], [330, 176], [462, 840]]
 ```
 
+Los que están escondidos pueden salir en la carta de los regalos, en el orden de `objetos.yaml`:
+
+```yaml
+regalo_rojo:
+  coleccion: regalos
+  carta:
+    dibujo: zuco_sentado # quien lo guarda, con él: un personaje, una postura o un mueble
+    donde: cocina
+    si: [{vista: regalo_rojo.zuco_sentado}] # desde cuándo se sabe
+```
+
 Para saber cuál falta, `{no: {tiene: pelusa_3}}`. Así da pistas el otro niño en `pelusas.yaml`: van en el mismo orden que `lugares`.
 
 ## Que nadie se quede atascado

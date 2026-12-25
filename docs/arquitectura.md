@@ -26,7 +26,7 @@ Tres reglas mantienen las piezas separadas:
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
-| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles) y `patience` (cuándo avisar a quien se atasca) |
+| | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles), `letter` (qué se sabe de cada regalo) y `patience` (cuándo avisar a quien se atasca) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |

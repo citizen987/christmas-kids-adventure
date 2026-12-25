@@ -196,17 +196,25 @@
   ca: Toca per continuar
   en: Tap to continue
 
-- es: ¿Qué me falta?
-  ca: Què em falta?
-  en: What's left?
+- es: Ver los regalos
+  ca: Mira els regals
+  en: See the presents
 
-- es: Por saludar
-  ca: Per saludar
-  en: Still to greet
+- es: ¿Dónde están los regalos?
+  ca: On són els regals?
+  en: Where are the presents?
 
-- es: Por visitar
-  ca: Per visitar
-  en: Still to visit
+- es: Por descubrir
+  ca: Per descobrir
+  en: Not found yet
+
+- es: ¡A salvo!
+  ca: Fora de perill!
+  en: Safe!
+
+- es: Apuntado en la carta de los regalos.
+  ca: Apuntat a la carta dels regals.
+  en: Noted in the present letter.
 
 - es: Ver la casa desde lejos
   ca: Mira la casa des de lluny

@@ -60,8 +60,6 @@ test('capturas', async ({ page }) => {
   await foto(page, '07-cabana');
   await boton(page, 'Pausar').tap();
   await foto(page, '08-pausa');
-  await boton(page, '¿Qué me falta?').tap();
-  await foto(page, '17-que-me-falta');
   await en(page, 256, 450);
   await foto(page, '11-sala-juegos');
   await en(page, 336, 300, 'right');
@@ -161,4 +159,9 @@ test('capturas', async ({ page }) => {
   await expect(page.getByTestId('dialog')).toBeVisible();
   await page.waitForTimeout(2500);
   await foto(page, '36-walkie');
+  await en(page, 256, 330, 'down', [], { flags: [], taken: ['regalo_rojo'], inventory: ['regalo_rojo'], seen: ['inicio.nota', 'regalo_azul.siro_dormido', 'regalo_morado.mira_banera'], hint: null, finished: false });
+  await page.getByTestId('collections').getByRole('button').tap();
+  await expect(page.getByTestId('letter')).toBeVisible();
+  await page.waitForTimeout(300);
+  await foto(page, '17-carta-regalos');
 });

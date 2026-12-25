@@ -1,4 +1,5 @@
 # Lo que se puede llevar en el inventario. El dibujo de cada uno está en assets/graficos/objeto/.
+# "carta" lo apunta en la carta de los regalos: quién lo guarda, dónde y desde cuándo se sabe.
 # "lugar" es dónde aparece. Sin "lugar", solo se consigue si una escena lo da.
 galleta:
   nombre: Galleta de jengibre
@@ -9,6 +10,10 @@ regalo_rojo:
   nombre: Regalo rojo
   descripcion: No suena al agitarlo. Pero huele un poco a perro.
   coleccion: regalos
+  carta:
+    dibujo: zuco_sentado
+    donde: cocina
+    si: [{alguna: [{vista: regalo_rojo.zuco_sentado}, {marca: zuco_se_aparta}]}]
   estados:
     - si: [{marca: zuco_se_aparta}]
       lugar: [402, 466]
@@ -21,6 +26,10 @@ regalo_azul:
   nombre: Regalo azul
   descripcion: Está frío y tiene marcas de patas. Es de los que se abrazan.
   coleccion: regalos
+  carta:
+    dibujo: siro_dormido
+    donde: piscina
+    si: [{alguna: [{vista: regalo_azul.siro_dormido}, {marca: siro_se_despierta}]}]
   estados:
     - si: [{marca: siro_se_despierta}]
       lugar: [424, 682]
@@ -36,6 +45,10 @@ regalo_dorado:
   nombre: Regalo dorado
   descripcion: Todavía tiene un poco de nieve. Ha sido un gran sombrero.
   coleccion: regalos
+  carta:
+    dibujo: muneco_sin_nada
+    donde: jardin
+    si: [{alguna: [{vista: regalo_dorado.bruno_trato}, {vista: regalo_dorado.mira_muneco}, {marca: con_nariz}, {marca: con_bufanda}]}]
   estados:
     - si: [{marca: con_nariz}, {marca: con_bufanda}]
       lugar: [380, 856]
@@ -48,6 +61,10 @@ regalo_morado:
   nombre: Regalo morado
   descripcion: Huele a champú de fresa. Es el regalo más limpio del mundo.
   coleccion: regalos
+  carta:
+    dibujo: banera
+    donde: bano
+    si: [{alguna: [{vista: regalo_morado.mira_banera}, {marca: banera_vacia}]}]
   estados:
     - si: [{marca: banera_vacia}]
       lugar: [66, 452]

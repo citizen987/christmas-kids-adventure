@@ -39,15 +39,17 @@ pause:
   title: Pausa
   open: Pausar
   resume: Reanudar
-  pending: ¿Qué me falta?
+  letter: Ver los regalos
   restart: Reiniciar
   exit: Salir
   rooms: Estancias
   people: Personajes
-pending:
-  title: ¿Qué me falta?
-  people: Por saludar
-  rooms: Por visitar
+# La carta de los regalos.
+letter:
+  title: ¿Dónde están los regalos?
+  unknown: Por descubrir
+  found: ¡A salvo!
+  noted: Apuntado en la carta de los regalos.
   back: Volver
 confirm:
   new:

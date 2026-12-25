@@ -20,6 +20,7 @@ export class Hud {
   private readonly inventory = new Inventory(() => this.paintToast());
   private readonly magnifier: Magnifier;
   private readonly walkie: Walkie;
+  private readonly onOpen: Record<string, () => void>;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
   private dialog: HTMLElement | null = null;
   /** Quien está diciendo una frase, mientras se escribe. */
@@ -28,7 +29,9 @@ export class Hud {
   private message: string | null = null;
   private hint: HintedGesture | null = null;
 
-  constructor({ onPause, onLook, onCall }: { onPause: () => void; onLook: () => void; onCall: () => void }) {
+  /** `onOpen`: qué hacer al tocar el cartelito de cada colección, si se puede. */
+  constructor({ onPause, onLook, onCall, onOpen }: { onPause: () => void; onLook: () => void; onCall: () => void; onOpen: Record<string, () => void> }) {
+    this.onOpen = onOpen;
     this.walkie = new Walkie(onCall);
     this.magnifier = new Magnifier(onLook);
     const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), sound: 'pausa', onClick: onPause });
@@ -76,7 +79,13 @@ export class Hud {
   }
 
   setCollections(counts: CollectionCount[]): void {
-    this.collections.replaceChildren(...collectionList(counts));
+    this.collections.replaceChildren(...collectionList(counts, this.onOpen));
+  }
+
+  /** El cartelito de una colección da un respingo: hay algo nuevo. */
+  bumpCollection(id: string): void {
+    const card = this.collections.querySelector<HTMLElement>(`[data-collection="${id}"]`);
+    if (card && !calm.matches) bump(card);
   }
 
   /** Un objeto va a llegar volando: hasta entonces no se ve en su hueco. Se dice antes de `setInventory`. */

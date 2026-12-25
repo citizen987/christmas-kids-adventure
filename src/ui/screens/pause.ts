@@ -10,8 +10,7 @@ const row = (label: string, { done, total }: Count) => el('div', {},
 
 export function pausePanel(o: {
   rooms: Count; people: Count; collections: (Count & { id: string })[];
-  /** Sin él, no falta nada. */
-  onPending?: () => void;
+  onLetter: () => void;
   sound: BellOptions;
   onResume: () => void; onRestart: () => void; onExit: () => void;
 }): HTMLElement {
@@ -24,7 +23,7 @@ export function pausePanel(o: {
         ...o.collections.map((c) => row(t(`collection.${c.id}`), c))),
       button(t('pause.resume'), o.onResume, 'principal'),
       el('div', { class: 'secundarios' },
-        o.onPending && button(t('pause.pending'), o.onPending),
+        button(t('pause.letter'), o.onLetter, '', 'carta'),
         button(t('pause.restart'), o.onRestart),
         button(t('pause.exit'), o.onExit, '', 'volver'))));
 }

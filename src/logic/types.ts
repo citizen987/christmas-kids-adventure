@@ -74,6 +74,16 @@ export interface MapData {
 /** Objetos que se cuentan juntos y no ocupan inventario. */
 export interface Collection { id: string; items: string[] }
 
+/** Lo que la carta dice de un objeto escondido. */
+export interface Clue {
+  item: string;
+  /** Dibujo de quien lo guarda, con él. */
+  art: string;
+  room: string;
+  /** Desde cuándo se sabe. */
+  when: Clause[];
+}
+
 /** Todo el contenido del juego. */
 export interface Content {
   /** El primero es el original. */
@@ -88,6 +98,8 @@ export interface Content {
   characters: string[];
   items: string[];
   collections: Collection[];
+  /** La carta de los regalos, en su orden. */
+  letter: Clue[];
   cover: string[];
   story: StoryData;
   sounds: SoundData;

@@ -258,18 +258,24 @@ test('usar un objeto: elegirlo, soltarlo y probarlo con alguien', async ({ page 
   await hablar(page, 'zuco');
 });
 
-test('la pausa dice quién y qué falta', async ({ page }) => {
+test('la carta de los regalos se va rellenando', async ({ page }) => {
   await empezar(page);
-  await hablar(page, 'aleix');
+  const sello = (id: string) => page.getByTestId(`letter-${id}`);
   await boton(page, 'Pausar').tap();
-  await boton(page, '¿Qué me falta?').tap();
-  const panel = page.getByTestId('pending');
-  await expect(panel.getByRole('img', { name: 'Elisa' })).toBeVisible();
-  await expect(panel).toContainText('Cocina');
-  await expect(panel.getByRole('img', { name: 'Aleix' })).toHaveCount(0);
-  await expect(panel).not.toContainText('Cuarto de los niños');
+  await boton(page, 'Ver los regalos').tap();
+  await expect(page.getByTestId('letter').getByText('Por descubrir')).toHaveCount(4);
+  await expect(page.getByTestId('letter')).not.toContainText('Regalo');
   await boton(page, 'Volver').tap();
   await boton(page, 'Reanudar').tap();
+  // Al ver quién lo guarda, se apunta y sale el cartelito, que también abre la carta.
+  await hablar(page, 'zuco');
+  await expect(page.getByTestId('toast')).toContainText('Apuntado en la carta');
+  await expect(page.getByTestId('collections')).toContainText('0/4');
+  await page.getByTestId('collections').getByRole('button').tap();
+  await expect(sello('regalo_rojo')).toContainText('Cocina');
+  await expect(page.getByTestId('letter').getByText('Por descubrir')).toHaveCount(3);
+  await boton(page, 'Volver').tap();
+  await expect(page.getByTestId('letter')).toHaveCount(0);
   await expect(page.getByTestId('hud')).toBeVisible();
 });
 
@@ -437,14 +443,14 @@ for (const [width, height] of [[360, 603], [375, 548], [320, 460], [740, 290]]) 
       await empezar(page);
       // Con un regalo y una pelusa, la pausa lleva dos renglones más.
       await page.goto('./');
-      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'] })), SAVE);
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), inventory: ['regalo_rojo', 'pelusa_1'], seen: ['regalo_azul.siro_dormido', 'regalo_dorado.bruno_trato', 'regalo_morado.mira_banera'] })), SAVE);
       await page.reload();
       await boton(page, 'Continuar').tap();
       await boton(page, 'Pausar').tap();
       await expect(page.getByTestId('pause')).toContainText('Regalos');
       await cabe(page, 'pause');
-      await boton(page, '¿Qué me falta?').tap();
-      await cabe(page, 'pending');
+      await boton(page, 'Ver los regalos').tap();
+      await cabe(page, 'letter');
       await boton(page, 'Volver').tap();
       await boton(page, 'Reiniciar').tap();
       await cabe(page, 'confirm');
