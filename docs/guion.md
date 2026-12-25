@@ -1,6 +1,6 @@
 # Guion
 
-**Estado: guion completo, del principio al final** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado`, `regalo_morado`, `final` y `pistas`, en `data/guion/`). Los textos finales se afinan al hacer cada parte. Hasta entonces, el resto de `saludos.yaml` son frases de prueba. El formato está en [cómo escribir el guion](escribir-el-guion.md).
+**Estado: guion completo, del principio al final** (`inicio`, `regalo_rojo`, `regalo_azul`, `regalo_dorado`, `regalo_morado`, `final` y `pistas`, en `data/guion/`). Los saludos de `saludos.yaml` también son definitivos. El formato está en [cómo escribir el guion](escribir-el-guion.md).
 
 ## La historia en cinco frases
 
