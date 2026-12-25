@@ -1,0 +1,73 @@
+/** El árbol de Navidad del salón. Sin regalos debajo: se los han llevado. */
+import { ruido } from '../lienzo.mjs';
+import { barra, bloque, bola, llevar, retrato, torno } from '../modelo.mjs';
+import { M } from '../volumen.mjs';
+
+const LUZ = ['#e8a030', '#ffc84a', '#ffe08a', '#ffefb0', '#fff8d8', '#ffffff'];
+const BASE = 25;
+/** Pisos de ramas, de abajo arriba: altura del borde, alto y radio. */
+const PISOS = [[0, 32, 28.5], [16, 29, 24.5], [31, 26, 20], [45, 23, 15.5], [58, 21, 11]].map(([z, h, r]) => [z + BASE, h, r]);
+const RAMAS = 13;
+
+/** Un piso: cono de ramas que caen, con las puntas sueltas y alternadas con las del piso de abajo. */
+const piso = ([z0, h, radio], k) => ({
+  m: M.hoja,
+  d: (x, y, z) => {
+    const lado = Math.hypot(x, y);
+    const punta = Math.abs(Math.sin((Math.atan2(y, x) * RAMAS) / 2 + k * 1.57));
+    const t = Math.max(0, Math.min(1, (z - z0) / h));
+    const r = radio * (1 - t) ** 0.85 * (0.86 + 0.14 * punta);
+    const caida = z0 + 5 * (1 - punta) - z + (radio - lado) * 0.16;
+    return Math.max((lado - r) * 0.7, caida * 0.7, z - z0 - h);
+  },
+  tono: (x, y, z) => {
+    const t = (z - z0) / h;
+    return (ruido(Math.round(x), Math.round((z - Math.hypot(x, y) * 0.4) / 2), 60 + k) - 0.5) * 0.3 + (t < 0.2 ? 0.1 : 0) - (t > 0.55 ? 0.12 : 0);
+  },
+});
+
+/** Punto sobre las ramas del piso `k`: ángulo en grados (90 mira a la cámara) y altura de 0 a 1. */
+const en = (k, grados, t, fuera = 0) => {
+  const [z0, h, radio] = PISOS[k];
+  const a = (grados * Math.PI) / 180;
+  const r = radio * (1 - t) ** 0.85 * 0.95 + fuera;
+  return [Math.cos(a) * r, Math.sin(a) * r, z0 + h * t];
+};
+
+/** Guirnalda de cuentas doradas que cuelga en cada piso, con una bombilla cada tanto. */
+const guirnalda = (k) => {
+  const n = Math.round(PISOS[k][2] * 1.25);
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const grados = 4 + (172 * i) / n;
+    const sitio = en(k, grados, 0.3 + 0.1 * Math.cos((grados * Math.PI) / 60), 0.6);
+    return i % 4 === 2 ? bola(LUZ, sitio, 1.5, { fino: true, tono: () => 0.4 }) : bola(M.oro, sitio, 1, { fino: true, tono: () => 0.12 });
+  });
+};
+
+const BOLAS = [[0, 28], [0, 56], [0, 84], [0, 112], [0, 148], [1, 42], [1, 72], [1, 104], [1, 136], [2, 32], [2, 66], [2, 98], [2, 142], [3, 52], [3, 112], [4, 84]];
+const COLORES = [M.rojo, M.azul, M.oro, M.morado, M.rojo, M.rosa];
+const bolas = BOLAS.flatMap(([k, g], i) => {
+  const [x, y, z] = en(k, g, 0.1, 1);
+  return [bola(COLORES[(i * 5 + k) % 6], [x, y, z], 2.9 - k * 0.15, { tono: () => 0.08 }), bola(M.oro, [x, y, z + 2.9], 0.8, { fino: true })];
+});
+
+/** Estrella de cinco puntas, con cuerpo. */
+const estrella = {
+  m: LUZ,
+  d: (x, y, z) => {
+    const a = Math.atan2(x, z);
+    const gajo = Math.abs(((a / (Math.PI * 2)) * 5 + 10.5) % 1 - 0.5) * 2;
+    return Math.max(Math.hypot(x, z) - (7.4 - 4.2 * gajo ** 0.7), Math.abs(y) - 2.2 + Math.hypot(x, z) * 0.22) * 0.55;
+  },
+  tono: (x) => (x < 0 ? 0.28 : 0.02),
+};
+
+export const arbol = () => ({
+  arbol: retrato(64, 98, [
+    torno(M.madera, [0, 0, 8], 24, 3.4),
+    torno(M.rojo, [0, 0, 0], 15, (t) => 9.4 + 3 * t), torno(M.oro, [0, 0, 12.6], 3.4, 13.2),
+    // Lazo del macetero
+    ...[-1, 1].flatMap((i) => [bola(M.oro, [i * 3.4, 11.8, 7], [3, 1.5, 2.2]), barra(M.oro, [i, 11.8, 6.4], [i * 3, 11.4, 1.6], 0.9)]), bola(M.oro, [0, 12.6, 7], 1.5),
+    ...PISOS.map(piso), ...PISOS.slice(0, 4).flatMap((_, k) => guirnalda(k)), ...bolas, ...llevar([estrella], [0, 1, 108]),
+  ], 12),
+});

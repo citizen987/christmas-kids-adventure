@@ -41,21 +41,6 @@ export const jardin = () => ({
   abeto_grande: abeto(66, 100, 5, 3),
   abeto: abeto(44, 68, 4, 9),
   abeto_pequeno: abeto(28, 42, 3, 17),
-  arbol: dibujo(56, 80, (c) => {
-    cilindro(c, 25, 62, 6, 8, M.oscura); cilindro(c, 16, 67, 24, 12, M.rojo); c.rect(15, 66, 26, 3, M.oro[4]).rect(15, 68, 26, 1, M.oro[1]).rect(16, 71, 24, 1, M.rojo[0]);
-    const verde = abeto(56, 78, 4, 21);
-    for (let y = 0; y < 66; y++) for (let x = 0; x < 56; x++) {
-      const o = (y * 56 + x) * 4;
-      if (!verde.data[o + 3]) continue;
-      // Sin nieve: este está dentro de casa
-      const blanco = verde.data[o] > 100;
-      const n = (x - 27.5) / 27;
-      if (blanco) c.px(x, y + 5, tono(M.hoja, 0.72 - 0.4 * n - (y % 14) * 0.012, x, y, 0.4)); else c.data.set(verde.data.subarray(o, o + 4), ((y + 5) * 56 + x) * 4);
-    }
-    for (const [y, k] of [[25, 9], [39, 15], [53, 20]]) for (let x = -k; x <= k; x++) { const Y = y + Math.round(5 * (1 - (x / k) ** 2)); c.px(27.5 + x, Y, x % 3 ? M.oro[4] : '#fff3c4').px(27.5 + x, Y + 1, M.oro[1]); }
-    [[25, 19], [31, 24], [20, 33], [35, 35], [27, 37], [16, 47], [39, 48], [25, 50], [33, 46], [10, 60], [19, 62], [45, 60], [36, 62], [28, 62]].forEach(([x, y], i) => esfera(c, x, y, 2.4, 2.4, [M.rojo, M.azul, M.oro, M.morado][i % 4], 0.12));
-    c.sprite(21, 0, ['......#......', '.....###.....', '#############', '.###########.', '...#######...', '..####.####..', '..##.....##..'], { '#': '#ffd45c' }).rect(26, 3, 2, 2, '#fffbe0').rect(29, 4, 3, 1, M.oro[2]);
-  }),
   seto: dibujo(60, 34, (c) => { hojas(c, 13, 22, 12, 10, 1); hojas(c, 46, 22, 12, 10, 2, -0.05); hojas(c, 29.5, 22, 15, 10.5, 3); cojin(c, 2, 2, 56, 15, 7, M.nieve, 5, 0.14); for (const [x, y, k] of [[11, 16, 6], [28, 17, 8], [47, 16, 6]]) esfera(c, x, y, k, 3, M.nieve, 0.12); bayas(c, [[8, 24], [20, 27], [36, 24], [50, 26]]); }),
   arbusto: dibujo(30, 28, (c) => { hojas(c, 8, 18, 7.5, 7.5, 4); hojas(c, 21, 18, 7.5, 7.5, 5, -0.06); hojas(c, 14.5, 15, 9, 9, 6); esfera(c, 13.5, 7, 9, 5.5, M.nieve, 0.12); esfera(c, 22, 13, 4.5, 2.6, M.nieve, 0.05); bayas(c, [[9, 17], [17, 16], [13, 21], [22, 20]]); }),
   arbol_pelado: dibujo(44, 58, (c) => {
