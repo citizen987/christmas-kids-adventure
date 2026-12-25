@@ -136,5 +136,6 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 
 **Por qué:** el escenario parecía una foto. El fuego y las luces dan vida sin tocar el guion.
 **Cómo:** cada mueble animado tiene ocho dibujos completos en bucle y un ritmo en `data/`. El motor solo cambia uno por otro.
-**Alternativas:** partículas (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
+**Excepción:** la nieve y el vaho no son muebles; son unos pocos dibujos sueltos que mueve el motor.
+**Alternativas:** partículas también para el fuego (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
 **Coste:** el atlas crece; como los ocho dibujos se parecen mucho, comprimidos ocupan poco.

@@ -1,10 +1,10 @@
 /** Muebles: jardín, piscina y cabaña, menos las plantas. */
 import { regaloDorado } from '../efectos.mjs';
-import { ruido } from '../lienzo.mjs';
+import { Lienzo, ruido } from '../lienzo.mjs';
 import { barra, bloque, bola, girar, llevar, mullido, retrato, torno, vaciar, veta } from '../modelo.mjs';
 import { M } from '../volumen.mjs';
 import { PANTALLA } from './dormitorios.mjs';
-import { animar, hoguera, llama } from './animado.mjs';
+import { animar, chorro, conAire, hoguera, humo, llama, onda } from './animado.mjs';
 
 const mod = (a, n) => ((a % n) + n) % n;
 const NEGRO = M.carbon.map(() => '#1a0f1c');
@@ -95,18 +95,51 @@ const chimenea = () => {
   ];
 };
 
+/** El agua rebosa de cada taza y cae en la de abajo: [x, altura del borde, radio, altura del agua donde cae]. */
+const CHORROS = [[-19, 48, 24, 12, 2], [-6, 48, 24, 12, 1], [8, 48, 24, 12, 2], [18, 48, 24, 12, 1], [-7, 75, 13, 46, 1], [6, 75, 13, 46, 1]];
+const agua = (c, n) => {
+  const [S, C] = [0.682, 0.731];
+  const caidas = CHORROS.map(([x, z, radio, abajo, ancho], i) => {
+    const y = Math.sqrt(radio * radio - x * x) * OVAL + 1;
+    return [42 + x, 69 + y * S - z * C, 69 + y * S - abajo * C, ancho, i];
+  });
+  for (const [x, , y1, ancho, i] of caidas) for (const d of [0, 0.5]) onda(c, x, y1, ancho * 2 + 3, (n / 8 + d + i * 0.25) % 1);
+  for (const [x, y0, y1, ancho] of caidas) chorro(c, x, y0, y1, n, ancho);
+};
+
+/** La luz respira dentro del cristal y deja un halo en el aire. */
+const farol = (c, n, a) => {
+  const k = 0.5 + 0.5 * Math.sin(a);
+  for (let y = 0; y < 34; y++) for (let x = 0; x < c.w; x++) {
+    const d = Math.hypot(x - 14.5, y - 17);
+    const o = (y * c.w + x) * 4;
+    if (!c.alpha(x, y)) { if (d + ((x + y) % 2) * 1.2 < 12.5 + k * 1.5) c.px(x, y, '#ffc860', d < 9 ? 62 + k * 26 : 30 + k * 14); }
+    else if (c.data[o] > 190 && c.data[o] > c.data[o + 2] + 50 && d < 8) { if (Math.hypot((x - 14.5) * 1.5, y - 17.5) < 3 + k * 1.8) c.px(x, y, '#fff8d8'); }
+  }
+};
+
 export const exterior = () => ({
-  fuente: retrato(84, 92, fuente(), 23),
+  /** Destello que recorre el hielo en diagonal. Quieto no se ve. */
+  reflejo: animar(new Lienzo(26, 14), (c, n) => {
+    const largo = [0, 0, 0, 5, 11, 15, 9, 4][n];
+    const inicio = [0, 0, 0, 0, 0, 3, 11, 17][n];
+    for (let i = inicio; i < inicio + largo; i++) {
+      const y = 12 - i * 0.55;
+      c.px(3 + i, y, '#ffffff', 220).px(4 + i, y + 1, '#ffffff', 90);
+      if (i > inicio + 2 && i < inicio + largo - 2) c.px(6 + i, y + 3, '#ffffff', 150);
+    }
+  }),
+  fuente: animar(retrato(84, 92, fuente(), 23), agua),
   muneco_nieve: retrato(38, 54, muneco({ nariz: true, bufanda: true, chistera: true }), 9),
   muneco_sin_nada: conRegalo(muneco({})),
   muneco_con_nariz: conRegalo(muneco({ nariz: true })),
   muneco_con_bufanda: conRegalo(muneco({ bufanda: true })),
   trineo: retrato(46, 28, trineo(), 9),
   lenera: retrato(72, 66, lenera(), 12),
-  farola: retrato(20, 64, farola(), 7),
+  farola: animar(retrato(30, 64, farola(), 7), farol),
   tocon: retrato(32, 30, tocon(), 11),
   piedra: retrato(30, 28, [rugosa(mullido(M.piedra, [0, 0, 5], [13, 10, 9], 2.6), 0.9, 0.42), rugosa(mullido(M.piedra, [-8, 5, 3], [6, 5, 5], 2.6), 0.6, 0.6), nieve([-1, -2, 12.6], [8.6, 6.4, 2.6])], 10),
   escalerilla: retrato(24, 38, [...[-8, 8].flatMap((x) => [barra(M.metal, [x, 0, 0], [x, 0, 34], 1.3), barra(M.metal, [x, 0, 34], [x, -4, 38], 1.3), barra(M.metal, [x, -4, 38], [x, -8, 34], 1.3)]), ...[6, 15, 24].map((z) => bloque(M.metal, [0, 0.4, z], [15, 3.4, 1.8], 0.6))], 3),
   cajas: retrato(42, 48, [...caja(20, 15, 18, [-8.4, 0, 0], 4), ...caja(17, 14, 15, [10.6, 1, 0], -9), ...caja(18, 13, 14, [-2, -1, 18], -14)], 9),
-  chimenea_piedra: animar(retrato(60, 70, chimenea(), 11), (c, n, a) => { hoguera(c, 29, 58, 1, a); llama(c, 9, 20, a); }),
+  chimenea_piedra: animar(conAire(retrato(60, 70, chimenea(), 11), 30), (c, n, a) => { hoguera(c, 29, 88, 1, a); llama(c, 9, 50, a); humo(c, 30, 31, 27, a); }),
 });

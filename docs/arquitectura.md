@@ -32,7 +32,8 @@ Tres reglas mantienen las piezas separadas:
 | `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
 | | `scene` | Colocar todo y convertir toques en objetivos |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
-| | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces |
+| | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
+| | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |

@@ -56,10 +56,11 @@ export function compileMap(scenery: Node, rooms: Record<string, Node>, furniture
   const floors = s.suelos.list().map(floor);
   const placed: FurniturePlacement[] = [];
   const defs: RoomDef[] = Object.entries(rooms).map(([id, node]) => {
-    const r = node.fields(['nombre', 'forma', 'luz', 'luz_de', 'suelo', 'muebles']);
+    const r = node.fields(['nombre', 'forma', 'luz', 'luz_de', 'aire_libre', 'suelo', 'muebles']);
     texts[`room.${id}`] = r.nombre.text();
     if (r.luz.missing === r.luz_de.missing) node.fail('hace falta «luz» o «luz_de», una de las dos');
-    if (!r.luz.missing) zones.push({ id, rects: r.luz.list().map((z) => z.rect()) });
+    if (!r.luz.missing) zones.push({ id, rects: r.luz.list().map((z) => z.rect()), ...(!r.aire_libre.missing && r.aire_libre.flag() && { open: true }) });
+    else if (!r.aire_libre.missing) r.aire_libre.fail('va en la estancia que tiene «luz»');
     if (!r.suelo.missing) floors.push(floor(r.suelo));
     placed.push(...placements(r.muebles, types, things, id));
     return { id, zone: r.luz_de.missing ? id : r.luz_de.one(Object.keys(rooms), 'la estancia'), shapes: [shape(r.forma)] };

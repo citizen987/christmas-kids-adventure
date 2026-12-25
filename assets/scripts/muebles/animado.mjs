@@ -43,7 +43,7 @@ export function hoguera(c, x, y, k, a) {
   };
   for (let i = -Math.round(10 * k); i <= 10 * k; i++) {
     const d = i / (10 * k);
-    const lengua = 0.66 + 0.24 * Math.sin(i * 0.95 + a) + 0.2 * Math.sin(i * 1.7 - a * 2 + 1);
+    const lengua = 0.72 + 0.2 * Math.sin(i * 0.95 + a) + 0.13 * Math.sin(i * 1.7 - a + 1);
     const alto = 15 * k * (1 - d * d) * lengua;
     for (let j = 0; j < alto; j++) {
       const calor = (1 - j / alto) * 0.75 + (1 - Math.abs(d)) * 0.45 - 0.1;
@@ -51,7 +51,7 @@ export function hoguera(c, x, y, k, a) {
     }
   }
   // Chispas que suben y se apagan
-  for (const [i, fase] of [[-3, 0], [2, 0.45], [5, 0.75]]) {
+  for (const [i, fase] of [[-3, 0], [3, 0.55]]) {
     const t = (a / VUELTA + fase) % 1;
     if (t < 0.8) px(x + i + Math.sin(t * 6 + i), y - (9 + t * 10) * k, t < 0.4 ? LLAMA[4] : LLAMA[2]);
   }
@@ -64,7 +64,7 @@ export function hoguera(c, x, y, k, a) {
 
 /** Llama de vela, de dos píxeles de ancho. `x` es el borde izquierdo e `y`, lo más bajo. */
 export function llama(c, x, y, a, fase = 0) {
-  const alto = 4 + Math.round(0.9 * Math.sin(a * 2 + fase));
+  const alto = 4 + Math.round(0.9 * Math.sin(a + fase * 2));
   for (let j = 0; j < alto; j++) {
     const color = j === 0 ? '#f0803a' : j < 2 ? '#fff3c4' : '#ffc84a';
     c.px(x, y - j, color);
@@ -72,6 +72,37 @@ export function llama(c, x, y, a, fase = 0) {
   }
   // La punta se inclina a un lado y a otro
   if (Math.sin(a + fase) > 0.3) c.px(x + 1, y - alto + 1, '#ffc84a');
+}
+
+/** Humo de chimenea: bocanadas que crecen, se deshacen y se van con el viento. Cada vuelta, una ocupa el lugar de la siguiente. */
+export function humo(c, x, y, alto, a, n = 4) {
+  for (let i = n - 1; i >= 0; i--) {
+    const t = (a / VUELTA + i) / n;
+    const [cx, cy, r] = [x + t * t * 9 + Math.sin(t * 7) * 1.5, y - t * alto, 2 + t * 3];
+    for (let j = Math.floor(cy - r); j <= cy + r; j++) for (let k = Math.floor(cx - r); k <= cx + r; k++) {
+      if (Math.hypot(k - cx, (j - cy) * 1.15) > r || (c.alpha(k, j) === 255)) continue;
+      c.px(k, j, k - cx + j - cy > r * 0.5 ? '#a9a3bd' : '#e6e3ee', Math.round(200 * (1 - t) ** 0.8));
+    }
+  }
+}
+
+/** Chorro que cae de `y0` a `y1`. Los tramos claros bajan un píxel por dibujo. */
+export function chorro(c, x, y0, y1, n, ancho = 1) {
+  for (let y = Math.round(y0); y <= y1; y++) for (let i = 0; i < ancho; i++) {
+    const k = (((y - n + i * 3 + x) % 8) + 8) % 8;
+    c.px(x + i, y, k < 2 ? '#ffffff' : k < 5 ? '#cdeef8' : '#9ad6ea');
+  }
+}
+
+/** Onda que se abre donde cae el agua. Solo se ve sobre lo azul. */
+export function onda(c, x, y, radio, t) {
+  const r = 1.5 + t * radio;
+  const color = t < 0.4 ? '#ffffff' : t < 0.75 ? '#cdeef8' : '#a8dcee';
+  for (let g = 0; g < 48; g++) {
+    const [i, j] = [Math.round(x + Math.cos((g / 48) * VUELTA) * r), Math.round(y + Math.sin((g / 48) * VUELTA) * r * 0.5)];
+    const o = (j * c.w + i) * 4;
+    if (c.alpha(i, j) && c.data[o + 2] > c.data[o] + 35) c.px(i, j, color);
+  }
 }
 
 /** Vapor que sube en volutas. Nunca tapa el mueble. */

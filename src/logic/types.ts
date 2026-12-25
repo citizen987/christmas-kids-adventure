@@ -11,7 +11,7 @@ export type Rect = [x: number, y: number, w: number, h: number];
 
 export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
-export interface ZoneDef { id: string; rects: Rect[] }
+export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y se ve el aliento. */ open?: boolean }
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
 export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */

@@ -41,6 +41,11 @@ describe('datos del escenario', () => {
     for (const f of map.furniture) if (!furniture[f.type].flat) expect(world.zoneAt({ x: f.x, y: f.y - 1 }), `${f.type} en ${f.x},${f.y}`).toBeDefined();
   });
 
+  it('solo nieva en el jardín y la piscina', () => {
+    const open = map.rooms.filter((r) => world.isOpen(center(r.shapes[0]))).map((r) => r.id);
+    expect(open.sort()).toEqual(['jardin', 'piscina']);
+  });
+
   it('todas las puertas tienen marco y se pasa por debajo', () => {
     const doors = map.furniture.filter((f) => furniture[f.type].flat === 'dintel');
     for (const d of doors) expect(world.clearLine({ x: d.x, y: d.y - 44 }, { x: d.x, y: d.y + 2 }), d.type).toBe(true);

@@ -24,6 +24,7 @@ Cada nombre y cada frase está junto a lo que describe. El juego les pone una cl
 - Lo que cambia durante la partida lleva `estados`. Un mueble así se escribe `tipo: {lugar: [x, y], estados: […]}`.
 - Los muros indican su remate; la cara frontal, de `cara_muro` píxeles, se pinta debajo y también bloquea el paso.
 - `luz` es la zona que se ilumina al entrar, sin contar los muros. Con `luz_de` se comparte la de otra estancia.
+- Con `aire_libre: true`, en esa zona nieva y se ve el aliento.
 - `camino`, `losas` y `piscina` solo se pintan: no bloquean el paso.
 - Una puerta nueva necesita su hueco en el muro y un mueble `puerta_…` con la base 40 px por debajo del borde superior del muro.
 - **Tras mover cualquier mueble o cambiar suelos y muros hay que repintar el fondo con `npm run assets`.** Un test avisa si se olvida.
