@@ -344,3 +344,14 @@ pisadas:
   moqueta_abuelos: paso_blando
   moqueta_tios: paso_blando
   moqueta_juegos: paso_blando
+
+# El balbuceo de los personajes al hablar. El tono de cada uno está en personajes.yaml.
+voces:
+  volumen: 0.11
+  silaba: 105 # Lo que dura cada una.
+  vocales: # Los tres tonos, en hercios, que hacen que suene a esa letra.
+    a: [800, 1250, 2600]
+    e: [480, 1900, 2600]
+    i: [310, 2300, 3000]
+    o: [500, 900, 2500]
+    u: [340, 750, 2400]

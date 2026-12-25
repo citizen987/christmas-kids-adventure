@@ -62,6 +62,8 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
     - ¡Guau! (Zuco te mira).
 ```
 
+Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntesis no se oye: es narración. Ver [las voces](sonido.md#las-voces).
+
 ### Quién habla
 
 - Una frase suelta la dice el personaje que se ha tocado, o quien juega si no hay nadie. Con varios en `con`, también quien juega: para otro, se escribe `bruno: …`.
@@ -183,7 +185,7 @@ Se escribe en castellano y se juega también en catalán y en inglés. Cada trad
 | Un idioma | Su nombre en `idiomas`, en `data/juego.yaml`, y su línea en cada traducción |
 | Una colección | Su nombre en `colecciones`, en `data/juego.yaml`, y `coleccion` en sus objetos |
 | Un objeto | Una entrada en `data/objetos.yaml` y su dibujo en `assets/scripts/efectos.mjs` |
-| Un personaje | Una entrada en `data/personajes.yaml`, su dibujo y su frase de siempre |
+| Un personaje | Una entrada en `data/personajes.yaml`, con su [voz](sonido.md#las-voces), su dibujo y su frase de siempre |
 | Un mueble | Su tipo en `data/mobiliario.yaml`, su dibujo y colocarlo en la estancia |
 | Otro final | `final` en `data/juego.yaml`. En `imagen`, una lista de personajes o de sus posturas; con más de uno, sale una foto de grupo |
 | Una condición o un efecto nuevos | Una entrada en `src/logic/story/conditions.ts` o `effects.ts`, y su fila en esta guía |
