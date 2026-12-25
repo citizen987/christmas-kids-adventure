@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
 import { newState } from '../../src/logic/save/state.ts';
-import { Bird, SCARE, type Perch } from '../../src/logic/world/bird.ts';
+import { Bird, inSight, SCARE, type Perch } from '../../src/logic/world/bird.ts';
 
 const HERO = { x: 100, y: 100 };
-const PERCHES: Perch[] = [{ x: 190, y: 100, height: 30 }, { x: 20, y: 110, height: 60 }, { x: 105, y: 100, height: 20 }, { x: 900, y: 900, height: 20 }];
+const PERCHES: Perch[] = [{ x: 190, y: 100, height: 30 }, { x: 20, y: 110, height: 60 }, { x: 105, y: 100, height: 20 }, { x: 900, y: 900, height: 20 }, { x: 170, y: 60, height: 98 }];
 /** Siempre la misma serie, para que la prueba no dependa de la suerte. */
 const fixed = () => { let n = 7; return () => (n = (n * 48271) % 2147483647) / 2147483647; };
 /** Avanza hasta que pasa algo, un minuto como mucho. */
@@ -44,8 +44,11 @@ it('dentro de casa no hay pájaros', () => {
 
 it('en todo el jardín hay algún sitio donde pueda posarse', () => {
   const { map, furnitureDefs } = game.worldFor(newState(game, 'nora', ''));
-  const perches = map.furniture.filter((f) => furnitureDefs[f.type].perch);
-  for (const p of [[317, 560], [272, 710], [60, 780], [420, 700], [420, 850], [270, 850]]) {
-    expect(perches.filter((f) => { const d = Math.hypot(f.x - p[0], f.y - p[1]); return d >= 60 && d <= 130; }).length, String(p)).toBeGreaterThan(1);
+  const perches = map.furniture.flatMap(({ type, x, y }) => {
+    const height = furnitureDefs[type].perch;
+    return height ? [{ x, y, height }] : [];
+  });
+  for (const [x, y] of [[317, 560], [272, 710], [60, 780], [420, 700], [420, 850], [270, 850]]) {
+    expect(perches.filter((p) => inSight(p, { x, y })).length, `${x},${y}`).toBeGreaterThan(1);
   }
 });

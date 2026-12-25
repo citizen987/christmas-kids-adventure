@@ -1,5 +1,5 @@
 /** Arranque: prepara lo común y pasa de los menús a la partida y al revés. */
-import { sounds } from '../audio/sounds.ts';
+import { music, sleep, sounds } from '../audio/sounds.ts';
 import { game, t, translator } from '../content.ts';
 import { pickLanguage } from '../logic/i18n.ts';
 import { openStore, SaveManager } from '../logic/save/storage.ts';
@@ -16,9 +16,10 @@ export class App {
     const { store, persistent } = openStore(() => window.localStorage);
     const saves = new SaveManager(store, game);
     const applySettings = () => {
-      const { text, language, sound } = context.settings.current;
+      const { text, language, sound, music: tune } = context.settings.current;
       translator.language = language ?? pickLanguage(navigator.languages, game.languages);
       sounds.level = sound;
+      music.level = tune;
       document.documentElement.lang = translator.language;
       document.documentElement.dataset.text = text;
       document.title = t('app.title');
@@ -51,8 +52,9 @@ export class App {
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) return;
       play.pause();
-      sounds.sleep();
+      sleep();
     });
+    for (const touch of ['pointerup', 'click'] as const) document.addEventListener(touch, () => music.wake(), true);
     window.addEventListener('pagehide', () => play.pause());
     if (haste !== null) exposeDebug(play);
     menus.showMain();

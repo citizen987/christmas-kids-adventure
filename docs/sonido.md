@@ -1,6 +1,6 @@
 # Sonido
 
-Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonidos.yaml`.
+Guía de estilo y manual para añadir sonidos y música. Las recetas están en `data/sonidos.yaml` y las partituras, en `data/musica.yaml`.
 
 ## Qué hacen otros
 
@@ -10,7 +10,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 | [Android, avisos sonoros](https://developer.android.com/design/ui/ai-glasses/guides/interaction/earcons) | Pocos y fáciles de distinguir: hay que aprenderlos | Un sonido por significado, no por pantalla |
 | [Menús en juegos](https://www.getly.store/store/procedural-pixel-works-mwgcav1z/posts/menu-sounds-in-godot-4-hover-confirm-back-and-error-sounds-on-every-button-automatically) | Aceptar sube, volver baja, y se ponen a todos los botones de una vez | Igual, y cada clase de botón trae el suyo |
 | [Audiokinetic](https://www.audiokinetic.com/en/blog/approaching-ui-audio-ui-design-perspective-1) | Diseñar el sonido como parte de la interfaz | Suena el material que se ve: madera, papel, cristal, campanillas |
-| [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/provide-separate-volume-controls-or-mutes-for-effects-speech-and-background-music/) y [Xbox 105](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/105) | Volumen aparte para efectos y música; nada importante solo con sonido | Campanita para los sonidos; la música tendrá su control. Todo lo que suena también se ve |
+| [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/provide-separate-volume-controls-or-mutes-for-effects-speech-and-background-music/) y [Xbox 105](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/105) | Volumen aparte para efectos y música; nada importante solo con sonido | Campanita para los sonidos y nota dorada para la música. Todo lo que suena también se ve |
 | [Celeste](https://www.thegamer.com/celeste-sound-designer-reveals-how-the-games-dialogue-audio-was-created/), Undertale, Animal Crossing | Los personajes «hablan» con ruiditos, cada uno con su tono | Igual: una vocal por sílaba, con la nota y el timbre de cada uno |
 
 ## Estilo
@@ -18,7 +18,7 @@ Guía de estilo y manual para añadir sonidos. Las recetas están en `data/sonid
 **Una caja de juguetes de Navidad.** Sonidos pequeños, redondos y cálidos.
 
 - **Suena lo que se ve:** madera en los botones, papel en las cartas, cristal en la bola de pausa y campanillas y cascabeles en lo bueno.
-- **Una escala de cinco notas** (do, re, mi, sol, la): ninguna combinación desafina. La música futura irá en la misma.
+- **Una escala de cinco notas** (do, re, mi, sol, la): ninguna combinación desafina. La música va en la misma.
 - **Subir es avanzar o coger; bajar es volver o guardar.**
 - **Tres niveles:**
 
@@ -85,6 +85,41 @@ voz: {tono: sol4, timbre: 1.15, ritmo: 85}
 - Zuco y Siro no tienen voz: sus frases llevan ladridos, ronquidos y demás.
 - El volumen y las vocales, comunes a todos, están en `voces`, en `sonidos.yaml`.
 
+## La música
+
+Dos piezas compuestas para el juego, con instrumentos de juguete: caja de música, arpa, flauta y xilófono.
+
+| Pieza | Cómo es | Cuándo |
+|---|---|---|
+| `menu` | Un vals | Portada, protagonistas y Ajustes |
+| `casa` | Tranquila, con ratos casi vacíos y una pausa al final de cada vuelta, para que no canse | Durante la partida |
+
+- Va de fondo: por debajo de las voces y de los botones.
+- Baja cuando alguien habla y en el jardín, donde llega desde la casa. En la pausa vuelve a su volumen, porque ahí se elige.
+- Tiene su propio control, la nota dorada. Suena aunque los sonidos estén quitados, y al revés.
+- Empieza con el primer toque: antes, el navegador no lo permite.
+
+```yaml
+menu:
+  volumen: 0.09
+  pulsos: 112            # por minuto
+  compas: 3              # pulsos en cada compás
+  orden: [vals, vuelta]  # las partes, en el orden en que suenan
+  descanso: 4            # segundos de silencio antes de repetir
+  partes:
+    vals:
+      - con: cajita
+        notas: "| sol5 - mi5 - sol5 - | la5 - - - sol5 - |"
+      - con: arpa
+        fuerza: 0.55
+        notas: "| do3 - mi4+sol4 - mi4+sol4 - |"
+```
+
+- Cada hueco dura medio pulso: con `compas: 3`, seis huecos por compás. `-` deja sonar la nota anterior y `+` junta varias.
+- Una línea corta se repite hasta llenar la parte.
+- Octavas de la 3 a la 6. `npm run datos` avisa de compases cojos, notas de fuera de la escala y partes que no suenan.
+- Una pieza nueva: su nombre en `TUNES`, en `src/logic/sound/types.ts`, y `music.play('nombre')` donde empiece.
+
 ## Escribir un sonido
 
 ```yaml
@@ -114,10 +149,10 @@ Las pruebas fallan si un botón de una pantalla no tiene sonido.
 
 ## Límites del móvil
 
-- El navegador no deja sonar nada hasta el primer toque: el menú no puede recibir con música.
+- El navegador no deja sonar nada hasta el primer toque: la música del menú empieza entonces.
 - Al cambiar de app, el audio se duerme. El siguiente toque lo despierta.
 - En iPhone se pide el modo `ambient`: respeta el interruptor de silencio y no corta la música que ya suene. Las pruebas usan Chrome: en Safari hay que comprobarlo a mano.
 
 ## Después
 
-1. **Música:** una pieza corta en bucle para el menú y otra para la casa, con las mismas notas e instrumentos, y su propio control junto a la campana.
+Por decidir: una pieza para el final, y sonidos para los muebles que contestan.

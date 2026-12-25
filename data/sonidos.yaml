@@ -18,6 +18,20 @@ instrumentos:
     ondas: [[1, 1, 1], [1.005, 0.5, 1], [2.32, 0.18, 0.5], [4.25, 0.06, 0.25]]
     ataque: 4
     apagado: 900
+  # La música: caja de música, arpa y una flauta de madera.
+  cajita:
+    ondas: [[1, 1, 1], [2, 0.18, 0.5], [3.01, 0.12, 0.35], [6.3, 0.05, 0.12]]
+    ataque: 4
+    apagado: 1500
+  arpa:
+    ondas: [[1, 1, 1], [2, 0.45, 0.7], [3, 0.2, 0.5], [4, 0.08, 0.35]]
+    ataque: 8
+    apagado: 1300
+  flauta:
+    ondas: [[1, 1, 1], [1.004, 0.4, 1], [2, 0.16, 0.8], [3, 0.05, 0.6]]
+    ataque: 60
+    apagado: 1700
+    soplo: {de: 2200, a: 1600, fuerza: 0.08, ataque: 30, apagado: 180}
   # Juguete de madera, como un xilófono.
   madera:
     ondas: [[1, 1, 1], [3.93, 0.22, 0.35], [9.2, 0.05, 0.15]]

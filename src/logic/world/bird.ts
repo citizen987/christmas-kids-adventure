@@ -6,9 +6,9 @@ export interface Perch extends Point { height: number }
 
 /** Más cerca que esto, se asusta. */
 export const SCARE = 42;
-/** Se posa donde se le vea: ni encima del protagonista ni fuera de la pantalla. */
+/** Se posa donde se le vea: ni encima del protagonista ni fuera de la pantalla, también con el móvil tumbado. */
 const NEAR = 60;
-const FAR = 130;
+const SIGHT = { x: 100, y: 95 };
 const SPEED = 130;
 /** De dónde viene y adónde va: por encima y fuera de lo que se ve. */
 const BEYOND = { x: 270, y: 170 };
@@ -102,7 +102,7 @@ export class Bird {
   }
 
   private choose(hero: Point, perches: readonly Perch[]): Perch | undefined {
-    const good = perches.filter((p) => p !== this.perch && gap(p, hero) >= NEAR && gap(p, hero) <= FAR);
+    const good = perches.filter((p) => p !== this.perch && inSight(p, hero));
     return good[Math.floor(this.random() * good.length)];
   }
 
@@ -110,5 +110,9 @@ export class Bird {
     return from + this.random() * (to - from);
   }
 }
+
+/** Cuenta dónde queda el pájaro, no el pie: en un árbol alto puede estar mucho más arriba. */
+export const inSight = (p: Perch, hero: Point): boolean =>
+  gap(p, hero) >= NEAR && Math.abs(p.x - hero.x) <= SIGHT.x && Math.abs(p.y - p.height - hero.y) <= SIGHT.y;
 
 const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);

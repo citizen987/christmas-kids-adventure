@@ -115,7 +115,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await boton(page, 'Ajustes').tap();
   await suena(['boton']);
   await expect(boton(page, 'Sonidos: Normal')).toBeVisible();
-  await page.getByTestId('bell').tap();
+  await page.getByTestId('volume-sound').tap();
   await expect(boton(page, 'Sonidos: Suave')).toBeVisible();
   await suena(['boton', 'campana']);
   await boton(page, 'Volver').tap();
@@ -133,7 +133,7 @@ test('la interfaz suena, y el volumen se elige y se recuerda', async ({ page }) 
   await suena(['pausa']);
 
   // También desde la pausa. En silencio no suena nada, y sigue así al volver.
-  await page.getByTestId('bell').tap();
+  await page.getByTestId('volume-sound').tap();
   await expect(boton(page, 'Sonidos: No')).toBeVisible();
   await boton(page, 'Reanudar').tap();
   await page.waitForTimeout(200);
@@ -178,6 +178,43 @@ test('el mundo suena: pasos, puerta, ambientes, voces y perros', async ({ page }
   await boton(page, 'Salir').tap();
   await expect(page.getByTestId('menu')).toBeVisible();
   await expect.poll(ambiente).toEqual([]);
+});
+
+test('la música cambia con el sitio y tiene su propio volumen', async ({ page }) => {
+  await page.goto('./?debug=4');
+  const pieza = (id: string | null) => expect.poll(() => page.evaluate(() => window.__juego.music())).toBe(id);
+  await pieza(null);
+  // Sin sonidos también hay música.
+  await boton(page, 'Ajustes').tap();
+  await pieza('menu');
+  await page.getByTestId('volume-sound').tap();
+  await page.getByTestId('volume-sound').tap();
+  await expect(boton(page, 'Sonidos: No')).toBeVisible();
+  await expect(boton(page, 'Música: Normal')).toBeVisible();
+  await pieza('menu');
+  await boton(page, 'Volver').tap();
+  await boton(page, 'Nueva partida').tap();
+  await boton(page, '¡A jugar!').tap();
+  await expect(page.getByTestId('room')).not.toBeEmpty();
+  await pieza('casa');
+  await boton(page, 'Pausar').tap();
+  await page.getByTestId('volume-music').tap();
+  await expect(boton(page, 'Música: Suave')).toBeVisible();
+  await pieza('casa');
+  await page.getByTestId('volume-music').tap();
+  await expect(boton(page, 'Música: No')).toBeVisible();
+  await pieza(null);
+  await page.getByTestId('volume-music').tap();
+  await pieza('casa');
+  await boton(page, 'Salir').tap();
+  await pieza('menu');
+  await boton(page, 'Ajustes').tap();
+  await page.getByTestId('volume-music').tap();
+  await page.getByTestId('volume-music').tap();
+  await page.reload();
+  await boton(page, 'Ajustes').tap();
+  await expect(boton(page, 'Música: No')).toBeVisible();
+  await pieza(null);
 });
 
 test('una partida dañada avisa y deja empezar otra', async ({ page }) => {
@@ -350,17 +387,18 @@ test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va 
   })), SAVE);
   await page.reload();
   await boton(page, 'Continuar').tap();
-  const bird = () => page.evaluate(() => { const at = window.__juego.bird(); return at && window.__juego.screenOf(at); });
   const sounds = () => page.evaluate(() => window.__juego.sounds());
-  await expect.poll(bird, { timeout: 15_000 }).not.toBeNull();
+  await expect(page.getByTestId('room')).toHaveText('Jardín');
+  const tree = (await page.evaluate(() => window.__juego.screenOf({ x: 326, y: 710 })))!;
+  await page.touchscreen.tap(tree.x, tree.y);
+  await expect.poll(sounds).toContain('nevada');
+  await quieto(page);
+  const bird = () => page.evaluate(() => { const at = window.__juego.bird(); return at && window.__juego.screenOf(at); });
+  await expect.poll(bird, { timeout: 20_000 }).not.toBeNull();
   const at = (await bird())!;
   await page.touchscreen.tap(at.x, at.y - 6);
   await expect.poll(bird, { intervals: [50] }).toBeNull();
   expect(await sounds()).toContain('aleteo');
-  await quieto(page);
-  const tree = (await page.evaluate(() => window.__juego.screenOf({ x: 326, y: 710 })))!;
-  await page.touchscreen.tap(tree.x, tree.y);
-  await expect.poll(sounds).toContain('nevada');
 });
 
 test('quien ha hablado se queda mirando al protagonista y, cuando se va, vuelve a mirar de frente', async ({ page }) => {

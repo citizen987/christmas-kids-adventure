@@ -2,7 +2,7 @@
  * Ayudas para las pruebas de extremo a extremo. Con `?debug` en la dirección se puede leer
  * el estado, nunca cambiarlo; con `?debug=4` además se camina cuatro veces más rápido.
  */
-import { sounds } from '../audio/sounds.ts';
+import { music, sounds } from '../audio/sounds.ts';
 import type { Point } from '../logic/types.ts';
 import type { Play } from './play.ts';
 
@@ -39,6 +39,8 @@ export function exposeDebug(play: Play): void {
       sounds: () => [...sounds.recent],
       /** Ambientes que se oyen ahora. */
       around: () => sounds.around,
+      /** Pieza de música que suena, o `null`. */
+      music: () => music.playing,
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
     },
   });

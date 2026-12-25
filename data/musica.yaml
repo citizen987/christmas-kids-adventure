@@ -1,0 +1,87 @@
+# La música, compuesta para el juego. Cómo se escribe: docs/sonido.md. Para escucharla: npm run sonidos.
+# Los instrumentos y la escala son los de sonidos.yaml.
+#
+# Cada línea es un instrumento. Entre dos barras hay un compás; cada hueco dura medio pulso.
+#   mi5      una nota        do4+mi4  varias a la vez        -  la anterior sigue sonando, o silencio
+# Una línea con menos compases que las demás se repite hasta llenar la parte.
+
+# Portada: un vals de caja de música.
+menu:
+  volumen: 0.09
+  pulsos: 112 # Por minuto.
+  compas: 3 # Pulsos en cada uno.
+  orden: [vals, vals, vuelta, vals]
+  descanso: 4 # Segundos de silencio antes de volver a empezar.
+  partes:
+    vals:
+      - con: cajita
+        notas: >
+          | sol5 - mi5 - sol5 - | la5 - - - sol5 - | mi5 - do5 - mi5 - | re5 - - - - -
+          | mi5 - re5 - mi5 - | sol5 - - - la5 - | do6 - la5 - sol5 - | mi5 - - - - -
+          | sol5 - mi5 - sol5 - | la5 - - - do6 - | re6 - do6 - la5 - | sol5 - - - - -
+          | la5 - sol5 - mi5 - | re5 - - - mi5 - | sol5 - mi5 - re5 - | do5 - - - - - |
+      - con: arpa
+        fuerza: 0.55
+        notas: >
+          | do3 - mi4+sol4 - mi4+sol4 - | la3 - do4+mi4 - do4+mi4 - | do3 - mi4+sol4 - mi4+sol4 - | sol3 - re4+sol4 - re4+sol4 -
+          | do3 - mi4+sol4 - mi4+sol4 - | mi3 - do4+sol4 - do4+sol4 - | la3 - do4+mi4 - do4+mi4 - | do3 - mi4+sol4 - mi4+sol4 -
+          | do3 - mi4+sol4 - mi4+sol4 - | la3 - do4+mi4 - do4+mi4 - | re3 - la3+re4 - la3+re4 - | sol3 - re4+sol4 - re4+sol4 -
+          | la3 - do4+mi4 - do4+mi4 - | re3 - la3+re4 - la3+re4 - | sol3 - re4+sol4 - re4+sol4 - | do3 - mi4+sol4 - do4 - |
+    vuelta:
+      - con: madera
+        fuerza: 0.6
+        notas: >
+          | la5 - mi5 - la5 - | sol5 - - - mi5 - | la5 - do6 - la5 - | sol5 - - - - -
+          | re5 - mi5 - sol5 - | la5 - - - sol5 - | mi5 - sol5 - mi5 - | re5 - - - - - |
+      - con: arpa
+        fuerza: 0.5
+        notas: >
+          | la3 - do4+mi4 - do4+mi4 - | do3 - mi4+sol4 - mi4+sol4 - | la3 - do4+mi4 - do4+mi4 - | do3 - mi4+sol4 - mi4+sol4 -
+          | re3 - la3+re4 - la3+re4 - | la3 - do4+mi4 - do4+mi4 - | do3 - mi4+sol4 - mi4+sol4 - | sol3 - re4+sol4 - re4 - |
+      - con: cascabel
+        fuerza: 0.12
+        notas: "| - - do6 - do6 - |"
+
+# Durante la partida: junto al fuego. Se oye mucho rato, así que deja aire y descansa.
+casa:
+  volumen: 0.075
+  pulsos: 80
+  compas: 4
+  orden: [hogar, tarde, hogar, calma, tarde, calma]
+  descanso: 14
+  partes:
+    hogar:
+      - con: cajita
+        notas: >
+          | mi5 - sol5 - la5 sol5 mi5 - | do5 - re5 mi5 - - la4 - | mi5 - sol5 - do6 la5 sol5 - | re5 - mi5 re5 - - - -
+          | mi5 - sol5 - la5 sol5 mi5 - | do6 - la5 sol5 mi5 - la5 - | sol5 mi5 re5 - mi5 re5 sol4 - | do5 - - - - - - - |
+      - con: arpa
+        fuerza: 0.6
+        notas: >
+          | do3 - sol3 - mi4 - sol3 - | la3 - mi4 - do4 - mi4 - | do3 - sol3 - mi4 - sol3 - | sol3 - re4 - sol4 - re4 -
+          | do3 - sol3 - mi4 - sol3 - | la3 - mi4 - do4 - mi4 - | re3 - la3 - sol3 - re4 - | do3 - sol3 - do4 - - - |
+    tarde:
+      - con: flauta
+        fuerza: 0.7
+        notas: >
+          | la4 - do5 - mi5 - re5 do5 | mi5 - - sol5 mi5 - - - | la5 - sol5 - mi5 - do5 - | re5 - - - sol4 - - -
+          | la4 - do5 - mi5 - sol5 - | la5 - - sol5 mi5 - - - | re5 - mi5 - sol5 - mi5 re5 | re5 - - - - - - - |
+      - con: arpa
+        fuerza: 0.55
+        notas: >
+          | la3 - mi4 - do4 - mi4 - | do3 - sol3 - mi4 - sol3 - | la3 - mi4 - do4 - mi4 - | sol3 - re4 - sol4 - re4 -
+          | la3 - mi4 - do4 - mi4 - | do3 - sol3 - mi4 - sol3 - | re3 - la3 - re4 - la3 - | sol3 - re4 - sol4 - re4 - |
+      - con: cajita
+        fuerza: 0.35
+        notas: >
+          | - - - - - - - - | - - - - - mi6 - do6 | - - - - - - - - | - - - - - re6 - sol5
+          | - - - - - - - - | - - - - - do6 - mi6 | - - - - - - - - | - - sol5 - re6 - sol6 - |
+    calma:
+      - con: cajita
+        fuerza: 0.5
+        notas: >
+          | do5 - - mi5 - - sol5 - | - - la5 - - - mi5 - | re5 - - la5 - - sol5 - | - - mi5 - - - - - |
+      - con: arpa
+        fuerza: 0.5
+        notas: >
+          | do3 - - - sol3 - - - | la3 - - - mi4 - - - | re3 - - - la3 - - - | do3 - - - sol3 - - - |

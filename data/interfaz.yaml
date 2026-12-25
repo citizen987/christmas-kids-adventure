@@ -33,6 +33,11 @@ settings:
     normal: Normal
     suave: Suave
     no: "No"
+  music:
+    label: Música
+    normal: Normal
+    suave: Suave
+    no: "No"
   delete: Borrar partida
   back: Volver
 pause:

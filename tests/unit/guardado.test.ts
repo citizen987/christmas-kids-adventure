@@ -112,11 +112,11 @@ it('ajustes dañados vuelven a los normales', () => {
   const m = new SaveManager(store, game);
   for (const text of ['{mal', 'null', '{"text":"enorme","sound":"atronador","gestures":"todos"}']) {
     store.setItem(SETTINGS_KEY, text);
-    expect(m.loadSettings()).toEqual({ text: 'normal', speed: 'normal', sound: 'normal', gestures: [] });
+    expect(m.loadSettings()).toEqual({ text: 'normal', speed: 'normal', sound: 'normal', music: 'normal', gestures: [] });
   }
-  m.saveSettings({ text: 'grande', speed: 'rapida', sound: 'no', gestures: ['drag'] });
-  expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida', sound: 'no', gestures: ['drag'] });
-  m.saveSettings({ text: 'normal', speed: 'normal', sound: 'suave', gestures: [], language: 'ca' });
+  m.saveSettings({ text: 'grande', speed: 'rapida', sound: 'no', music: 'suave', gestures: ['drag'] });
+  expect(m.loadSettings()).toEqual({ text: 'grande', speed: 'rapida', sound: 'no', music: 'suave', gestures: ['drag'] });
+  m.saveSettings({ text: 'normal', speed: 'normal', sound: 'suave', music: 'no', gestures: [], language: 'ca' });
   expect(m.loadSettings().language).toBe('ca');
   store.setItem(SETTINGS_KEY, '{"language":"klingon"}');
   expect(m.loadSettings()).not.toHaveProperty('language');

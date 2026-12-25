@@ -9,7 +9,7 @@ El walkie-talkie ya está. Falta **la lista de los regalos**: una carta con los 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
 - **Vida:** patinar sobre el hielo, Pelusón que huye.
-- **Sonido:** la interfaz, el mundo y las voces ya están. Falta la música, con su propio volumen. Ver [sonido](sonido.md).
+- **Sonido:** la interfaz, el mundo, las voces y la música ya están. Quedan una pieza para el final y los muebles que contestan. Ver [sonido](sonido.md).
 - **Arte final:** retratos con expresión.
 - **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
 
