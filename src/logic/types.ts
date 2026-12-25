@@ -13,12 +13,14 @@ export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
 export interface ZoneDef { id: string; rects: Rect[] }
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
-export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean }
+export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
 export interface Thing extends Point {
   /** Dibujo, si no es el que le toca por su nombre. */
   look?: string;
   hidden?: boolean;
+  /** Hacia dónde mira cuando nadie le habla. Sin él, se queda como estuviera. */
+  facing?: Facing;
   states?: ThingState[];
 }
 export interface Placement extends Thing { id: string }
@@ -70,5 +72,6 @@ export interface Content {
   collections: Collection[];
   cover: string[];
   story: StoryData;
-  ending: { art: string };
+  /** Personajes que salen en la imagen del final. */
+  ending: { art: string[] };
 }

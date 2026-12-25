@@ -60,3 +60,8 @@ muebles:
   - huellas: [158, 778]
   - huellas: [130, 752]
   - huellas: [196, 700]
+  - huellas_redondas: # Del Pelusón, de la fuente a la cabaña, cuando ya están los cuatro regalos.
+      lugar: [106, 790]
+      estados:
+        - si: [{no: {coleccion: regalos}}]
+          oculto: true

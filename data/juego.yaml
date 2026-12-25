@@ -6,18 +6,23 @@ portada: [aleix, peluson, nora]
 
 # Dónde empieza el protagonista y dónde está el niño o la niña que no se ha elegido.
 inicio: [100, 166]
-acompanante: [140, 152]
+acompanante:
+  lugar: [140, 152]
+  estados:
+    - si: [{marca: invitado}] # En la mesa.
+      lugar: [379, 324]
+      mira: arriba
 
 # Objetos que se cuentan juntos y no ocupan inventario. Cada uno dice de cuál es en objetos.yaml.
 colecciones: {regalos: Regalos}
 
 # Archivos de data/guion/, por orden de prioridad: si dos escenas encajan, gana la del primero.
-capitulos: [inicio, regalo_rojo, regalo_azul, regalo_dorado, regalo_morado, pistas, saludos, muebles, respuestas]
+capitulos: [final, inicio, regalo_rojo, regalo_azul, regalo_dorado, regalo_morado, pistas, saludos, muebles, respuestas]
 
 # Cuándo se acaba y qué se dice.
 final:
-  si: [{visitada: todas}, {saludado: todos}, {coleccion: regalos}]
-  imagen: peluson
-  titulo: ¡Cuatro regalos a salvo!
-  texto: Has recorrido toda la casa y has saludado a todo el mundo. Falta saber por qué los escondió el Pelusón. Muy pronto, en la próxima versión.
-  boton: Seguir paseando
+  si: [{marca: fin}]
+  imagen: [damian, livia, bruno, sira, roman, elisa, zuco, aleix, peluson, nora, siro]
+  titulo: ¡Feliz Navidad!
+  texto: Los regalos, bajo el árbol. La familia, en la mesa. Y el Pelusón, por fin, peinado.
+  boton: Quedarse a la sobremesa

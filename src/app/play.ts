@@ -51,7 +51,7 @@ export class Play {
       console.error(error);
       this.stop();
       this.onExit();
-      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), character: game.content.ending.art });
+      overlay.message({ title: t('app.title'), text: t('game.error'), ok: t('hero.back'), characters: game.content.ending.art });
     }
   }
 
@@ -130,6 +130,6 @@ export class Play {
   }
 
   private showEnding(): void {
-    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), character: game.content.ending.art });
+    this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art });
   }
 }

@@ -1,13 +1,35 @@
 # Lo que dice el otro niño después de saludar: siempre el siguiente paso.
 # Primero lo que esté a medias, de lo último a lo primero; luego, por dónde empezar otro regalo.
 
+# El final.
+despues_del_final:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: fin}]
+  repite: true
+  dice:
+    - ¡Once en la mesa! Y a ti te toca la silla de la pieza que sobró.
+
+dar_paquete:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {tiene: paquete}]
+  repite: true
+  dice:
+    - ¡Dáselo, dáselo! Toca el paquete y luego toca al Pelusón. ¡Quiero ver qué es!
+
+coger_paquete:
+  cuando: {hablar: acompanante}
+  si: [{saludado: acompanante}, {marca: invitado}]
+  repite: true
+  dice:
+    - Hay un paquete en tu plato. Y no es comida, que ya lo he olido.
+
 regalos_conseguidos:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {coleccion: regalos}]
   repite: true
   dice:
     - ¡Los cuatro regalos a salvo! Huelen a perro, a perro mojado, a zanahoria y a fresa.
-    - Saluda a todos y mira en cada rincón. Alguien ha tenido que ver al Pelusón.
+    - En el jardín hay huellas redondas hasta la cabaña. ¿Y quién es redondo? Ve a hablar con él.
 
 # Regalo rojo.
 coger_regalo_rojo:

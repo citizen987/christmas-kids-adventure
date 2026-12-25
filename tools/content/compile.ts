@@ -95,7 +95,7 @@ export function compile(sources: Sources = readSources()): Content {
     languages, texts: translated, untranslated: missing, map, furniture, heroes, characters, items, collections,
     cover: game.portada.list().map((n) => n.one(characters, 'el personaje')),
     story,
-    ending: { art: end.imagen.one(characters, 'el personaje') },
+    ending: { art: end.imagen.list().map((n) => n.one(characters, 'el personaje')) },
   };
   if (problems.length) throw new ContentError(problems);
   return content;

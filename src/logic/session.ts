@@ -124,6 +124,7 @@ export class Session {
         this.act(events);
       }
     }
+    this.checkCollections(events);
     if (events.length) this.settle(events);
     return events;
   }
@@ -214,6 +215,15 @@ export class Session {
     events.push({ type: 'room', id: room, first });
     this.play(this.sceneOnEntering(room), events);
     this.checkFinished(events);
+  }
+
+  /** Si lo que se acaba de coger completa una colección, sale su escena. */
+  private checkCollections(events: GameEvent[]): void {
+    const gained = events.flatMap((e) => (e.type === 'gained' ? [e.id] : []));
+    for (const { id, items } of this.game.content.collections) {
+      if (!items.some((i) => gained.includes(i)) || !items.every((i) => this.state.inventory.includes(i))) continue;
+      this.play(this.story.find({ on: 'reunir', id }, this.context), events);
+    }
   }
 
   private checkFinished(events: GameEvent[]): void {

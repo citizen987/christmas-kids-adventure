@@ -63,6 +63,7 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   for (const f of Object.keys(sources)) if (f.startsWith('guion/') && !/puzle|saludos|respuestas/.test(f)) delete sources[f];
   const rules = sources['juego.yaml'] as Record<string, object>;
   delete rules.colecciones;
+  rules.acompanante = (rules.acompanante as { lugar?: object }).lugar ?? rules.acompanante;
   rules.final = { ...rules.final, si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
   const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;
   for (const p of Object.values(people)) delete p.estados;
@@ -172,11 +173,14 @@ todas:
   cuando: {hablar: elisa}
   si: [{coleccion: bolas}]
   dice: [Están todas]
+completa:
+  cuando: {reunir: bolas}
+  dice: [No falta ninguna]
 `;
   const lejos = [{ marca: 'lejos' }];
   const change = {
     'juego.yaml': (j: object) => ({ ...j, colecciones: { bolas: 'Bolas' } }),
-    'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos, lugar: [470, 468] }] }, siro: { ...p.siro, estados: [{ si: lejos, oculto: true }] } }),
+    'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos, lugar: [470, 468], mira: 'arriba' }] }, siro: { ...p.siro, estados: [{ si: lejos, oculto: true }] } }),
     'objetos.yaml': (o: object) => ({
       ...o,
       regalo: { nombre: 'Regalo', descripcion: 'x', estados: [{ si: lejos, lugar: [402, 466] }] },
@@ -196,7 +200,7 @@ todas:
     const events = go(s, { kind: 'character', id: 'zuco', using: 'galleta' });
     expect(events).toContainEqual({ type: 'changed' });
     expect(s.world).not.toBe(before);
-    expect(zuco(s)).toMatchObject({ x: 470, y: 468 });
+    expect(zuco(s)).toMatchObject({ x: 470, y: 468, facing: 'up' });
     expect(s.world.isFree({ x: 470, y: 468 })).toBe(false);
     expect(s.world.characters.map((c) => c.id)).not.toContain('siro');
     expect(s.itemsInWorld.map((i) => i.id)).toContain('regalo');
@@ -228,13 +232,16 @@ todas:
     expect(progress(game, s.state).collections).toEqual([{ id: 'bolas', icon: 'bola_1', done: 2, total: 3 }]);
     expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).toEqual(['Qué bien']);
     expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).not.toEqual(['Están todas']);
-    go(s, { kind: 'item', id: 'bola_3' });
+    // Al coger la última sale la escena de `reunir`, y ninguna antes.
+    expect(s.state.seen).not.toContain('puzle.completa');
+    expect(said(go(s, { kind: 'item', id: 'bola_3' }), game)).toEqual(['No falta ninguna']);
     expect(said(go(s, { kind: 'character', id: 'elisa' }), game)).toEqual(['Están todas']);
   });
 
   it.each([
     ['estado sin condición', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ lugar: [1, 1] }] } }) }, 'zuco › estados › 1: falta «si»'],
     ['estado que no cambia nada', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos }] } }) }, 'no cambia nada'],
+    ['dirección que no existe', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos, mira: 'norte' }] } }) }, 'no existe la dirección «norte»'],
     ['marca de un estado que nadie pone', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: [{ marca: 'magia' }], oculto: true }] } }) }, 'ninguna escena hace {marcar: magia}'],
     ['mueble con un dibujo que no existe', { 'estancias/bano.yaml': (r: object) => ({ ...r, muebles: [{ banera: { lugar: [70, 470], estados: [{ si: lejos, dibujo: 'jacuzzi' }] } }] }) }, 'no existe el dibujo «jacuzzi»'],
     ['colección vacía', { 'juego.yaml': (j: object) => ({ ...j, colecciones: { bolas: 'Bolas', cromos: 'Cromos' } }) }, 'ningún objeto es de la colección «cromos»'],

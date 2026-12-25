@@ -51,3 +51,9 @@ regalo_morado:
   estados:
     - si: [{marca: banera_vacia}]
       lugar: [66, 452]
+paquete:
+  nombre: Paquete pequeño
+  descripcion: En la etiqueta pone «Para el Pelusón». Pesa poco y hace ras, ras.
+  estados:
+    - si: [{marca: invitado}]
+      lugar: [419, 307]

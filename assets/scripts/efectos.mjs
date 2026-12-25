@@ -27,6 +27,13 @@ export const objetos = () => ({
   regalo_azul: regalo(M.azul, M.blanco),
   regalo_dorado: regaloDorado(),
   regalo_morado: regalo(M.morado, M.oro),
+  /** El del Pelusón: papel de estraza, lazo verde y etiqueta. */
+  paquete: dibujo(16, 16, (c) => {
+    c.rect(2, 8, 11, 6, M.carton[3]).rect(11, 8, 2, 6, M.carton[2]).rect(2, 13, 11, 1, M.carton[1]).rect(2, 6, 11, 2, M.carton[4]).rect(2, 6, 10, 1, M.carton[5]);
+    c.rect(6, 6, 2, 8, M.verde[3]).rect(6, 6, 1, 8, M.verde[5]).rect(2, 10, 11, 1, M.verde[3]);
+    esfera(c, 5, 4.6, 2, 1.4, M.verde); esfera(c, 9, 4.6, 2, 1.4, M.verde); c.rect(6, 5, 2, 1, M.verde[1]);
+    c.rect(11, 9, 4, 3, M.crema[5]).rect(12, 10, 2, 1, M.verde[2]);
+  }),
   baston: dibujo(16, 16, (c) => {
     for (let i = 0; i <= 11; i++) c.rect(9 - Math.round(i * 0.45), 4 + i, 2, 1, M.madera[4]).px(10 - Math.round(i * 0.45), 4 + i, M.madera[2]);
     c.rect(4, 14, 2, 1, M.carbon[2]);

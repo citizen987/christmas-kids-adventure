@@ -1,7 +1,9 @@
 /** Lo que se coloca en el escenario: su lugar y sus estados. */
-import type { Thing, ThingState } from '../../src/logic/types.ts';
+import type { Facing, Thing, ThingState } from '../../src/logic/types.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
+
+const FACINGS: Record<string, Facing> = { abajo: 'down', arriba: 'up', izquierda: 'left', derecha: 'right' };
 
 export class ThingReader {
   /** Las condiciones se leen al final: hablan de cosas que quizá aún no se han colocado. */
@@ -10,14 +12,15 @@ export class ThingReader {
   /** `looks`: dibujos posibles, si se saben. Sin `lugar`, no está hasta que un estado se lo dé. */
   read(place: Node, states: Node, looks?: string[]): Thing {
     const list = states.list().map((node): ThingState => {
-      const { si, lugar, oculto, dibujo } = node.fields(['si', 'lugar', 'oculto', 'dibujo']);
+      const { si, lugar, oculto, dibujo, mira } = node.fields(['si', 'lugar', 'oculto', 'dibujo', 'mira']);
       if (si.list().length === 0) node.fail('falta «si»: cuándo está así');
-      if (lugar.missing && oculto.missing && dibujo.missing) node.fail('no cambia nada. Puede llevar lugar, oculto o dibujo');
+      if (lugar.missing && oculto.missing && dibujo.missing && mira.missing) node.fail('no cambia nada. Puede llevar lugar, oculto, dibujo o mira');
       const state: ThingState = {
         when: [],
         ...(!lugar.missing && lugar.point()),
         ...(!oculto.missing && { hidden: oculto.flag() }),
         ...(!dibujo.missing && { look: looks ? dibujo.one(looks, 'el dibujo') : dibujo.text() }),
+        ...(!mira.missing && { facing: FACINGS[mira.one(Object.keys(FACINGS), 'la dirección')] }),
       };
       this.waiting.push({ state, si });
       return state;

@@ -46,7 +46,7 @@ export class WorldScene extends Phaser.Scene {
     this.items = new ItemSprites(this, this.lighting);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting);
     for (const c of session.world.map.characters) {
-      const actor = new Actor(this, c, 'down');
+      const actor = new Actor(this, c, c.facing ?? 'down');
       this.actors.set(c.id, actor);
       this.lighting.add(actor.sprite, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
@@ -99,7 +99,9 @@ export class WorldScene extends Phaser.Scene {
     if (!this.hero || frozen()) return;
     const seconds = Math.min(delta, 100) / 1000;
     this.clock += seconds;
+    // Con el juego en marcha no hay ninguna conversación abierta.
     if (this.outdated) this.showChanges();
+    else for (const actor of this.actors.values()) actor.settle();
     const walking = session.moving;
     const events = session.update(seconds, speed());
     this.hero.place(session.position);

@@ -9,6 +9,7 @@ alfombra_juegos: {plano: suelo}
 alfombrilla: {plano: suelo}
 nota: {plano: suelo}
 huellas: {plano: suelo}
+huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
 escalerilla: {plano: suelo}
 porton: {plano: suelo}
@@ -54,7 +55,15 @@ sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
 banco: {base: [rect, 38, 10]}
 trineo: {base: [rect, 38, 10]}
-mesa_comedor: {base: [rect, 128, 54]}
+mesa_comedor: {base: [rect, 104, 40]}
+# La base de cada asiento decide quién se ve delante: el respaldo, la persona o la mesa.
+silla: {base: [rect, 14, 22]}
+silla_torcida: {base: [rect, 14, 22]}
+silla_derecha: {base: [rect, 14, 12]}
+silla_izquierda: {base: [rect, 14, 12]}
+silla_espalda: {base: [rect, 14, 8]}
+banqueta: {base: [rect, 14, 28]}
+regalos_arbol: {base: [rect, 32, 10]}
 isla_cocina: {base: [rect, 60, 20]}
 mesa_centro: {base: [rect, 40, 16]}
 billar: {base: [rect, 80, 36]}

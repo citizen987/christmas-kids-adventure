@@ -54,6 +54,15 @@ export const jardin = () => ({
   }, false),
   ramas: dibujo(20, 16, (c) => { for (const [dx, dy] of [[-7, -10], [-3, -12], [0, -14], [4, -12], [8, -8]]) for (let t = 0; t <= 1; t += 0.05) c.px(9 + dx * t, 14 + dy * t, t > 0.6 ? M.clara[4] : M.madera[2]); c.ellipse(9, 14, 5, 1.4, M.nieve[5]); }, false),
   /** Redondas y muy juntas: no son de persona ni de perro. */
+  /** Pisadas redondas, por parejas, con algún pelo verde. */
+  huellas_redondas: dibujo(24, 66, (c) => {
+    for (let i = 0; i < 8; i++) {
+      const x = 12 + (i % 2 ? 4 : -4) + Math.round(Math.sin(i * 0.9) * 2);
+      const y = 61 - i * 8;
+      c.ellipse(x, y, 3.6, 2.8, '#ffffff').ellipse(x, y, 3, 2.3, '#7f9fca').ellipse(x + 0.5, y + 0.6, 2.2, 1.4, '#a4bfe0');
+      if (i % 3 === 0) c.px(x + 4, y - 2, '#6cc04a').px(x + 5, y - 3, '#438c3c').px(x + 5, y - 1, '#6cc04a');
+    }
+  }, false),
   huellas: dibujo(36, 24, (c) => { for (const [x, y] of [[4, 18], [10, 12], [17, 15], [22, 8], [29, 10], [31, 3]]) c.ellipse(x, y, 3, 2.2, '#ffffff').ellipse(x, y, 2.5, 1.8, '#a9c0de').ellipse(x + 0.5, y + 0.6, 1.8, 1, '#c6d7ec'); }, false),
   porton: dibujo(92, 76, (c) => {
     const alto = (x) => 26 - Math.round(Math.sin(Math.min(1, Math.min(x, 91 - x) / 44) * Math.PI / 2) * 21);

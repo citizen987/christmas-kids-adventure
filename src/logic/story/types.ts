@@ -7,9 +7,9 @@ export const COMPANION = 'acompanante';
 /** En `usar`, cualquier objeto. */
 export const ANY = 'cualquiera';
 
-export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar';
+export type TriggerKind = 'hablar' | 'coger' | 'usar' | 'entrar' | 'tocar' | 'reunir';
 /**
- * Lo que provoca una escena. `id` es el personaje, objeto, estancia o mueble. En `usar`, `id` es
+ * Lo que provoca una escena. `id` es el personaje, objeto, estancia, mueble o colección. En `usar`, `id` es
  * el objeto y `with`, sobre quién o qué: vale cualquiera de la lista. `room` distingue muebles
  * iguales en estancias distintas.
  */
