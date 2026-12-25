@@ -24,6 +24,8 @@ export function exposeDebug(play: Play): void {
       frame: (type: string) => play.view?.frameOf(type),
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
+      /** ¿Se ve ya quién y qué hay en ese punto? */
+      discovered: (p: Point) => play.session?.discovered(p) ?? false,
       screenOf: (p: Point) => play.view?.screenOf(p) ?? null,
     },
   });

@@ -138,3 +138,12 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** cada mueble animado tiene ocho dibujos completos en bucle y un ritmo en `data/`. El motor solo cambia uno por otro.
 **Alternativas:** partículas (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
 **Coste:** el atlas crece; como los ocho dibujos se parecen mucho, comprimidos ocupan poco.
+
+## 24. Mirar con el dedo y tocar para andar
+
+**Por qué:** quien coge el juego intenta desplazar y ampliar, y antes cada intento hacía andar al protagonista o ampliaba la página del navegador, que tapaba los botones.
+**Cómo:** toda la interpretación de los dedos y de la cámara está en `src/logic/view/`, sin Phaser ni página, con sus tests. Se dejó de usar la entrada táctil de Phaser: solo daba el momento de apoyar el dedo.
+**La lupa** existe porque pellizcar cuesta a los más pequeños, y lo que se hace con dos dedos tiene que poder hacerse con uno.
+**Personas y objetos escondidos hasta entrar:** si no, desde lejos se verían los regalos y al Pelusón en el primer minuto.
+**Alternativas:** arrastrar para andar (tapa el camino con el dedo y no deja mirar); un mando en pantalla (descartado desde el principio).
+**Coste:** el navegador ya no puede ampliar la página. Para leer mejor está el texto grande de Ajustes.

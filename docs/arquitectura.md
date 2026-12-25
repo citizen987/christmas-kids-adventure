@@ -28,13 +28,17 @@ Tres reglas mantienen las piezas separadas:
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`) y `story` (cuál sale) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`) |
+| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`) y a qué distancias (`scales`). No saben nada de este juego |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
-| `src/engine/` | `game`, `viewport` | Arrancar Phaser y ajustar el tamaño |
-| | `scene` | Colocar todo y convertir toques en objetivos |
+| `src/engine/` | `game` | Arrancar y parar Phaser |
+| | `scene` | Colocar todo y responder a los gestos |
+| | `touch`, `targets` | Llevar los dedos a `gestures`; qué hay bajo un punto |
+| | `lens` | Llevar la cámara a Phaser: tamaño del lienzo y desplazamiento |
 | | `actor`, `items`, `furniture`, `lighting` | Personajes, objetos, muebles y luz de las estancias |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, lo que falta, avisos |
 | | `hud/` | Indicadores, inventario, colecciones y caja de diálogo |
+| | `page` | Que el navegador no amplíe la página |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
@@ -43,11 +47,12 @@ Tres reglas mantienen las piezas separadas:
 
 ## Cómo fluye un toque
 
-1. `engine/scene.ts` decide qué hay bajo el dedo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
-2. `Session.tap()` calcula el camino.
-3. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
-4. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
-5. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
+1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar de arrastrar. Arrastrar mueve `Camera` y ahí acaba.
+2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
+3. `Session.tap()` calcula el camino.
+4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
+5. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
+6. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
 
 ## Cómo cambia el escenario
 
@@ -77,7 +82,8 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble. Lee los PNG ya guardados, así que respeta los retoques a mano.
-- El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería.
+- El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. De cerca y de lejos usa dos ampliaciones enteras; solo durante el cambio pasa por valores intermedios.
+- `alrededores.png` es la nieve de fuera del escenario, que asoma al verlo de lejos.
 - Cada estancia pertenece a una zona de luz. El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.
 - Personajes y muebles se ordenan por la altura de su base; alfombras y cuadros ya van pintados en el fondo.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.

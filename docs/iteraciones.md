@@ -1,5 +1,27 @@
 # Registro de iteraciones
 
+## Iteración 17 — Mirar alrededor (0.17.0)
+
+La 16 es la de los sonidos, que lleva otra sesión.
+
+**Análisis:** al enseñar el juego, la gente intenta desplazar y ampliar con los dedos. Cada intento hacía andar al protagonista, y pellizcar en el menú o en un diálogo ampliaba la página hasta cinco veces y dejaba el juego inutilizable.
+
+**Entregado**
+
+- Arrastrar con un dedo mueve la vista, con un poco de inercia. Vuelve sola al tocar para andar o cuando alguien habla.
+- Lupa bajo la bola de pausa: se ve casi toda la casa. Al tocar un sitio desde lejos, se va hasta allí y la vista se acerca.
+- El toque cuenta al levantar el dedo y admite un poco de temblor.
+- Pellizcar ya no amplía la página ni hace andar.
+- Las personas y los objetos de las zonas sin visitar no se ven hasta entrar.
+- De lejos, el escenario continúa con nieve por los lados.
+
+**Para probar**
+
+- Dejar el móvil a quien no lo conozca, sin explicar nada. ¿Encuentra cómo mirar? ¿Se pierde?
+- ¿Se entiende la lupa?
+- ¿Se echa de menos ver a la familia a través de las puertas antes de entrar?
+- En iPhone: pellizcar en el menú, en la casa y en un diálogo.
+
 ## Iteración 15 — Casa encendida (0.15.0)
 
 **Entregado**

@@ -9,6 +9,7 @@ interface Debug {
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
   frame(type: string): number | undefined;
+  discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
 }
 declare global { interface Window { __juego: Debug } }
@@ -67,7 +68,10 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
         return [[0, 0], [14, 0], [-14, 0], [0, 14], [0, -14]].every(([i, j]) =>
           document.elementFromPoint(at.x + i, at.y + j)?.matches('.escenario canvas'));
       };
-      if (visible(target)) return { at: game.screenOf(target)!, last: true };
+      const escondido = (p: { x: number; y: number }) => [...game.characters(), ...game.items()]
+        .some((c) => Math.abs(c.x - p.x) < 20 && Math.abs(c.y - 10 - p.y) < 20 && !game.discovered(c));
+      // En una estancia sin visitar aún no se ve a nadie: el primer toque solo lleva hasta allí.
+      if (visible(target)) return { at: game.screenOf(target)!, last: !escondido(target) };
       const alone = (p: { x: number; y: number }) => game.characters().every((c) => Math.abs(c.x - p.x) > 16 || Math.abs(c.y - 14 - p.y) > 28);
       let from = game.state()!.pos;
       const points = game.route(target).flatMap((to) => {
@@ -90,6 +94,21 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
     if (step!.last) return;
   }
   throw new Error(`no se llega a ${target.x},${target.y}`);
+}
+
+type Punto = [x: number, y: number];
+
+/** Mueve uno o dos dedos en línea recta, poco a poco. Cada dedo va de un punto a otro. */
+export async function deslizar(page: Page, ...dedos: [desde: Punto, hasta: Punto][]) {
+  const cdp = await page.context().newCDPSession(page);
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', part: number) => cdp.send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: type === 'touchEnd' ? [] : dedos.map(([a, b], id) => ({ id, x: a[0] + (b[0] - a[0]) * part, y: a[1] + (b[1] - a[1]) * part })),
+  });
+  await send('touchStart', 0);
+  for (let i = 1; i <= 10; i++) await send('touchMove', i / 10);
+  await send('touchEnd', 1);
+  await cdp.detach();
 }
 
 export async function leerDialogo(page: Page) {

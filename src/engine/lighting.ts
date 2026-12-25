@@ -10,6 +10,9 @@ const VEIL_COLOR = 0x170f30;
 /** Los dibujos se tiñen algo más azules que el velo, para que no se apaguen. */
 const TINT = [0x17, 0x0f, 0x60];
 
+/** Lo que se alarga por fuera del escenario la penumbra de las zonas del borde: de lejos se ve la nieve de alrededor. */
+const BEYOND = 400;
+
 type Thing = Phaser.GameObjects.Image | Phaser.GameObjects.Sprite;
 /** `dim`: cuánto está atenuada la zona, de 0 a 1. */
 interface Zone { veil: Phaser.GameObjects.Graphics; things: Thing[]; dim: number }
@@ -20,7 +23,11 @@ export class Lighting {
   constructor(scene: Phaser.Scene, private readonly world: World) {
     for (const { id, rects } of world.map.zones) {
       const veil = scene.add.graphics().setDepth(-1).fillStyle(VEIL_COLOR, 1);
-      for (const [x, y, w, h] of rects) veil.fillRect(x, y, w, h);
+      for (const [x, y, w, h] of rects) {
+        const [left, top] = [x > 0 ? x : -BEYOND, y > 0 ? y : -BEYOND];
+        const [right, bottom] = [x + w < world.width ? x + w : world.width + BEYOND, y + h < world.height ? y + h : world.height + BEYOND];
+        veil.fillRect(left, top, right - left, bottom - top);
+      }
       this.zones.set(id, { veil, things: [], dim: 1 });
     }
   }

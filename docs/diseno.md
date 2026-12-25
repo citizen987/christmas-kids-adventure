@@ -29,6 +29,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Qué estancia es:** cada una tiene su suelo; los dormitorios, además, su color de pared. Salón y comedor comparten espacio: los separan dos columnas, un listón y distinto parqué.
 - **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos, los bocadillos y los brillos no se atenúan, porque indican a dónde ir. El nombre de la estancia salta al cambiar.
 - Salón y comedor se iluminan juntos; jardín y piscina, también.
+- **Lo que hay sin descubrir:** en una zona sin visitar se ven los muebles, pero no a las personas, los objetos ni los brillos. Aparecen al entrar. Así, mirar de lejos no estropea la búsqueda.
 
 ### Escala
 
@@ -52,6 +53,10 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 ## Controles
 
+- **Todo cuenta al levantar el dedo**, y un dedo que tiembla un poco sigue siendo un toque.
+- **Arrastrar con un dedo: mirar alrededor.** La vista se desliza un poco al soltarla. Vuelve al protagonista al tocar para ir a otro sitio o cuando alguien habla.
+- **Lupa, bajo la bola de pausa:** se ve casi toda la casa y, al tocarla otra vez, se vuelve. Desde lejos, tocar un sitio solo lleva hasta allí y acerca la vista: todo es demasiado pequeño para acertar.
+- **Con dos dedos** aún no pasa nada: ni se anda ni se amplía la página del navegador.
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Los demás muebles son parte del paisaje.

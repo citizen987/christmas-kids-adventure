@@ -9,6 +9,21 @@ const hoja = (c, x, y, s) => {
   }));
 };
 
+/** Lupa de aro dorado y mango rojo. El signo dice si aleja o acerca. */
+const lupa = (acerca) => dibujo(24, 26, (c) => {
+  for (let k = 0; k < 8; k++) for (let j = 0; j < 4; j++) c.px(15 + k - (j >> 1), 16 + k + ((j + 1) >> 1), M.rojo[[5, 4, 3, 1][j]]);
+  for (let y = 1; y < 21; y++) for (let x = 1; x < 21; x++) {
+    const [i, j] = [x - 10.5, y - 10.5];
+    const r = Math.hypot(i, j);
+    if (r > 9.6) continue;
+    const luz = -(i + j) / (r * 1.42 || 1);
+    c.px(x, y, r > 7 ? tono(M.oro, (r > 8.6 ? 0.55 : 0.65) + luz * 0.3, x, y, 0) : tono(M.agua, 0.78 + luz * 0.14, x, y, 0));
+  }
+  c.rect(6, 6, 2, 1, '#ffffff').rect(5, 7, 1, 2, '#ffffff');
+  c.rect(7, 9, 8, 3, M.rojo[2]);
+  if (acerca) c.rect(9, 7, 3, 8, M.rojo[2]);
+});
+
 const LUCES = [M.rojo, M.oro, M.azul, M.naranja];
 
 export const adornos = () => ({
@@ -39,6 +54,9 @@ export const adornos = () => ({
     for (const x of [8, 14]) c.rect(x, 14, 4, 10, M.rojo[1]).rect(x, 13, 4, 10, PAPEL[4]).rect(x + 3, 13, 1, 10, PAPEL[2]);
     c.rect(5, 11, 2, 3, '#ffe3d0').rect(7, 9, 2, 2, '#ffe3d0');
   }),
+
+  lupa_menos: lupa(false),
+  lupa_mas: lupa(true),
 
   /** Tira que se repite, con dos fotogramas: en cada uno brillan unas bombillas. */
   guirnalda: (() => {

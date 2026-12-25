@@ -34,7 +34,7 @@ export class Play {
       // Phaser pesa: se descarga al jugar, no al abrir el menú.
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
-      this.hud = new Hud(() => this.pause());
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar() });
       this.showBelongings(this.hud, state);
       this.view = await startGame({
         parent: stage,
@@ -44,6 +44,7 @@ export class Play {
         frozen: () => this.paused || !!this.hud?.talking,
         paused: () => this.paused,
         onEvents: (events) => this.handle(events),
+        onFar: (far) => this.hud?.setFar(far),
       });
       this.session = session;
       layer.replaceChildren(this.hud.root);

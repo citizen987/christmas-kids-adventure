@@ -59,6 +59,17 @@ export class Session {
     return this.world.map.items.filter((i) => !i.hidden && !this.state.taken.includes(i.id));
   }
 
+  /** ¿Se ha estado ya en la zona en la que está ese punto? En las demás no se enseña quién ni qué hay. */
+  discovered(p: Point): boolean {
+    const zone = this.world.roomAt(p)?.zone;
+    return !zone || this.world.map.rooms.some((r) => r.zone === zone && this.state.visitedRooms.includes(r.id));
+  }
+
+  /** Objetos por coger que se pueden ver ya. */
+  get itemsInSight(): Placement[] {
+    return this.itemsInWorld.filter((i) => this.discovered(i));
+  }
+
   /**
    * ¿Responde un mueble al tocarlo? `new` si tiene algo que aún no se ha visto. Las alfombras
    * y los marcos de puerta solo cuentan si el guion habla de ellos: casi siempre se tocan para andar.

@@ -4,6 +4,7 @@ import { el } from '../dom.ts';
 import { dialogBox, type Speech } from './dialog.ts';
 import { collectionList, type CollectionCount } from './collections.ts';
 import { Inventory } from './inventory.ts';
+import { Magnifier } from './magnifier.ts';
 
 const TOAST_MS = 2200;
 
@@ -12,14 +13,16 @@ export class Hud {
   private readonly room = el('p', { class: 'estancia', 'data-testid': 'room' });
   private readonly toastBox = el('p', { class: 'globo-aviso', role: 'status', 'data-testid': 'toast' });
   private readonly inventory = new Inventory(() => this.paintToast());
+  private readonly magnifier: Magnifier;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
   private dialog: HTMLElement | null = null;
   private toastTimer = 0;
   private message: string | null = null;
 
-  constructor(onPause: () => void) {
+  constructor({ onPause, onLook }: { onPause: () => void; onLook: () => void }) {
+    this.magnifier = new Magnifier(onLook);
     const pause = el('button', { type: 'button', class: 'pausa', 'aria-label': t('pause.open'), onClick: onPause });
-    this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.collections, this.toastBox, this.inventory.root);
+    this.root = el('div', { class: 'hud', 'data-testid': 'hud' }, this.room, pause, this.magnifier.root, this.collections, this.toastBox, this.inventory.root);
   }
 
   get talking(): boolean {
@@ -41,6 +44,11 @@ export class Hud {
     this.room.classList.remove('nueva');
     void this.room.offsetWidth;
     this.room.classList.add('nueva');
+  }
+
+  /** ¿Se está viendo la casa desde lejos? */
+  setFar(far: boolean): void {
+    this.magnifier.far = far;
   }
 
   setInventory(ids: string[]): void {
