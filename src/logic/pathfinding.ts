@@ -5,6 +5,28 @@ import type { World } from './world';
 const GRID = 8;
 const LINK = GRID * 1.8;
 const AROUND = 16;
+const DETOUR = 0.05;
+
+const STEPS: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+
+/** Vecinos accesibles de cada punto, un bit por dirección. Se calcula una vez por escenario. */
+const cache = new WeakMap<World, Uint8Array>();
+function linksOf(world: World, cols: number, rows: number, node: (i: number) => Point): Uint8Array {
+  let links = cache.get(world);
+  if (links) return links;
+  links = new Uint8Array(cols * rows);
+  for (let i = 0; i < links.length; i++) {
+    const from = node(i);
+    if (!world.isFree(from)) continue;
+    STEPS.forEach(([dx, dy], k) => {
+      const x = (i % cols) + dx;
+      const y = Math.floor(i / cols) + dy;
+      if (x >= 0 && y >= 0 && x < cols && y < rows && world.clearLine(from, node(y * cols + x))) links![i] |= 1 << k;
+    });
+  }
+  cache.set(world, links);
+  return links;
+}
 
 /** Cola de prioridad mínima. */
 class Queue {
@@ -53,6 +75,7 @@ export class Reach {
     this.rows = Math.floor(world.height / GRID);
     this.dist = new Float64Array(this.cols * this.rows).fill(Infinity);
     this.parent = new Int32Array(this.dist.length).fill(-1);
+    const links = linksOf(world, this.cols, this.rows, (i) => this.node(i));
     const queue = new Queue();
     for (const i of this.around(start)) {
       this.dist[i] = gap(start, this.node(i));
@@ -62,7 +85,10 @@ export class Reach {
       const [cost, i] = queue.pop();
       if (cost > this.dist[i]) continue;
       const at = this.node(i);
-      for (const next of this.around(at)) {
+      const open = links[i];
+      for (let k = 0; k < STEPS.length; k++) {
+        if (!(open & (1 << k))) continue;
+        const next = i + STEPS[k][1] * this.cols + STEPS[k][0];
         const total = cost + gap(at, this.node(next));
         if (total >= this.dist[next]) continue;
         this.dist[next] = total;
@@ -123,7 +149,10 @@ export class Reach {
     return path;
   }
 
-  /** El propio `p` si se puede pisar; si no, el punto alcanzable más cercano. */
+  /**
+   * El propio `p` si se puede pisar; si no, el punto alcanzable más cercano. Cuenta un poco
+   * lo que se anda, para que tocar un muro no mande al otro lado dando un rodeo.
+   */
   nearestTo(p: Point): Point {
     const exact = { x: Math.round(p.x), y: Math.round(p.y) };
     if (Number.isFinite(this.distanceTo(exact))) return exact;
@@ -131,7 +160,7 @@ export class Reach {
     let bestGap = Infinity;
     for (let i = 0; i < this.dist.length; i++) {
       if (!Number.isFinite(this.dist[i])) continue;
-      const g = gap(this.node(i), p);
+      const g = gap(this.node(i), p) + this.dist[i] * DETOUR;
       if (g < bestGap) { best = this.node(i); bestGap = g; }
     }
     return best;

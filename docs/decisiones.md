@@ -47,3 +47,9 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 
 **Por qué:** hay una sola persona responsable y trabaja desde el móvil. Las pruebas automáticas ya impiden publicar una versión rota.
 **Coste:** no hay revisión previa; un error de criterio se corrige en la siguiente subida.
+
+## 9. El dibujo como plano, no como fondo
+
+**Por qué:** la casa se rehace con muros, suelos y muebles propios, siguiendo la distribución del dibujo. Así cada mueble se puede mover, tapar al personaje o accionar.
+**Alternativa:** usar la imagen como fondo: las habitaciones son pequeñas para jugar, los muebles quedarían pegados y no encajaría con los personajes.
+**Cambios respecto al dibujo:** puertas más anchas, menos muebles en medio, un solo camino al jardín y un cuarto para los perros donde había otro infantil.

@@ -71,14 +71,21 @@ describe.each(HEROES)('recorrido con %s', (hero) => {
   it('no queda suelo aislado en ninguna estancia', () => {
     const w = worldFor(hero);
     const reach = new Reach(w, map.spawn);
+    const lost = new Set<string>();
     for (let y = 0; y < w.height; y += 4) {
       for (let x = 0; x < w.width; x += 4) {
         const p = { x, y };
-        if (!w.isFree(p) || !w.roomAt(p)) continue;
-        const near = reach.nearestTo(p);
-        // Se toleran rendijas más estrechas que el protagonista.
-        expect(Math.hypot(near.x - x, near.y - y), `${x},${y}`).toBeLessThan(14);
+        if (w.isFree(p) && w.roomAt(p) && !Number.isFinite(reach.distanceTo(p))) lost.add(`${x},${y}`);
       }
+    }
+    // Se toleran los huecos entre muebles donde no cabría nadie.
+    for (const first of [...lost]) {
+      const pocket = lost.delete(first) ? [first] : [];
+      for (const at of pocket) {
+        const [x, y] = at.split(',').map(Number);
+        for (const next of [`${x + 4},${y}`, `${x - 4},${y}`, `${x},${y + 4}`, `${x},${y - 4}`]) if (lost.delete(next)) pocket.push(next);
+      }
+      expect(pocket.length * 16, `hueco en ${first}`).toBeLessThan(400);
     }
   });
 
@@ -97,10 +104,10 @@ describe.each(HEROES)('recorrido con %s', (hero) => {
 
 describe('caminar', () => {
   it('el camino va en líneas rectas y sin atravesar nada', () => {
-    const path = new Reach(world, map.spawn).pathTo({ x: 415, y: 576 });
+    const path = new Reach(world, map.spawn).pathTo({ x: 250, y: 1160 });
     expect(path.length).toBeGreaterThan(4);
     // Una malla sin estirar daría un punto cada 8 píxeles.
-    expect(path.length).toBeLessThan(25);
+    expect(path.length).toBeLessThan(60);
     let prev = map.spawn;
     for (const p of path) {
       expect(world.clearLine(prev, p)).toBe(true);
@@ -109,12 +116,12 @@ describe('caminar', () => {
   });
 
   it('sin obstáculos va directo al punto tocado', () => {
-    expect(new Reach(world, { x: 40, y: 190 }).pathTo({ x: 123, y: 181 })).toEqual([{ x: 123, y: 181 }]);
+    expect(new Reach(world, { x: 150, y: 690 }).pathTo({ x: 270, y: 700 })).toEqual([{ x: 270, y: 700 }]);
   });
 
-  it('al tocar un muro va al suelo más cercano', () => {
+  it('al tocar un muro va al suelo más cercano, sin salir de la casa', () => {
     const s = start();
-    go(s, { kind: 'floor', x: 0, y: 0 });
+    go(s, { kind: 'floor', x: 81, y: 250 });
     expect(world.isFree(s.state.pos)).toBe(true);
     expect(world.roomAt(s.state.pos)?.id).toBe('dorm_ninos');
   });
@@ -128,18 +135,18 @@ describe('caminar', () => {
 
   it('se puede cambiar de destino a mitad de camino', () => {
     const s = start();
-    s.tap({ kind: 'floor', x: 440, y: 180 });
+    s.tap({ kind: 'floor', x: 800, y: 360 });
     for (let i = 0; i < 40; i++) s.update(1 / 60, 80);
-    go(s, { kind: 'floor', x: 84, y: 112 });
-    expect(s.state.pos).toEqual({ x: 84, y: 112 });
-    expect(s.position).toEqual({ x: 84, y: 112 });
+    go(s, { kind: 'floor', x: 120, y: 270 });
+    expect(s.state.pos).toEqual({ x: 120, y: 270 });
+    expect(s.position).toEqual({ x: 120, y: 270 });
   });
 
   it('cambiar de destino cancela la conversación pendiente', () => {
     const s = start();
     s.tap({ kind: 'character', id: 'livia' });
     s.update(0.1, 80);
-    const events = go(s, { kind: 'floor', x: 84, y: 112 });
+    const events = go(s, { kind: 'floor', x: 120, y: 270 });
     expect(events.some((e) => e.type === 'talk')).toBe(false);
   });
 });
@@ -204,6 +211,12 @@ describe('guardado', () => {
       visitedRooms: ['dorm_ninos', 'jardin'], talks: { bruno: 1 }, taken: ['galleta'], inventory: ['galleta'], finished: false,
     };
     expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: map.spawn } });
+  });
+
+  it('una partida terminada en la casa antigua se puede seguir en la nueva', () => {
+    const w = worldFor('nora');
+    const old = { ...newGame(w, 'nora', 'Copo'), version: 2, pos: { x: 300, y: 186 }, visitedRooms: ['salon', 'cocina'], finished: true };
+    expect(manager(JSON.stringify(old)).load()).toEqual({ status: 'ok', state: { ...old, version: SAVE_VERSION, pos: map.spawn, finished: false } });
   });
 
   it('sigue funcionando si el navegador bloquea el guardado', () => {

@@ -10,7 +10,7 @@ import { Hud } from './ui/hud';
 import { confirmPanel, heroScreen, menuScreen, messagePanel, pausePanel, settingsScreen } from './ui/screens';
 
 /** Píxeles del escenario por segundo. */
-const SPEED = { normal: 78, rapida: 125 };
+const SPEED = { normal: 95, rapida: 150 };
 
 export class App {
   private readonly stage = el('div', { class: 'escenario' });
@@ -22,6 +22,8 @@ export class App {
   private session: Session | null = null;
   private view: GameView | null = null;
   private hud: Hud | null = null;
+  /** Solo para pruebas: `?debug=4` camina cuatro veces más rápido. */
+  private haste = 1;
 
   constructor(root: HTMLElement) {
     const { store, persistent } = openStore(() => window.localStorage);
@@ -34,7 +36,11 @@ export class App {
     const leave = () => { if (this.session) this.pause(); };
     document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
     window.addEventListener('pagehide', leave);
-    if (new URLSearchParams(location.search).has('debug')) this.exposeDebug();
+    const debug = new URLSearchParams(location.search).get('debug');
+    if (debug !== null) {
+      this.haste = Number(debug) || 1;
+      this.exposeDebug();
+    }
     this.showMenu();
   }
 
@@ -105,7 +111,7 @@ export class App {
       const view = await startGame({
         parent: this.stage,
         session,
-        speed: () => SPEED[this.settings.speed],
+        speed: () => SPEED[this.settings.speed] * this.haste,
         frozen: () => this.frozen,
         onEvents: (events) => this.handle(events),
       });

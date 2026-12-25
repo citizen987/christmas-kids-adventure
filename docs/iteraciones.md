@@ -1,5 +1,23 @@
 # Registro de iteraciones
 
+## Iteración 3 — La casa del dibujo (0.3.0)
+
+**Entregado**
+
+- Casa y jardín rehechos a partir del dibujo de la persona responsable: 18 estancias en un escenario más de cuatro veces mayor.
+- Estancias nuevas: cuartos de los tíos y de los perros, aseo, despacho, sala de juegos y fuente helada. La caseta pasa a ser una cabaña con chimenea.
+- Interior de madera, camino de adoquines, verja con portón y casi cincuenta muebles nuevos.
+- Se ve un poco más de escenario y se camina algo más rápido.
+- Borrador del guion adaptado a la casa nueva.
+
+**Para probar**
+
+- Recorrer la casa: ¿es fácil orientarse y pasar por las puertas?
+- ¿El tamaño del jardín es cómodo o se hace largo?
+- ¿Los personajes se ven a buen tamaño?
+
+**Pendiente de respuesta:** las decisiones del final de `docs/guion.md`.
+
 ## Iteración 2 — Casa de una planta y borrador de guion (0.2.0)
 
 **Entregado**
@@ -17,7 +35,7 @@
 - Recorrer la casa y el jardín: ¿se sigue notando la cuadrícula?
 - Hablar con todo el mundo y fijarse en los cuerpos y las barbas.
 
-**Pendiente de respuesta:** las decisiones del final de `docs/guion.md`.
+**Resultado:** gustan el movimiento y los personajes. Se pide otra casa y un jardín más grande, a partir de un dibujo. El guion queda pendiente.
 
 ## Iteración 1 — Versión jugable sin guion (0.1.0)
 

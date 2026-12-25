@@ -16,7 +16,8 @@ En `mapa.json`:
 - Las formas son `["rect", x, y, ancho, alto]` o `["ellipse", centroX, centroY, radioX, radioY]`.
 - Los muebles y personajes se colocan por el centro de su base.
 - Los muros indican su remate; la cara frontal, de `wallFace` píxeles, se pinta debajo y también bloquea el paso.
-- Tras cambiar suelos, muros, vallas o camino hay que repintar el fondo con `npm run assets`.
+- `path` es el camino de adoquines, `decks` las zonas de losas y `pool` la piscina. Solo se pintan: no bloquean el paso.
+- Tras cambiar suelos, muros, vallas, camino, losas o piscina hay que repintar el fondo con `npm run assets`.
 
 El personaje `companion` es el niño o la niña que no se ha elegido.
 

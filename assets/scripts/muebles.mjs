@@ -2,16 +2,16 @@
 import { Lienzo, azar } from './lienzo.mjs';
 import { P } from './paleta.mjs';
 
-const make = (w, h, draw, outline = true) => {
+export const make = (w, h, draw, outline = true) => {
   const c = new Lienzo(w, h);
   draw(c);
   return outline ? c.outline(P.linea) : c;
 };
 /** Mueble de madera: tapa clara y frente. */
-const caja = (c, x, y, w, h, tapa, [top, front, dark] = [P.maderaC, P.madera, P.maderaO]) =>
+export const caja = (c, x, y, w, h, tapa, [top, front, dark] = [P.maderaC, P.madera, P.maderaO]) =>
   c.rect(x, y, w, tapa, top).rect(x, y + tapa, w, h - tapa, front).rect(x, y + h - 1, w, 1, dark);
 
-const cama = (w, manta, mantaO, dibujo, almohadas) => make(w, 46, (c) => {
+export const cama = (w, manta, mantaO, dibujo, almohadas) => make(w, 46, (c) => {
   c.suave(1, 1, w - 2, 20, 7, P.madera).suave(3, 2, w - 6, 16, 6, P.maderaC).suave(3, 4, w - 6, 16, 6, P.madera);
   c.suave(1, 9, w - 2, 36, 4, P.maderaO).suave(1, 9, w - 2, 32, 4, P.blanco);
   const aw = (w - 4) / almohadas;
@@ -22,7 +22,7 @@ const cama = (w, manta, mantaO, dibujo, almohadas) => make(w, 46, (c) => {
 });
 
 /** Copa de abeto: faldas curvas de ancho y alto dados, con nieve en las puntas. */
-const copa = (c, cx, top, faldas) => {
+export const copa = (c, cx, top, faldas) => {
   let y = top;
   const pisos = faldas.map(([r, h], i) => { const p = { r, h, y }; y += h - (i ? 5 : 4); return p; });
   for (const { r, h, y: y0 } of pisos.reverse()) {
@@ -44,7 +44,7 @@ const encimera = (draw) => make(16, 26, (c) => {
 }, false);
 const puertas = (c) => c.rect(2, 13, 12, 10, P.verdeC).rect(3, 14, 10, 8, P.verde).rect(7, 13, 2, 10, P.verdeO).px(6, 17, P.oro).px(9, 17, P.oro);
 
-const sofa = (w, color, oscuro, claro, cojines) => make(w, 30, (c) => {
+export const sofa = (w, color, oscuro, claro, cojines) => make(w, 30, (c) => {
   c.suave(2, 2, w - 4, 20, 7, color).suave(5, 3, w - 10, 3, 1, claro);
   c.suave(3, 18, w - 6, 11, 3, oscuro);
   const cw = (w - 10) / cojines;

@@ -22,8 +22,8 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Escenarios
 
-- Casa de una planta
-- Jardín
+- Casa grande de una planta, con dormitorios, despacho y sala de juegos
+- Jardín con verja, fuente helada y cabaña
 - Piscina congelada, convertida en pista de hielo
 
 ## Cómo se juega
@@ -35,7 +35,7 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 ## Jugar
 
-Cuando GitHub Pages esté activado: <https://citizen987.github.io/christmas-kids-adventure/>
+<https://citizen987.github.io/christmas-kids-adventure/>
 
 ## Técnica
 
@@ -53,4 +53,4 @@ Cuando GitHub Pages esté activado: <https://citizen987.github.io/christmas-kids
 
 ## Estado
 
-Iteración 2: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).
+Iteración 3: se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. Lo siguiente está en el [backlog](docs/backlog.md).

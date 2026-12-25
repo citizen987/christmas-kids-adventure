@@ -77,7 +77,7 @@ export class World {
     return true;
   }
 
-  /** Las estancias pequeñas (piscina, caseta) van antes que el jardín que las rodea. */
+  /** Las estancias pequeñas (piscina, fuente, cabaña) van antes que el jardín que las rodea. */
   roomAt(p: Point): RoomDef | undefined {
     return this.map.rooms.find((room) => room.shapes.some((s) => contains(s, p)));
   }

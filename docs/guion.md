@@ -6,7 +6,7 @@
 
 Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El Pelusón ha escondido los cuatro regalos de la familia. Cada uno se recupera con un puzle sencillo y la ayuda de alguien. El rastro acaba en la caseta, donde vive el Pelusón. No es malo: lleva años oyendo la fiesta desde fuera y nunca le ha tocado un regalo.
 
-**El chiste que lo une todo:** Damián no entiende por qué ha puesto once platos si son diez. Al final, el que sobraba era el del Pelusón.
+**El chiste que lo une todo:** Damián ha contado once asientos para diez comensales, y uno es una banqueta verde que nadie recuerda haber comprado. Al final, es la del Pelusón. Ya se ve en el comedor.
 
 ## Cómo empieza
 
@@ -24,18 +24,18 @@ Es la mañana de Navidad y bajo el árbol solo hay pelusa verde y una nota. El P
 | Regalo | Dónde está | Cómo se consigue |
 |---|---|---|
 | **Rojo** | Cocina: Zuco está sentado encima y no se mueve | Pedir permiso a Elisa para coger la galleta y dársela a Zuco |
-| **Azul** | Piscina: Siro duerme abrazado a él | Livia deja buscar la pelota en su cuarto. Al lanzarla, Siro sale patinando |
-| **Dorado** | Jardín: el muñeco de nieve lo tiene de sombrero | Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda, Sira |
-| **Morado** | Baño: flota en la bañera, bajo la espuma | Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón |
+| **Azul** | Piscina: Siro duerme abrazado a él | Su pelota está en el cuarto de los perros. Al lanzarla, Siro sale patinando |
+| **Dorado** | Jardín: el muñeco de nieve lo tiene de sombrero | Bruno lo cambia por una nariz y una bufanda. La zanahoria la tiene Damián; la bufanda, en el cuarto de los tíos, y Sira da permiso |
+| **Morado** | Baño grande: flota en la bañera, bajo la espuma | Román presta su bastón, que está en el cuarto de los abuelos, para quitar el tapón |
 
-Así se pasa por todas las estancias y se habla con todo el mundo sin que parezca una lista de tareas.
+Quedan dos o tres estancias sin puzle, como el despacho y el aseo. Cada una tendría una huella del Pelusón y una broma, para que visitarlas tenga gracia.
 
 ## Cómo termina
 
-1. Con los cuatro regalos, unas huellas redondas llevan a la caseta, hasta entonces cerrada.
+1. Con los cuatro regalos, unas huellas redondas llevan de la fuente a la cabaña, donde el Pelusón ya no puede esconderse.
 2. El Pelusón se hace pasar por un cojín. No cuela.
 3. Confiesa: quería ver qué se siente al tener un regalo. No ha abierto ninguno. «Bueno, uno lo he olido».
-4. Se le invita a comer. Damián por fin cuadra los platos.
+4. Se le invita a comer. Damián por fin cuadra los asientos.
 5. Escena final en el comedor: los once juntos. Hay un paquete pequeño con una etiqueta: «Para el Pelusón».
 
 ## Duración
@@ -65,6 +65,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 | Livia | «Hace siete años que no voy sola al baño. Por mí, busca sin prisa». |
 | Sira | «Yo solo venía a comer. Llevo aquí desde el día 23». |
 | Bruno | «El muñeco y yo tenemos el mismo entrenador personal». |
+| Damián, en el despacho | «Aquí teletrabajo. La silla trabaja más que yo». |
 | La nevera | «Dentro hay táperes de tres Navidades. Uno ha saludado». |
 | El reloj | «Va cinco minutos adelantado para que la familia llegue solo media hora tarde». |
 

@@ -34,6 +34,7 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 - Se guarda con cada evento, al pausar y al cambiar de app.
 - `parseState` no se fía de nada: lo que falta o no encaja vuelve a su valor inicial. Si no se reconoce la versión o el protagonista, el menú avisa y permite empezar otra.
 - Versión 2: la posición va en píxeles. Las partidas de la versión 1 conservan el progreso y vuelven al punto de inicio.
+- Versión 3: casa nueva con más estancias. Las partidas anteriores conservan nombre, visitas, charlas e inventario, y vuelven al punto de inicio.
 - Si el navegador bloquea el guardado, se juega en memoria y el menú lo dice.
 
 ## Gráficos
@@ -49,7 +50,7 @@ data/  ──►  src/content.ts  ──►  src/logic/   reglas, sin gráficos
 
 - **Lógica** (`tests/unit/`): incluye comprobar que todas las estancias, personajes y objetos son alcanzables, que no hay suelo aislado y que no faltan textos ni dibujos.
 - **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Una prueba completa la partida entera solo con toques.
-- Con `?debug` en la dirección, `window.__juego` deja leer el estado. No permite cambiarlo.
+- Con `?debug` en la dirección, `window.__juego` deja leer el estado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
 
 ## Publicación
 

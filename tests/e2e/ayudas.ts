@@ -27,8 +27,9 @@ export { expect };
 
 export const boton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
+/** Con `debug=4` se camina cuatro veces más rápido, para que las pruebas no sean eternas. */
 export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?: string) {
-  await page.goto('./?debug');
+  await page.goto('./?debug=4');
   await boton(page, 'Nueva partida').tap();
   await page.getByTestId(`hero-${hero}`).tap();
   if (name !== undefined) await page.getByLabel('Tu nombre').fill(name);
@@ -44,7 +45,7 @@ export const quieto = (page: Page) => expect.poll(() => page.evaluate(() => wind
  * tocando cada vez el tramo más lejano que se vea, como haría una persona.
  */
 export async function tocar(page: Page, target: { x: number; y: number }) {
-  for (let stage = 0; stage < 25; stage++) {
+  for (let stage = 0; stage < 40; stage++) {
     const step = await page.evaluate((target) => {
       const game = window.__juego;
       // Bajo el dedo tiene que estar el juego: ni fuera de la pantalla ni tapado por un botón.

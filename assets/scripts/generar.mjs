@@ -2,8 +2,9 @@
  * Dibuja los gráficos en `assets/graficos/`, un PNG por dibujo.
  * `npm run assets` los rehace todos; `npm run assets -- roman sofa`, solo esos.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Lienzo } from './lienzo.mjs';
+import { decorado } from './decorado.mjs';
 import { escenario } from './escenario.mjs';
 import { personajes } from './personajes.mjs';
 import { muebles, objetos, efectos } from './muebles.mjs';
@@ -20,7 +21,11 @@ const guardar = (ruta, dibujo) => {
   total++;
 };
 
-const grupos = { personaje: personajes(), mueble: muebles(), objeto: objetos(), efecto: efectos() };
+/** Solo los muebles colocables: los que figuran en `data/mobiliario.json`. */
+const colocables = JSON.parse(readFileSync(new URL('data/mobiliario.json', raiz), 'utf8'));
+const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
+
+const grupos = { personaje: personajes(), mueble: enUso({ ...muebles(), ...decorado() }), objeto: objetos(), efecto: efectos() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }

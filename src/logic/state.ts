@@ -2,7 +2,7 @@ import type { Facing, HeroId, Point } from './types';
 import { HEROES } from './types';
 import type { World } from './world';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const MAX_NAME_LENGTH = 12;
 export const DEFAULT_NAMES: Record<HeroId, string> = { aleix: 'Aleix', nora: 'Nora' };
 const FACINGS: readonly Facing[] = ['down', 'up', 'left', 'right'];
@@ -61,8 +61,10 @@ export function parseState(raw: unknown, worldFor: (hero: HeroId) => World): Gam
   const world = worldFor(hero);
   const state = newGame(world, hero, cleanName(raw.heroName, hero));
 
-  // Versión 1: la posición iba en casillas de otro mapa. Se conserva todo menos eso.
-  if (raw.version >= 2 && isRecord(raw.pos)) {
+  // Versiones 1 y 2: la casa era otra. Se conserva todo menos la posición y el final,
+  // porque ahora hay más estancias por visitar.
+  const sameHouse = raw.version >= 3;
+  if (sameHouse && isRecord(raw.pos)) {
     const { x, y } = raw.pos as unknown as Point;
     if (Number.isInteger(x) && Number.isInteger(y) && world.isFree({ x, y })) state.pos = { x, y };
   }
@@ -77,7 +79,7 @@ export function parseState(raw: unknown, worldFor: (hero: HeroId) => World): Gam
   const items = world.map.items.map((i) => i.id);
   state.inventory = knownIds(raw.inventory, items);
   state.taken = items.filter((id) => state.inventory.includes(id) || knownIds(raw.taken, items).includes(id));
-  state.finished = raw.finished === true;
+  state.finished = sameHouse && raw.finished === true;
   return state;
 }
 

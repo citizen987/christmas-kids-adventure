@@ -8,7 +8,7 @@ import type { Facing, Point } from '../logic/types';
 import { facingFor } from '../logic/session';
 
 /** Píxeles del escenario que se ven, más o menos, en el lado corto de la pantalla. */
-const SHORT_SIDE = 195;
+const SHORT_SIDE = 215;
 /** Tamaño mínimo de la zona táctil, en píxeles CSS. */
 const MIN_TOUCH = 44;
 const STEP_SECONDS = 0.14;
