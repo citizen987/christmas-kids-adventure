@@ -16,6 +16,16 @@
 - Jugar sin ayuda desde el principio. ¿Se entiende que hay que pedir permiso?
 - Volver a hablar con el otro niño tras cada paso. ¿Ayudan las pistas o dicen demasiado?
 
+## Iteración 9.2 — Una sola letra pixel (0.9.2)
+
+**Entregado**
+
+- Jersey 10, una letra pixel gruesa y clara, en toda la interfaz: diálogos, títulos, botones y carteles.
+
+**Para probar**
+
+- Leer varios diálogos seguidos, también con los niños y con el tamaño Grande.
+
 ## Iteración 9.1 — Letra más fácil de leer (0.9.1)
 
 **Análisis:** la letra pixel encaja con el juego, pero cuesta leerla en frases. Se compararon ocho opciones en el diálogo real, a tamaño de móvil.
@@ -29,6 +39,8 @@
 
 - Leer varios diálogos seguidos, también con los niños.
 - ¿Se leen bien los botones y carteles, que siguen en pixel?
+
+**Resultado:** la mezcla de letra lisa y pixel queda extraña. Se pide una más pixel.
 
 ## Iteración 9 — Un escenario que cambia (0.9.0)
 
