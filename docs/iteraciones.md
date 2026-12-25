@@ -16,6 +16,19 @@
 - Coger una pelusa y un objeto. ¿El vuelo gusta o se hace largo?
 - El final entero, por el confeti.
 
+## Iteración 20 — Muebles que contestan (0.20.0)
+
+**Entregado**
+
+- 18 muebles nuevos con frase, además de la nevera y el reloj. Hay al menos uno en cada estancia. Son opcionales y brillan hasta que se tocan.
+- Si hay dos muebles muy juntos, como la diana y el cuadro, contesta el que está justo bajo el dedo.
+- Un mueble grande solo contesta si se toca su dibujo. Antes, el árbol tapaba parte del suelo del cuarto de los padres.
+
+**Para probar**
+
+- ¿Apetece ir tocando lo que brilla, o hay demasiados brillos y despistan de los regalos?
+- ¿Qué frase hace más gracia a los niños? ¿Y a los mayores? ¿Sobra alguna?
+
 ## Iteración 19 — Mirar alrededor (0.19.0)
 
 **Análisis:** al enseñar el juego, la gente intenta desplazar y ampliar con los dedos. Cada intento hacía andar al protagonista, y pellizcar en el menú o en un diálogo ampliaba la página hasta cinco veces y dejaba el juego inutilizable.

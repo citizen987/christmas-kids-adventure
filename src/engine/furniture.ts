@@ -10,6 +10,8 @@ import type { Lighting } from './lighting.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
 const FLAT_DEPTH = -1.5;
+/** Lo que se puede fallar al tocar el borde de un mueble. */
+const MARGIN = 3;
 
 /** Dibujo de un mueble y el hueco que ocupa en el atlas. */
 const lookOf = (f: FurniturePlacement) => f.look ?? f.type;
@@ -95,32 +97,44 @@ export class FurnitureSprites {
     if (image && !defOf(f, this.session.world.furnitureDefs).flat) hop(this.scene, image, f.y);
   }
 
-  /** El mueble que está pintado justo en ese punto, el de más adelante. */
+  /** El mueble dibujado bajo el dedo, el de más adelante, responda o no. */
   drawnAt({ x, y }: Point): number | undefined {
     const { furniture } = this.session.world.map;
     let best: number | undefined;
     furniture.forEach((f, index) => {
-      const { w, h } = sizeOf(f);
-      const [px, py] = [Math.floor(x - f.x + w / 2), Math.floor(y - f.y + h)];
-      if (f.hidden || px < 0 || py < 0 || px >= w || py >= h) return;
-      if (best !== undefined && furniture[best].y >= f.y) return;
-      if (this.scene.textures.getPixelAlpha(px, py, 'atlas', picture(f))) best = index;
+      if (!f.hidden && (best === undefined || f.y > furniture[best].y) && this.painted(f, x, y)) best = index;
     });
     return best;
   }
 
-  /** El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. */
+  /**
+   * El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. Cuenta el dibujo y no
+   * sus esquinas vacías: junto a la punta del árbol se toca el suelo de detrás. Si hay dos muy juntos, va antes
+   * el que está justo bajo el dedo; si lo están los dos, el de delante.
+   */
   at(x: number, y: number, min: number): Target | undefined {
     const using = this.using();
-    let best: number | undefined;
-    const { furniture } = this.session.world.map;
-    furniture.forEach((f, index) => {
+    let best: { index: number; inside: boolean; y: number } | undefined;
+    this.session.world.map.furniture.forEach((f, index) => {
       const { w, h } = sizeOf(f);
-      if (Math.abs(x - f.x) > Math.max(w / 2, min) || Math.abs(y - (f.y - h / 2)) > Math.max(h / 2, min)) return;
+      const dx = Math.abs(x - f.x);
+      const dy = Math.abs(y - (f.y - h / 2));
+      if (dx > Math.max(w / 2, min) || dy > Math.max(h / 2, min)) return;
+      const inside = this.painted(f, x, y);
+      if (!inside && (dx > min || dy > min)) return;
       if (!this.session.furnitureReaction(index, using)) return;
-      if (best === undefined || f.y > furniture[best].y) best = index;
+      if (!best || (inside === best.inside ? f.y > best.y : inside)) best = { index, inside, y: f.y };
     });
-    return best === undefined ? undefined : { kind: 'furniture', index: best, using };
+    return best && { kind: 'furniture', index: best.index, using };
+  }
+
+  /** ¿Hay dibujo en ese punto, o casi? */
+  private painted(f: FurniturePlacement, x: number, y: number): boolean {
+    const { w, h } = sizeOf(f);
+    const left = Math.round(x - f.x + w / 2);
+    const top = Math.round(y - f.y + h);
+    return [-MARGIN, 0, MARGIN].some((i) => [-MARGIN, 0, MARGIN].some((j) =>
+      (this.scene.textures.getPixelAlpha(left + i, top + j, 'atlas', picture(f)) ?? 0) > 0));
   }
 
   touchable(type: string): Point[] {

@@ -249,6 +249,16 @@ test('tocar un mueble que tiene algo que decir', async ({ page }) => {
   expect(state.visitedRooms).toContain('salon');
 });
 
+test('si dos muebles están muy juntos, contesta el que se toca', async ({ page }) => {
+  await empezar(page);
+  for (const type of ['cuadro_perro', 'diana']) {
+    const near = (await page.evaluate((type) => window.__juego.furniture(type), type)).find((f) => f.y > 300)!;
+    await tocar(page, near);
+    await leerDialogo(page);
+    expect((await estado(page)).seen.at(-1)).toBe(`muebles.${type}`);
+  }
+});
+
 /** Cuántos dibujos distintos del fuego se ven en un segundo. */
 const llamas = (page: Page) => page.evaluate(async () => {
   const seen = new Set<number | undefined>();

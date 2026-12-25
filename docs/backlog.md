@@ -9,7 +9,6 @@
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
-- **Más muebles que contestan.** Hay dos: la nevera y el reloj.
 - **Animaciones**, en este orden. La casa encendida, el jardín vivo y «Todo responde» ya están.
   1. Personajes con vida: respirar, colas, perros que pasean, gestos al hablar.
   2. Sorpresas: un pájaro, nieve que cae de una rama, el Pelusón asomado (por decidir: da una pista).

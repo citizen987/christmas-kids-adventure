@@ -11,3 +11,123 @@ reloj:
   repite: true
   dice:
     - Va cinco minutos adelantado para que la familia llegue solo media hora tarde.
+
+# — Dormitorios —
+
+litera:
+  cuando: {tocar: litera}
+  repite: true
+  dice:
+    - La de arriba es un barco pirata. La de abajo, el sitio donde caen los calcetines del pirata.
+
+juguetes:
+  cuando: {tocar: juguetes}
+  repite: true
+  dice:
+    - Está todo recogido. Es decir, está todo en el mismo montón.
+
+cama_doble:
+  cuando: {tocar: cama_doble}
+  repite: true
+  dice:
+    - Cabían dos. Luego llegaron los niños, los peluches y un pie en la cara.
+
+armario:
+  cuando: {tocar: armario}
+  repite: true
+  dice:
+    - Huele a colonia y a caramelos de 1987. Aún quedan caramelos.
+
+maletas:
+  cuando: {tocar: maletas}
+  repite: true
+  dice:
+    - Venían para dos días. Traen ropa para dos meses y ningún cepillo de dientes.
+
+# — Baño —
+
+espejo:
+  cuando: {tocar: espejo}
+  repite: true
+  dice:
+    - ¡Qué cara tan guapa! El espejo también está bien.
+
+vater:
+  cuando: {tocar: vater}
+  repite: true
+  dice:
+    - Es el único despacho de la casa con pestillo.
+
+# — Salón y comedor —
+
+sofa_espalda:
+  cuando: {tocar: sofa_espalda}
+  repite: true
+  dice:
+    - Entre los cojines hay tres monedas, un mando y medio polvorón. El polvorón es del año pasado.
+
+arbol:
+  cuando: {tocar: arbol}
+  repite: true
+  dice:
+    - Las bolas de abajo las colgaron los niños. Las de arriba, alguien con dolor de espalda.
+
+vitrina:
+  cuando: {tocar: vitrina}
+  repite: true
+  dice:
+    - Es la vajilla buena. Se usa en ocasiones especiales. Nadie recuerda ninguna.
+
+# — Cocina y recibidor —
+
+horno:
+  cuando: {tocar: horno}
+  repite: true
+  dice:
+    - Pone «cinco minutos más». Lo pone desde las once.
+
+perchero:
+  cuando: {tocar: perchero}
+  repite: true
+  dice:
+    - Aguanta once abrigos y una despedida de cuarenta minutos.
+
+# — Sala de juegos —
+
+diana:
+  cuando: {tocar: diana}
+  repite: true
+  dice:
+    - El centro está nuevo. La pared de al lado, no tanto.
+
+cuadro_perro:
+  cuando: {tocar: cuadro_perro, en: sala_juegos}
+  repite: true
+  dice:
+    - Posó tres horas sin moverse. Estaba dormido.
+
+# — Fuera —
+
+trineo:
+  cuando: {tocar: trineo}
+  repite: true
+  dice:
+    - Tiene cero caballos, cero frenos y un tío que dice «yo controlo».
+
+fuente:
+  cuando: {tocar: fuente}
+  repite: true
+  dice:
+    - El agua se ha quedado quieta. Ha ganado al escondite inglés.
+
+escalerilla:
+  cuando: {tocar: escalerilla}
+  repite: true
+  dice:
+    - Prohibido tirarse de cabeza. Hoy, más que nunca.
+
+cajas:
+  cuando: {tocar: cajas}
+  repite: true
+  dice:
+    - Pone «Cosas importantes». Nadie las ha abierto desde la mudanza.

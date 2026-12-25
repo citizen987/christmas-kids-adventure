@@ -59,7 +59,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Con dos dedos** aún no pasa nada: ni se anda ni se amplía la página del navegador.
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
-- Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Los demás muebles son parte del paisaje.
+- Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger y los muebles con algo nuevo.
 
