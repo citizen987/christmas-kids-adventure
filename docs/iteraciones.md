@@ -1,5 +1,21 @@
 # Registro de iteraciones
 
+## Iteración 60 — La bañera se vacía a la vista (1.9.0)
+
+**Entregado**
+
+- Al quitar el tapón y cerrar el diálogo, la bañera se vacía en tres segundos: baja el agua, la espuma gira hacia el desagüe, el patito da una vuelta y se posa, y salen unas últimas pompas. El regalo queda al descubierto poco a poco.
+- Sonido nuevo mientras baja: burbujeo cada vez más rápido y un ronquido al final.
+- El regalo que flota es ya el mismo dibujo que luego se coge.
+- Un toque se salta el vaciado. Los primeros instantes no, para no perdérselo por un toque de más al pasar el diálogo.
+- Cualquier mueble puede enseñar así cómo cambia, con `al_cambiar` en `data/mobiliario.yaml`.
+
+**Para probar**
+
+- Quitar el tapón con el bastón. ¿Se entiende? ¿Dura lo justo?
+- El «glu, glu» suena en el diálogo y otra vez al vaciarse. ¿Sobra uno?
+- Coger el regalo al acabar.
+
 ## Iteración 59 — Un círculo dorado en el suelo (1.8.1)
 
 **Entregado**

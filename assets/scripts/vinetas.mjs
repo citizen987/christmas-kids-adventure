@@ -57,5 +57,5 @@ export const vinetas = () => ({
   muneco_con_bufanda: muneco('muneco_con_bufanda'),
   muneco_terminado: muneco('muneco_nieve', [[suelto('objeto/regalo_dorado'), 1, 25]]),
   banera_llena: banera('banera'),
-  banera_vacia: vineta(suelos.azulejo, [[21, 30, 24, 4.4], [31, 39, 9, 2.4]], [[suelto('mueble/banera_vacia'), -4, -7], [suelto('objeto/regalo_morado'), 23, 24]]),
+  banera_vacia: vineta(suelos.azulejo, [[21, 30, 24, 4.4], [31, 39, 9, 2.4]], [[suelto('mueble/banera_vacia'), -4, -9], [suelto('objeto/regalo_morado'), 23, 24]]),
 });

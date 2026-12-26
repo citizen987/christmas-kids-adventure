@@ -36,6 +36,49 @@ test('la espuma de la bañera se mueve hasta que se vacía', async ({ page }) =>
   expect(await page.evaluate(() => window.__juego.frame('banera'))).toBeUndefined();
 });
 
+/** Quita el tapón y cierra el diálogo. */
+async function quitarTapon(page: Page) {
+  await continuar(page, { at: [106, 452], room: 'bano', flags: ['quiere_baston', 'baston_permiso'], inventory: ['baston'] });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await tocar(page, (await page.evaluate(() => window.__juego.furniture('banera')))[0]);
+  await leerDialogo(page);
+}
+const cambiando = (page: Page) => page.evaluate(() => window.__juego.changing());
+
+test('la bañera se vacía a la vista, con su sonido, y se para en la pausa', async ({ page }) => {
+  await quitarTapon(page);
+  await expect.poll(() => page.evaluate(() => window.__juego.sounds()), { intervals: [30] }).toContain('vaciado');
+  await boton(page, 'Pausar').tap();
+  await page.waitForTimeout(3500);
+  expect(await cambiando(page)).toBe(true);
+  await boton(page, 'Reanudar').tap();
+  await expect.poll(() => cambiando(page)).toBe(false);
+  // Al volver a abrir la partida ya está vacía
+  await page.reload();
+  await page.locator('.boton.principal').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
+  expect(await cambiando(page)).toBe(false);
+});
+
+test('un toque se salta el vaciado, pero no nada más empezar', async ({ page }) => {
+  await quitarTapon(page);
+  await expect.poll(() => page.evaluate(() => window.__juego.sounds()), { intervals: [30] }).toContain('vaciado');
+  const floor = (await page.evaluate(() => window.__juego.screenOf({ x: 112, y: 425 })))!;
+  await page.touchscreen.tap(floor.x, floor.y);
+  expect(await cambiando(page)).toBe(true);
+  await page.waitForTimeout(1000);
+  await page.touchscreen.tap(floor.x, floor.y);
+  expect(await cambiando(page)).toBe(false);
+});
+
+test('con menos movimiento, la bañera se vacía de golpe', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await quitarTapon(page);
+  await page.waitForTimeout(200);
+  expect(await cambiando(page)).toBe(false);
+  expect(await page.evaluate(() => window.__juego.frame('banera'))).toBeUndefined();
+});
+
 test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va al tocarlo', async ({ page }) => {
   await continuar(page, { at: [270, 800], room: 'jardin' });
   const sounds = () => page.evaluate(() => window.__juego.sounds());

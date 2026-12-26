@@ -11,7 +11,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `objetos.yaml` | Nombre, descripción, lugar, estados y colección de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina, bosque y lo que canta el pájaro |
-| `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan, si se mueven solos, si sueltan nieve y si un pájaro puede posarse |
+| `mobiliario.yaml` | Tipos de mueble, el hueco que ocupan, si se mueven solos o enseñan cómo cambian, si sueltan nieve y si un pájaro puede posarse |
 | `interfaz.yaml` | Textos de menús y botones |
 | `musica.yaml` | Partituras de la música. [Guía](../docs/sonido.md#la-música) |
 | `sonidos.yaml` | Instrumentos, sonidos, pisadas y vocales de las voces. [Guía](../docs/sonido.md) |

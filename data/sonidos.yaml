@@ -403,6 +403,14 @@ sonidos:
       - {con: gota, nota: mi5, en: [620, 730, 820]}
       - {con: gota, nota: re5, en: [900, 970, 1030, 1080]}
       - {con: ronco, nota: la4, en: 700, fuerza: 0.7}
+  vaciado: # La bañera, mientras baja el agua: cada vez más deprisa, y al final ronca.
+    volumen: 0.22
+    notas:
+      - {con: gota, nota: sol5, en: [0, 420, 800, 1130], fuerza: 0.7}
+      - {con: gota, nota: mi5, en: [210, 620, 970, 1270, 1500], fuerza: 0.8}
+      - {con: gota, nota: re5, en: [1400, 1590, 1680, 1760, 1830, 1900]}
+      - {con: ronco, nota: la4, en: 1500, fuerza: 0.7}
+      - {con: gota, nota: la5, en: [2120, 2260, 2350], fuerza: 0.5}
   envoltorio: # El regalo del Pelusón, abierto muy despacio.
     volumen: 0.26
     notas: [{con: papel}, {con: papel, en: 260, fuerza: 0.7}, {con: crujido, en: [90, 330, 420, 610], fuerza: 0.5}, {con: papel, en: 640, fuerza: 0.5}]

@@ -180,6 +180,7 @@ muebles:
 | `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura. Para quien acompaña, `acompanante_sentado` vale sea quien sea |
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
+- Un mueble puede enseñar el cambio en vez de darlo de golpe: `al_cambiar` en `data/mobiliario.yaml`, en el dibujo al que se llega, como `banera_vacia`. Los objetos que aparecen con él esperan a que acabe.
 - No hace falta deshacer nada: si deja de cumplirse, vuelve a como estaba. La partida guardada no apunta posiciones, solo lo que ha pasado.
 - El otro niño también puede: en `juego.yaml`, `acompanante: {lugar: [136, 152], estados: […]}`.
 - Si a un mueble se le ponen o quitan `estados`, hay que repintar el fondo con `npm run assets`.

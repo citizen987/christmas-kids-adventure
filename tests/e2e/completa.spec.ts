@@ -19,6 +19,8 @@ test('partida completa solo con toques: todo el escenario y todos los personajes
   const banera = async () => {
     await tocar(page, (await page.evaluate(() => window.__juego.furniture('banera')))[0]);
     await leerDialogo(page);
+    // Se vacía a la vista
+    await expect.poll(() => page.evaluate(() => window.__juego.changing())).toBe(false);
   };
   await banera();
   await hablar(page, 'sira');

@@ -24,6 +24,8 @@ export function exposeDebug(play: Play): void {
       furniture: (type: string) => play.view?.touchable(type) ?? [],
       /** Dibujo en el que está un mueble que se mueve solo. */
       frame: (type: string) => play.view?.frameOf(type),
+      /** ¿Falta por enseñar algo que ha cambiado, o está en ello? */
+      changing: () => play.view?.changing() ?? false,
       /** Opacidad de los muebles de un tipo: baja en los que tapan al protagonista. */
       alphas: (type: string) => play.view?.alphasOf(type) ?? [],
       /** Estrellas que señalan ahora lo que se puede tocar. */

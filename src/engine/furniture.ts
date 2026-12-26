@@ -7,6 +7,7 @@ import type { Box } from '../logic/view/framing.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
+import { Changes } from './changes.ts';
 import { hop, rest, swell } from './hop.ts';
 import { Glow, lightOf, type Lit } from './glow.ts';
 import { HALO } from './items.ts';
@@ -33,6 +34,7 @@ export class FurnitureSprites {
   private readonly shines = new Map<number, { shine: Shine; halo?: Glow; alpha: number }>();
   /** Los pintados en el fondo que ahora se mueven. */
   private readonly copies = new Set<number>();
+  private readonly changes = new Changes();
   private readonly shown = new Map<number, { key: string; images: Phaser.GameObjects.Image[] }>();
 
   constructor(
@@ -56,9 +58,24 @@ export class FurnitureSprites {
       if (before?.key === key) return;
       before?.images.forEach((image) => { rest(this.scene, image); image.destroy(); });
       this.dull(index);
-      this.shown.set(index, { key, images: f.hidden ? [] : this.draw(f, index) });
+      const images = f.hidden ? [] : this.draw(f, index);
+      this.shown.set(index, { key, images });
+      // Solo si se ve cambiar, no al abrir la partida.
+      if (before?.images.length && images.length) this.changes.play(images[0], lookOf(f), picture(f), defOf(f, this.session.world.furnitureDefs));
     });
     this.refresh();
+  }
+
+  /** ¿Hay algo a medio cambiar? */
+  get changing(): boolean {
+    return this.changes.active;
+  }
+
+  /** Lo que está a medio cambiar, acaba ya. Devuelve `false` si es pronto para saltárselo. */
+  settle(): boolean {
+    if (this.changes.fresh) return false;
+    this.changes.finish();
+    return true;
   }
 
   private draw(f: FurniturePlacement, index: number): Phaser.GameObjects.Image[] {
@@ -114,6 +131,7 @@ export class FurnitureSprites {
 
   /** Solo brillan los de la zona en la que se está. */
   animate(seconds: number, time: number): void {
+    this.changes.update(seconds);
     for (const [index, { shine, halo, alpha }] of this.shines) {
       const { x, y } = this.session.world.map.furniture[index];
       const light = this.lighting.lightAt({ x, y: y - 1 }) * alpha;

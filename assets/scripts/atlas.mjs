@@ -14,9 +14,9 @@ const CACHE = fileURLToPath(new URL('../../node_modules/.cache/atlas/', import.m
 const ANCHO = 1024;
 const VISTAS = ['down', 'up', 'side'];
 
-/** Trozos de cada imagen. Los personajes son hojas de `POSTURAS` × 3 vistas; las animaciones, tiras de dibujos tan anchos como el mueble quieto. */
+/** Trozos de cada imagen. Los personajes son hojas de `POSTURAS` × 3 vistas; las animaciones y los cambios, tiras de dibujos tan anchos como el mueble quieto. */
 function trozos(grupo, id, png) {
-  if (grupo === 'animacion') {
+  if (grupo === 'animacion' || grupo === 'cambio') {
     const w = PNG.sync.read(readFileSync(`${ORIGEN}mueble/${id}.png`)).width;
     return Array.from({ length: png.width / w }, (_, n) => ({ id: `${grupo}/${id}/${n}`, png, sx: n * w, sy: 0, w, h: png.height }));
   }

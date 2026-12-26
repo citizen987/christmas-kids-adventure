@@ -123,7 +123,9 @@ test('capturas', async ({ page }) => {
   const banera = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('banera')[0])!);
   await page.touchscreen.tap(banera.x, banera.y);
   await leerDialogo(page);
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(900);
+  await foto(page, '43-banera-vaciandose');
+  await page.waitForTimeout(3000);
   await foto(page, '26-banera-vacia');
   await page.goto('./');
   await boton(page, 'Ajustes').tap();
