@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 60 — La bañera se vacía a la vista (1.9.0)
+## Iteración 61 — La bañera se vacía a la vista (1.9.0)
 
 **Entregado**
 
@@ -15,6 +15,17 @@
 - Quitar el tapón con el bastón. ¿Se entiende? ¿Dura lo justo?
 - El «glu, glu» suena en el diálogo y otra vez al vaciarse. ¿Sobra uno?
 - Coger el regalo al acabar.
+
+## Iteración 60 — Un halo en la puerta (1.8.2)
+
+**Entregado**
+
+- Al pedir la segunda pista, la puerta por la que ir ya no lleva una estrella grande: su marco tiene un halo dorado suave que respira.
+- Visto bueno de los suelos en calma y las chispas (1.7.0).
+
+**Para probar**
+
+- Pedir dos pistas seguidas por el walkie-talkie. ¿Se ve la puerta señalada? ¿Es discreto, o se escapa?
 
 ## Iteración 59 — Un círculo dorado en el suelo (1.8.1)
 

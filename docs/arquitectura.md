@@ -47,7 +47,7 @@ Tres reglas mantienen las piezas separadas:
 | | `glow`, `silhouette` | El resplandor, hecho a partir de la silueta de cualquier dibujo; leer esa silueta del atlas |
 | | `shine` | Las chispas de lo que se coge o tiene algo nuevo. Dónde y cuándo salen lo decide `logic/view/shine` |
 | | `hop`, `dust`, `snowfall` | Saltito de lo que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
-| | `beacon`, `sparks` | Estrella en la puerta a la que ir; ola de estrellas sobre lo que se puede tocar |
+| | `beacon`, `sparks` | Halo en la puerta por la que ir; ola de estrellas sobre lo que se puede tocar |
 | | `fence`, `through` | La valla, pieza a pieza; transparentar lo que tapa al protagonista |
 | | `robin` | El petirrojo del jardín, en pantalla |
 | | `fugitive` | Quien corre a esconderse, hecho una bola que rueda |

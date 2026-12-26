@@ -48,7 +48,7 @@ export function exposeDebug(play: Play): void {
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       /** ¿Se ve ya quién y qué hay en ese punto? */
       discovered: (p: Point) => play.session?.discovered(p) ?? false,
-      /** Dónde está la estrella que señala el camino. */
+      /** Dónde está la puerta que señala el camino. */
       beacon: () => play.session?.beacon ?? null,
       /** Lo último que ha sonado de verdad. */
       sounds: () => [...sounds.recent],

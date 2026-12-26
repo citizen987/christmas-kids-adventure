@@ -113,8 +113,6 @@ export const efectos = () => ({
   ].map((filas, i) => [`pajaro_${i + 1}`, plano(filas[0].length + 2, filas.length + 2, (c) => c.sprite(1, 1, filas, { b: M.madera[4], d: M.madera[2], r: '#f0642c', w: '#fbeedd', k: '#1c1420', p: '#e8b23a', l: '#8a5a34' }))])),
   /** Alguien hecho una bola: quieto, y las posturas de una vuelta rodando. */
   ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((n) => [`bola_${n + 1}`, rodando(n, 6)])),
-  /** Estrella que señala por dónde ir. */
-  guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
   ...marcas(),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
   /** Estrella que señala lo que se puede tocar, en tres tamaños. */

@@ -107,7 +107,7 @@ pedir_galleta:
   cuando: {hablar: acompanante}
   si: [{marca: quiere_galleta}]
   repite: true
-  donde: cocina                # opcional: a la segunda, una estrella señala el camino
+  donde: cocina                # opcional: a la segunda, un halo en la puerta señala el camino
   pistas:
     - Zuco no se mueve gratis. Tiene tarifas.
     - En la cocina hay una galleta. Y una abuela que las cuenta.

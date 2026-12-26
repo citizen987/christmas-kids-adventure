@@ -108,7 +108,7 @@ export class WorldScene extends Phaser.Scene {
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.sparks = new Sparks(this);
-    this.beacon = new Beacon(this, session);
+    this.beacon = new Beacon(this, session, this.furniture, silhouettes);
     this.robin = new Robin(this, session);
     this.fugitives = session.world.map.characters.filter((c) => c.flees && !c.hidden).map((c) => new Fugitive(this, session, c, this.dust, this.lighting));
     this.goal = new Goal(this, session, silhouettes, { actors: this.actors, items: this.items, furniture: this.furniture });
@@ -242,7 +242,7 @@ export class WorldScene extends Phaser.Scene {
     this.uncover();
     this.through.update(seconds, this.hero);
     this.items.animate(seconds, this.clock);
-    this.beacon.animate(this.clock);
+    this.beacon.animate(seconds, this.clock);
     const view = this.cameras.main.worldView;
     this.ambient.animate(this.clock, view);
     this.snow.update(seconds, view);

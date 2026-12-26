@@ -122,7 +122,7 @@ test('el walkie-talkie ayuda cada vez más y señala la puerta', async ({ page }
   const at = await page.evaluate(() => window.__juego.beacon());
   expect(at).not.toBeNull();
   await llamar('La nota está en el salón');
-  // Se sigue la estrella y, al llegar, se apaga.
+  // Se cruza la puerta señalada y, al llegar, se apaga.
   await tocar(page, { x: at!.x, y: at!.y + 30 });
   await expect.poll(() => page.evaluate(() => window.__juego.beacon())).toBeNull();
 });

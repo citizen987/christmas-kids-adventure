@@ -51,7 +51,7 @@ describe('las pistas', () => {
   });
 });
 
-describe('la estrella', () => {
+describe('la puerta señalada', () => {
   it('sale con la segunda pista y señala la primera puerta del camino', () => {
     const s = session({ visitedRooms: ['dorm_ninos'] });
     s.call();
