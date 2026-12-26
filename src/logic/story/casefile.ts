@@ -13,6 +13,10 @@ export interface CaseSheet {
   note: number;
 }
 
+/** ¿Se acaba de averiguar dónde está algo? Que la hoja se abra o que se recupere un regalo no cuenta. */
+export const isDiscovery = (before: CaseSheet | undefined, after: CaseSheet | undefined): boolean =>
+  !!before && !!after?.entries.some((e, i) => e.status === 'found' && before.entries[i].status === 'lost');
+
 /** La hoja, o nada si todavía no hay caso. */
 export function caseSheet(game: Game, state: GameState): CaseSheet | undefined {
   const { casefile } = game.content;

@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 33 — En la pantalla de inicio (0.33.0)
+## Iteración 34 — En la pantalla de inicio (0.34.0)
 
 **Entregado**
 
@@ -14,6 +14,16 @@
 - Al publicar la siguiente versión: abrirlo y ver que cambia solo el número del menú.
 - Atrás dentro del juego instalado: a pantalla completa puede hacer falta deslizar antes para que salgan los botones del móvil.
 - En iPhone: Compartir, «Añadir a pantalla de inicio». Allí la partida instalada va aparte de la de Safari.
+
+## Iteración 33 — Apuntado en el caso (0.33.0)
+
+**Entregado**
+
+- Al averiguar dónde está un regalo, un aviso dice que se ha apuntado en la hoja y el cartelito da un respingo. Sale al acabar de hablar y una sola vez por regalo.
+
+**Para probar**
+
+- ¿Se nota el aviso? ¿Hace que abran la hoja?
 
 ## Retoque — La frase de la fuente (0.32.1)
 

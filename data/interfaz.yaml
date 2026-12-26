@@ -71,6 +71,7 @@ game:
   loading: Cargando…
   error: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
   picked: "Has cogido: {item}"
+  noted: Apuntado en el caso de los regalos
   inventory: Inventario
   lookFar: Ver la casa desde lejos
   lookNear: Ver de cerca
