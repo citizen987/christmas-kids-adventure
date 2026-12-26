@@ -3,8 +3,12 @@
  * No sabe de gráficos. `scale` son píxeles físicos de la pantalla por píxel del escenario.
  */
 import type { Point } from '../types.ts';
+import { framed, type Box } from './framing.ts';
 
 export interface Size { w: number; h: number }
+
+/** Lo que hay que enseñar. `other`: con quien habla; el mismo objeto mientras dure la conversación. `covered`: píxeles físicos que tapa la interfaz por abajo. */
+export interface Shot { main: Box; other?: Box; covered: number }
 
 /** Lo rápido que vuelve la vista, que se frena al soltarla y que cambia de distancia. */
 const RETURN_RATE = 7;
@@ -12,7 +16,7 @@ const FRICTION = 5;
 const ZOOM_RATE = 12;
 
 export class Camera {
-  /** Centro de lo que se ve. Nunca enseña más allá del borde. */
+  /** Centro de la pantalla. Lo que la interfaz deja libre nunca enseña más allá del borde. */
   private at: Point;
   private scaleNow: number;
   private following = true;
@@ -21,9 +25,15 @@ export class Camera {
   /** Lo que falta para alcanzar a quien se sigue. */
   private gap: Point = { x: 0, y: 0 };
   private velocity: Point = { x: 0, y: 0 };
+  private other?: Box;
+  /** Acaba de cambiar lo que se sigue: se va hacia allí poco a poco. */
+  private turning = false;
+  /** Lo que tapa la interfaz por abajo. Cambia poco a poco, salvo la primera vez y al girar el móvil. */
+  private covered = 0;
+  private settled = false;
 
-  /** `calm`: el móvil pide menos movimiento, así que no hay ni inercia ni deslizamientos. */
-  constructor(private readonly world: Size, private screen: Size, private goal: number, private readonly calm: () => boolean) {
+  /** `outside`: píxeles dibujados por debajo del borde, lo máximo que se puede enseñar. `calm`: el móvil pide menos movimiento, así que no hay ni inercia ni deslizamientos. */
+  constructor(private readonly world: Size, private readonly outside: number, private screen: Size, private goal: number, private readonly calm: () => boolean) {
     this.scaleNow = goal;
     this.at = { x: world.w / 2, y: world.h / 2 };
   }
@@ -47,6 +57,7 @@ export class Camera {
   resize(screen: Size, scale: number): void {
     this.screen = screen;
     this.goal = this.scaleNow = scale;
+    this.settled = false;
     this.at = this.inside(this.at);
   }
 
@@ -78,22 +89,27 @@ export class Camera {
   }
 
   /** Vuelve a seguir a quien toca. */
-  follow(focus: Point): void {
+  follow(): void {
     if (this.following) return;
-    this.following = true;
+    this.following = this.turning = true;
     this.pivot = { x: 0, y: 0 };
-    const target = this.inside(focus);
-    this.gap = { x: this.at.x - target.x, y: this.at.y - target.y };
   }
 
-  update(seconds: number, focus: Point): void {
+  update(seconds: number, { main, other, covered }: Shot): void {
     const ease = (rate: number) => (this.calm() ? 0 : Math.exp(-rate * seconds));
+    const missing = this.settled ? (this.covered - covered) * ease(RETURN_RATE) : 0;
+    this.covered = Math.abs(missing) < 1 ? covered : covered + missing;
+    this.settled = true;
     const scale = this.goal * (this.scaleNow / this.goal) ** ease(ZOOM_RATE);
     this.rescale(Math.abs(scale / this.goal - 1) < 0.01 ? this.goal : scale);
+    if (other !== this.other) this.turning = true;
+    this.other = other;
     if (this.following) {
+      const target = this.target(main, other);
+      if (this.turning) this.gap = { x: this.at.x - target.x, y: this.at.y - target.y };
+      this.turning = false;
       const left = ease(RETURN_RATE);
       this.gap = Math.hypot(this.gap.x, this.gap.y) < 1 ? { x: 0, y: 0 } : { x: this.gap.x * left, y: this.gap.y * left };
-      const target = this.inside(focus);
       this.at = this.inside({ x: target.x + this.gap.x, y: target.y + this.gap.y });
       return;
     }
@@ -112,11 +128,21 @@ export class Camera {
     this.at = this.inside({ x: this.at.x + x, y: this.at.y + y });
   }
 
-  /** Si cabe entero, centrado; si no, sin pasarse del borde. */
+  /** Dónde tiene que estar el centro de la pantalla para enseñar eso en el hueco libre. */
+  private target(main: Box, other?: Box): Point {
+    const { w, h } = this.view;
+    const hidden = this.covered / this.scaleNow;
+    const { x, y } = framed(main, { w, h: h - hidden }, other);
+    return this.inside({ x, y: y + hidden / 2 });
+  }
+
+  /** El hueco libre: si cabe entero, centrado; si no, sin pasarse del borde. Debajo de la interfaz se ve lo de fuera, hasta donde esté dibujado. */
   private inside({ x, y }: Point): Point {
     const { w, h } = this.view;
+    const hidden = this.covered / this.scaleNow;
     const axis = (center: number, view: number, size: number) =>
       (view >= size ? size / 2 : Math.min(size - view / 2, Math.max(view / 2, center)));
-    return { x: axis(x, w, this.world.w), y: axis(y, h, this.world.h) };
+    const lowest = Math.max(this.world.h / 2, this.world.h + this.outside - h / 2);
+    return { x: axis(x, w, this.world.w), y: Math.min(lowest, axis(y - hidden / 2, h - hidden, this.world.h) + hidden / 2) };
   }
 }

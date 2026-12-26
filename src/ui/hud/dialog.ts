@@ -15,8 +15,14 @@ const VOICE_DELAY = { paper: 0.06, sound: 0.35 };
 
 export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string; /** Con qué cara la dice. */ face?: Face; /** Su aspecto, si no es el de siempre. */ look?: string }
 
+export interface Dialog {
+  root: HTMLElement;
+  /** Píxeles que tapa por abajo con la frase más larga: así la vista no se mueve de una a otra. Hay que estar en la página. */
+  covered(): number;
+}
+
 /** `onSpeak` dice quién habla mientras se escribe su frase, y `undefined` al terminarla. */
-export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => void, onEnd: () => void): HTMLElement {
+export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => void, onEnd: () => void): Dialog {
   const instant = calm.matches;
   let index = 0;
   let shownAt = 0;
@@ -66,9 +72,20 @@ export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => v
     if (index < speeches.length) show();
     else onEnd();
   };
-  const root = el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next },
-    el('span', { class: 'caja' }, stamp, name, text, el('span', { class: 'seguir', role: 'img', 'aria-label': t('dialog.next') })));
+  const card = el('span', { class: 'caja' }, stamp, name, text, el('span', { class: 'seguir', role: 'img', 'aria-label': t('dialog.next') }));
+  const covered = () => {
+    const now = [written.textContent, pending.textContent];
+    written.textContent = '';
+    const heights = speeches.map((speech) => {
+      pending.textContent = speech.text;
+      // La placa del nombre sobresale por arriba.
+      return root.clientHeight - card.offsetTop - Math.min(0, name.offsetTop);
+    });
+    [written.textContent, pending.textContent] = now;
+    return Math.max(...heights);
+  };
+  const root = el('button', { type: 'button', class: 'dialogo', 'data-testid': 'dialog', onClick: next }, card);
   show();
   sounds.play('carta');
-  return root;
+  return { root, covered };
 }

@@ -65,12 +65,23 @@ export async function cabe(page: Page, cual: string) {
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;
 export const quieto = (page: Page) => expect.poll(() => page.evaluate(() => window.__juego.moving()), { timeout: 30_000 }).toBe(false);
 
+/** Al cerrarse la carta la vista vuelve a su sitio: como una persona, se espera a que pare antes de apuntar. */
+const vistaQuieta = (page: Page) => page.evaluate(async () => {
+  const at = () => JSON.stringify(window.__juego.screenOf({ x: 0, y: 0 }));
+  for (let before = '', still = 0; still < 4;) {
+    await new Promise(requestAnimationFrame);
+    still = at() === before ? still + 1 : 0;
+    before = at();
+  }
+});
+
 /**
  * Toca un punto del escenario con el dedo. Si no se ve, camina hacia él por etapas,
  * tocando cada vez el tramo más lejano que se vea, como haría una persona.
  */
 export async function tocar(page: Page, target: { x: number; y: number }) {
   for (let stage = 0; stage < 40; stage++) {
+    await vistaQuieta(page);
     const step = await page.evaluate((target) => {
       const game = window.__juego;
       // Bajo el dedo tiene que estar el juego: ni fuera de la pantalla ni tapado por un botón.

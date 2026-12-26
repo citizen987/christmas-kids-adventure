@@ -25,8 +25,8 @@ export type SpokenLine = Line & { look?: string };
 export type GameEvent =
   | { type: 'room'; id: string; first: boolean }
   | { type: 'arrived' }
-  /** Una escena del guion. `id` es el personaje al que se ha tocado, si lo hay. */
-  | { type: 'scene'; id?: string; lines: SpokenLine[] }
+  /** Una escena del guion. `id` es el personaje al que se ha tocado, y `furniture`, el mueble. */
+  | { type: 'scene'; id?: string; furniture?: number; lines: SpokenLine[] }
   | StoryEvent
   /** Se ha probado a usar un objeto, haya servido o no. */
   | { type: 'used'; id: string }
@@ -267,7 +267,7 @@ export class Session {
       const look = this.world.characters.find((c) => c.id === line.who)?.look;
       return look ? { ...line, look } : line;
     });
-    if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }) });
+    if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }), ...(target?.kind === 'furniture' && { furniture: target.index }) });
     events.push(...changes);
     this.checkFinished(events);
     return true;

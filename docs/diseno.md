@@ -55,6 +55,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Todo cuenta al levantar el dedo**, y un dedo que tiembla un poco sigue siendo un toque.
 - **Arrastrar con un dedo: mirar alrededor.** La vista se desliza un poco al soltarla. Vuelve al protagonista al tocar para ir a otro sitio o cuando alguien habla.
+- **Lo que tapa la interfaz no cuenta.** El protagonista se centra en el hueco que dejan libre los objetos o la carta, y ese hueco es lo que no se sale del escenario: junto a la valla de abajo se ve algo de nieve de fuera. Hablando con alguien, o con un mueble, salen los dos; si no caben, el protagonista entero y del otro lo que se pueda. La vista se mueve al abrir y al cerrar la carta, nunca entre una frase y otra. Fuera no se puede pisar.
 - **Lupa, bajo la bola de pausa:** se ve casi toda la casa y, al tocarla otra vez, se vuelve. Desde lejos, tocar un sitio solo lleva hasta allí y acerca la vista: todo es demasiado pequeño para acertar.
 - **Pellizcar: acercar y alejar.** Lo que hay entre los dedos no se mueve de sitio. Al soltar, se ajusta a la distancia nítida más próxima, y esa se conserva al andar. Del todo lejos es lo mismo que la lupa. La página del navegador nunca se amplía.
 - **Dejar el dedo quieto medio segundo:** una ola de estrellas señala lo que se puede tocar en las zonas ya visitadas: personas, objetos y muebles que contestan. No hace andar. No depende del objeto elegido, para no chivar la solución de un puzle.
