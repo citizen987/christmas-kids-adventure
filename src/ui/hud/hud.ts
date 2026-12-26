@@ -27,6 +27,8 @@ export class Hud {
   speaking: string | undefined;
   private toastTimer = 0;
   private message: string | null = null;
+  /** Aviso que espera a que no haya nada más que leer. */
+  private waiting: (() => void) | null = null;
   private hint: HintedGesture | null = null;
 
   constructor({ onPause, onLook, onCall, onCase }: { onPause: () => void; onLook: () => void; onCall: () => void; onCase: () => void }) {
@@ -112,8 +114,25 @@ export class Hud {
   toast(text: string): void {
     this.message = text;
     clearTimeout(this.toastTimer);
-    this.toastTimer = window.setTimeout(() => { this.message = null; this.paintToast(); }, TOAST_MS);
+    this.toastTimer = window.setTimeout(() => { this.message = null; this.paintToast(); this.showWaiting(); }, TOAST_MS);
     this.paintToast();
+  }
+
+  /** Un aviso sin prisa sobre una colección: espera a que acaben el diálogo y los demás avisos. Su cartelito da un respingo. */
+  note(text: string, collection: string): void {
+    this.waiting = () => {
+      this.toast(text);
+      const sign = this.collections.querySelector<HTMLElement>(`[data-collection="${collection}"]`);
+      if (sign && !calm.matches) bump(sign);
+    };
+    this.showWaiting();
+  }
+
+  private showWaiting(): void {
+    if (this.talking || this.message) return;
+    const show = this.waiting;
+    this.waiting = null;
+    show?.();
   }
 
   /** Un aviso dura un momento; mientras hay un objeto elegido, se lee qué es y cómo se usa. Las pistas, lo último. */
@@ -135,6 +154,7 @@ export class Hud {
       this.walkie.busy = false;
       this.collections.inert = false;
       onEnd();
+      this.showWaiting();
     });
     this.root.append(this.dialog);
   }

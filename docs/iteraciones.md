@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 33 — Cada cosa delante o detrás (0.33.0)
+## Iteración 34 — Cada cosa delante o detrás (0.34.0)
 
 **Entregado**
 
@@ -13,6 +13,16 @@
 - Pasear pegado a la valla de abajo, al portón y a los pilares de los lados.
 - Ponerse delante de una pelusa, y cogerla tocándola aunque quede tapada.
 - ¿Se sigue viendo algo por encima de lo que no debe?
+
+## Iteración 33 — Apuntado en el caso (0.33.0)
+
+**Entregado**
+
+- Al averiguar dónde está un regalo, un aviso dice que se ha apuntado en la hoja y el cartelito da un respingo. Sale al acabar de hablar y una sola vez por regalo.
+
+**Para probar**
+
+- ¿Se nota el aviso? ¿Hace que abran la hoja?
 
 ## Retoque — La frase de la fuente (0.32.1)
 
