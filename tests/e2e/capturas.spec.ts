@@ -150,6 +150,10 @@ test('capturas', async ({ page }) => {
   const tufts = Array.from({ length: 10 }, (_, i) => `pelusa_${i + 1}`);
   await en(page, 246, 164, 'right', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
   await foto(page, '32-pelusas');
+  await en(page, 256, 146, 'down', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
+  await foto(page, '37-delante-de-una-pelusa');
+  await en(page, 270, 858, 'down', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
+  await foto(page, '38-porton');
   await en(page, 440, 346, 'up', [...gifts, ...tufts], { taken: [...gifts, ...tufts], flags: ['invitado', 'fin', 'pelusin'], finished: true });
   await foto(page, '33-pelusin');
   await en(page, 445, 420, 'up', []);

@@ -470,6 +470,20 @@ test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va 
   expect(await sounds()).toContain('aleteo');
 });
 
+test('un objeto del suelo se coge aunque el protagonista lo tape', async ({ page }) => {
+  await page.goto('./?debug');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 256, y: 145 }, facing: 'down',
+    visitedRooms: ['dorm_padres'], talks: {}, taken: [], inventory: [], seen: [], flags: ['fin'], finished: true,
+  })), SAVE);
+  await page.reload();
+  await page.locator('.boton.principal').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
+  const tuft = await page.evaluate(() => window.__juego.screenOf({ x: 256, y: 132 })!);
+  await page.touchscreen.tap(tuft.x, tuft.y);
+  await expect.poll(async () => (await estado(page)).taken).toContain('pelusa_2');
+});
+
 test('el retrato cambia de cara con la frase', async ({ page }) => {
   await empezar(page);
   const who = (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'aleix')!;

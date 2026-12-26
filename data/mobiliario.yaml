@@ -19,7 +19,6 @@ huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
 escalerilla: {plano: suelo}
 reflejo: {plano: suelo, ritmo: 4}
-porton: {plano: suelo}
 cuadro: {plano: pared}
 cuadro_perro: {plano: pared}
 espejo: {plano: pared}
@@ -44,6 +43,8 @@ puerta_casa: {plano: dintel, al_pasar: corona}
 puerta_cabana: {plano: dintel, al_pasar: corona}
 hoja_izquierda: {base: [rect, 20, 8]}
 hoja_derecha: {base: [rect, 20, 8]}
+# Apoyado en la línea de la valla, abre en ella un hueco de este ancho, con un pilar a cada lado.
+porton: {base: [rect, 92, 6]}
 columna: {base: [ellipse, 12, 8]}
 litera: {base: [rect, 48, 24]}
 cama_doble: {base: [rect, 50, 46]}

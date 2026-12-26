@@ -4,7 +4,7 @@ import { frames } from 'virtual:atlas';
 import { sounds } from '../audio/sounds.ts';
 import type { Session, Target } from '../logic/session.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
-import { defOf, isFixed } from '../logic/world/things.ts';
+import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
 import { hop, rest } from './hop.ts';
 import type { Lighting } from './lighting.ts';
@@ -63,7 +63,7 @@ export class FurnitureSprites {
       this.ambient.add(picture, lookOf(f), def);
       return [picture];
     }
-    const sprite = image(f.y - h / 2);
+    const sprite = image(furnitureDepth(f, furnitureDefs));
     // Los marcos de las puertas nunca se atenúan: señalan las salidas.
     if (flat) return [sprite];
     this.lighting.add(sprite, { x: f.x, y: f.y - 1 });
