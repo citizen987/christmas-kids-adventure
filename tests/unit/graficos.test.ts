@@ -7,6 +7,7 @@ import { escenario } from '../../assets/scripts/escenario/index.mjs';
 import { FOTOGRAMAS } from '../../assets/scripts/muebles/animado.mjs';
 // @ts-expect-error: igual.
 import { POSTURAS } from '../../assets/scripts/personajes/posturas.mjs';
+import { COMPANION, HERO } from '../../src/logic/story/types.ts';
 import { compile } from '../../tools/content/compile.ts';
 
 it('el fondo guardado corresponde al mapa actual (si falla: npm run assets)', () => {
@@ -37,4 +38,15 @@ it('cada personaje tiene todas sus posturas en las tres vistas (si falla: npm ru
       expect(painted, `${file}, vista ${view}, postura ${n}`).toBeGreaterThan(150);
     }
   }
+});
+
+it('cada cara del guion está dibujada para quien la pone, y cada una es distinta', () => {
+  const { story, heroes } = compile();
+  const drawn = readdirSync('assets/graficos/retrato');
+  const used = story.scenes.flatMap((s) => [...s.lines, ...(s.hints ?? [])]).filter((l) => l.face);
+  expect(used.length).toBeGreaterThan(0);
+  // Quien juega y el otro niño pueden ser cualquiera de los dos.
+  for (const { who, face, text } of used) for (const id of [HERO, COMPANION].includes(who) ? heroes : [who]) expect(drawn, text).toContain(`${id}_${face}.png`);
+  const pictures = drawn.map((file) => readFileSync(`assets/graficos/retrato/${file}`).toString('base64'));
+  expect(new Set(pictures).size).toBe(drawn.length);
 });

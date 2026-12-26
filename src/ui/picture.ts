@@ -1,12 +1,16 @@
 /** Dibujos del atlas dentro de la página: retratos, portada e inventario. */
 import { frames, url as atlasUrl } from 'virtual:atlas';
+import type { Face } from '../logic/story/types.ts';
 import { el } from './dom.ts';
 
 /** Un personaje de frente. */
 export const portrait = (character: string) => `personaje/${character}/down/0`;
 
-/** Su cara, para los diálogos. */
-export const face = (character: string) => picture(`retrato/${character}`, 2);
+/** Su cara, para los diálogos, con la expresión que toque. Quien no la tenga dibujada sale con la de siempre. */
+export function face(character: string, expression?: Face): HTMLCanvasElement {
+  const wanted = `retrato/${character}_${expression}`;
+  return picture(expression && wanted in frames ? wanted : `retrato/${character}`, 2);
+}
 
 const sheet = new Image();
 sheet.src = atlasUrl;

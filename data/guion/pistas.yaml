@@ -8,6 +8,7 @@ primera_llamada:
   cuando: {llamar: acompanante}
   si: [{no: {marca: invitado}}]
   dice:
+    - {cara: contento}
     - ¡Krrr! Aquí Base Litera. Si te atascas, llámame. Yo dirijo la misión desde la cama. Es por la cobertura.
 
 mision_cumplida:
@@ -15,6 +16,7 @@ mision_cumplida:
   si: [{marca: pelusin}]
   repite: true
   dice:
+    - {cara: riendo}
     - Misión cumplida. Base Litera cierra por vacaciones. Cambio y postre.
 
 # El final. Vale también para quien no le haya saludado: a estas alturas, el saludo ya no viene a cuento.
@@ -26,6 +28,7 @@ dar_paquete:
   pistas:
     - Ese paquete tiene nombre. Y el nombre tiene mucho pelo.
   dice:
+    - {cara: contento}
     - ¡Dáselo, dáselo! Toca el paquete y luego toca al Pelusón. ¡Quiero ver qué es!
 
 coger_paquete:
@@ -47,6 +50,7 @@ regalos_conseguidos:
     - Ya están los cuatro regalos. Falta el culpable.
     - En la nieve hay huellas redondas. Empiezan en la fuente.
   dice:
+    - {cara: contento}
     - ¡Los cuatro regalos a salvo! Huelen a perro, a perro mojado, a zanahoria y a fresa.
     - En el jardín hay huellas redondas hasta la cabaña. ¿Y quién es redondo? Ve a hablar con él.
 
@@ -59,6 +63,7 @@ coger_regalo_rojo:
   pistas:
     - En la cocina se ha quedado un sitio libre. Y calentito.
   dice:
+    - {cara: sorprendido}
     - ¿Zuco se ha levantado? ¡Corre, coge el regalo rojo antes de que vuelva a sentarse!
 
 dar_galleta:
@@ -67,6 +72,7 @@ dar_galleta:
   repite: true
   donde: cocina
   pistas:
+    - {cara: sorprendido}
     - Llevas una galleta encima. ¿Cómo lo aguantas?
     - Alguien en la cocina daría su sitio por ella. Y tiene cuatro patas.
   dice:
@@ -80,6 +86,7 @@ coger_galleta:
   pistas:
     - Tienes permiso de abuela. Es el más alto que existe.
   dice:
+    - {cara: sorprendido}
     - ¿La abuela te deja? ¡Pues coge la galleta de la cocina, antes de que lo haga yo!
 
 pedir_galleta:
@@ -102,6 +109,7 @@ coger_regalo_azul:
   pistas:
     - Algo azul se ha quedado sin nadie que lo abrace.
   dice:
+    - {cara: sorprendido}
     - ¿Siro ya tiene su pelota? ¡Pues el regalo azul está solo en el hielo! Ve a por él.
 
 lanzar_pelota:
@@ -135,6 +143,7 @@ coger_regalo_dorado:
   pistas:
     - El muñeco ha cambiado de sombrero. ¿Y el otro?
   dice:
+    - {cara: contento}
     - ¡El muñeco tiene sombrero nuevo! El regalo dorado está en la nieve, a su lado.
 
 poner_nariz:
@@ -143,9 +152,11 @@ poner_nariz:
   repite: true
   donde: jardin
   pistas:
+    - {cara: riendo}
     - Llevas una nariz en el bolsillo. Eso no se puede decir todos los días.
     - En el jardín hay alguien que no huele nada. Todavía.
   dice:
+    - {cara: preocupado}
     - No te comas esa nariz. Toca la zanahoria y luego toca al muñeco de nieve.
 
 poner_bufanda:
@@ -200,6 +211,7 @@ coger_regalo_morado:
   pistas:
     - Una bañera sin agua ya no puede esconder nada.
   dice:
+    - {cara: contento}
     - ¿Ya no hay agua? ¡Pues coge el regalo morado de la bañera! Y sin mojarte los calcetines.
 
 usar_baston:
@@ -229,6 +241,7 @@ pedir_baston:
   repite: true
   donde: salon
   pistas:
+    - {cara: preocupado}
     - El tapón está muy hondo. Hace falta un brazo más largo. O un abuelo.
     - En el salón descansa alguien que tiene un bastón y no piensa usarlo.
   dice:
@@ -241,6 +254,7 @@ mirar_al_bano:
   repite: true
   donde: bano
   pistas:
+    - {cara: preocupado}
     - Alguien ha preparado un baño y no se ha bañado nadie. Muy sospechoso.
     - Busca en el baño, debajo de la espuma. Hay algo que no es un patito.
   dice:
@@ -268,6 +282,7 @@ mirar_a_siro:
     - Hay alguien capaz de dormir encima del hielo. Y no es el abuelo.
     - Mira en la piscina. Siro abraza algo que no es una manta.
   dice:
+    - {cara: contento}
     - ¡El regalo rojo está a salvo! Zuco lo ha incubado como si fuera un huevo.
     - Siro duerme en la piscina abrazado a algo azul. Y las mantas no llevan lazo.
 

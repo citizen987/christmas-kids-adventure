@@ -1,6 +1,7 @@
 /**
  * Cómo es cada persona. Alturas de `pierna` y `cuerpo`; medias anchuras de `hombros` y `barriga`; `cabeza`, medio ancho,
  * medio fondo y media altura. Peinados y barbas están en `cabeza.mjs`; la ropa, en `figura.mjs`; y el `gesto` al hablar, en `gestos.mjs`.
+ * `expresivo`: su retrato tiene todas las caras de `rasgos.mjs`.
  */
 import { M, rampa } from '../volumen.mjs';
 
@@ -11,19 +12,19 @@ const VAQUERO = rampa('#46659c');
 
 export const GENTE = {
   aleix: {
-    gesto: 'saluda',
+    gesto: 'saluda', expresivo: true,
     pierna: 7, cuerpo: 9, hombros: 4.6, barriga: 4.4, cabeza: [6.8, 6.2, 6.6], nino: true,
     pelo: tinte('#a87848'), corte: 'flequillo', cejas: '#7c5432', ojos: '#5a3a26',
     ropa: M.rojo, greca: M.blanco, pantalon: VAQUERO, zapato: M.blanco,
   },
   nora: {
-    gesto: 'palmas',
+    gesto: 'palmas', expresivo: true,
     pierna: 7, cuerpo: 9, hombros: 4.4, barriga: 4.8, cabeza: [6.8, 6.2, 6.6], nino: true, pestanas: true,
     pelo: tinte('#a5703f'), corte: 'ondas', lazo: M.rojo, cejas: '#7c5432', ojos: '#4a2e20',
     ropa: M.verde, greca: M.oro, falda: M.rosa, pantalon: M.blanco, zapato: M.rojo,
   },
   roman: {
-    gesto: 'explica',
+    gesto: 'explica', expresivo: true,
     pierna: 9, cuerpo: 14, hombros: 7.6, barriga: 9, cabeza: [6.6, 6.4, 6.8],
     pelo: CANAS, corte: 'corona', barba: 'perilla', cejas: '#6a6470', ojos: '#4a3428', gafas: '#2a2430',
     ropa: M.mostaza, chaleco: M.verde, pantalon: M.carbon, zapato: M.oscura,

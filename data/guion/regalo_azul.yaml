@@ -11,6 +11,7 @@ siro_dormido:
     - yo: Siro, ¿me lo das?
     - {suena: ronquido}
     - Zzz… pelota… zzz… (Siro habla en sueños. Mejor no darle vueltas).
+    - {cara: sorprendido}
     - yo: ¿Su pelota? Estará junto a su cama, en el salón.
   hace: [{marcar: quiere_pelota}]
 
@@ -34,6 +35,7 @@ coge_pelota:
   cuando: {coger: pelota}
   dice:
     - {suena: pito}
+    - {cara: preocupado}
     - La pelota de Siro. Tiene más babas que goma.
   hace: [{dar: pelota}]
 
@@ -41,6 +43,7 @@ pelota_con_siro:
   cuando: {usar: pelota, con: siro}
   dice:
     - {suena: pito}
+    - {cara: contento}
     - yo: ¡Siro, la pelota!
     - {suena: ladrido_siro}
     - ¡Guau! (Siro sale disparado. Las patas van por un lado y Siro, por otro).
@@ -69,6 +72,8 @@ pelota_con_peluson:
 coge_regalo_azul:
   cuando: {coger: regalo_azul}
   dice:
+    - {cara: contento}
     - ¡El regalo azul! Está congelado por un lado y babeado por el otro.
+    - {cara: sorprendido}
     - En el lazo hay un pelo verde. Alguien necesita un peine.
   hace: [{dar: regalo_azul}]

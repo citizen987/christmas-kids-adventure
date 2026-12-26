@@ -457,6 +457,22 @@ test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va 
   expect(await sounds()).toContain('aleteo');
 });
 
+test('el retrato cambia de cara con la frase', async ({ page }) => {
+  await empezar(page);
+  const who = (await page.evaluate(() => window.__juego.characters())).find((c) => c.id === 'aleix')!;
+  await tocar(page, { x: who.x, y: who.y - 10 });
+  const stamp = page.locator('.retrato');
+  const picture = () => stamp.locator('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await expect(stamp).toHaveAttribute('data-cara', 'preocupado');
+  const before = await picture();
+  await page.waitForTimeout(350);
+  await page.getByTestId('dialog').tap();
+  await page.waitForTimeout(350);
+  await page.getByTestId('dialog').tap();
+  await expect(stamp).toHaveAttribute('data-cara', 'sorprendido');
+  await expect.poll(picture).not.toBe(before);
+});
+
 test('quien ha hablado se queda mirando al protagonista y, cuando se va, vuelve a mirar de frente', async ({ page }) => {
   await empezar(page);
   const facing = () => page.evaluate(() => window.__juego.facing('aleix'));

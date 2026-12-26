@@ -5,6 +5,7 @@ nevera:
   repite: true
   dice:
     - {suena: nevera}
+    - {cara: sorprendido}
     - Dentro hay táperes de tres Navidades. Uno ha saludado.
 
 reloj:
@@ -21,6 +22,7 @@ litera:
   repite: true
   dice:
     - {suena: muelles}
+    - {cara: riendo}
     - La de arriba es un barco pirata. La de abajo, el sitio donde caen los calcetines del pirata.
 
 juguetes:
@@ -28,6 +30,7 @@ juguetes:
   repite: true
   dice:
     - {suena: trastos}
+    - {cara: riendo}
     - Está todo recogido. Es decir, está todo en el mismo montón.
 
 cama_doble:
@@ -58,6 +61,7 @@ espejo:
   repite: true
   dice:
     - {suena: brillo}
+    - {cara: contento}
     - ¡Qué cara tan guapa! El espejo también está bien.
 
 vater:
@@ -65,6 +69,7 @@ vater:
   repite: true
   dice:
     - {suena: cisterna}
+    - {cara: riendo}
     - Es el único despacho de la casa con pestillo.
 
 # — Salón y comedor —
@@ -113,6 +118,7 @@ diana:
   repite: true
   dice:
     - {suena: dardo}
+    - {cara: preocupado}
     - El centro está nuevo. La pared de al lado, no tanto.
 
 cuadro_perro:
@@ -120,6 +126,7 @@ cuadro_perro:
   repite: true
   dice:
     - {suena: ronquido}
+    - {cara: riendo}
     - Posó tres horas sin moverse. Estaba dormido.
 
 # — Fuera —
@@ -129,6 +136,7 @@ trineo:
   repite: true
   dice:
     - {suena: trineo}
+    - {cara: riendo}
     - Tiene cero caballos, cero frenos y un tío que dice «yo controlo».
 
 fuente:

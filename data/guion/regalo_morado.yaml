@@ -7,8 +7,11 @@ mira_banera:
   cuando: {tocar: banera}
   si: [{no: {marca: banera_vacia}}]
   dice:
+    - {cara: sorprendido}
     - ¡Un lazo entre la espuma! Es el regalo morado.
+    - {cara: preocupado}
     - Si quito el tapón, se va el agua. Pero está al fondo y no llego.
+    - {cara: contento}
     - Necesito algo largo y con gancho. ¡Como el bastón del abuelo Román!
   hace: [{marcar: quiere_baston}]
 
@@ -17,6 +20,7 @@ mira_banera_otra_vez:
   si: [{no: {marca: banera_vacia}}]
   repite: true
   dice:
+    - {cara: preocupado}
     - El patito vigila el regalo morado. No parpadea nunca. Impone un poco.
 
 mira_banera_vacia:
@@ -40,14 +44,18 @@ baston_sin_permiso:
   si: [{no: {marca: baston_permiso}}]
   repite: true
   dice:
+    - {cara: preocupado}
     - Es el bastón del abuelo Román. Sin permiso no, que luego anda buscándolo… sin bastón.
 
 roman_permiso:
   cuando: {hablar: roman}
   si: [{marca: quiere_baston}]
   dice:
+    - {cara: contento}
     - yo: ¡Abuelo! ¿Me dejas tu bastón?
+    - {cara: sorprendido}
     - No estaba dormido. Estaba revisando los párpados por dentro.
+    - {cara: contento}
     - Cógelo, está en nuestro cuarto. Yo hoy no pienso ir a ninguna parte.
   hace: [{marcar: baston_permiso}]
 
@@ -56,6 +64,7 @@ roman_despues_del_bano:
   si: [{marca: banera_vacia}]
   repite: true
   dice:
+    - {cara: riendo}
     - Mi bastón huele a champú de fresa. Ahora es el más limpio de la familia.
 
 baston_con_banera:
@@ -64,6 +73,7 @@ baston_con_banera:
     - {suena: plop}
     - Engancho la cadena, tiro y… ¡plop!
     - {suena: desague}
+    - {cara: riendo}
     - ¡Glu, glu, GLUUUB! El desagüe ronca igualito que el abuelo.
     - "Dejo el bastón a secar. El abuelo no se ha movido en toda la mañana: hay tiempo."
   hace: [{quitar: baston}, {marcar: banera_vacia}]
@@ -73,6 +83,7 @@ baston_con_roman:
   cuando: {usar: baston, con: roman}
   repite: true
   dice:
+    - {cara: contento}
     - Quédatelo un rato, {hero}. Para no moverme no me hace falta.
 
 baston_con_perros:
@@ -92,6 +103,7 @@ galleta_con_banera:
   cuando: {usar: galleta, con: banera}
   repite: true
   dice:
+    - {cara: riendo}
     - Mojar la galleta, sí. En leche. No en champú.
 
 pelota_con_banera:
@@ -103,6 +115,8 @@ pelota_con_banera:
 coge_regalo_morado:
   cuando: {coger: regalo_morado}
   dice:
+    - {cara: contento}
     - ¡El regalo morado! Está empapado y huele a fresa.
+    - {cara: sorprendido}
     - Hay un pelo verde en el lazo. Y este está limpísimo.
   hace: [{dar: regalo_morado}]
