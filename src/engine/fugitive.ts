@@ -25,7 +25,7 @@ export class Fugitive {
     const { from, path } = who.flees!;
     // Si ya se ha estado en su escondite, no hay nada que esconder.
     this.runaway = new Runaway(from, session.discovered(who) ? [] : [...path, who]);
-    this.shadow = scene.add.image(from.x, from.y, 'atlas', 'efecto/sombra').setAlpha(0);
+    this.shadow = scene.add.image(from.x, from.y, 'atlas', 'efecto/sombra_pies').setAlpha(0);
     this.image = scene.add.image(from.x, from.y, 'atlas', 'efecto/bola_1').setOrigin(0.5, 1).setAlpha(0);
     for (const thing of [this.image, this.shadow]) lighting.add(thing, from);
   }

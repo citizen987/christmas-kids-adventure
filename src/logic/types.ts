@@ -17,7 +17,7 @@ export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
 export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing; roams?: number; touched?: Touched }
 /** Cómo responde un personaje al tocarlo, antes de que se llegue hasta él. */
-export interface Touched { /** En vez de su voz. */ sound?: string; /** No se vuelve a mirar: duerme o disimula. */ still?: boolean }
+export interface Touched { /** En vez de su voz. */ sound?: string; /** No se vuelve a mirar: duerme o disimula. */ still?: boolean; /** Se hace pasar por un mueble: no se le resalta. */ blends?: boolean }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
 export interface Thing extends Point {
   /** Dibujo, si no es el que le toca por su nombre. */

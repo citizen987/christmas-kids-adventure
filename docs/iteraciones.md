@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 65 — Personajes que saltan a la vista (1.11.0)
+
+**Entregado**
+
+- Todos los personajes llevan un borde claro muy fino que los despega del suelo, y una sombra más oscura bajo los pies.
+- El Pelusón, mientras dice que es un cojín, no lo lleva: no se le delata.
+
+**Para probar**
+
+- Andar con Nora de espaldas por el salón y el comedor. ¿Se la ve de un vistazo?
+- ¿El borde es discreto o parece una pegatina?
+- Ir a la cabaña antes de hablar con el Pelusón. ¿Sigue pasando por cojín?
+
 ## Iteración 64 — Una postal al compartir (1.10.2)
 
 **Entregado**

@@ -7,6 +7,7 @@ import { facingFor, follow } from '../logic/world/facing.ts';
 import { Stroll } from '../logic/world/stroll.ts';
 import { calm } from '../motion.ts';
 import { hop } from './hop.ts';
+import { Rim } from './rim.ts';
 import { Skate } from './skate.ts';
 
 const STEP_SECONDS = 0.14;
@@ -35,6 +36,7 @@ const HALF = 9;
 export class Actor {
   readonly sprite: Phaser.GameObjects.Sprite;
   private readonly shadow: Phaser.GameObjects.Image;
+  private readonly rim: Rim;
   private readonly blinkOffset: number;
   /** Cómo tiene que acabar, si está cambiando. */
   private next: Placement | null = null;
@@ -62,11 +64,17 @@ export class Actor {
     this.look = at.look ?? at.id;
     this.home = at;
     this.roam();
-    this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra');
+    this.shadow = scene.add.image(at.x, at.y, 'atlas', 'efecto/sombra_pies');
     this.sprite = scene.add.sprite(at.x, at.y, 'atlas', `personaje/${this.look}/down/0`).setOrigin(0.5, 1);
+    this.rim = new Rim(scene, this.sprite);
     this.blinkOffset = at.x * 0.023 + at.y * 0.038;
     this.place(at);
     this.fade(at.hidden ? 0 : 1);
+  }
+
+  /** Lo que se atenúa con la luz de la estancia. */
+  get lit(): (Phaser.GameObjects.Image | Phaser.GameObjects.Sprite)[] {
+    return [this.sprite, this.rim.image];
   }
 
   /** Altura real del personaje, sin el margen vacío de su dibujo. */
@@ -223,6 +231,7 @@ export class Actor {
   private show(look: string, n: number): void {
     const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
     this.sprite.setFrame(`personaje/${look}/${view}/${n}`).setFlipX(this.facing === 'left');
+    this.rim.follow(!this.home.touched?.blends);
   }
 
   private pose(time: number, walking: boolean, talking: boolean): number {

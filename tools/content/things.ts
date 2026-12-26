@@ -44,8 +44,8 @@ export class ThingReader {
 
 /** Qué hace un personaje al tocarlo. */
 export function readTouched(node: Node, sounds: SoundReader): Touched {
-  const { suena, quieto } = node.fields(['suena', 'quieto']);
-  return { ...(!suena.missing && { sound: sounds.one(suena) }), ...(!quieto.missing && quieto.flag() && { still: true }) };
+  const { suena, quieto, disimula } = node.fields(['suena', 'quieto', 'disimula']);
+  return { ...(!suena.missing && { sound: sounds.one(suena) }), ...(!quieto.missing && quieto.flag() && { still: true }), ...(!disimula.missing && disimula.flag() && { blends: true }) };
 }
 
 /** Desde dónde y por dónde corre a esconderse alguien. */

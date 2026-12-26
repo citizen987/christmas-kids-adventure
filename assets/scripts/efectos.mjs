@@ -80,6 +80,13 @@ export const efectos = () => ({
     for (let i = 3; i < c.data.length; i += 4) if (c.data[i]) c.data[i] = 80;
     return c;
   })(),
+  /** La de los personajes. Más oscura donde se pisa: así se ven apoyados. Sin pasarse, o se come los zapatos. */
+  sombra_pies: (() => {
+    const c = new Lienzo(22, 9);
+    c.ellipse(10.5, 4, 10.5, 4, P.linea);
+    for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) if (c.alpha(x, y)) c.px(x, y, P.linea, ((x - 10.5) / 7.5) ** 2 + ((y - 4) / 2.6) ** 2 <= 1 ? 115 : 70);
+    return c;
+  })(),
   /** Luz del fuego en el suelo, en tres anillos. */
   resplandor: (() => {
     const c = new Lienzo(80, 68);

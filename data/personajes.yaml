@@ -109,4 +109,4 @@ peluson:
       dibujo: peluson_sentado
     - si: [{no: {saludado: peluson}}] # «Soy un cojín».
       dibujo: peluson_cojin
-      al_tocarlo: {suena: pito, quieto: true} # Un cojín con pito. Muy normal.
+      al_tocarlo: {suena: pito, quieto: true, disimula: true} # Un cojín con pito. Muy normal.

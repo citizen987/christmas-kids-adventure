@@ -102,7 +102,7 @@ export class WorldScene extends Phaser.Scene {
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);
-      this.lighting.add(actor.sprite, c);
+      for (const image of actor.lit) this.lighting.add(image, c);
       const bubble = this.add.image(actor.sprite.x, 0, 'atlas', 'efecto/globo').setDepth(10_000);
       this.bubbles.set(c.id, bubble);
     }
@@ -304,7 +304,7 @@ export class WorldScene extends Phaser.Scene {
       const at = { x: actor.sprite.x, y: actor.sprite.y - 3 };
       actor.known = session.discovered(c);
       actor.goTo(c, Math.hypot(c.x - at.x, c.y - at.y) <= WALK_MAX && session.world.clearLine(at, c, true));
-      this.lighting.add(actor.sprite, c);
+      for (const image of actor.lit) this.lighting.add(image, c);
     }
   }
 

@@ -45,6 +45,7 @@ Tres reglas mantienen las piezas separadas:
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | | `goal`, `mark` | Adónde va el protagonista: resplandor en lo que se ha tocado o círculo en el suelo, con su animación |
+| | `rim` | El borde claro que despega a los personajes del suelo |
 | | `glow`, `silhouette` | El resplandor, hecho a partir de la silueta de cualquier dibujo; leer esa silueta del atlas |
 | | `shine` | Las chispas de lo que se coge o tiene algo nuevo. Dónde y cuándo salen lo decide `logic/view/shine` |
 | | `hop`, `dust`, `snowfall` | Saltito de lo que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
@@ -110,7 +111,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - Un mueble que se mueve lleva `ritmo` en `mobiliario.yaml` y una tira de dibujos en `assets/graficos/animacion/`, del ancho del mueble cada uno; el primero es el mueble quieto. Son ocho, o más si la repetición se notaría (la bañera tiene 24). Las llamas, el vapor y las luces los pinta `muebles/animado.mjs`, y la espuma, `muebles/espuma.mjs`, sobre el modelo ya hecho, así que cada mueble se calcula una sola vez. `engine/ambient.ts` pasa los dibujos, solo de lo que está en pantalla.
 - Un mueble que enseña cómo cambia lleva `al_cambiar` y una tira en `assets/graficos/cambio/`, que pasa una sola vez al ponerse así durante la partida. La lleva `engine/changes.ts`; la escena espera a que acabe para colocar los objetos. La de la bañera la dibuja `muebles/desague.mjs`.
 - `personajes/gente.mjs` dice cómo es cada persona; `cabeza` y `figura` la modelan; `retrato` saca su cara para los diálogos (`assets/graficos/retrato/`) y `rasgos` le dibuja ojos, cejas y boca, con cada expresión de las que lleve en `caras`, en `gente`. El Pelusón y los perros tienen las suyas en `retrato-peluson` y `retrato-perros`. Los perros están en `perros` y el Pelusón, en `peluson`. Todos comparten la cámara de `camara`. Los niños tienen otra hoja, `<nombre>_patinando`, con las posturas de `patinaje` en el sitio de las siete de siempre; el motor la usa sola sobre el hielo. Para sentar a alguien, su `dibujo` es `<nombre>_sentado`, o `<nombre>_en_silla` si es un perro.
-- `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
+- `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. Ahí saca también el borde claro de cada fotograma de los personajes (`borde/…`), que no está en ningún PNG. El atlas no se guarda en el repositorio.
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
 - `vinetas.mjs` monta las viñetas de la hoja del caso (`assets/graficos/vineta/`) con los PNG ya guardados de personajes, muebles y objetos. Se rehacen con cada `npm run assets`.

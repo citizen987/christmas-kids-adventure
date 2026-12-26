@@ -275,3 +275,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Medido:** entre dos tandas de capturas iguales cambiaban 38 imágenes de 42; con el reloj parado, casi siempre ninguna y, en el peor caso visto, unas cinco. Las capturas eran casi todo el peso del repositorio.
 **Alternativas:** quitar pruebas o hacer solo parte (se colaría algo roto); comparar imágenes con más margen (la nieve cambia tanto como una mejora de verdad); borrar las capturas viejas del historial (obliga a reescribirlo); cuatro a la vez también en GitHub (se probó: la máquina se satura y fallan pruebas que están bien).
 **Coste:** la partida completa dura dos minutos y marca el mínimo.
+
+## 40. Un borde crema a medias para los personajes
+
+**Por qué:** el pelo de Nora y el pelaje de Zuco son del color de la madera, y de espaldas costaba verlos.
+**Cómo:** un píxel crema por fuera del contorno oscuro, al 60 %, menos por debajo, donde está la sombra. La sombra es más oscura donde se pisa.
+**Comparado:** seis variantes con cinco personajes sobre los suelos de verdad. Con el borde entero parecían pegatinas; con menos de la mitad se perdía en la madera; una sombra muy oscura se comía los zapatos.
+**Alternativas:** cambiar el pelo de Nora (ya es ella); pintarlo en cada PNG (saldría también en retratos, viñetas y postal); calcularlo en el móvil como el resplandor (más trabajo para él).
+**Coste:** el atlas pesa 26 KB más.
