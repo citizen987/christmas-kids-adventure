@@ -5,7 +5,8 @@ coleccion: regalos
 # Desde cuándo se puede mirar.
 si: [{alguna: [{vista: inicio.nota}, {coleccion: [regalos, 1]}]}]
 
-# De cada uno: qué se dice al principio, desde cuándo se sabe dónde está (y la cara o el mueble que lo tiene) y qué se dice al recuperarlo.
+# De cada uno: qué se dice al principio, desde cuándo se sabe dónde está (y la cara o el mueble que lo tiene),
+# qué se dice cuando ya se puede coger y qué se dice al recuperarlo.
 objetos:
   regalo_rojo:
     perdido: Sin noticias. Alguien huele a galleta.
@@ -13,6 +14,7 @@ objetos:
       si: [{alguna: [{vista: regalo_rojo.zuco_sentado}, {vista: regalo_rojo.zuco_huele}, {marca: zuco_se_aparta}]}]
       personaje: zuco
       texto: Zuco lo usa de cojín. No admite quejas.
+    libre: Zuco se ha levantado. Corre, que el sitio sigue caliente.
     recuperado: Recuperado. Un poco aplastado.
   regalo_azul:
     perdido: Sin noticias. Pero hace frío por ahí.
@@ -20,6 +22,7 @@ objetos:
       si: [{alguna: [{vista: regalo_azul.siro_dormido}, {vista: regalo_azul.siro_huele_pelota}, {marca: siro_se_despierta}]}]
       personaje: siro
       texto: Siro lo abraza dormido. Y no suelta.
+    libre: Siro se ha ido detrás de su pelota. Es tu momento.
     recuperado: Recuperado. Un poco babeado.
   regalo_dorado:
     perdido: Sin noticias. Y mira que brilla.
@@ -27,6 +30,7 @@ objetos:
       si: [{marca: quiere_arreglar}]
       personaje: bruno
       texto: Bruno lo cambia por una nariz y una bufanda.
+    libre: Bruno ha cumplido. El regalo está en la nieve, cogiendo frío.
     recuperado: Recuperado. Se jubila como sombrero.
   regalo_morado:
     perdido: Sin noticias. Quizá esté en remojo.
@@ -34,6 +38,7 @@ objetos:
       si: [{marca: quiere_baston}]
       mueble: banera
       texto: Está en la bañera, bajo la espuma. Sin gorro.
+    libre: La bañera está vacía. Ya no tiene dónde esconderse.
     recuperado: Recuperado. Y más limpio que tú.
 
 # Al pie sale la primera que se cumpla.

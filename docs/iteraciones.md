@@ -1,5 +1,16 @@
 # Registro de iteraciones
 
+## Iteración 34 — El regalo está libre (0.34.0)
+
+**Entregado**
+
+- La hoja del caso tiene una frase para cuando el regalo ya se puede coger y sigue en el suelo. Antes seguía diciendo que lo tenía Zuco, Siro o Bruno.
+- En ese momento, la bañera de la hoja sale vacía.
+
+**Para probar**
+
+- Dar la galleta a Zuco y mirar la hoja antes de coger el regalo.
+
 ## Iteración 33 — Apuntado en el caso (0.33.0)
 
 **Entregado**
