@@ -1,21 +1,94 @@
 # Registro de iteraciones
 
-## Iteración 29 — La carta de los regalos (0.29.0)
+## Iteración 36 — En la pantalla de inicio (0.36.0)
 
 **Entregado**
 
-- Una carta con cuatro sellos. Al descubrir quién guarda un regalo, sale su dibujo y dónde está; al recogerlo, una estrella. Antes, solo una sombra.
-- Se abre desde la pausa o tocando el cartelito de los regalos, que ahora aparece con el primer descubrimiento.
-- Un aviso dice cuándo se apunta algo nuevo.
-- Sustituye a «¿Qué me falta?». Las estancias y los personajes se siguen contando en la pausa.
+- El juego se puede instalar: icono propio, pantalla completa y sin barras. El menú tiene un botón Instalar cuando el navegador lo ofrece.
+- Se juega sin conexión después de la primera visita, instalado o no.
+- Las versiones nuevas llegan solas, sin perder partida ni ajustes y nunca en mitad de una partida.
 
 **Para probar**
 
-- ¿Entienden los niños los sellos sin leer?
-- ¿Descubren que el cartelito se puede tocar?
-- ¿Se echa de menos saber a quién falta por saludar?
+- Instalarlo en Samsung y abrirlo en modo avión.
+- Al publicar la siguiente versión: abrirlo y ver que cambia solo el número del menú.
+- Atrás dentro del juego instalado: a pantalla completa puede hacer falta deslizar antes para que salgan los botones del móvil.
+- En iPhone: Compartir, «Añadir a pantalla de inicio». Allí la partida instalada va aparte de la de Safari.
+
+## Iteración 33 — Apuntado en el caso (0.33.0)
+
+**Entregado**
+
+- Al averiguar dónde está un regalo, un aviso dice que se ha apuntado en la hoja y el cartelito da un respingo. Sale al acabar de hablar y una sola vez por regalo.
+
+**Para probar**
+
+- ¿Se nota el aviso? ¿Hace que abran la hoja?
+
+## Retoque — La frase de la fuente (0.32.1)
+
+- Decía que el agua estaba quieta, pero en el dibujo corre y suena. Ahora la fuente ha salido a la tía Sira, pero al revés.
+
+## Iteración 32 — Sorpresas (0.32.0)
+
+**Entregado**
+
+- Un petirrojo visita el jardín: llega volando, se posa cerca, canta, picotea y da saltitos. Si se le acercan o se le toca, se va; al rato vuelve.
+- Los abetos, setos y arbustos sueltan un puñado de nieve al tocarlos. También la leñera y el árbol pelado.
+- Tres sonidos nuevos: el canto, el aleteo y la nieve que cae.
+- Con «menos movimiento» en el móvil, no hay pájaro ni cae nieve de los árboles.
+
+**Para probar**
+
+- ¿Aparece el pájaro a menudo, o demasiado? ¿Da tiempo a verlo antes de que se vaya?
+- Tocar los árboles: ¿se entiende que cae nieve?
+- ¿Molesta alguno de los sonidos?
+
+**Resultado de la 26:** los personajes con vida gustan. El Pelusón no se asomará: se queda en secreto.
+
+## Iteración 31 — Música del final y muebles que suenan (0.31.0)
+
+**Entregado**
+
+- Una pieza alegre para el final. Entra detrás del «¡Feliz Navidad!», dura unos 50 segundos y da paso a la de la casa.
+- Los 20 muebles que contestan suenan al tocarlos: la puerta de la nevera, las campanadas del reloj, los muelles de las camas, la cisterna, las monedas del sofá…
+- El papel del paquete del Pelusón.
+
+**Para probar**
+
+- El final entero: ¿se nota que es una fiesta? ¿Se hace corta?
+- Tocar muebles por la casa. ¿Se reconoce cada uno? ¿Cuál no pega?
+
+**Resultado de la 28:** la música gusta.
+
+## Iteración 30 — El botón Atrás (0.30.0)
+
+**Entregado**
+
+- El botón o gesto Atrás del móvil ya no se sale del juego: jugando abre la pausa y, en las demás pantallas, hace lo mismo que su botón de volver.
+- Desde el menú sale, como en cualquier página.
+
+**Para probar**
+
+- En el navegador de Samsung y en Chrome: Atrás jugando, en plena conversación y en Ajustes.
+- Varias veces seguidas sin tocar nada: alterna entre pausa y juego. A partir de la quinta el navegador puede salir; la partida queda guardada.
+- En iPhone, deslizar desde el borde izquierdo hace lo mismo.
 
 **Resultado de la 27:** dejar el dedo quieto funciona bien.
+
+## Iteración 29 — El caso de los regalos (0.29.0)
+
+**Entregado**
+
+- Una hoja de detective con los cuatro regalos: qué se sabe de cada uno, la cara de quien lo tiene y un lacre al recuperarlo. Al pie, el sospechoso.
+- Se abre desde la pausa o tocando el cartelito de los regalos, que ahora sale al leer la nota.
+- Sustituye a «¿Qué me falta?». La pausa sigue contando estancias y personajes, sin decir cuáles faltan.
+
+**Para probar**
+
+- ¿Descubren que el cartelito se puede tocar?
+- ¿Les ayuda a decidir a por qué regalo ir?
+- ¿Alguien echa de menos la lista de a quién le falta saludar?
 
 ## Iteración 28 — La música (0.28.0)
 

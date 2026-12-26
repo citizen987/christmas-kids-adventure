@@ -7,6 +7,10 @@ export function menuScreen(o: {
   save: GameState | null; damaged: boolean; persistent: boolean; totalRooms: number;
   /** Personajes de la portada. */
   cover: string[];
+  /** Se está bajando una versión nueva. */
+  updating: boolean;
+  /** Sin él, ahora no se puede instalar. */
+  onInstall?: () => void;
   onContinue: () => void; onNew: () => void; onSettings: () => void;
 }): HTMLElement {
   return el('section', { class: 'pantalla menu', 'data-testid': 'menu' },
@@ -21,6 +25,6 @@ export function menuScreen(o: {
       o.save && button(t('menu.continue'), o.onContinue, 'principal'),
       o.save && el('p', { class: 'detalle' }, t('menu.continueInfo', { name: o.save.heroName, rooms: o.save.visitedRooms.length, total: o.totalRooms })),
       button(t('menu.new'), o.onNew, o.save ? '' : 'principal'),
-      button(t('menu.settings'), o.onSettings),
-      el('p', { class: 'detalle' }, t('menu.version', { version: __APP_VERSION__ }))));
+      o.onInstall ? el('div', { class: 'pareja' }, button(t('menu.settings'), o.onSettings), button(t('menu.install'), o.onInstall)) : button(t('menu.settings'), o.onSettings),
+      el('p', { class: 'detalle' }, o.updating ? t('menu.updating') : t('menu.version', { version: __APP_VERSION__ }))));
 }

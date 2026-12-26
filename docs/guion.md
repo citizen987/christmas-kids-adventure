@@ -87,6 +87,13 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 - No se puede perder ni quedarse atascado. Un objeto mal usado da una respuesta graciosa.
 - Pocos objetos a la vez en el inventario: tres si se va regalo a regalo, cuatro si se empiezan todos.
 
+## El caso de los regalos
+
+La hoja del detective, en `data/caso.yaml`. Resume lo que ya se sabe, con tres frases por regalo: sin noticias, descubierto y recuperado.
+
+- **El sospechoso** va al pie: «El Pelusón. Dice que no ha sido. Nadie le había preguntado». Con los cuatro regalos, se habla de sus huellas. Cuando confiesa: «Caso cerrado. El culpable se queda a comer».
+- El regalo morado no lo tiene nadie: sale la bañera.
+
 ## Opcional, para alargar
 
 - **Diez pelusas verdes** por la casa y el jardín, en `pelusas.yaml`. Se pueden coger desde el principio. Después del final, el Pelusón las pide y con ellas hace un **Pelusín**, que se queda a su lado en el comedor. Damián se queda sin cuadrar las sillas otra vez: doce para once. El otro niño dice en qué estancia queda alguna.

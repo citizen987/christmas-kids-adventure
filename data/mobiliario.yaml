@@ -5,6 +5,8 @@
 #   ambiente: lo que se oye al acercarse. al_pasar: lo que suena al cruzar una puerta. Son nombres de sonidos.yaml.
 #   alfombra: cambia el sonido de los pasos.
 #   resplandor: alumbra el suelo con la luz viva del fuego.
+#   suelta_nieve: al tocarlo se le cae la nieve, con ese sonido.
+#   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
 alfombra_oro: {plano: suelo, alfombra: true}
@@ -58,8 +60,8 @@ chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 sofa_espalda: {base: [rect, 68, 18]}
 cajas: {base: [rect, 36, 14]}
-banco: {base: [rect, 38, 10]}
-trineo: {base: [rect, 38, 10]}
+banco: {base: [rect, 38, 10], posadero: 34}
+trineo: {base: [rect, 38, 10], posadero: 25}
 mesa_comedor: {base: [rect, 104, 40], ritmo: 6}
 # La base de cada asiento decide quién se ve delante: el respaldo, la persona o la mesa.
 silla: {base: [rect, 14, 22]}
@@ -93,18 +95,18 @@ puf: {base: [ellipse, 16, 10]}
 cama_perro: {base: [ellipse, 36, 18]}
 perchero: {base: [ellipse, 10, 7]}
 lampara: {base: [ellipse, 10, 7]}
-farola: {base: [ellipse, 10, 7], ritmo: 3}
-seto: {base: [rect, 56, 16]}
-lenera: {base: [rect, 62, 20]}
+farola: {base: [ellipse, 10, 7], ritmo: 3, posadero: 58}
+seto: {base: [rect, 56, 16], suelta_nieve: nevada, posadero: 32}
+lenera: {base: [rect, 62, 20], suelta_nieve: nevada, posadero: 63}
 fuente: {base: [ellipse, 80, 38], ritmo: 8, ambiente: agua}
-abeto_grande: {base: [ellipse, 22, 12]}
-abeto: {base: [ellipse, 18, 10]}
+abeto_grande: {base: [ellipse, 22, 12], suelta_nieve: nevada, posadero: 98}
+abeto: {base: [ellipse, 18, 10], suelta_nieve: nevada, posadero: 66}
 muneco_nieve: {base: [ellipse, 18, 10]}
 muneco_sin_nada: {base: [ellipse, 18, 10]}
 muneco_con_nariz: {base: [ellipse, 18, 10]}
 muneco_con_bufanda: {base: [ellipse, 18, 10]}
-tocon: {base: [ellipse, 18, 10]}
-arbol_pelado: {base: [ellipse, 9, 7]}
-abeto_pequeno: {base: [ellipse, 16, 9]}
-piedra: {base: [ellipse, 16, 9]}
-arbusto: {base: [ellipse, 24, 12]}
+tocon: {base: [ellipse, 18, 10], posadero: 26}
+arbol_pelado: {base: [ellipse, 9, 7], suelta_nieve: nevada, posadero: 24}
+abeto_pequeno: {base: [ellipse, 16, 9], suelta_nieve: nevada, posadero: 40}
+piedra: {base: [ellipse, 16, 9], posadero: 25}
+arbusto: {base: [ellipse, 24, 12], suelta_nieve: nevada, posadero: 26}

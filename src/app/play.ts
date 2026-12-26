@@ -4,13 +4,12 @@ import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
-import { readLetter } from '../logic/story/letter.ts';
+import { caseSheet, isDiscovery, type CaseSheet } from '../logic/story/casefile.ts';
 import type { Line } from '../logic/story/types.ts';
-import type { Collection } from '../logic/types.ts';
 import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
-import { letterPanel } from '../ui/screens/letter.ts';
+import { casefilePanel } from '../ui/screens/casefile.ts';
 import { pausePanel } from '../ui/screens/pause.ts';
 import type { AppContext } from './context.ts';
 
@@ -25,16 +24,18 @@ const GESTURES: readonly LookGesture[] = ['drag', 'pinch', 'hold'];
 /** Cada cuánto se mira si toca enseñar alguno. */
 const COACH_SECONDS = 0.25;
 
-/** ¿Habla la carta de lo que hay en esta colección? */
-const inLetter = ({ items }: Collection) => game.content.letter.some((l) => items.includes(l.item));
+/** Segundos que dura el sonido del final. Detrás entra la música. */
+const FANFARE = 1.7;
 
 export class Play {
   session: Session | null = null;
   view: GameView | null = null;
   private hud: Hud | null = null;
   private coachTimer = 0;
-  /** De qué objetos de la carta se sabe ya algo. */
-  private noted: string[] = [];
+  /** La hoja del caso tras lo último que pasó. */
+  private sheet: CaseSheet | undefined;
+  /** Hay partida, aunque aún se esté cargando. */
+  active = false;
 
   constructor(private readonly app: AppContext, private readonly haste: number, private readonly onExit: () => void) {}
 
@@ -46,6 +47,7 @@ export class Play {
 
   async start(state: GameState): Promise<void> {
     const { overlay, layer, stage, settings } = this.app;
+    this.active = true;
     overlay.close();
     music.play('casa');
     layer.replaceChildren(el('section', { class: 'pantalla' }, el('p', { class: 'cargando' }, t('game.loading'))));
@@ -54,9 +56,9 @@ export class Play {
       const { startGame } = await import('../engine/game.ts');
       const session = new Session(game, state);
       const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
-      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call(), onOpen: this.openers });
-      this.noteClues(this.hud, state);
+      this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call(), onCase: () => this.showCase(() => overlay.close()) });
       this.showBelongings(this.hud, state);
+      this.sheet = caseSheet(game, state);
       this.view = await startGame({
         parent: stage,
         session,
@@ -100,7 +102,7 @@ export class Play {
         sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
         music: { level: settings.current.music, onLevel: (level) => settings.change({ ...settings.current, music: level }) },
       },
-      onLetter: () => this.showLetter(() => { overlay.close(); this.pause(); }),
+      ...(caseSheet(game, session.state) && { onCase: () => this.showCase(() => { overlay.close(); this.pause(); }) }),
       onResume: () => overlay.close(),
       onRestart: () => overlay.confirm('restart', () => {
         const { hero, heroName } = session.state;
@@ -111,29 +113,10 @@ export class Play {
     }));
   }
 
-  /** La carta de los regalos. */
-  private showLetter(onBack: () => void): void {
-    if (this.session) this.app.overlay.show(letterPanel({ entries: readLetter(game, this.session.state), onBack }));
-  }
-
-  /** Los cartelitos de lo que está en la carta la abren al tocarlos. */
-  private get openers(): Record<string, () => void> {
-    const open = () => { if (!this.paused && !this.hud?.talking) this.showLetter(() => this.app.overlay.close()); };
-    return Object.fromEntries(game.content.collections.filter(inLetter).map(({ id }) => [id, open]));
-  }
-
-  /** Si se acaba de descubrir quién guarda algo, se dice que está apuntado. */
-  private noteClues(hud: Hud, state: GameState): (() => void) | undefined {
-    const known = readLetter(game, state).filter((l) => l.status !== 'unknown').map((l) => l.item);
-    const fresh = known.filter((id) => !this.noted.includes(id) && !state.taken.includes(id));
-    this.noted = known;
-    if (!fresh.length) return undefined;
-    this.showBelongings(hud, state);
-    return () => {
-      hud.toast(t('letter.noted'));
-      sounds.play('carta');
-      for (const c of game.content.collections) if (c.items.some((i) => fresh.includes(i))) hud.bumpCollection(c.id);
-    };
+  /** Enseña qué se sabe de cada regalo. */
+  private showCase(onBack: () => void): void {
+    const sheet = this.session && caseSheet(game, this.session.state);
+    if (sheet && !this.hud?.talking) this.app.overlay.show(casefilePanel(sheet, onBack));
   }
 
   /** Pide ayuda al otro niño. */
@@ -146,7 +129,7 @@ export class Play {
   /** Lo que se lleva encima y lo que se va reuniendo. */
   private showBelongings(hud: Hud, state: GameState): void {
     hud.setInventory(usable(game, state));
-    hud.setCollections(progress(game, state).collections);
+    hud.setCollections(progress(game, state).collections, caseSheet(game, state)?.collection);
   }
 
   private get paused(): boolean {
@@ -163,6 +146,7 @@ export class Play {
     this.view?.destroy();
     this.view = null;
     this.session = null;
+    this.active = false;
     this.hud = null;
   }
 
@@ -188,12 +172,13 @@ export class Play {
           if (!events.some((e) => e.type === 'finished')) sounds.play(treasure ? 'tesoro' : 'objeto');
         });
       }
-      if (event.type === 'gained' || event.type === 'lost') this.showBelongings(hud, session.state);
+      if (['gained', 'lost', 'scene'].includes(event.type)) this.showBelongings(hud, session.state);
       if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
-    const note = this.noteClues(hud, session.state);
-    if (note) after.push(note);
+    const sheet = caseSheet(game, session.state);
+    if (sheet && isDiscovery(this.sheet, sheet)) after.push(() => hud.note(t('game.noted'), sheet.collection));
+    this.sheet = sheet;
     hud.setNudge(session.stuck);
     const next = () => {
       const lines = scenes.shift();
@@ -211,6 +196,7 @@ export class Play {
 
   private showEnding(): void {
     sounds.play('final');
+    music.play('fiesta', FANFARE);
     this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art, party: true });
   }
 }

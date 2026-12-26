@@ -60,7 +60,11 @@ test('capturas', async ({ page }) => {
   await foto(page, '07-cabana');
   await boton(page, 'Pausar').tap();
   await foto(page, '08-pausa');
-  await en(page, 256, 450);
+  await en(page, 94, 652, 'right', ['regalo_rojo'], { flags: ['quiere_arreglar'], seen: ['inicio.nota', 'regalo_azul.siro_dormido'] });
+  await page.getByTestId('collections').getByRole('button').tap();
+  await foto(page, '17-el-caso');
+  // Como antes de la foto: el regalo rojo, otra vez sin encontrar.
+  await en(page, 256, 450, 'down', ['galleta'], { flags: [], seen: ['inicio.nota'], taken: ['galleta'] });
   await foto(page, '11-sala-juegos');
   await en(page, 336, 300, 'right');
   await foto(page, '12-comedor');
@@ -159,9 +163,4 @@ test('capturas', async ({ page }) => {
   await expect(page.getByTestId('dialog')).toBeVisible();
   await page.waitForTimeout(2500);
   await foto(page, '36-walkie');
-  await en(page, 256, 330, 'down', [], { flags: [], taken: ['regalo_rojo'], inventory: ['regalo_rojo'], seen: ['inicio.nota', 'regalo_azul.siro_dormido', 'regalo_morado.mira_banera'], hint: null, finished: false });
-  await page.getByTestId('collections').getByRole('button').tap();
-  await expect(page.getByTestId('letter')).toBeVisible();
-  await page.waitForTimeout(300);
-  await foto(page, '17-carta-regalos');
 });

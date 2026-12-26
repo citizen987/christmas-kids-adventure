@@ -45,7 +45,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | `campana` | Cambiar el volumen; suena ya con el nuevo |
 | `walkie` | Pedir una pista, y el aviso de que se puede pedir |
 | `sacar`, `guardar` | Elegir o soltar un objeto del inventario |
-| `carta`, `pasar` | Empieza un diálogo o se abre la carta de los regalos; se completa o pasa una frase |
+| `carta`, `pasar` | Empieza un diálogo o se abre la hoja del caso; se completa o pasa una frase |
 | `objeto`, `tesoro` | Se consigue un objeto o algo de una colección |
 | `final` | Se termina la partida |
 
@@ -57,7 +57,9 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | Ambiente de un mueble | `ambiente: fuego`, en `mobiliario.yaml` | Chimeneas, fuente, reloj y olla |
 | Ambiente de una zona | `ambiente: viento`, en la estancia que tiene `luz` | Viento en el jardín |
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
-| Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta y el desagüe |
+| Nieve que cae | `suelta_nieve: nevada`, en `mobiliario.yaml` | Árboles, setos y leñera, al tocarlos |
+| El pájaro | `pajaro: {se_posa: trino, se_va: aleteo}`, en `escenario.yaml` | El petirrojo del jardín |
+| Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta, el desagüe, el paquete del Pelusón y todos los muebles que contestan |
 
 - El ambiente de un mueble se oye entero a 30 píxeles y se pierde a 140. Desde otra zona llega apagado.
 - Un ambiente necesita `bucle`; los demás sonidos no pueden llevarlo.
@@ -85,12 +87,13 @@ voz: {tono: sol4, timbre: 1.15, ritmo: 85}
 
 ## La música
 
-Dos piezas compuestas para el juego, con instrumentos de juguete: caja de música, arpa, flauta y xilófono.
+Tres piezas compuestas para el juego, con instrumentos de juguete: caja de música, arpa, flauta y xilófono.
 
 | Pieza | Cómo es | Cuándo |
 |---|---|---|
 | `menu` | Un vals | Portada, protagonistas y Ajustes |
 | `casa` | Tranquila, con ratos casi vacíos y una pausa al final de cada vuelta, para que no canse | Durante la partida |
+| `fiesta` | Alegre y corta | En el final, detrás de su sonido. Suena una vez y vuelve `casa` |
 
 - Va de fondo: por debajo de las voces y de los botones.
 - Baja cuando alguien habla y en el jardín, donde llega desde la casa. En la pausa vuelve a su volumen, porque ahí se elige.
@@ -104,6 +107,7 @@ menu:
   compas: 3              # pulsos en cada compás
   orden: [vals, vuelta]  # las partes, en el orden en que suenan
   descanso: 4            # segundos de silencio antes de repetir
+  luego: casa            # opcional: en vez de repetirse, da paso a otra
   partes:
     vals:
       - con: cajita
@@ -153,4 +157,4 @@ Las pruebas fallan si un botón de una pantalla no tiene sonido.
 
 ## Después
 
-Por decidir: una pieza para el final, y sonidos para los muebles que contestan.
+No queda nada pendiente. Un mueble nuevo que conteste debería llevar su sonido.

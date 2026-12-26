@@ -2,14 +2,17 @@
 # Lo que va entre {llaves} lo rellena el juego.
 app:
   title: Christmas Kids Adventure
+  short: Christmas Kids # Bajo el icono, si se instala.
   subtitle: ¡El Pelusón ha escondido los regalos!
 menu:
   continue: Continuar
   continueInfo: "{name} · Estancias: {rooms} de {total}"
   new: Nueva partida
   settings: Ajustes
+  install: Instalar
   damaged: La partida guardada estaba dañada y no se puede recuperar.
   noStorage: Este navegador no permite guardar. Podrás jugar, pero la partida se perderá al cerrar.
+  updating: Bajando la versión nueva…
   version: Versión {version} · provisional
 hero:
   title: ¿Quién eres?
@@ -44,17 +47,11 @@ pause:
   title: Pausa
   open: Pausar
   resume: Reanudar
-  letter: Ver los regalos
   restart: Reiniciar
   exit: Salir
   rooms: Estancias
   people: Personajes
-# La carta de los regalos.
-letter:
-  title: ¿Dónde están los regalos?
-  unknown: Por descubrir
-  found: ¡A salvo!
-  noted: Apuntado en la carta de los regalos.
+casefile:
   back: Volver
 confirm:
   new:
@@ -74,6 +71,7 @@ game:
   loading: Cargando…
   error: No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.
   picked: "Has cogido: {item}"
+  noted: Apuntado en el caso de los regalos
   inventory: Inventario
   lookFar: Ver la casa desde lejos
   lookNear: Ver de cerca

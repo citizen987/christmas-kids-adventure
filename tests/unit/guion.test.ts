@@ -63,6 +63,7 @@ function build(chapter: string, change: Record<string, (text: Record<string, unk
   for (const f of Object.keys(sources)) if (f.startsWith('guion/') && !/puzle|saludos|respuestas/.test(f)) delete sources[f];
   const rules = sources['juego.yaml'] as Record<string, object>;
   delete rules.colecciones;
+  delete sources['caso.yaml'];
   rules.acompanante = (rules.acompanante as { lugar?: object }).lugar ?? rules.acompanante;
   rules.final = { ...rules.final, imagen: ['peluson'], si: [{ visitada: 'todas' }, { saludado: 'todos' }] };
   const people = sources['personajes.yaml'] as Record<string, Record<string, unknown>>;

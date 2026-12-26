@@ -41,7 +41,8 @@ export class Dust {
     }
   }
 
-  private raise({ x, y }: { x: number; y: number }, side: number): void {
+  /** Una nubecilla ahí mismo. */
+  raise({ x, y }: { x: number; y: number }, side: number): void {
     let puff = this.puffs.find((p) => !p.image.visible);
     if (!puff) this.puffs.push(puff = { image: this.scene.add.image(0, 0, 'atlas', 'efecto/polvo_1'), kind: '', age: 0, side });
     Object.assign(puff, { kind: this.world.isOpen({ x, y }) ? 'nieve' : 'polvo', age: 0, side });

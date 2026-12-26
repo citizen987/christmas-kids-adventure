@@ -162,3 +162,25 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** un walkie-talkie siempre a mano, pistas de vaga a clara y una estrella en la siguiente puerta solo cuando se pide ayuda dos veces. Si alguien se atasca, el walkie avisa pero no habla solo.
 **Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
 **Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.
+
+## 26. Una hoja del caso en vez de «¿Qué me falta?»
+
+**Por qué:** la lista anterior decía a quién saludar y qué visitar, que no hace falta para terminar. Lo que se olvida al dejar el juego a medias es qué regalos quedan y quién los tiene.
+**Cómo:** solo cuenta lo descubierto y no dice qué hacer: de eso se encarga el walkie-talkie. Los huecos se entienden sin leer.
+**Alternativas:** mantener las dos (la pausa no cabe en móviles bajos); una lista de tareas (habría que leerla y quita la gracia de investigar).
+**Coste:** quien quiera saludar a todos ve cuántos le faltan, pero no quiénes.
+
+## 27. Atrás pulsa el botón de volver
+
+**Por qué:** en Android, Atrás es lo primero que se pulsa para cerrar algo, y sacaba del juego.
+**Cómo:** cada pantalla marca su botón de volver con `backButton` y Atrás lo pulsa. Para que el navegador avise, `src/ui/back.ts` guarda cuatro páginas iguales de reserva mientras haya algo que cerrar, y las retira al llegar al menú.
+**Alternativas:** preguntar «¿Seguro que quieres salir?» (el navegador no deja poner texto propio y asusta); `CloseWatcher` (hecho para esto, pero no está en todos los navegadores).
+**Coste:** el navegador decide la última palabra: tras varios Atrás seguidos sin tocar la pantalla puede salir igualmente.
+
+## 28. Cada versión, entera en el móvil
+
+**Por qué:** instalado, el juego tiene que abrirse sin conexión y aun así llegar siempre a la última versión, sin mezclar archivos de dos.
+**Cómo:** `sw.js` guarda cada versión completa y sirve siempre una entera, así que abre al momento también con mala cobertura. La nueva se baja por detrás; cuando está completa, la página se recarga si está en el menú y, si no, al volver a él. Se conservan las tres últimas por si hay otra pestaña con una anterior.
+**Alternativas:** pedir primero la página a internet (con mala cobertura llega la página, que es pequeña, y luego se espera a un juego de 2 MB teniendo uno entero guardado); esperar a que se cierren todas las pestañas (en el móvil casi nunca se cierran); una librería (de terceros, para cien líneas).
+**Salida de emergencia:** poner `OFFLINE = false` en `vite.config.ts` y publicar. En el sitio de `sw.js` queda `tools/pwa/retired.js`, que al abrir el juego con conexión borra lo guardado, se quita y deja la página leyendo de internet. No toca la partida ni otros proyectos del mismo sitio. Hay que dejarlo publicado así, no borrar `sw.js`: un móvil que no lo haya abierto desde entonces aún lo necesita.
+**Coste:** al abrir tras publicar se ve un momento el menú anterior antes de cambiar.

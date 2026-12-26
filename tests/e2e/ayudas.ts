@@ -14,6 +14,7 @@ interface Debug {
   sparks(): number;
   beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
+  bird(): { x: number; y: number } | null;
   facing(id: string): string | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;
@@ -26,8 +27,8 @@ export const test = base.extend<{ consola: void }>({
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(String(e)));
     page.on('console', (m) => {
-      // Aviso del propio Chrome sin GPU, ajeno al juego.
-      if (['error', 'warning'].includes(m.type()) && !m.text().includes('GPU stall')) problems.push(m.text());
+      // Avisos del propio Chrome sin GPU y de Playwright, ajenos al juego.
+      if (['error', 'warning'].includes(m.type()) && !/GPU stall|Service Worker registration blocked/.test(m.text())) problems.push(m.text());
     });
     await use();
     expect(problems, 'consola limpia').toEqual([]);
@@ -54,8 +55,10 @@ export async function cabe(page: Page, cual: string) {
     alto: Math.max(0, s.scrollHeight - s.clientHeight),
     ancho: Math.max(0, s.scrollWidth - s.clientWidth),
     pequenos: [...s.querySelectorAll('button')].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).map((b) => b.textContent),
+    // El botón Atrás del móvil pulsa el de volver.
+    volver: s.querySelectorAll('[data-back]').length,
     mudos: [...s.querySelectorAll<HTMLElement>('button:not([data-sound])')].map((b) => b.textContent),
-  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], mudos: [] });
+  })), cual).toEqual({ alto: 0, ancho: 0, pequenos: [], volver: cual === 'menu' ? 0 : 1, mudos: [] });
 }
 
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;

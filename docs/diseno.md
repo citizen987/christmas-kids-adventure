@@ -63,17 +63,19 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - Tocar un personaje u objeto: acercarse y hablar o recoger.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
+- **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.
 - Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger y los muebles con algo nuevo.
 
 ## Pantallas
 
-- **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
+- **Menú:** Continuar (si hay partida), Nueva partida, Ajustes e Instalar (solo si el navegador lo ofrece). Mientras se baja una versión nueva, lo dice abajo, en el sitio del número de versión.
+- **Instalado:** se abre a pantalla completa, sin barras, de pie o tumbado. Se puede jugar sin conexión desde la primera visita, instalado o no. Cambia de versión solo, en el menú y nunca en plena partida.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, música, borrar partida.
-- **Pausa:** progreso, sonidos, música, Reanudar, Ver los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Pausa:** progreso, sonidos, música, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Vibra si se lleva un rato sin avanzar.
 - **Campanita y nota dorada:** en las puntas del lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos o de la música: normal (dos ondas), suave (una) o nada (un aspa).
-- **Carta de los regalos:** cuatro sellos, uno por regalo. Sin descubrir, una sombra; al ver quién lo guarda, su dibujo con el regalo y la estancia; al recogerlo, el regalo con una estrella. Se abre desde la pausa o tocando el cartelito de los regalos. Lo que hay que hacer no lo dice: eso es cosa del walkie-talkie.
-- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. Sale al encontrar el primero o, en los regalos, al descubrir quién guarda uno: entonces un aviso dice que se ha apuntado en la carta. Las diez pelusas verdes, opcionales, se cuentan igual.
+- **El caso de los regalos:** la hoja del detective. De cada regalo, una frase y un hueco: «?» al principio, la cara de quien lo tiene al descubrirlo y un lacre al recuperarlo. Al pie, el sospechoso. Se abre desde la pausa y tocando el cartelito de los regalos, a partir de leer la nota. Solo cuenta lo ya descubierto: qué hacer lo dice el walkie-talkie. Al averiguar dónde está un regalo sale «Apuntado en el caso de los regalos», después del diálogo y de cualquier otro aviso, y el cartelito da un respingo.
+- **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. El de los regalos sale al leer la nota, con 0/4, y se puede tocar. Las diez pelusas verdes, opcionales, se cuentan igual desde que se encuentra la primera.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
 
 ## Idiomas
@@ -89,7 +91,7 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 | Dónde | Qué es |
 |---|---|
 | Menú | Tapa de un libro de cuentos, ante un pueblo nevado de noche |
-| Protagonista, Ajustes, Pausa | Página del libro, con lazo y marcapáginas |
+| Protagonista, Ajustes, Pausa, El caso | Página del libro, con lazo y marcapáginas |
 | Diálogos, avisos, confirmaciones | Carta con orla de correo aéreo; el retrato es el sello |
 | Estancia, pausa, objetos, avisos breves | Cartel de madera, bola del árbol, cajita, etiqueta de regalo |
 
@@ -117,6 +119,7 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Ambiente vivo:** fuego, velas, vapor, luces del árbol, péndulo, agua de la fuente, farolas y humo se mueven en bucles cortos y lentos, también durante los diálogos. En pausa, todo quieto. Nada parpadea con fuerza: el destello blanco queda reservado para lo que se puede tocar. Fuera nieva y se ve el aliento. Si el móvil pide menos movimiento, no se mueve.
 - **Personajes con vida:** todos respiran, a destiempo. Mientras se escribe su frase, quien habla mueve la boca y hace su gesto: Aleix saluda, Nora y Elisa juntan las manos, Román explica con el brazo, Damián abre los dos, Livia se pone una mano en la cadera, Sira enseña las palmas, Bruno se ríe con las manos en la barriga y el Pelusón levanta las suyas. Los perros mueven la cola y sacan la lengua cuando el protagonista se acerca, y despiertos dan paseos cortos; vuelven a su sitio al verlo venir.
 - **Tras hablar,** cada uno se queda vuelto hacia el protagonista y, cuando este se va, mira otra vez de frente.
+- **Sorpresas del jardín:** un petirrojo se posa de vez en cuando cerca del protagonista y se va si se le acercan o se le toca. Árboles y setos sueltan nieve al tocarlos. Son un regalo: no dan pistas ni hacen falta para nada. El Pelusón no se asoma nunca. Con «menos movimiento», nada de esto.
 - **Todo responde:** el mueble que se toca da un saltito, tenga o no algo que decir; los altos solo se estiran. Al andar se levanta polvo dentro de casa y nieve fuera. Lo que se consigue asoma sobre la cabeza del protagonista y vuela a su hueco o a su cartelito, cuando acaba el diálogo. En el final cae confeti unos segundos. No se dejan huellas: las únicas son las del Pelusón, que son una pista. Con «menos movimiento», nada de esto.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 

@@ -33,7 +33,7 @@ function readPart(node: Node, slots: number, seconds: number, sounds: SoundReade
 }
 
 function readTune(node: Node, sounds: SoundReader): Tune {
-  const t = node.fields(['volumen', 'pulsos', 'compas', 'orden', 'descanso', 'partes']);
+  const t = node.fields(['volumen', 'pulsos', 'compas', 'orden', 'descanso', 'luego', 'partes']);
   const [volume, beats, tempo] = [t.volumen.number(), t.compas.number(), t.pulsos.number()];
   if (!(volume > 0 && volume <= 0.2)) t.volumen.fail('la música va de fondo: entre 0 y 0.2');
   if (!(tempo >= 40 && tempo <= 200)) t.pulsos.fail('tiene que estar entre 40 y 200');
@@ -51,7 +51,8 @@ function readTune(node: Node, sounds: SoundReader): Tune {
   }
   // Diezmilésimas: de sobra para el oído, y ocupa menos.
   const short = (n: number) => Math.round(n * 1e4) / 1e4;
-  return { volume, length: short(length + t.descanso.number()), notes: notes.map((n) => ({ ...n, pitch: short(n.pitch), at: short(n.at), gain: short(n.gain) })).sort((a, b) => a.at - b.at) };
+  const then = t.luego.missing ? undefined : t.luego.one([...TUNES], 'la pieza') as TuneId;
+  return { volume, ...(then && { then }), length: short(length + t.descanso.number()), notes: notes.map((n) => ({ ...n, pitch: short(n.pitch), at: short(n.at), gain: short(n.gain) })).sort((a, b) => a.at - b.at) };
 }
 
 export function compileMusic(file: Node, sounds: SoundReader): Record<TuneId, Tune> {

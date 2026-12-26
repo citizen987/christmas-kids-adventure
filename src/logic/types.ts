@@ -47,6 +47,10 @@ export interface FurnitureDef {
   passing?: string;
   /** Alfombra: cambia el sonido de los pasos. */
   rug?: boolean;
+  /** Suelta nieve al tocarlo, con este sonido. */
+  sheds?: string;
+  /** Un pájaro puede posarse en él, a esta altura. */
+  perch?: number;
 }
 
 /** Todas las medidas van en píxeles del escenario, sin cuadrícula. */
@@ -69,19 +73,22 @@ export interface MapData {
   path: { width: number; lines: [number, number][][] };
   decks: Rect[];
   pool: Rect;
+  /** Lo que suena al posarse y al echar a volar el pájaro del jardín. */
+  bird: { lands: string; leaves: string };
 }
 
 /** Objetos que se cuentan juntos y no ocupan inventario. */
 export interface Collection { id: string; items: string[] }
 
-/** Lo que la carta dice de un objeto escondido. */
-export interface Clue {
-  item: string;
-  /** Dibujo de quien lo guarda, con él. */
-  art: string;
-  room: string;
-  /** Desde cuándo se sabe. */
+/** Hoja que cuenta qué se sabe de cada objeto de una colección. Sus textos: `case.regalo_rojo.lost`, `.found` y `.back`. */
+export interface Casefile {
+  collection: string;
+  /** Desde cuándo se puede mirar. */
   when: Clause[];
+  /** `found`: desde cuándo se sabe quién lo tiene; `art` es su dibujo. */
+  entries: { item: string; found: Clause[]; art: string }[];
+  /** Notas al pie, `case.note.1`…: vale la primera que se cumpla. */
+  notes: Clause[][];
 }
 
 /** Todo el contenido del juego. */
@@ -98,8 +105,7 @@ export interface Content {
   characters: string[];
   items: string[];
   collections: Collection[];
-  /** La carta de los regalos, en su orden. */
-  letter: Clue[];
+  casefile?: Casefile;
   cover: string[];
   story: StoryData;
   sounds: SoundData;

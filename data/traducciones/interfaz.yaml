@@ -4,6 +4,18 @@
   ca: Christmas Kids Adventure
   en: Christmas Kids Adventure
 
+- es: Christmas Kids
+  ca: Christmas Kids
+  en: Christmas Kids
+
+- es: Instalar
+  ca: Instal·la
+  en: Install
+
+- es: Bajando la versión nueva…
+  ca: Baixant la versió nova…
+  en: Getting the new version…
+
 - es: ¡El Pelusón ha escondido los regalos!
   ca: El Pelusón ha amagat els regals!
   en: Pelusón has hidden the presents!
@@ -200,26 +212,6 @@
   ca: Toca per continuar
   en: Tap to continue
 
-- es: Ver los regalos
-  ca: Mira els regals
-  en: See the presents
-
-- es: ¿Dónde están los regalos?
-  ca: On són els regals?
-  en: Where are the presents?
-
-- es: Por descubrir
-  ca: Per descobrir
-  en: Not found yet
-
-- es: ¡A salvo!
-  ca: Fora de perill!
-  en: Safe!
-
-- es: Apuntado en la carta de los regalos.
-  ca: Apuntat a la carta dels regals.
-  en: Noted in the present letter.
-
 - es: Ver la casa desde lejos
   ca: Mira la casa des de lluny
   en: See the house from afar
@@ -235,3 +227,7 @@
 - es: ¿Krrr?
   ca: Krrr?
   en: Krrr?
+
+- es: Apuntado en el caso de los regalos
+  ca: Apuntat al cas dels regals
+  en: Added to the Case of the Presents

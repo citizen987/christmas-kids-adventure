@@ -139,34 +139,26 @@ input {
   background: url('../../../assets/interfaz/caramelo.png') 0 0 / calc(12 * var(--px)) 100%;
 }
 
-/* La carta de los regalos: un sello por cada uno. */
-.sellos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; list-style: none; line-height: 1.15; }
-.sello {
+/* El caso: regalo, lo que se sabe y quién lo tiene. */
+.caso { display: grid; gap: 4px; padding: 0; list-style: none; text-align: left; line-height: 1.1; }
+.caso li { display: grid; grid-template-columns: 32px 1fr 52px; gap: 10px; align-items: center; }
+.quien {
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  height: 112px;
-  margin: 0 auto 4px;
-  max-width: 132px;
-  border: 0 solid transparent;
-  border-image: url('../../../assets/interfaz/sello.png') 6 fill / calc(6 * var(--px)) round;
+  overflow: hidden;
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #8a6a52;
 }
-.sello > .dibujo { grid-area: 1 / 1; }
-.unknown > .sello > .dibujo { filter: brightness(0) opacity(0.3); }
-.found { color: var(--rojo); font-weight: 700; }
-.found > .sello { position: relative; }
-.found > .sello::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: calc(15 * var(--px));
-  height: calc(15 * var(--px));
-  background: url('../../../assets/interfaz/estrella.png') 0 0 / 100% 100%;
-}
-.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+li:not([data-status='back']) > .quien { border: 0 solid transparent; border-image: url('../../../assets/interfaz/marco_madera.png') 8 fill / 8px round; }
+[data-status='back'] > .quien { background: url('../../../assets/interfaz/lacre.png') 50% 50% / 52px 52px no-repeat; }
+.sospechoso { line-height: 1.15; }
+.sospechoso b { color: var(--rojo); }
 
 .secundarios { display: grid; gap: inherit; }
-@media (max-height: 520px) { .panel > .foto { margin-top: 0; padding: 4px; } .foto > .dibujo { zoom: 0.5; } .sello { height: 78px; margin-bottom: 0; } .sello > .dibujo { zoom: 0.75; } .sellos { gap: 4px 10px; } }
+@media (max-height: 520px) { .panel > .foto { margin-top: 0; padding: 4px; } .foto > .dibujo { zoom: 0.5; } .caso { gap: 2px; line-height: 1; } .caso li { grid-template-columns: 32px 1fr auto; gap: 6px; } .quien { zoom: 0.8; } .sospechoso { line-height: 1; } }
 
 /* Con el móvil tumbado, el papel se ensancha y el contenido va en dos columnas. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -176,7 +168,8 @@ input {
   .libro h2 { margin: -28px -36px 0 -32px; }
   .ajuste { gap: 0; }
   .progreso { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
-  .sellos { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  .panel:has(.caso) { width: min(100%, 40em); }
+  .panel > .caso { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
   .secundarios { display: flex; gap: 10px; }
   .secundarios > .boton { flex: 1 1 auto; }
   form.panel { grid-template-rows: auto auto auto 1fr auto; }

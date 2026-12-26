@@ -16,7 +16,9 @@ import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
 import { Snow } from './snow.ts';
+import { Snowfall } from './snowfall.ts';
 import { Soundscape } from './soundscape.ts';
+import { Robin } from './robin.ts';
 import { Sparks } from './sparks.ts';
 import { targetAt, touchables } from './targets.ts';
 import { listenTouches } from './touch.ts';
@@ -37,6 +39,8 @@ export class WorldScene extends Phaser.Scene {
   private snow!: Snow;
   private breath!: Breath;
   private dust!: Dust;
+  private snowfall!: Snowfall;
+  robin!: Robin;
   sparks!: Sparks;
   beacon!: Beacon;
   private marker!: Phaser.GameObjects.Image;
@@ -63,7 +67,9 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
     this.items = new ItemSprites(this, this.lighting);
-    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient);
+    this.dust = new Dust(this, session.world);
+    this.snowfall = new Snowfall(this, this.dust);
+    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);
@@ -76,9 +82,9 @@ export class WorldScene extends Phaser.Scene {
     this.soundscape = new Soundscape(session);
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
-    this.dust = new Dust(this, session.world);
     this.sparks = new Sparks(this);
     this.beacon = new Beacon(this, session);
+    this.robin = new Robin(this, session);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
     const release = listenTouches(parent, {
@@ -111,6 +117,7 @@ export class WorldScene extends Phaser.Scene {
     const at = session.tap(target);
     const touched = target.kind === 'furniture' ? target.index : target.kind === 'floor' && !lens.far ? furniture.drawnAt(point) : undefined;
     if (touched !== undefined) furniture.bounce(touched);
+    if (!lens.far) this.robin.startle(point, lens.zoom, touched === undefined ? undefined : session.world.map.furniture[touched]);
     lens.comeBack(this.focus);
     this.tweens.killTweensOf(this.marker);
     this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
@@ -184,6 +191,8 @@ export class WorldScene extends Phaser.Scene {
     this.snow.update(seconds, view);
     this.breath.update(this.clock, this.hero, this.actors.values());
     this.dust.update(seconds);
+    this.snowfall.update(seconds);
+    this.robin.update(seconds);
     this.sparks.update(seconds);
   }
 

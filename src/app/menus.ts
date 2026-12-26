@@ -8,21 +8,37 @@ import { settingsScreen } from '../ui/screens/settings.ts';
 import type { AppContext } from './context.ts';
 
 export class Menus {
+  private main: HTMLElement | null = null;
+
   constructor(
     private readonly app: AppContext,
     private readonly on: { onContinue: (state: GameState) => void; onNew: (hero: string, name: string) => void },
+    private readonly extras: { updating: () => boolean; onInstall: () => (() => void) | undefined; onMain: () => void },
   ) {}
 
+  /** Lo que ofrece el menú ha cambiado. En otra pantalla, ya saldrá al volver. */
+  refresh(): void {
+    if (this.main?.isConnected) this.paintMain();
+  }
+
   showMain(): void {
+    this.app.overlay.close();
+    music.play('menu');
+    this.paintMain();
+    this.extras.onMain();
+  }
+
+  private paintMain(): void {
     const { saves, overlay, layer, persistent } = this.app;
     const loaded = saves.load();
     const save = loaded.status === 'ok' ? loaded.state : null;
-    overlay.close();
-    music.play('menu');
-    layer.replaceChildren(menuScreen({
+    const install = this.extras.onInstall();
+    layer.replaceChildren(this.main = menuScreen({
       save, damaged: loaded.status === 'damaged', persistent,
       totalRooms: game.content.map.rooms.length,
       cover: game.content.cover,
+      updating: this.extras.updating(),
+      ...(install && { onInstall: () => { install(); this.refresh(); } }),
       onContinue: () => save && this.on.onContinue(save),
       onNew: () => {
         if (!save) return this.showHeroes();

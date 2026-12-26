@@ -5,12 +5,11 @@ import { picture } from '../picture.ts';
 
 export interface CollectionCount { id: string; icon: string; done: number; total: number }
 
-/** `onOpen`: las que además se abren al tocarlas. */
-export function collectionList(counts: CollectionCount[], onOpen: Record<string, () => void>): HTMLElement[] {
+/** El de `openable` es un botón. */
+export function collectionList(counts: CollectionCount[], openable: string | undefined, onOpen: () => void): HTMLElement[] {
   return counts.map(({ id, icon, done, total }) => {
     const props = { class: 'coleccion', 'data-collection': id, 'aria-label': `${t(`collection.${id}`)}: ${done} / ${total}` };
     const content = [picture(`objeto/${icon}`, 2), `${done}/${total}`];
-    const open = onOpen[id];
-    return open ? el('button', { ...props, type: 'button', sound: 'carta', onClick: open }, ...content) : el('p', { ...props, role: 'img' }, ...content);
+    return id === openable ? el('button', { ...props, type: 'button', sound: 'carta', onClick: onOpen }, ...content) : el('p', { ...props, role: 'img' }, ...content);
   });
 }
