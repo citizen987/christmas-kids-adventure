@@ -2,6 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { expect, it } from 'vitest';
 // @ts-expect-error: los scripts de dibujo son JavaScript sin tipos.
+import { alrededores } from '../../assets/scripts/escenario/alrededores.mjs';
+// @ts-expect-error: igual.
 import { escenario } from '../../assets/scripts/escenario/index.mjs';
 // @ts-expect-error: igual.
 import { FOTOGRAMAS } from '../../assets/scripts/muebles/animado.mjs';
@@ -15,6 +17,21 @@ it('el fondo guardado corresponde al mapa actual (si falla: npm run assets)', ()
   const drawn = escenario();
   expect([saved.width, saved.height]).toEqual([drawn.w, drawn.h]);
   expect(Buffer.compare(saved.data, Buffer.from(drawn.data.buffer))).toBe(0);
+}, 30_000);
+
+it('lo de fuera corresponde al mapa y deja libre el escenario (si falla: npm run assets)', () => {
+  const saved = PNG.sync.read(readFileSync('assets/graficos/alrededores.png'));
+  const drawn = alrededores();
+  expect([saved.width, saved.height]).toEqual([drawn.w, drawn.h]);
+  expect(Buffer.compare(saved.data, Buffer.from(drawn.data.buffer))).toBe(0);
+  const { w, h } = compile().map.size;
+  const [mx, my] = [(saved.width - w) / 2, (saved.height - h) / 2];
+  let wrong = 0;
+  for (let y = 0; y < saved.height; y++) for (let x = 0; x < saved.width; x++) {
+    const inside = x >= mx && y >= my && x < mx + w && y < my + h;
+    if ((saved.data[(y * saved.width + x) * 4 + 3] === 0) !== inside) wrong++;
+  }
+  expect(wrong).toBe(0);
 }, 30_000);
 
 it('cada mueble con ritmo tiene su tira de dibujos, y ninguna sobra (si falla: npm run assets)', () => {

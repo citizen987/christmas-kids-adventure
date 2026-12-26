@@ -2,8 +2,8 @@
 import { manchas, ruido } from './lienzo.mjs';
 import { M, cilindro, cojin, dibujo, esfera, tono } from './volumen.mjs';
 
-/** Abeto por pisos: cada uno da sombra al de abajo y guarda nieve por el lado de la luz. */
-const abeto = (w, h, pisos, semilla) => dibujo(w, h, (c) => {
+/** Abeto por pisos: cada uno da sombra al de abajo y guarda nieve por el lado de la luz; más cuanto más `nevado`. */
+export const abeto = (w, h, pisos, semilla, nevado = 0) => dibujo(w, h, (c) => {
   const cx = (w - 1) / 2;
   const tronco = Math.max(4, Math.round(w / 8));
   cilindro(c, Math.round(cx - tronco / 2), h - 12, tronco, 11, M.oscura);
@@ -20,7 +20,7 @@ const abeto = (w, h, pisos, semilla) => dibujo(w, h, (c) => {
         const aguja = ruido(x, Math.floor((j + Math.abs(x - cx) * 0.5) / 2), semilla + k) * 0.22;
         let v = 0.72 - 0.4 * n - 0.38 * abajo + aguja - 0.08;
         if (k > 0 && j < alto * 0.5 && Math.abs(n) < 0.62) v -= 0.22;
-        const nieve = manchas(x + k * 31, y0 + j * 1.6, w / 8, semilla + 7) + (0.5 - abajo) * 0.75 - n * 0.32 > 0.74 && abajo < 0.86;
+        const nieve = manchas(x + k * 31, y0 + j * 1.6, w / 8, semilla + 7) + (0.5 - abajo) * 0.75 - n * 0.32 > 0.74 - nevado && abajo < 0.86;
         c.px(x, y0 + j, nieve ? tono(M.nieve, 0.92 - 0.42 * Math.max(0, n) - abajo * 0.35, x, j) : tono(M.hoja, v, x, j, 0.3));
       }
     }

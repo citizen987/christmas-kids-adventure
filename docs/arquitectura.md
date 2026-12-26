@@ -97,7 +97,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble y de la valla. Lee los PNG ya guardados, así que respeta los retoques a mano.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. Todas las distancias en las que se queda la vista son ampliaciones enteras; solo mientras se pellizca o cambia pasa por valores intermedios.
-- `alrededores.png` es la nieve de fuera del escenario, que asoma al verlo de lejos.
+- `alrededores.png` es lo de fuera del escenario, que asoma al verlo de lejos o al bajar la cámara: el bosque (`alrededores.mjs`) y la calle de detrás del portón (`calle.mjs`). Se guarda con paleta (`paleta-png.mjs`) para que pese menos: caben 256 colores.
 - Cada estancia pertenece a una zona de luz. El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.
 - Personajes, muebles, objetos y valla se ordenan por la altura de su base: lo de más abajo tapa a lo de más arriba. Un objeto encima de un mueble se adelanta lo justo para verse sobre él (`itemDepth`, en `logic/world/things`). Alfombras y cuadros ya van pintados en el fondo.
 - La valla son piezas sueltas (`assets/graficos/valla/`). `logic/world/fence` calcula dónde va cada una a partir de `vallas`; lo usan el motor, para dibujarlas, y `escenario/vallas`, para pintar su sombra en el fondo. Un mueble apoyado en la línea de la valla, como el portón, abre un hueco en ella.

@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { compile } from '../../tools/content/compile.ts';
 import { objetos, efectos } from './efectos.mjs';
 import { alrededores } from './escenario/alrededores.mjs';
+import { pngConPaleta } from './paleta-png.mjs';
 import { escenario } from './escenario/index.mjs';
 import { vallas } from './escenario/vallas.mjs';
 import { iconos } from './iconos.mjs';
@@ -18,12 +19,12 @@ import { muebles } from './muebles/index.mjs';
 const pedidos = process.argv.slice(2);
 const raiz = new URL('../../', import.meta.url);
 let total = 0;
-const guardar = (ruta, dibujo, siempre = false) => {
+const guardar = (ruta, dibujo, siempre = false, png = dibujo.png()) => {
   const id = ruta.split('/').at(-1).replace('.png', '');
   if (!siempre && pedidos.length && !pedidos.includes(id)) return;
   const destino = new URL(ruta, raiz);
   mkdirSync(new URL('.', destino), { recursive: true });
-  writeFileSync(destino, dibujo.png());
+  writeFileSync(destino, png);
   total++;
 };
 
@@ -40,7 +41,8 @@ for (const [grupo, dibujos] of Object.entries(grupos)) {
 }
 // Siempre, porque lleva pintadas las alfombras, los cuadros y la sombra de cada mueble.
 guardar('assets/graficos/escenario.png', escenario(), true);
-guardar('assets/graficos/alrededores.png', alrededores());
+const fuera = alrededores();
+guardar('assets/graficos/alrededores.png', fuera, false, pngConPaleta(fuera));
 
 for (const [id, dibujo] of Object.entries(iconos(grupos.personaje.peluson))) guardar(`public/${id}.png`, dibujo);
 
