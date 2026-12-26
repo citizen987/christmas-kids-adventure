@@ -1,5 +1,9 @@
 # Registro de iteraciones
 
+## Retoque — La frase de la fuente (0.32.1)
+
+- Decía que el agua estaba quieta, pero en el dibujo corre y suena. Ahora la fuente ha salido a la tía Sira, pero al revés.
+
 ## Iteración 32 — Sorpresas (0.32.0)
 
 **Entregado**
@@ -29,8 +33,6 @@
 
 - El final entero: ¿se nota que es una fiesta? ¿Se hace corta?
 - Tocar muebles por la casa. ¿Se reconoce cada uno? ¿Cuál no pega?
-
-**Por decidir:** la frase de la fuente dice que el agua está quieta, pero en el dibujo corre desde la iteración 18.
 
 **Resultado de la 28:** la música gusta.
 

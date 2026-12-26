@@ -136,7 +136,7 @@ fuente:
   repite: true
   dice:
     - {suena: plop}
-    - El agua se ha quedado quieta. Ha ganado al escondite inglés.
+    - Hace dos grados bajo cero y sigue corriendo. Ha salido a la tía Sira, pero al revés.
 
 escalerilla:
   cuando: {tocar: escalerilla}
