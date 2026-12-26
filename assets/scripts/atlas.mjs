@@ -26,8 +26,8 @@ function trozos(grupo, id, png) {
   return VISTAS.flatMap((vista, fila) => Array.from({ length: POSTURAS }, (_, n) => ({ id: `${grupo}/${id}/${vista}/${n}`, png, sx: n * w, sy: fila * h, w, h })));
 }
 
-/** Borde de un píxel que despega a los personajes del suelo: crema y a medias, para que no parezcan pegatinas. */
-const BORDE = [255, 236, 196, 150];
+/** Borde de un píxel que despega a los personajes del suelo: crema y casi transparente, para que no se vea como una línea. */
+const BORDE = [255, 236, 196, 56];
 
 /** El borde de un fotograma, con un píxel más por cada lado. Por debajo no lleva: ahí está la sombra. */
 function borde({ id, png, sx, sy, w, h }) {

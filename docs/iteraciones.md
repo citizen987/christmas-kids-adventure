@@ -1,5 +1,15 @@
 # Registro de iteraciones
 
+## Iteración 66 — Un borde más discreto (1.11.1)
+
+**Entregado**
+
+- El borde claro de los personajes es casi transparente: menos de la mitad que antes. La sombra de los pies se queda igual.
+
+**Para probar**
+
+- Pasear por la casa. ¿Ya no llama la atención?
+
 ## Iteración 65 — Personajes que saltan a la vista (1.11.0)
 
 **Entregado**
@@ -12,6 +22,8 @@
 - Andar con Nora de espaldas por el salón y el comedor. ¿Se la ve de un vistazo?
 - ¿El borde es discreto o parece una pegatina?
 - Ir a la cabaña antes de hablar con el Pelusón. ¿Sigue pasando por cojín?
+
+**Resultado:** el borde destaca demasiado. Se pide más transparente.
 
 ## Iteración 64 — Una postal al compartir (1.10.2)
 
