@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Página suelta y temporal para saber por qué un móvil no vibra. El juego no la usa. Se quita al resolverlo: ver la iteración 51. -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Prueba de vibración</title>
+    <style>
+      body { margin: 0 auto; max-width: 26em; padding: 16px; font: 18px/1.35 sans-serif; color: #fff6e0; background: #141a3a; }
+      h1 { font-size: 1.3em; margin: 0 0 8px; }
+      button { display: block; width: 100%; min-height: 60px; margin: 10px 0; font: inherit; font-weight: 700; color: #fff6e0; background: #a73343; border: 2px solid #e8b04a; border-radius: 12px; }
+      pre { padding: 10px; font-size: 14px; white-space: pre-wrap; background: #26346a; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Prueba de vibración</h1>
+    <p>Con el móvil en la mano, toca cada botón y espera dos segundos. Apunta cuáles se notan.</p>
+    <button data-n="1">1 · Corta</button>
+    <button data-n="2">2 · Como en el juego</button>
+    <button data-n="3">3 · Larga</button>
+    <button data-n="4">4 · Larga, cortada enseguida</button>
+    <button data-n="5">5 · Dos golpes cortados</button>
+    <pre id="datos"></pre>
+    <script>
+      const datos = document.getElementById('datos');
+      const lineas = [];
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      /** Se pide larga y se para a tiempo. */
+      const cut = async (ms) => {
+        const answer = navigator.vibrate(1500);
+        await wait(ms);
+        navigator.vibrate(0);
+        return answer;
+      };
+      const pruebas = {
+        1: () => navigator.vibrate(300),
+        2: () => navigator.vibrate([45, 80, 60]),
+        3: () => navigator.vibrate(1500),
+        4: () => cut(60),
+        5: async () => { const answer = await cut(45); await wait(80); await cut(60); return answer; },
+      };
+      const paint = () => {
+        datos.textContent = [`Sabe vibrar: ${'vibrate' in navigator ? 'sí' : 'no'}`, navigator.userAgent, ...lineas].join('\n');
+      };
+      for (const button of document.querySelectorAll('button')) button.addEventListener('click', async () => {
+        let answer;
+        try { answer = (await pruebas[button.dataset.n]()) ? 'aceptada' : 'rechazada'; } catch (error) { answer = String(error); }
+        lineas.push(`${button.dataset.n}: ${answer}`);
+        paint();
+      });
+      paint();
+    </script>
+  </body>
+</html>
