@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 35 — Cada cosa delante o detrás (0.35.0)
+## Iteración 37 — Cada cosa delante o detrás (0.37.0)
 
 **Entregado**
 
@@ -13,6 +13,19 @@
 - Pasear pegado a la valla de abajo, al portón y a los pilares de los lados.
 - Ponerse delante de una pelusa, y cogerla tocándola aunque quede tapada.
 - ¿Se sigue viendo algo por encima de lo que no debe?
+## Iteración 35 — Retratos con expresión (0.35.0)
+
+**Entregado**
+
+- Aleix, Nora y Román cambian de cara al hablar: contentos, sorprendidos, preocupados o riendo, además de la de siempre.
+- En el guion se escribe `{cara: riendo}` delante de la frase. Hay 77 repartidas, sin cambiar ningún texto.
+
+**Para probar**
+
+- ¿Se distinguen las cuatro caras de un vistazo? ¿Se nota que son los mismos?
+- ¿Alguna no pega con lo que dice?
+- ¿Gustan para hacer al resto de la familia, los perros y el Pelusón?
+
 ## Iteración 34 — El regalo está libre (0.34.0)
 
 **Entregado**

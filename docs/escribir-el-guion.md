@@ -64,6 +64,28 @@ elisa_permiso:                 # nombre, sin repetir en el capítulo
 
 Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntesis no se oye: es narración. Ver [las voces](sonido.md#las-voces).
 
+### Con expresión
+
+`{cara: nombre}` en `dice` o en `pistas` cambia el retrato en la frase que lleva detrás. La siguiente vuelve a la cara de siempre.
+
+```yaml
+  dice:
+    - {cara: sorprendido}
+    - ¡Un lazo entre la espuma! Es el regalo morado.
+```
+
+| Cara | Para |
+|---|---|
+| `contento` | Buenas noticias, premios, un sí |
+| `sorprendido` | Descubrir algo, no creérselo |
+| `preocupado` | Un problema, un reparo, pedir perdón |
+| `riendo` | El remate de un chiste. Pocas, para que haga gracia |
+
+- De momento las tienen Aleix, Nora y Román. En los demás, `npm test` avisa de que falta el dibujo.
+- Si es quien juega o el otro niño, vale para los dos.
+- Se combina con `{suena: …}`, en cualquier orden.
+- Sin nada, la cara normal. Mejor que falte a que sobre: si todas las frases gesticulan, ninguna destaca.
+
 ### Quién habla
 
 - Una frase suelta la dice el personaje que se ha tocado, o quien juega si no hay nadie. Con varios en `con`, también quien juega: para otro, se escribe `bruno: …`.

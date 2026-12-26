@@ -7,6 +7,7 @@
 bruno_trato:
   cuando: {hablar: bruno}
   dice:
+    - {cara: sorprendido}
     - yo: Tío, ese muñeco lleva un regalo dorado de sombrero.
     - Es que sin nariz ni bufanda estaba triste. Mira qué cara.
     - Hagamos un trato. Si le traes una nariz y una bufanda, el regalo es tuyo.
@@ -30,6 +31,7 @@ mira_muneco_listo:
   cuando: {tocar: muneco_nieve}
   repite: true
   dice:
+    - {cara: contento}
     - Nariz, bufanda y chistera. Va más elegante que toda la familia junta.
 
 # La zanahoria.
@@ -48,6 +50,7 @@ bufanda_de_sira:
   si: [{no: {marca: bufanda_permiso}}]
   repite: true
   dice:
+    - {cara: preocupado}
     - Es la bufanda de la tía Sira. Sin permiso no, que es capaz de tener más frío todavía.
 
 sira_permiso:
@@ -101,6 +104,7 @@ bufanda_con_roman:
   cuando: {usar: bufanda, con: roman}
   repite: true
   dice:
+    - {cara: riendo}
     - Gracias, {hero}, pero yo ya llevo la barba.
 
 bufanda_con_peluson:
@@ -112,6 +116,8 @@ bufanda_con_peluson:
 coge_regalo_dorado:
   cuando: {coger: regalo_dorado}
   dice:
+    - {cara: contento}
     - ¡El regalo dorado! Brilla como el diente del abuelo.
+    - {cara: sorprendido}
     - Otro pelo verde en el lazo. A este paso, el Pelusón se queda calvo.
   hace: [{dar: regalo_dorado}]

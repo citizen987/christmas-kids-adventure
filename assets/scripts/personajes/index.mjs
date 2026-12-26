@@ -5,6 +5,7 @@ import { GENTE } from './gente.mjs';
 import { peluson, pelusonSentado, retratoPeluson } from './peluson.mjs';
 import { perros, retratosPerros } from './perros.mjs';
 import { POSTURAS } from './posturas.mjs';
+import { CARAS } from './rasgos.mjs';
 import { retrato } from './retrato.mjs';
 
 /** Una hoja por personaje: filas de frente, de espaldas y de lado; un fotograma por columna. */
@@ -28,4 +29,7 @@ export function personajes() {
 }
 
 /** Caras de los diálogos, con el doble de detalle. */
-export const retratos = () => ({ ...Object.fromEntries(Object.entries(GENTE).map(([id, o]) => [id, retrato(o)])), ...retratosPerros(), peluson: retratoPeluson() });
+export const retratos = () => ({
+  ...Object.fromEntries(Object.entries(GENTE).flatMap(([id, o]) => [[id, retrato(o)], ...(o.expresivo ? Object.keys(CARAS).map((cara) => [`${id}_${cara}`, retrato(o, cara)]) : [])])),
+  ...retratosPerros(), peluson: retratoPeluson(),
+});

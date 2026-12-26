@@ -283,6 +283,8 @@ describe('errores en los datos', () => {
     ['personaje que no existe', 'prueba:\n  cuando: {hablar: elixa}\n  dice: [Hola]', 'guion/puzle.yaml › prueba › cuando › hablar: no existe el personaje «elixa»'],
     ['objeto que no existe', scene('  si: [{tiene: galeta}]\n  dice: [Hola]'), 'no existe el objeto «galeta»'],
     ['condición mal escrita', scene('  si: [{lleva: galleta}]\n  dice: [Hola]'), 'no existe la condición «lleva»'],
+    ['cara que no existe', scene('  dice: [{cara: enfadado}, Hola]'), 'no existe la cara «enfadado»'],
+    ['cara sin frase', scene('  dice: [Hola, {cara: riendo}]'), 'falta la frase que se dice con ella'],
     ['efecto mal escrito', scene('  hace: [{regalar: galleta}]'), 'no existe el efecto «regalar»'],
     ['campo mal escrito', scene('  dise: [Hola]'), '«dise» no se reconoce'],
     ['marca que nadie pone', scene('  si: [{marca: magia}]\n  dice: [Hola]'), 'ninguna escena hace {marcar: magia}'],

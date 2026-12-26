@@ -11,6 +11,7 @@ zuco_sentado:
     - ¡Guau! (Zuco está sentado encima de un regalo rojo).
     - yo: Zuco, ¿me lo das?
     - (Zuco mira la galleta de la mesa. Te mira a ti. Mira la galleta).
+    - {cara: preocupado}
     - yo: Vale. Ya sé cuánto cuesta.
   hace: [{marcar: quiere_galleta}]
 
@@ -35,6 +36,7 @@ galleta_sin_permiso:
   si: [{no: {marca: galleta_permiso}}]
   repite: true
   dice:
+    - {cara: contento}
     - ¡Qué bien huele! Pero es de la abuela Elisa. Primero se pide permiso.
   hace: [{marcar: quiere_galleta}]
 
@@ -42,6 +44,7 @@ elisa_permiso:
   cuando: {hablar: elisa}
   si: [{marca: quiere_galleta}, {no: {tiene: galleta}}, {no: {marca: zuco_se_aparta}}]
   dice:
+    - {cara: preocupado}
     - yo: Abuela, ¿puedo coger la galleta? Es una emergencia.
     - ¿Una emergencia de canela? Son las más serias. Cógela, {hero}.
     - ¿No quieres más? Entonces te pongo solo un poco más.
@@ -60,6 +63,7 @@ galleta_con_zuco:
     - {suena: bocado}
     - ¡Ñam! (De un bocado. Masticar es para otros perros).
     - (Zuco se levanta muy despacio, como si fuera idea suya).
+    - {cara: contento}
     - yo: ¡El regalo rojo! Está calentito.
   hace: [{quitar: galleta}, {marcar: zuco_se_aparta}]
 
@@ -93,6 +97,8 @@ galleta_con_peluson:
 coge_regalo_rojo:
   cuando: {coger: regalo_rojo}
   dice:
+    - {cara: contento}
     - ¡El regalo rojo ya es nuestro! En el lazo hay un pelo verde.
+    - {cara: riendo}
     - Y una marca redonda del culo de Zuco.
   hace: [{dar: regalo_rojo}]

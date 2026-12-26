@@ -5,7 +5,9 @@
 cuatro_regalos:
   cuando: {reunir: regalos}
   dice:
+    - {cara: contento}
     - ¡Los cuatro regalos! Ya están todos. Pero… ¿quién los escondió?
+    - {cara: sorprendido}
     - Hay huellas redondas en la nieve. Van de la fuente a la cabaña.
 
 confesion:
@@ -15,11 +17,14 @@ confesion:
     - ¡Ji, ji! Aquí no hay nadie. Solo un cojín.
     - yo: Los cojines no sudan.
     - Soy un cojín nervioso.
+    - {cara: preocupado}
     - yo: Pelusón… ¿por qué escondiste los regalos?
     - Cada Navidad oigo la fiesta desde aquí. Y nunca hay un paquete para mí.
     - Quería saber qué se siente al tener un regalo. No he abierto ninguno. Bueno, uno lo he olido.
+    - {cara: contento}
     - yo: ¿Y si vienes a comer? En la mesa sobra una banqueta verde.
     - ¡Es la mía! La dejé hace tres años, por si algún día me invitabais.
+    - {cara: riendo}
     - yo: ¡Pues corre al comedor, que la abuela ya está sirviendo!
   hace: [{marcar: invitado}]
 
@@ -30,11 +35,13 @@ a_comer:
   dice:
     - damian: ¡Once sillas y once a comer! ¡Lo sabía! Llevo desde el día 23 diciendo que sobraba una.
     - elisa: ¡A la mesa! He hecho poca cosa. Solo cuatro primeros.
+    - {cara: sorprendido}
     - yo: En mi plato hay un paquete pequeño. Tiene una etiqueta…
 
 coge_paquete:
   cuando: {coger: paquete}
   dice:
+    - {cara: contento}
     - Pone «Para el Pelusón». ¡Se lo doy ahora mismo!
   hace: [{dar: paquete}]
 
@@ -45,6 +52,7 @@ paquete_con_peluson:
     - {suena: envoltorio}
     - (Lo abre muy despacio y guarda el papel. La abuela asiente, orgullosa).
     - ¡Un peine! ¡Es lo más bonito que me han regalado! Y lo único.
+    - {cara: contento}
     - yo: ¡Feliz Navidad, Pelusón!
     - ¡Feliz Navidad! El año que viene no escondo nada. Bueno… el turrón.
   hace: [{quitar: paquete}, {marcar: fin}]
@@ -82,6 +90,7 @@ roman_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: contento}
     - Me siento cerca del pan. La experiencia es un grado, {hero}.
 
 elisa_en_la_mesa:
