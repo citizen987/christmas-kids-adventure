@@ -94,13 +94,29 @@
   border-image: url('../../../assets/interfaz/cartel.png') 7 fill / calc(7 * var(--px)) round;
   visibility: hidden;
 }
-.walkie.avisa .krrr { visibility: visible; }
-@keyframes vibrar {
-  0%, 40%, 100% { transform: none; }
-  5%, 15%, 25%, 35% { transform: rotate(-7deg); }
-  10%, 20%, 30% { transform: rotate(7deg); }
+/* Ondas de la antena mientras llama */
+.ondas {
+  position: absolute;
+  top: calc(-5 * var(--px));
+  left: calc(20 * var(--px));
+  width: calc(11 * var(--px));
+  height: calc(11 * var(--px));
+  background: url('../../../assets/interfaz/ondas.png') 0 0 / 100% 100%;
+  visibility: hidden;
 }
-.walkie.avisa { animation: vibrar 1.6s infinite; }
+.walkie.avisa :is(.krrr, .ondas) { visibility: visible; }
+/* Suena dos veces, «ring, ring», y descansa. */
+@keyframes llamar {
+  0%, 22%, 30%, 52%, 100% { transform: none; }
+  2%, 10%, 18%, 32%, 40%, 48% { transform: translateY(-3px) rotate(-10deg); }
+  6%, 14%, 36%, 44% { transform: translateY(-3px) rotate(10deg); }
+}
+@keyframes emitir {
+  0%, 22%, 30%, 52% { opacity: 1; }
+  25%, 28%, 56%, 100% { opacity: 0; }
+}
+.walkie.avisa { animation: llamar 2.2s infinite; }
+.walkie.avisa .ondas { animation: emitir 2.2s infinite; }
 
 /* Cartelitos bajo la lupa: lo que se va reuniendo */
 .colecciones {

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
 import { newState, type GameState } from '../../src/logic/save/state.ts';
 import { Session, type GameEvent } from '../../src/logic/session.ts';
-import { PATIENCE } from '../../src/logic/story/patience.ts';
+import { PATIENCE, storyProgress } from '../../src/logic/story/patience.ts';
 import { go, said } from './ayudas.ts';
 
 const session = (change: Partial<GameState> = {}) => new Session(game, { ...newState(game, 'nora', 'Copo'), talks: { aleix: 1 }, seen: ['saludos.acompanante_saludo', 'pistas.primera_llamada', 'inicio.nota'], ...change });
@@ -102,10 +102,27 @@ describe('quien se atasca', () => {
     expect(s.stuck).toBe(false);
   });
 
+  it('curiosear no es avanzar: ni muebles, ni saludos, ni pelusas', () => {
+    const s = session({ visitedRooms: game.content.map.rooms.map((r) => r.id) });
+    wait(s, PATIENCE / 2);
+    s.state.seen.push('muebles.reloj', 'saludos.roman_saludo');
+    s.state.taken.push('pelusa_1');
+    expect(wait(s, PATIENCE / 2 + 1)).toBe(1);
+  });
+
+  it('avanzar es coger algo de la historia, estrenar estancia o descubrir dónde hay un regalo', () => {
+    const count = storyProgress(game.content);
+    const { state } = session();
+    const before = count(state);
+    expect(count({ ...state, taken: ['regalo_rojo'] })).toBe(before + 1);
+    expect(count({ ...state, visitedRooms: [...state.visitedRooms, 'cocina'] })).toBe(before + 1);
+    expect(count({ ...state, seen: [...state.seen, 'regalo_rojo.zuco_sentado'] })).toBe(before + 1);
+  });
+
   it('no molesta a quien avanza ni a quien ya ha terminado', () => {
     const s = session();
     wait(s, PATIENCE - 5);
-    go(s, { kind: 'item', id: 'pelusa_1' });
+    s.state.flags.push('quiere_galleta');
     expect(wait(s, PATIENCE - 5)).toBe(0);
     s.state.finished = true;
     expect(wait(s, PATIENCE * 2)).toBe(0);
