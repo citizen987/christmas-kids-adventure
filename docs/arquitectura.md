@@ -23,6 +23,7 @@ Tres reglas mantienen las piezas separadas:
 | | `clauses`, `things` | Condiciones y efectos; lugar y estados de lo que se coloca |
 | | `map`, `story`, `sounds`, `translations`, `compile` | Convertirlos en un solo `Content` |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
+| `tools/pwa/` | `plugin`, `worker`, `retired` | Manifiesto para instalar; `sw.js`, que guarda el juego en el móvil; cómo retirarlo |
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
@@ -54,6 +55,7 @@ Tres reglas mantienen las piezas separadas:
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
 | `src/app/` | `app`, `menus`, `play` | Arranque, menús y partida en pantalla con autoguardado |
+| | `updates`, `install` | Pasar a la versión nueva sin interrumpir; ofrecer instalarlo |
 | | `debug` | Ayudas para las pruebas |
 | `src/motion.ts` | | Si el móvil pide menos movimiento. Todo lo que se mueve por adorno lo consulta |
 
@@ -123,3 +125,5 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 ## Publicación
 
 `.github/workflows/ci.yml` prueba cada subida a `main` y, si todo está en verde, la publica en GitHub Pages. Si algo falla, sigue publicada la versión anterior.
+
+El móvil compara `sw.js` con el publicado al abrir el juego, al volver a él y al salir al menú. Las pruebas de `instalada.spec.ts` publican una versión detrás de otra en un servidor propio; las demás bloquean `sw.js`, para ver siempre lo recién compilado.

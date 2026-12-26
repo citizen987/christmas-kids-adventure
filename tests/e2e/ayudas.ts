@@ -27,8 +27,8 @@ export const test = base.extend<{ consola: void }>({
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(String(e)));
     page.on('console', (m) => {
-      // Aviso del propio Chrome sin GPU, ajeno al juego.
-      if (['error', 'warning'].includes(m.type()) && !m.text().includes('GPU stall')) problems.push(m.text());
+      // Avisos del propio Chrome sin GPU y de Playwright, ajenos al juego.
+      if (['error', 'warning'].includes(m.type()) && !/GPU stall|Service Worker registration blocked/.test(m.text())) problems.push(m.text());
     });
     await use();
     expect(problems, 'consola limpia').toEqual([]);
