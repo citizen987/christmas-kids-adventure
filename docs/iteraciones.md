@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 34 — Cada cosa delante o detrás (0.34.0)
+## Iteración 35 — Cada cosa delante o detrás (0.35.0)
 
 **Entregado**
 
@@ -13,6 +13,16 @@
 - Pasear pegado a la valla de abajo, al portón y a los pilares de los lados.
 - Ponerse delante de una pelusa, y cogerla tocándola aunque quede tapada.
 - ¿Se sigue viendo algo por encima de lo que no debe?
+## Iteración 34 — El regalo está libre (0.34.0)
+
+**Entregado**
+
+- La hoja del caso tiene una frase para cuando el regalo ya se puede coger y sigue en el suelo. Antes seguía diciendo que lo tenía Zuco, Siro o Bruno.
+- En ese momento, la bañera de la hoja sale vacía.
+
+**Para probar**
+
+- Dar la galleta a Zuco y mirar la hoja antes de coger el regalo.
 
 ## Iteración 33 — Apuntado en el caso (0.33.0)
 

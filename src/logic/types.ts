@@ -80,7 +80,7 @@ export interface MapData {
 /** Objetos que se cuentan juntos y no ocupan inventario. */
 export interface Collection { id: string; items: string[] }
 
-/** Hoja que cuenta qué se sabe de cada objeto de una colección. Sus textos: `case.regalo_rojo.lost`, `.found` y `.back`. */
+/** Hoja que cuenta qué se sabe de cada objeto de una colección. Sus textos: `case.regalo_rojo.lost`, `.found`, `.free` y `.back`. */
 export interface Casefile {
   collection: string;
   /** Desde cuándo se puede mirar. */

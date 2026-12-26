@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { boton, cabe, empezar, estado, expect, hablar, leerDialogo, quieto, test, tocar } from './ayudas';
 
 const SAVE = 'christmas-kids-adventure:partida';
+const SETTINGS = 'christmas-kids-adventure:ajustes';
 const guardada = (page: Page) => page.evaluate((k) => localStorage.getItem(k), SAVE);
 
 test('empezar: elegir protagonista, cambiar el nombre y volver atrás', async ({ page }) => {
@@ -564,6 +565,28 @@ test('la última pelusa: el Pelusón hace un Pelusín, que se queda en el comedo
   await expect.poll(() => page.evaluate(() => window.__juego.furniture('pelusin').length)).toBe(1);
   await tocar(page, (await page.evaluate(() => window.__juego.furniture('pelusin')))[0]);
   await expect(page.getByTestId('dialog')).toContainText('guay');
+});
+
+test('la hoja del caso cabe con sus frases más largas en los tres idiomas', async ({ page }, info) => {
+  test.skip(info.project.name !== 'vertical', 'el tamaño lo pone la prueba');
+  await empezar(page);
+  const sizes = [[360, 603], [320, 460], [740, 290]];
+  for (const language of ['es', 'ca', 'en']) {
+    await page.goto('./');
+    await page.evaluate(([save, settings, language]) => {
+      const free = ['quiere_arreglar', 'zuco_se_aparta', 'siro_se_despierta', 'con_nariz', 'con_bufanda', 'banera_vacia'];
+      localStorage.setItem(save, JSON.stringify({ ...JSON.parse(localStorage.getItem(save)!), seen: ['inicio.nota'], flags: free }));
+      localStorage.setItem(settings, JSON.stringify({ ...JSON.parse(localStorage.getItem(settings) ?? '{}'), language, text: 'grande' }));
+    }, [SAVE, SETTINGS, language] as const);
+    await page.reload();
+    await page.locator('.boton.principal').tap();
+    await page.getByTestId('collections').getByRole('button').tap();
+    await expect(page.locator('[data-status="free"]')).toHaveCount(4);
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await cabe(page, 'casefile');
+    }
+  }
 });
 
 // Lo que dejan libre las barras del navegador, de un móvil corriente a uno muy pequeño, de pie y tumbado.
