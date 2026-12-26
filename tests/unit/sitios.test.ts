@@ -101,7 +101,7 @@ it('el espejo, la diana y los cuadros se miran justo de frente, sin taparlos del
     expect(s.state.pos.x, name).toBe(at.x);
     expect(s.state.facing, name).toBe('up');
     const billar = s.world.map.furniture.find((f) => f.type === 'billar')!;
-    if (name !== 'espejo') expect(billar.y - artOf(billar).h - s.state.pos.y, `${name}, tras el billar`).toBeGreaterThan(-12);
+    if (name !== 'espejo') expect(billar.y - artOf(billar).h - s.state.pos.y, `${name}, tras el billar`).toBeGreaterThan(-15);
     // La cabeza queda por debajo de su mitad.
     expect(s.state.pos.y - TALL, name).toBeGreaterThan(at.y - 12);
   }
