@@ -9,8 +9,11 @@ import { escenario } from '../../assets/scripts/escenario/index.mjs';
 import { FOTOGRAMAS } from '../../assets/scripts/muebles/animado.mjs';
 // @ts-expect-error: igual.
 import { POSTURAS } from '../../assets/scripts/personajes/posturas.mjs';
+// @ts-expect-error: igual.
+import { vinetas } from '../../assets/scripts/vinetas.mjs';
 import { compile } from '../../tools/content/compile.ts';
 import { drawnFaces, missingFaces, usedFaces } from '../../tools/content/faces.ts';
+import { drawnVignettes, missingVignettes, usedVignettes } from '../../tools/content/vignettes.ts';
 
 it('el fondo guardado corresponde al mapa actual (si falla: npm run assets)', () => {
   const saved = PNG.sync.read(readFileSync('assets/graficos/escenario.png'));
@@ -63,6 +66,18 @@ it('cada cara del guion está dibujada para quien la pone, ninguna sobra y todas
   expect(drawnFaces().sort()).toEqual([...usedFaces(content).keys()].sort());
   const pictures = readdirSync('assets/graficos/retrato').map((file) => readFileSync(`assets/graficos/retrato/${file}`).toString('base64'));
   expect(new Set(pictures).size).toBe(pictures.length);
+});
+
+it('las viñetas del caso están al día, ninguna sobra y se avisa si falta una (si falla: npm run assets)', () => {
+  const content = compile();
+  expect(missingVignettes(content)).toEqual([]);
+  expect(drawnVignettes().sort()).toEqual([...usedVignettes(content).keys()].sort());
+  expect(missingVignettes(content, drawnVignettes().filter((id) => id !== 'zuco_encima'))).toEqual(['«zuco_encima», en caso.yaml › objetos › regalo_rojo']);
+  for (const [id, { w, h, data }] of Object.entries(vinetas() as Record<string, { w: number; h: number; data: Uint8Array }>)) {
+    const saved = PNG.sync.read(readFileSync(`assets/graficos/vineta/${id}.png`));
+    expect([saved.width, saved.height], id).toEqual([w, h]);
+    expect(Buffer.compare(saved.data, Buffer.from(data)), id).toBe(0);
+  }
 });
 
 it('si falta el dibujo de una cara, dice de quién, cuál y en qué frase', () => {

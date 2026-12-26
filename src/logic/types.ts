@@ -85,8 +85,8 @@ export interface Casefile {
   collection: string;
   /** Desde cuándo se puede mirar. */
   when: Clause[];
-  /** `found`: desde cuándo se sabe quién lo tiene; `art` es su dibujo. */
-  entries: { item: string; found: Clause[]; art: string }[];
+  /** `found`: desde cuándo se sabe dónde está; `art` es su viñeta, `looks` cómo cambia (vale la primera) y `freeArt` la de cuando se puede coger. */
+  entries: { item: string; found: Clause[]; art: string; looks: { when: Clause[]; art: string }[]; freeArt: string }[];
   /** Notas al pie, `case.note.1`…: vale la primera que se cumpla. */
   notes: Clause[][];
 }

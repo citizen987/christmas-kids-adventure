@@ -92,7 +92,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 La hoja del detective, en `data/caso.yaml`. Resume lo que ya se sabe, con cuatro frases por regalo: sin noticias, descubierto, libre y recuperado.
 
 - **El sospechoso** va al pie: «El Pelusón. Dice que no ha sido. Nadie le había preguntado». Con los cuatro regalos, se habla de sus huellas. Cuando confiesa: «Caso cerrado. El culpable se queda a comer».
-- El regalo morado no lo tiene nadie: sale la bañera.
+- **Una viñeta por regalo** enseña dónde está, como se ve al jugar: Zuco sentado encima, Siro abrazado, el muñeco con el regalo de sombrero y la bañera. Cambia con la partida: el muñeco gana la nariz o la bufanda, y cuando el regalo queda libre se ve en el suelo.
 
 ## Opcional, para alargar
 

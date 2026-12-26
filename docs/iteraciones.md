@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 43 — Viñetas en el caso (0.43.0)
+
+**Entregado**
+
+- En la hoja del caso, cada regalo descubierto lleva una viñeta de dónde está, en vez de la cara de quien lo tiene.
+- La viñeta sigue a la partida: el muñeco con la nariz o la bufanda que se le haya puesto, la bañera sin agua, Siro con su pelota y el regalo ya en el suelo.
+
+**Para probar**
+
+- Hablar con Zuco y abrir la hoja: ¿se entiende sin leer dónde está el regalo?
+- Ponerle solo la nariz al muñeco y volver a mirarla.
+- Vaciar la bañera y mirarla antes de coger el regalo.
+
 ## Iteración 42 — Al otro lado de la verja (0.42.0)
 
 **Entregado**

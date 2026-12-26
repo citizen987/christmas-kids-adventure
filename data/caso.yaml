@@ -5,40 +5,53 @@ coleccion: regalos
 # Desde cuándo se puede mirar.
 si: [{alguna: [{vista: inicio.nota}, {coleccion: [regalos, 1]}]}]
 
-# De cada uno: qué se dice al principio, desde cuándo se sabe dónde está (y la cara o el mueble que lo tiene),
-# qué se dice cuando ya se puede coger y qué se dice al recuperarlo.
+# De cada uno: qué se dice al principio, desde cuándo se sabe dónde está, qué se dice cuando ya se puede coger
+# y qué se dice al recuperarlo. Los dibujos son las viñetas de assets/scripts/vinetas.mjs.
 objetos:
   regalo_rojo:
     perdido: Sin noticias. Alguien huele a galleta.
     descubierto:
       si: [{alguna: [{vista: regalo_rojo.zuco_sentado}, {vista: regalo_rojo.zuco_huele}, {marca: zuco_se_aparta}]}]
-      personaje: zuco
+      dibujo: zuco_encima
       texto: Zuco lo usa de cojín. No admite quejas.
-    libre: Zuco se ha levantado. Corre, que el sitio sigue caliente.
+    libre:
+      dibujo: zuco_se_va
+      texto: Zuco se ha levantado. Corre, que el sitio sigue caliente.
     recuperado: Recuperado. Un poco aplastado.
   regalo_azul:
     perdido: Sin noticias. Pero hace frío por ahí.
     descubierto:
       si: [{alguna: [{vista: regalo_azul.siro_dormido}, {vista: regalo_azul.siro_huele_pelota}, {marca: siro_se_despierta}]}]
-      personaje: siro
+      dibujo: siro_abrazado
       texto: Siro lo abraza dormido. Y no suelta.
-    libre: Siro se ha ido detrás de su pelota. Es tu momento.
+    libre:
+      dibujo: siro_con_pelota
+      texto: Siro se ha ido detrás de su pelota. Es tu momento.
     recuperado: Recuperado. Un poco babeado.
   regalo_dorado:
     perdido: Sin noticias. Y mira que brilla.
     descubierto:
       si: [{marca: quiere_arreglar}]
-      personaje: bruno
+      dibujo: muneco_sin_nada
+      estados:
+        - si: [{marca: con_nariz}]
+          dibujo: muneco_con_nariz
+        - si: [{marca: con_bufanda}]
+          dibujo: muneco_con_bufanda
       texto: Bruno lo cambia por una nariz y una bufanda.
-    libre: Bruno ha cumplido. El regalo está en la nieve, cogiendo frío.
+    libre:
+      dibujo: muneco_terminado
+      texto: Bruno ha cumplido. El regalo está en la nieve, cogiendo frío.
     recuperado: Recuperado. Se jubila como sombrero.
   regalo_morado:
     perdido: Sin noticias. Quizá esté en remojo.
     descubierto:
       si: [{marca: quiere_baston}]
-      mueble: banera
+      dibujo: banera_llena
       texto: Está en la bañera, bajo la espuma. Sin gorro.
-    libre: La bañera está vacía. Ya no tiene dónde esconderse.
+    libre:
+      dibujo: banera_vacia
+      texto: La bañera está vacía. Ya no tiene dónde esconderse.
     recuperado: Recuperado. Y más limpio que tú.
 
 # Al pie sale la primera que se cumpla.

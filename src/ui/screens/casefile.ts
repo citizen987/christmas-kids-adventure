@@ -12,7 +12,7 @@ export function casefilePanel({ entries, note }: CaseSheet, onBack: () => void):
         el('span', { role: 'img', 'aria-label': t(`item.${item}`) }, picture(`objeto/${item}`, 2)),
         el('span', {}, t(`case.${item}.${status}`)),
         // La frase ya lo dice: el dibujo es para quien aún no lee.
-        el('span', { class: 'quien', 'aria-hidden': 'true' }, art ? picture(art, 1) : status === 'lost' && '?')))),
+        el('span', { class: 'donde', 'aria-hidden': 'true' }, art ? picture(`vineta/${art}`, 1) : status === 'lost' && '?')))),
       el('p', { class: 'sospechoso' }, el('b', {}, t('case.suspect')), ` ${t(`case.note.${note}`)}`),
       backButton(t('casefile.back'), onBack, 'principal')));
 }

@@ -20,14 +20,18 @@ export function compileCasefile(node: Node, clauses: ClauseReader, texts: Record
     when: clauses.conditions(f.si),
     entries: items.filter((id) => !entries[id].missing).map((id) => {
       const e = entries[id].fields(['perdido', 'descubierto', 'libre', 'recuperado']);
-      const found = e.descubierto.fields(['si', 'personaje', 'mueble', 'texto']);
+      const found = e.descubierto.fields(['si', 'dibujo', 'estados', 'texto']);
+      const free = e.libre.fields(['dibujo', 'texto']);
       texts[`case.${id}.lost`] = e.perdido.text();
       texts[`case.${id}.found`] = found.texto.text();
-      texts[`case.${id}.free`] = e.libre.text();
+      texts[`case.${id}.free`] = free.texto.text();
       texts[`case.${id}.back`] = e.recuperado.text();
-      if (found.personaje.missing === found.mueble.missing) e.descubierto.fail('hace falta «personaje» o «mueble», y solo uno');
-      const art = found.mueble.missing ? `retrato/${clauses.ref(found.personaje, 'personaje')}` : `mueble/${clauses.ref(found.mueble, 'mueble')}`;
-      return { item: id, found: clauses.conditions(found.si), art };
+      const looks = found.estados.list().map((node) => {
+        const { si, dibujo } = node.fields(['si', 'dibujo']);
+        if (si.list().length === 0) node.fail('falta «si»: cuándo está así');
+        return { when: clauses.conditions(si), art: dibujo.text() };
+      });
+      return { item: id, found: clauses.conditions(found.si), art: found.dibujo.text(), looks, freeArt: free.dibujo.text() };
     }),
     notes: notes.map((note, i) => {
       const n = note.fields(['si', 'texto']);

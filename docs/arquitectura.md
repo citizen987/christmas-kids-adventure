@@ -95,6 +95,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `assets/scripts/atlas.mjs`, un complemento de Vite, los junta en una sola imagen al compilar. El atlas no se guarda en el repositorio.
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
+- `vinetas.mjs` monta las viñetas de la hoja del caso (`assets/graficos/vineta/`) con los PNG ya guardados de personajes, muebles y objetos. Se rehacen con cada `npm run assets`.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble y de la valla. Lee los PNG ya guardados, así que respeta los retoques a mano.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. Todas las distancias en las que se queda la vista son ampliaciones enteras; solo mientras se pellizca o cambia pasa por valores intermedios.
 - `alrededores.png` es lo de fuera del escenario, que asoma al verlo de lejos o al bajar la cámara: el bosque (`alrededores.mjs`) y la calle de detrás del portón (`calle.mjs`). Se guarda con paleta (`paleta-png.mjs`) para que pese menos: caben 256 colores.

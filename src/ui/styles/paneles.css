@@ -139,10 +139,10 @@ input {
   background: url('../../../assets/interfaz/caramelo.png') 0 0 / calc(12 * var(--px)) 100%;
 }
 
-/* El caso: regalo, lo que se sabe y quién lo tiene. */
+/* El caso: regalo, lo que se sabe y dónde está. */
 .caso { display: grid; gap: 4px; padding: 0; list-style: none; text-align: left; line-height: 1.1; }
 .caso li { display: grid; grid-template-columns: 32px 1fr 52px; gap: 10px; align-items: center; }
-.quien {
+.donde {
   width: 52px;
   height: 52px;
   display: grid;
@@ -152,13 +152,13 @@ input {
   font-weight: 700;
   color: #8a6a52;
 }
-li:not([data-status='back']) > .quien { border: 0 solid transparent; border-image: url('../../../assets/interfaz/marco_madera.png') 8 fill / 8px round; }
-[data-status='back'] > .quien { background: url('../../../assets/interfaz/lacre.png') 50% 50% / 52px 52px no-repeat; }
+li:not([data-status='back']) > .donde { border: 0 solid transparent; border-image: url('../../../assets/interfaz/marco_madera.png') 8 fill / 8px round; }
+[data-status='back'] > .donde { background: url('../../../assets/interfaz/lacre.png') 50% 50% / 52px 52px no-repeat; }
 .sospechoso { line-height: 1.15; }
 .sospechoso b { color: var(--rojo); }
 
 .secundarios { display: grid; gap: inherit; }
-@media (max-height: 520px) { .panel > .foto { margin-top: 0; padding: 4px; } .foto > .dibujo { zoom: 0.5; } .caso { gap: 2px; line-height: 1; } .caso li { grid-template-columns: 32px 1fr auto; gap: 6px; } .quien { zoom: 0.8; } .sospechoso { line-height: 1; } }
+@media (max-height: 520px) { .panel > .foto { margin-top: 0; padding: 4px; } .foto > .dibujo { zoom: 0.5; } .caso { gap: 2px; line-height: 1; } .caso li { grid-template-columns: 32px 1fr auto; gap: 6px; } .donde { zoom: 0.8; } .sospechoso { line-height: 1; } }
 
 /* Con el móvil tumbado, el papel se ensancha y el contenido va en dos columnas. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -181,7 +181,7 @@ li:not([data-status='back']) > .quien { border: 0 solid transparent; border-imag
   /* Dibujos más pequeños, para que las frases ocupen menos renglones. */
   .caso li { grid-template-columns: 24px 1fr auto; }
   .caso li > [role='img'] { zoom: 0.75; }
-  .caso .quien { zoom: 0.65; }
+  .caso .donde { zoom: 0.65; }
   .libro:has(.caso) { width: calc(100% + 12px); margin: auto -6px; padding: 10px 18px 18px 16px; }
   .libro:has(.caso) h2 { margin: -26px -26px 0 -24px; }
   .panel { gap: 6px; }

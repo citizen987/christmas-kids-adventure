@@ -15,6 +15,7 @@ import { jardin } from './jardin.mjs';
 import { personajes, retratos } from './personajes/index.mjs';
 import { tira } from './muebles/animado.mjs';
 import { muebles } from './muebles/index.mjs';
+import { vinetas } from './vinetas.mjs';
 
 const pedidos = process.argv.slice(2);
 const raiz = new URL('../../', import.meta.url);
@@ -39,6 +40,8 @@ const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado,
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }
+// Siempre también, porque se montan con los dibujos ya guardados.
+for (const [id, dibujo] of Object.entries(vinetas())) guardar(`assets/graficos/vineta/${id}.png`, dibujo, true);
 // Siempre, porque lleva pintadas las alfombras, los cuadros y la sombra de cada mueble.
 guardar('assets/graficos/escenario.png', escenario(), true);
 const fuera = alrededores();

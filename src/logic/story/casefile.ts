@@ -8,7 +8,7 @@ import { COMPANION, type Clause } from './types.ts';
 export type Status = 'lost' | 'found' | 'free' | 'back';
 export interface CaseSheet {
   collection: string;
-  /** `art`, solo si se sabe quién lo tiene y aún no se ha recuperado. */
+  /** `art`, la viñeta: solo si se sabe dónde está y aún no se ha recuperado. */
   entries: { item: string; status: Status; art?: string }[];
   /** Qué nota va al pie, desde 1. */
   note: number;
@@ -26,18 +26,13 @@ export function caseSheet(game: Game, state: GameState): CaseSheet | undefined {
   const companion = game.companionOf(state.hero);
   const now = (when: Clause[]) => holds(castClauses(when, (id) => (id === COMPANION ? companion : id)), context);
   if (!now(casefile.when)) return undefined;
-  const { items, furniture } = game.worldFor(state).map;
-  /** Un mueble sale como está ahora: la bañera, sin agua cuando se ha vaciado. */
-  const current = (art: string) => {
-    const look = furniture.find((f) => art === `mueble/${f.type}`)?.look;
-    return look ? `mueble/${look}` : art.replace(COMPANION, companion);
-  };
+  const { items } = game.worldFor(state).map;
   return {
     collection: casefile.collection,
-    entries: casefile.entries.map(({ item, found, art }) => {
+    entries: casefile.entries.map(({ item, found, art, looks, freeArt }) => {
       if (state.inventory.includes(item)) return { item, status: 'back' };
-      if (items.some((i) => i.id === item && !i.hidden)) return { item, status: 'free', art: current(art) };
-      return now(found) ? { item, status: 'found', art: current(art) } : { item, status: 'lost' };
+      if (items.some((i) => i.id === item && !i.hidden)) return { item, status: 'free', art: freeArt };
+      return now(found) ? { item, status: 'found', art: looks.find((l) => now(l.when))?.art ?? art } : { item, status: 'lost' };
     }),
     note: casefile.notes.findIndex(now) + 1,
   };

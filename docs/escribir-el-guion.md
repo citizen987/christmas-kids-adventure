@@ -125,10 +125,12 @@ Solo valen en escenas con `repite: true` y sin `hace`.
 |---|---|
 | `si` | Desde cuándo se puede mirar |
 | `objetos › … › perdido` | Frase mientras no se sabe nada |
-| `objetos › … › descubierto` | `si`, la frase en `texto` y quién lo tiene: `personaje` o `mueble` |
-| `objetos › … › libre` | Frase cuando ya se puede coger. Se sabe solo, por los `estados` del objeto |
+| `objetos › … › descubierto` | `si`, la frase en `texto` y su viñeta en `dibujo`. Con `estados`, la viñeta cambia (`si` y `dibujo`; vale el primero que se cumpla) |
+| `objetos › … › libre` | `texto` y `dibujo` cuando ya se puede coger. Se sabe solo, por los `estados` del objeto |
 | `objetos › … › recuperado` | Frase cuando ya se lleva encima |
 | `sospechoso › notas` | Frases del pie. Sale la primera cuyo `si` se cumpla; la última no lleva |
+
+Las viñetas se montan en `assets/scripts/vinetas.mjs` con los dibujos del juego. Si falta una, `npm run datos` lo dice.
 
 ## Qué escena sale
 

@@ -21,26 +21,30 @@ describe('la hoja del caso', () => {
     expect(statuses(state({ seen: [], inventory: [gifts[0]] }))?.[0]).toBe('back');
   });
 
-  it.each([['regalo_rojo', 'zuco'], ['regalo_azul', 'siro'], ['regalo_dorado', 'bruno']])('%s: al hablar con quien lo tiene sale su cara', (item, id) => {
+  it.each([['regalo_rojo', 'zuco', 'zuco_encima'], ['regalo_azul', 'siro', 'siro_abrazado'], ['regalo_dorado', 'bruno', 'muneco_sin_nada']])('%s: al hablar con quien lo tiene sale dónde está', (item, id, art) => {
     const s = start();
     s.state.seen.push('inicio.nota');
     go(s, { kind: 'character', id });
     const found = caseSheet(game, s.state)!.entries.filter((e) => e.status === 'found');
-    expect(found).toEqual([{ item, status: 'found', art: `retrato/${id}` }]);
+    expect(found).toEqual([{ item, status: 'found', art }]);
   });
 
   it('el morado no lo tiene nadie: sale la bañera', () => {
-    expect(caseSheet(game, state({ flags: ['quiere_baston'] }))!.entries.at(-1)).toEqual({ item: 'regalo_morado', status: 'found', art: 'mueble/banera' });
+    expect(caseSheet(game, state({ flags: ['quiere_baston'] }))!.entries.at(-1)).toEqual({ item: 'regalo_morado', status: 'found', art: 'banera_llena' });
   });
 
   it.each([
-    ['regalo_rojo', ['zuco_se_aparta'], 'retrato/zuco'], ['regalo_azul', ['siro_se_despierta'], 'retrato/siro'],
-    ['regalo_dorado', ['quiere_arreglar', 'con_nariz', 'con_bufanda'], 'retrato/bruno'], ['regalo_morado', ['quiere_baston', 'banera_vacia'], 'mueble/banera_vacia'],
+    ['regalo_rojo', ['zuco_se_aparta'], 'zuco_se_va'], ['regalo_azul', ['siro_se_despierta'], 'siro_con_pelota'],
+    ['regalo_dorado', ['quiere_arreglar', 'con_nariz', 'con_bufanda'], 'muneco_terminado'], ['regalo_morado', ['quiere_baston', 'banera_vacia'], 'banera_vacia'],
   ])('%s: libre desde que se puede coger hasta que se coge', (item, flags, art) => {
     const entry = (change: Partial<GameState>) => caseSheet(game, state({ flags, ...change }))!.entries.find((e) => e.item === item);
     expect(entry({ flags: flags.slice(0, -1) })?.status).not.toBe('free');
     expect(entry({})).toEqual({ item, status: 'free', art });
     expect(entry({ inventory: [item], taken: [item] })).toEqual({ item, status: 'back' });
+  });
+
+  it.each([['con_nariz', 'muneco_con_nariz'], ['con_bufanda', 'muneco_con_bufanda']])('el muñeco sale como está: %s', (flag, art) => {
+    expect(caseSheet(game, state({ flags: ['quiere_arreglar', flag] }))!.entries[2]).toEqual({ item: 'regalo_dorado', status: 'found', art });
   });
 
   it('el pie cambia con los cuatro regalos y al cerrar el caso', () => {
@@ -70,7 +74,7 @@ describe('la hoja del caso', () => {
       return '';
     };
     expect(problems((c) => { delete c.objetos.regalo_azul; })).toContain('falta «regalo_azul»');
-    expect(problems((c) => { c.objetos.regalo_rojo.descubierto.mueble = 'banera'; })).toContain('y solo uno');
+    expect(problems((c) => { delete c.objetos.regalo_dorado.descubierto.estados[0].si; })).toContain('falta «si»');
     expect(problems((c) => { delete c.sospechoso.notas[0].si; })).toContain('menos la última');
   });
 });
