@@ -1,8 +1,9 @@
 {
   "name": "christmas-kids-adventure",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "private": true,
   "description": "Aventura navideña point and click en 2D, para jugar en familia desde el móvil.",
+  "homepage": "https://citizen987.github.io/christmas-kids-adventure/",
   "type": "module",
   "engines": {
     "node": ">=22.18"

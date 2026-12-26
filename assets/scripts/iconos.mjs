@@ -25,12 +25,7 @@ function icono(hoja, lado, punto) {
     const o = (y * hoja.w + x) * 4;
     if (hoja.data[o + 3] > 200) c.data.set(hoja.data.subarray(o, o + 4), ((y0 + y) * n + x0 + x) * 4);
   }
-  const grande = new Lienzo(lado, lado);
-  for (let y = 0; y < lado; y++) for (let x = 0; x < lado; x++) {
-    const o = (Math.floor(y / punto) * n + Math.floor(x / punto)) * 4;
-    grande.data.set(c.data.subarray(o, o + 4), (y * lado + x) * 4);
-  }
-  return grande;
+  return c.ampliado(lado, lado, punto);
 }
 
 export const iconos = (peluson) => ({

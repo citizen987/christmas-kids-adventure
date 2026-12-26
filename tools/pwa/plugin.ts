@@ -24,8 +24,8 @@ export function manifest() {
   };
 }
 
-/** Sin `offline`, retira de los móviles lo que se hubiera guardado. */
-export function pwa(build: string, offline: boolean): Plugin {
+/** Sin `offline`, retira de los móviles lo que se hubiera guardado. `unused`: lo que se publica pero el juego no usa, que no se guarda. */
+export function pwa(build: string, offline: boolean, unused: string[]): Plugin {
   return {
     name: 'pwa',
     apply: 'build',
@@ -42,7 +42,7 @@ export function pwa(build: string, offline: boolean): Plugin {
       if (!offline) return writeFileSync(join(dir!, 'sw.js'), readFileSync(RETIRED));
       const files = readdirSync(dir!, { recursive: true, withFileTypes: true })
         .filter((f) => f.isFile() && f.name !== 'sw.js')
-        .map((f) => join(f.parentPath, f.name).slice(dir!.length + 1).replaceAll('\\', '/')).sort();
+        .map((f) => join(f.parentPath, f.name).slice(dir!.length + 1).replaceAll('\\', '/')).filter((f) => !unused.includes(f)).sort();
       const head = `const BUILD = ${JSON.stringify(build)};\nconst FILES = ${JSON.stringify(files)};\n`;
       writeFileSync(join(dir!, 'sw.js'), head + readFileSync(WORKER, 'utf8'));
     },

@@ -50,6 +50,13 @@ test('se puede instalar: manifiesto e iconos', async ({ page, site, url }) => {
   expect(installabilityErrors.filter((e) => e.errorId !== 'in-incognito')).toEqual([]);
 });
 
+test('al compartir el enlace sale la postal, que no se guarda en el móvil', async ({ page, site, url }) => {
+  await page.goto(url);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:.*\/postal\.png$/);
+  expect(site.files.has('postal.png')).toBe(true);
+  expect(site.files.get('sw.js')!.toString()).not.toContain('postal.png');
+});
+
 for (const network of ['cortada', 'colgada'] as const) {
   test(`tras la primera visita se juega con la conexión ${network}`, async ({ page, site, url }) => {
     await page.goto(url);

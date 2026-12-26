@@ -1,5 +1,15 @@
 # Registro de iteraciones
 
+## Iteración 64 — Una postal al compartir (1.10.2)
+
+**Entregado**
+
+- Al pasar el enlace por WhatsApp y otras aplicaciones sale una postal con Aleix, el Pelusón y Nora en la nieve, el título y «¡El Pelusón ha escondido los regalos!».
+
+**Para probar**
+
+- Mandar el enlace a un chat y esperar a que salga la postal antes de enviarlo. Si sale sin ella, es que WhatsApp recuerda la de antes: probar añadiendo `?v=2` al final.
+
 ## Iteración 63 — Entregas más rápidas (1.10.1)
 
 **Entregado**

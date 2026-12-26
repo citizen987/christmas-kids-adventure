@@ -101,6 +101,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes e Instalar (solo si el navegador lo ofrece). Mientras se baja una versión nueva, lo dice abajo, en el sitio del número de versión.
 - **Instalado:** se abre a pantalla completa, sin barras, de pie o tumbado. Se puede jugar sin conexión desde la primera visita, instalado o no. Cambia de versión solo, en el menú y nunca en plena partida.
+- **Al compartir el enlace:** una postal con los tres de la portada ante el pueblo nevado, el título y la frase de la portada, en castellano. Lo importante va en el centro, porque a veces se recorta en cuadrado.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, música, vibración, borrar partida.
 - **Pausa:** progreso, sonidos, música, vibración, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, el marco de la siguiente puerta del camino lleva el mismo halo dorado que los objetos. Se apaga al llegar. Si la historia lleva 75 segundos sin avanzar, tiembla con ondas en la antena, como si llamaran, hasta que se contesta o se avanza. Curiosear muebles, saludar o reunir pelusas no cuenta como avanzar.

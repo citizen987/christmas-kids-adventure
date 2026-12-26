@@ -13,6 +13,7 @@ import { iconos } from './iconos.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes, retratos } from './personajes/index.mjs';
+import { postal } from './postal.mjs';
 import { tira } from './muebles/animado.mjs';
 import { muebles } from './muebles/index.mjs';
 import { vinetas } from './vinetas.mjs';
@@ -30,7 +31,7 @@ const guardar = (ruta, dibujo, siempre = false, png = dibujo.png()) => {
 };
 
 /** Solo los muebles colocables: los que figuran en `data/mobiliario.yaml`. */
-const colocables = compile().furniture;
+const { furniture: colocables, cover: portada } = compile();
 const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([id]) => id in colocables));
 
 const decorado = enUso({ ...muebles(), ...jardin() });
@@ -50,6 +51,10 @@ const fuera = alrededores();
 guardar('assets/graficos/alrededores.png', fuera, false, pngConPaleta(fuera));
 
 for (const [id, dibujo] of Object.entries(iconos(grupos.personaje.peluson))) guardar(`public/${id}.png`, dibujo);
+
+// Siempre, como las viñetas.
+const compartir = postal(portada);
+guardar('public/postal.png', compartir, true, pngConPaleta(compartir));
 
 // La interfaz la usa el CSS, no Phaser: va fuera de `graficos/` para que no entre en el atlas.
 for (const [id, dibujo] of Object.entries(interfaz())) guardar(`assets/interfaz/${id}.png`, dibujo);

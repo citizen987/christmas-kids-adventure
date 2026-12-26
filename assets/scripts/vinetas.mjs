@@ -18,9 +18,9 @@ const trozo = (png, x, y, w, h) => {
   PNG.bitblt(png, { data: c.data, width: w, height: h }, x, y, w, h, 0, 0);
   return c;
 };
-const suelto = (ruta) => { const png = leer(ruta); return trozo(png, 0, 0, png.width, png.height); };
+export const suelto = (ruta) => { const png = leer(ruta); return trozo(png, 0, 0, png.width, png.height); };
 /** Un personaje quieto, de frente o de lado. */
-const quieto = (id, vista = 0) => {
+export const quieto = (id, vista = 0) => {
   const png = leer(`personaje/${id}`);
   const [w, h] = [png.width / POSTURAS, png.height / 3];
   return trozo(png, 0, vista * h, w, h);

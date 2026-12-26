@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { atlas } from './assets/scripts/atlas.mjs';
 import { content } from './tools/content/plugin.ts';
+import { share, CARD } from './tools/share/plugin.ts';
 import { pwa } from './tools/pwa/plugin.ts';
 import { defineConfig } from 'vite';
 
-const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+const { version, homepage } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string; homepage: string };
 
 /** Distinta en cada compilación, aunque no cambie el número de versión. */
 const build = `${version}-${Date.now().toString(36)}`;
@@ -15,7 +16,7 @@ const OFFLINE = true;
 export default defineConfig({
   // Rutas relativas: funciona en GitHub Pages sin saber el nombre del repositorio.
   base: './',
-  plugins: [atlas(), content(), pwa(build, OFFLINE)],
+  plugins: [atlas(), content(), share(homepage), pwa(build, OFFLINE, [CARD])],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILD__: JSON.stringify(build), __OFFLINE__: JSON.stringify(OFFLINE) },
   build: {
     target: 'es2022',

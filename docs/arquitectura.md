@@ -26,6 +26,7 @@ Tres reglas mantienen las piezas separadas:
 | | `faces`, `vignettes` | Avisar si falta por dibujar una cara o una viñeta |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
 | `tools/pwa/` | `plugin`, `worker`, `retired` | Manifiesto para instalar; `sw.js`, que guarda el juego en el móvil; cómo retirarlo |
+| `tools/share/` | `plugin` | Título, frase e imagen que salen al compartir el enlace |
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
@@ -113,6 +114,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `assets/interfaz/` tiene los marcos y adornos de los menús. Los usa el CSS, no Phaser: no entran en el atlas y van dentro de la hoja de estilos. Los dibuja `interfaz/`. Los marcos se estiran con `border-image`: las esquinas quedan fijas y el resto se repite.
 - La letra, Jersey 10, viene por npm y va dentro de la hoja de estilos; su licencia se publica en `public/licencias/`. Un test avisa si un texto usa un signo que no tiene.
 - `vinetas.mjs` monta las viñetas de la hoja del caso (`assets/graficos/vineta/`) con los PNG ya guardados de personajes, muebles y objetos. Se rehacen con cada `npm run assets`.
+- `postal.mjs` monta la imagen que sale al compartir el enlace (`public/postal.png`, 1200 × 630) con el paisaje del menú y los personajes de `portada`. No se guarda en el móvil. La dirección publicada está en `homepage`, en `package.json`; si cambia el sitio, hay que cambiarla.
 - `escenario.png` es el fondo entero: suelos, muros, camino, piscina, alfombras, cuadros y la sombra de cada mueble y de la valla. Lee los PNG ya guardados, así que respeta los retoques a mano.
 - El lienzo tiene pocos píxeles y se amplía un número entero de píxeles físicos: queda nítido y gasta poca batería. Todas las distancias en las que se queda la vista son ampliaciones enteras; solo mientras se pellizca o cambia pasa por valores intermedios.
 - `alrededores.png` es lo de fuera del escenario, que asoma al verlo de lejos o al bajar la cámara: el bosque (`alrededores.mjs`) y la calle de detrás del portón (`calle.mjs`). Se guarda con paleta (`paleta-png.mjs`) para que pese menos: caben 256 colores.

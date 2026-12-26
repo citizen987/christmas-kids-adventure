@@ -79,6 +79,25 @@ export class Lienzo {
     }
   }
 
+  /** Otro dibujo encima: lo transparente deja ver lo de debajo y lo que se sale se corta. */
+  encima(other, dx, dy) {
+    for (let y = Math.max(0, -dy); y < Math.min(other.h, this.h - dy); y++) for (let x = Math.max(0, -dx); x < Math.min(other.w, this.w - dx); x++) {
+      const o = (y * other.w + x) * 4;
+      if (other.data[o + 3] > 200) this.data.set(other.data.subarray(o, o + 4), ((dy + y) * this.w + dx + x) * 4);
+    }
+    return this;
+  }
+
+  /** Copia de `w` × `h` en la que cada píxel mide `punto`. */
+  ampliado(w, h, punto) {
+    const grande = new Lienzo(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const o = (Math.floor(y / punto) * this.w + Math.floor(x / punto)) * 4;
+      grande.data.set(this.data.subarray(o, o + 4), (y * w + x) * 4);
+    }
+    return grande;
+  }
+
   png() {
     const png = new PNG({ width: this.w, height: this.h });
     png.data = Buffer.from(this.data.buffer);
