@@ -10,7 +10,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-  use: { ...phone, locale: 'es-ES', baseURL: 'http://localhost:4173/', screenshot: 'only-on-failure' },
+  use: { ...phone, locale: 'es-ES', baseURL: 'http://localhost:4173/',
+    // Cada prueba, con lo recién compilado. Lo guardado en el móvil se prueba en `instalada.spec.ts`.
+    serviceWorkers: 'block', screenshot: 'only-on-failure' },
   projects: [
     { name: 'vertical', use: { viewport } },
     { name: 'horizontal', use: { viewport: { width: viewport.height, height: viewport.width } } },

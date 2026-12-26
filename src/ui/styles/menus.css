@@ -74,6 +74,9 @@ h1 {
   border: calc(2 * var(--px)) solid transparent;
   border-image: url('../../../assets/interfaz/marco_oro.png') 5 / calc(5 * var(--px)) round;
 }
+/* Dos botones secundarios en la misma fila. */
+.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pareja > .boton { padding-left: 4px; padding-right: 4px; }
 .opciones { width: min(100%, 14em); margin-top: 0; display: flex; flex-direction: column; gap: 8px; }
 /* Letra suelta sobre el paisaje: con fondo, para que se lea también en la nieve. */
 .detalle, .cargando { align-self: center; padding: 0 8px; text-align: center; background: #141a3ab8; }
@@ -104,11 +107,14 @@ h1 {
   .opciones { width: min(100%, 17em); display: grid; grid-template-columns: 1.5fr 1fr; }
   .opciones > * { grid-column: 1 / -1; justify-self: stretch; }
   .opciones > .detalle { justify-self: center; }
-  .opciones > .boton:not(.principal) { grid-column: auto; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+  .pareja { display: contents; }
+  .opciones > .boton:not(.principal), .pareja > .boton { grid-column: auto; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+  .pareja > .boton:last-child { grid-column: 1 / -1; }
 }
 @media (max-height: 520px) and (orientation: portrait) {
   .pantalla { padding-bottom: 4px; }
   .lema { display: none; }
+  .menu:has(.pareja) .reparto .dibujo { zoom: 0.5; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .pantalla { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 6px; }

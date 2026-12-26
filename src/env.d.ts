@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 declare const __APP_VERSION__: string;
+/** Distingue una compilación de otra. */
+declare const __BUILD__: string;
 
 /** Lo genera `assets/scripts/atlas.mjs` a partir de `assets/graficos/`. */
 declare module 'virtual:atlas' {
