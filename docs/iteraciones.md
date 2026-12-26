@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 36 — En la pantalla de inicio (0.36.0)
+
+**Entregado**
+
+- El juego se puede instalar: icono propio, pantalla completa y sin barras. El menú tiene un botón Instalar cuando el navegador lo ofrece.
+- Se juega sin conexión después de la primera visita, instalado o no.
+- Las versiones nuevas llegan solas, sin perder partida ni ajustes y nunca en mitad de una partida.
+
+**Para probar**
+
+- Instalarlo en Samsung y abrirlo en modo avión.
+- Al publicar la siguiente versión: abrirlo y ver que cambia solo el número del menú.
+- Atrás dentro del juego instalado: a pantalla completa puede hacer falta deslizar antes para que salgan los botones del móvil.
+- En iPhone: Compartir, «Añadir a pantalla de inicio». Allí la partida instalada va aparte de la de Safari.
+
 ## Iteración 35 — Retratos con expresión (0.35.0)
 
 **Entregado**

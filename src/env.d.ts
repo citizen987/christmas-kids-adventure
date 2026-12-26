@@ -1,5 +1,9 @@
 /// <reference types="vite/client" />
 declare const __APP_VERSION__: string;
+/** Distingue una compilación de otra. */
+declare const __BUILD__: string;
+/** ¿Se guarda el juego en el móvil? */
+declare const __OFFLINE__: boolean;
 
 /** Lo genera `assets/scripts/atlas.mjs` a partir de `assets/graficos/`. */
 declare module 'virtual:atlas' {

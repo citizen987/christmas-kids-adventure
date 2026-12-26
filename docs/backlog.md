@@ -6,7 +6,7 @@ La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y a
 
 - **Vida:** patinar sobre el hielo, Pelusón que huye.
 - **Arte final:** retrato del Pelusón ya peinado, que en los diálogos aún sale despeinado.
-- **Remate:** instalar en la pantalla de inicio, jugar sin conexión, accesibilidad.
+- **Remate:** accesibilidad.
 
 ## Ideas sin compromiso
 

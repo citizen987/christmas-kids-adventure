@@ -68,7 +68,8 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 ## Pantallas
 
-- **Menú:** Continuar (si hay partida), Nueva partida, Ajustes.
+- **Menú:** Continuar (si hay partida), Nueva partida, Ajustes e Instalar (solo si el navegador lo ofrece). Mientras se baja una versión nueva, lo dice abajo, en el sitio del número de versión.
+- **Instalado:** se abre a pantalla completa, sin barras, de pie o tumbado. Se puede jugar sin conexión desde la primera visita, instalado o no. Cambia de versión solo, en el menú y nunca en plena partida.
 - **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, música, borrar partida.
 - **Pausa:** progreso, sonidos, música, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Vibra si se lleva un rato sin avanzar.

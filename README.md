@@ -38,6 +38,8 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 
 <https://citizen987.github.io/christmas-kids-adventure/>
 
+Se puede instalar en la pantalla de inicio y jugar sin conexión. Se actualiza solo.
+
 ## Técnica
 
 - [Phaser](https://phaser.io), TypeScript y Vite, sin CDN ni controles en pantalla.
