@@ -1,6 +1,6 @@
 /** Genera las capturas de `docs/capturas/`. Solo se ejecuta con `npm run capturas`. */
 import type { Page } from '@playwright/test';
-import { boton, empezar, expect, leerDialogo, test } from './ayudas';
+import { boton, empezar, expect, leerDialogo, SAVE, SETTINGS, test } from './ayudas';
 
 test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 
@@ -9,10 +9,9 @@ const foto = (page: Page, name: string) => page.screenshot({ path: `docs/captura
 /** Coloca la partida guardada en un punto del mapa para retratarlo. */
 async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta'], more: object = {}) {
   await page.goto('./?debug');
-  await page.evaluate(([x, y, facing, inventory, more]) => {
-    const key = 'christmas-kids-adventure:partida';
+  await page.evaluate(([key, x, y, facing, inventory, more]) => {
     localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), pos: { x, y }, facing, version: 4, inventory, ...more }));
-  }, [x, y, facing, inventory, more] as const);
+  }, [SAVE, x, y, facing, inventory, more] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();
   await expect(page.getByTestId('hud')).toBeVisible();
@@ -25,7 +24,7 @@ test('capturas', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 603 });
   await page.goto('./');
   // Sin pistas de gestos por medio.
-  await page.evaluate(() => localStorage.setItem('christmas-kids-adventure:ajustes', JSON.stringify({ gestures: ['drag', 'pinch', 'hold'] })));
+  await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({ gestures: ['drag', 'pinch', 'hold'] })), SETTINGS);
   await page.reload();
   await page.waitForTimeout(300);
   await foto(page, '01-menu');

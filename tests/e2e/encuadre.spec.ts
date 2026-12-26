@@ -1,9 +1,7 @@
 /** Lo que tapa la interfaz por abajo, la carta o los objetos, nunca tapa a quien juega ni a quien habla. */
 import type { Page } from '@playwright/test';
-import { estado, expect, quieto, test, tocar } from './ayudas.ts';
+import { estado, expect, quieto, SAVE, SETTINGS, test, tocar } from './ayudas';
 
-const SAVE = 'christmas-kids-adventure:partida';
-const SETTINGS = 'christmas-kids-adventure:ajustes';
 const TODAS = ['bano', 'caseta', 'cocina', 'comedor', 'dorm_abuelos', 'dorm_ninos', 'dorm_padres', 'dorm_tios', 'jardin', 'piscina', 'recibidor', 'sala_juegos', 'salon'];
 /** Lo que mide un personaje de pie, en píxeles del escenario, y lo que mide su cara. */
 const ALTO = 34;

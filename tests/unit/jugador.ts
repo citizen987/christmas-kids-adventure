@@ -43,7 +43,7 @@ function options(s: Session): Option[] {
   return out;
 }
 
-export interface Playthrough { finished: boolean; seen: string[]; steps: string[]; missing: string }
+interface Playthrough { finished: boolean; seen: string[]; steps: string[]; missing: string }
 
 /**
  * Cómo elige, según la partida:

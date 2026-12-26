@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 45 — Todo recogido (0.45.0)
+
+**Entregado**
+
+- El juego se ve y se juega igual. Se ha ordenado por dentro para dejarlo cerrado.
+- Las pruebas en móvil están en un archivo por tema, y las que empiezan a media historia comparten la misma ayuda.
+- Prueba nueva: con «menos movimiento» no hay bola verde y el Pelusón está en su sitio.
+- Fuera el código que ya no se usaba. README, arquitectura, diseño y guion, al día.
+
+**Para probar**
+
+- Nada nuevo. La versión del menú es la 0.45.0.
+
 ## Iteración 44 — Viñetas en el caso (0.44.0)
 
 **Entregado**

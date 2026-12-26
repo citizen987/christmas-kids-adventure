@@ -5,7 +5,7 @@ import { castClauses, holds } from './conditions.ts';
 import { COMPANION, type Clause } from './types.ts';
 
 /** Sin noticias, descubierto, ya se puede coger y recuperado. */
-export type Status = 'lost' | 'found' | 'free' | 'back';
+type Status = 'lost' | 'found' | 'free' | 'back';
 export interface CaseSheet {
   collection: string;
   /** `art`, la viñeta: solo si se sabe dónde está y aún no se ha recuperado. */

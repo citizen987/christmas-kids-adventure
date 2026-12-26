@@ -33,7 +33,7 @@ function vacias({ png, sx, sy, w, h }) {
   return h;
 }
 
-export function empaquetar() {
+function empaquetar() {
   const archivos = [];
   const piezas = [];
   for (const grupo of readdirSync(ORIGEN, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {

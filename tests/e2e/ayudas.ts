@@ -40,6 +40,10 @@ export { expect };
 
 export const boton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
+/** Dónde se guardan la partida y los ajustes en el navegador. */
+export const SAVE = 'christmas-kids-adventure:partida';
+export const SETTINGS = 'christmas-kids-adventure:ajustes';
+
 /** Con `debug=4` se camina cuatro veces más rápido, para que las pruebas no sean eternas. */
 export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?: string) {
   await page.goto('./?debug=4');
@@ -48,6 +52,18 @@ export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?
   if (name !== undefined) await page.getByLabel('Tu nombre').fill(name);
   await boton(page, '¡A jugar!').tap();
   await expect(page.getByTestId('room')).toHaveText('Cuarto de los niños');
+}
+
+/** Continúa una partida preparada, con Nora en ese punto de esa estancia. `speed` es cuántas veces más rápido se camina. */
+export async function continuar(page: Page, { at: [x, y], room, flags = [], finished = false, speed = 1 }: { at: Punto; room: string; flags?: string[]; finished?: boolean; speed?: number }) {
+  await page.goto(`./?debug=${speed}`);
+  await page.evaluate(([key, save]) => localStorage.setItem(key, save), [SAVE, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x, y }, facing: 'down',
+    visitedRooms: [room], talks: {}, taken: [], inventory: [], seen: [], flags, finished,
+  })] as const);
+  await page.reload();
+  await page.locator('.boton.principal').tap();
+  await expect(page.getByTestId('hud')).toBeVisible();
 }
 
 /** La pantalla que se ve cabe entera, sin desplazarla, y sus botones se pueden tocar bien y suenan. */

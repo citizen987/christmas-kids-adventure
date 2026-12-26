@@ -37,9 +37,9 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Se camina poco:** desde el recibidor se llega a cualquier personaje en menos de 6 segundos. Recorrerlo todo lleva unos 33 segundos.
 - Si una estancia nueva no aporta una escena, no se añade.
 
-## Personajes y dónde están ahora
+## Personajes y dónde están al empezar
 
-| Personaje | Lugar provisional |
+| Personaje | Lugar |
 |---|---|
 | Aleix o Nora (el no elegido) | Cuarto de los niños |
 | Livia | Cuarto de los padres |

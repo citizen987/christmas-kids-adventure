@@ -3,7 +3,7 @@ import { t } from '../content.ts';
 import { LEVELS, type Level } from '../logic/sound/types.ts';
 import { el } from './dom.ts';
 
-export interface VolumeOptions { level: Level; onLevel: (level: Level) => void }
+interface VolumeOptions { level: Level; onLevel: (level: Level) => void }
 export interface Volumes { sound: VolumeOptions; music: VolumeOptions }
 
 function volume(kind: keyof Volumes, look: string, { level, onLevel }: VolumeOptions): HTMLElement {

@@ -2,7 +2,7 @@
 
 ## Después: por decidir
 
-La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
+No hay nada a medias. La historia se juega entera. Falta probarla con niños, medir cuánto dura y afinar textos y pistas. También falta oírla en un iPhone: las pruebas usan Chrome. Después, una de estas:
 
 - **Vida:** patinar sobre el hielo.
 - **Remate:** accesibilidad.

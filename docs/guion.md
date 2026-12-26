@@ -61,7 +61,7 @@ Livia cuenta que ese baño era para ella. Es el único motivo por el que no tien
 
 El otro niño dice en cada momento el siguiente paso, en `pistas.yaml`: primero, lo que esté a medias. Se le pregunta en persona o por el **walkie-talkie**, desde cualquier sitio, y cada vez que se repite la pregunta ayuda más.
 
-Las estancias sin puzle, como el cuarto de los padres, tendrán una huella del Pelusón y una broma, para que visitarlas tenga gracia.
+Las estancias sin puzle, como el cuarto de los padres, tienen pelusas y muebles que contestan, para que visitarlas tenga gracia.
 
 ## Cómo termina
 

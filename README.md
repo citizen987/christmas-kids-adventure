@@ -57,4 +57,4 @@ Se puede instalar en la pantalla de inicio y jugar sin conexión. Se actualiza s
 
 ## Estado
 
-Iteración 9: se puede jugar en castellano, catalán e inglés, con interfaz de cuento de Navidad. Se puede recorrer todo el escenario y hablar con todos los personajes, con frases y gráficos provisionales. El escenario ya puede cambiar durante la partida. Lo siguiente está en el [backlog](docs/backlog.md).
+Completo: se juega de principio a fin en castellano, catalán e inglés, con sonido y música. Cada entrega está en las [iteraciones](docs/iteraciones.md) y lo que podría venir después, en el [backlog](docs/backlog.md).

@@ -81,14 +81,6 @@ export const frente = (c, x, y, w, h, m) => {
 /** Mueble de madera: tapa de `fondo` píxeles y frente de `alto`. La tapa vuela un píxel. */
 export const mueble = (c, x, y, w, fondo, alto, m) => frente(c, x + 1, y + fondo, w - 2, alto, m) && tapa(c, x, y, w, fondo, m);
 
-/** Puerta o cajón en relieve, con tirador. `dx` coloca el tirador. */
-export const cajon = (c, x, y, w, h, m, dx = Math.floor(w / 2) - 1, dy = Math.floor(h / 2) - 1) => {
-  c.rect(x, y, w, h, m[3]).rect(x, y, w, 1, m[5]).rect(x, y, 1, h, m[4]).rect(x, y + h - 1, w, 1, m[1]).rect(x + w - 1, y, 1, h, m[1]);
-  if (w > 7 && h > 7) c.rect(x + 2, y + 2, w - 4, h - 4, m[2]).rect(x + 2, y + 2, w - 4, 1, m[1]).rect(x + 2, y + h - 3, w - 4, 1, m[4]);
-  if (dx !== null) c.rect(x + dx, y + dy, 2, 2, M.oro[4]).px(x + dx + 1, y + dy + 1, M.oro[1]);
-  return c;
-};
-
 /** Columna, pata o jarrón: luz por la izquierda. */
 export const cilindro = (c, x, y, w, h, m) => {
   for (let i = 0; i < w; i++) {
@@ -117,23 +109,4 @@ export const dibujo = (w, h, pinta, borde = true) => {
   const c = new Lienzo(w, h);
   pinta(c);
   return borde ? contorno(c) : c;
-};
-
-/** Luz y sombra sobre un dibujo ya hecho a colores planos, dentro de la celda `[x, y, w, h]`. */
-export const iluminar = (c, [x0, y0, w, h], linea) => {
-  const dentro = (x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h && c.alpha(x, y) > 0;
-  const color = (x, y) => { const o = (y * c.w + x) * 4; return escribir([...c.data.subarray(o, o + 3)]); };
-  // Solo cuenta la silueta: los ojos y la boca también son de color `linea`, pero no dan sombra.
-  const silueta = (x, y) => !dentro(x, y) || (color(x, y) === linea && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => !dentro(x + i, y + j)));
-  const cambios = [];
-  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
-    if (!dentro(x, y)) continue;
-    const k = color(x, y);
-    if (k === linea) continue;
-    const fuera = (i, j) => silueta(x + i, y + j);
-    if (fuera(1, 0) || fuera(0, 1)) cambios.push([x, y, mezcla(k, '#2a1638', 0.26)]);
-    else if (fuera(2, 0)) cambios.push([x, y, mezcla(k, '#2a1638', 0.12)]);
-    else if (fuera(0, -1) || fuera(-1, 0)) cambios.push([x, y, mezcla(k, '#fff0bd', 0.24)]);
-  }
-  for (const [x, y, k] of cambios) c.px(x, y, k);
 };

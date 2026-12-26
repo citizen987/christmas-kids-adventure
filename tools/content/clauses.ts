@@ -10,7 +10,7 @@ const NAMES: Record<ArgKind, string> = {
 };
 
 /** Todo lo que se puede nombrar. */
-export interface Known {
+interface Known {
   characters: string[]; heroes: string[]; items: string[]; placedItems: string[]; collections: Collection[];
   rooms: string[]; furniture: FurniturePlacement[]; scenes: string[];
 }

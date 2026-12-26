@@ -42,7 +42,7 @@ export function openStore(getStorage: () => Store): { store: Store; persistent: 
   }
 }
 
-export type LoadResult = { status: 'empty' | 'damaged' } | { status: 'ok'; state: GameState };
+type LoadResult = { status: 'empty' | 'damaged' } | { status: 'ok'; state: GameState };
 
 export class SaveManager {
   constructor(private readonly store: Store, private readonly game: Game) {}

@@ -5,7 +5,7 @@
 import type { Point } from '../types.ts';
 
 /** Lo que puede temblar un dedo sin que deje de ser un toque. Holgado: juegan niños. */
-export const SLOP = 12;
+const SLOP = 12;
 /** A partir de aquí, un dedo quieto no es un toque lento. */
 export const HOLD_MS = 500;
 /** La velocidad al soltar se mide en estos últimos milisegundos. */

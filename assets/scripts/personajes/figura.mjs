@@ -32,7 +32,7 @@ const { abs, hypot, max } = Math;
 
 /** La misma persona sentada: el tronco baja hasta el asiento, que queda a esta altura. */
 const ASIENTO = 9;
-export const sentada = (o) => ({ ...o, pierna: ASIENTO, sentada: true, falda: null, muslo: o.falda ?? o.pantalon });
+const sentada = (o) => ({ ...o, pierna: ASIENTO, sentada: true, falda: null, muslo: o.falda ?? o.pantalon });
 
 /** Coge aire: el tronco crece y sube la cabeza un píxel. */
 const inspira = (o) => ({ ...o, cuerpo: o.cuerpo + UN_PIXEL, sube: UN_PIXEL });

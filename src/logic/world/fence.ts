@@ -3,7 +3,7 @@ import type { FurnitureDef, MapData } from '../types.ts';
 import { defOf } from './things.ts';
 
 /** `x`, `y`: centro de la base. `w`: lo que se ve de un tramo, que se repite a lo ancho. */
-export interface FencePiece { art: 'tramo' | 'pilar' | 'pilar_bajo'; x: number; y: number; w: number }
+interface FencePiece { art: 'tramo' | 'pilar' | 'pilar_bajo'; x: number; y: number; w: number }
 
 /** Medio pilar: los de las esquinas se apoyan un poco hacia dentro. */
 const HALF = 5;

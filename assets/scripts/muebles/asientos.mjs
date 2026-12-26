@@ -26,7 +26,7 @@ const manta = (x) => {
 };
 
 /** Sillón de orejas. */
-export const sillon = (m) => [
+const sillon = (m) => [
   bloque(m, [0, 0, 3], [24, 22, 8], 2),
   bloque(m, [0, 2.5, 10], [15.5, 18, 5.5], 2.4),
   ...reclinar([
