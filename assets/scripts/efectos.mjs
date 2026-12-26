@@ -62,6 +62,16 @@ export const objetos = () => ({
 
 const plano = (w, h, pinta, linea = true) => { const c = new Lienzo(w, h); pinta(c); return linea ? c.outline(P.linea) : c; };
 
+/** Cruz fina: centro blanco, puntas que se deshacen y un borde tostado, que es lo que la separa de la nieve. */
+function chispa(brazo) {
+  const c = new Lienzo(13, 13);
+  const cruz = Array.from({ length: brazo * 2 + 1 }, (_, i) => i - brazo).flatMap((i) => [[i, 0], [0, i]]);
+  for (const [i, j] of cruz) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) c.px(6 + i + a, 6 + j + b, '#b05c1e', 95);
+  if (brazo > 2) for (const i of [-1, 1]) for (const j of [-1, 1]) c.px(6 + i, 6 + j, '#ffe9a8');
+  for (const [i, j] of cruz) { const lejos = Math.max(Math.abs(i), Math.abs(j)) / (brazo || 1); c.px(6 + i, 6 + j, lejos < 0.4 ? '#ffffff' : lejos < 0.8 ? '#fff0b8' : '#ffd678', lejos < 0.8 ? 255 : 215); }
+  return c;
+}
+
 export const efectos = () => ({
   sombra: (() => {
     const c = new Lienzo(20, 8);
@@ -114,5 +124,6 @@ export const efectos = () => ({
       if (d <= 1.25 && Math.max(Math.abs(x), Math.abs(y)) <= r) c.px(m + x, m + y, d < 0.8 ? P.blanco : x + y < 0 ? '#ffe9a8' : P.oro);
     }
   })])),
-  brillo: plano(9, 9, (c) => c.rect(4, 0, 1, 9, P.blanco).rect(0, 4, 9, 1, P.blanco).rect(3, 3, 3, 3, '#ffe9a8'), false),
+  /** Chispa que señala lo que se coge o tiene algo nuevo, de un punto a su mayor tamaño. */
+  ...Object.fromEntries([0, 1, 2, 3, 5].map((brazo, i) => [`chispa_${i + 1}`, chispa(brazo)])),
 });

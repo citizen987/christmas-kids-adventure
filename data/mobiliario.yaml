@@ -7,6 +7,7 @@
 #   resplandor: alumbra el suelo con la luz viva del fuego.
 #   suelta_nieve: al tocarlo se le cae la nieve, con ese sonido.
 #   de_frente: solo se mira justo desde delante, y no desde un lado.
+#   destaca: hace avanzar la historia. Hasta que se toca, lleva halo y chispas como un objeto.
 #   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
@@ -14,7 +15,7 @@ alfombra_oro: {plano: suelo, alfombra: true}
 alfombra_persa: {plano: suelo, alfombra: true}
 alfombra_juegos: {plano: suelo, alfombra: true}
 alfombrilla: {plano: suelo, alfombra: true}
-nota: {plano: suelo}
+nota: {plano: suelo, destaca: true}
 huellas: {plano: suelo}
 huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}

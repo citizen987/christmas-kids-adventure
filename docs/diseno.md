@@ -27,7 +27,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Por dónde se pasa:** toda puerta tiene marco de madera clara, umbral y un cartel con un dibujo de lo que hay al otro lado (osito, corazón, gafas, maleta, pato, dominó, copo, olla, estrella y fuego). El personaje pasa por debajo del dintel. La de casa tiene además dos hojas rojas, abiertas contra la fachada: nunca ocupan el paso.
 - **Qué estancia es:** cada una tiene su suelo; los dormitorios, además, su color de pared. Salón y comedor comparten espacio: los separan dos columnas, un listón y distinto parqué.
-- **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos, los bocadillos y los brillos no se atenúan, porque indican a dónde ir. El nombre de la estancia salta al cambiar.
+- **Cuándo se cambia:** la zona en la que se está queda iluminada y las demás, en penumbra. Los marcos y los bocadillos no se atenúan, porque indican a dónde ir. Las chispas, en cambio, solo se ven en la zona en la que se está: ahí es donde se pueden tocar. El nombre de la estancia salta al cambiar.
 - Salón y comedor se iluminan juntos; jardín y piscina, también.
 - **Lo que hay sin descubrir:** en una zona sin visitar se ven los muebles, pero no a las personas, los objetos ni los brillos. Aparecen al entrar. Así, mirar de lejos no estropea la búsqueda. El regalo de la bañera y el del muñeco de nieve sí se ven desde el principio: son parte del mueble y se decidió dejarlos.
 
@@ -85,7 +85,15 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
   - Las alfombras y las puertas no salen de su dibujo: por ahí se anda. En todas las estancias queda suelo libre.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.
-- Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger y los muebles con algo nuevo.
+- **Tres señales, cada una con un significado:**
+
+| Se ve | Quiere decir |
+|---|---|
+| Bocadillo | Aún no se le ha saludado |
+| Halo dorado y chispas que lo recorren | Se puede coger, o hace avanzar la historia, como la nota |
+| Una chispa pequeña, de vez en cuando | Un mueble con algo nuevo que contar. Es opcional |
+
+- Las chispas son cruces finas de punta tostada, para que se distingan de los copos. Crecen y menguan despacio, cada cosa a su aire, siempre sobre el dibujo y no en una esquina vacía. Con «menos movimiento», una quieta.
 
 ## Pantallas
 
@@ -149,7 +157,7 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Sorpresas del jardín:** un petirrojo se posa de vez en cuando cerca del protagonista y se va si se le acercan o se le toca. Árboles y setos sueltan nieve al tocarlos. Son un regalo: no dan pistas ni hacen falta para nada. Con «menos movimiento», nada de esto.
 - **El Pelusón huye:** hasta que se entra en la cabaña, espera junto a su puerta hecho una bola que parece un arbusto. Al ver al protagonista rueda adentro, siempre de espaldas: se ve algo verde, no quién es. Dentro se hace pasar por cojín y a ratos abre un ojo, hasta que se habla con él. Aparte de esto no se asoma nunca. Con «menos movimiento», solo queda el cojín.
 - **Todo responde:** personas, objetos y muebles dan un saltito al tocarlos, tengan o no algo que decir; los altos solo se estiran (ver [Controles](#controles)). Al andar se levanta polvo dentro de casa y nieve fuera. Lo que se consigue asoma sobre la cabeza del protagonista y vuela a su hueco o a su cartelito, cuando acaba el diálogo. En el final cae confeti unos segundos. No se dejan huellas: las únicas son las del Pelusón, que son una pista. Con «menos movimiento», nada de esto.
-- El suelo tiene poco contraste para que destaquen muebles y personajes.
+- El suelo tiene poco contraste y poco color para que destaquen muebles y personajes. Se apaga, pero no se oscurece: oscuro quiere decir «aquí no se está».
 
 Cada personaje tiene su cuerpo y su cara: Román, corpulento, calvo, con barba gris y gafas oscuras; Elisa, melena corta granate, gafas claras y delantal; Damián, alto, pelo corto y barba cerrada negros; Livia, media melena castaña con flequillo y gafas claras; Sira, melena larga y lisa y gafas negras; Bruno, ancho, cabeza rapada, barba corta y gafas finas; Aleix, flequillo castaño claro; Nora, melena ondulada con lazo, de la estatura de Aleix.
 

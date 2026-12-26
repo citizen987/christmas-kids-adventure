@@ -31,7 +31,7 @@ Al empezar se elige protagonista y se puede escribir otro nombre. El nombre se g
 - Toca el suelo para caminar.
 - Toca objetos para recogerlos o accionarlos.
 - Toca a la familia o a los perros para interactuar.
-- Toca los muebles que brillan: tienen algo que decir.
+- Lo que lleva un halo dorado se coge o hace avanzar la historia. Los muebles con una chispa pequeña tienen algo que decir.
 - Usa los objetos del inventario para resolver puzles y conseguir pistas.
 
 ## Jugar

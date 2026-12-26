@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 56 — Suelos en calma y chispas (1.6.0)
+
+**Análisis:** los suelos de madera y baldosa tenían entre dos y tres veces más contraste interno que las moquetas claras. Las estrellas eran iguales para un objeto y para un mueble, algunas caían fuera de su dibujo (la del árbol, sobre el sillón de los abuelos) y en la nieve no se veían.
+
+**Entregado**
+
+- Suelos de madera y baldosa con la mitad de contraste y un 30 % menos de color. Las moquetas se quedan igual.
+- Lo que se coge lleva un halo dorado y chispas finas que lo recorren por turnos. La nota también, hasta que se lee.
+- Los muebles con algo nuevo, una sola chispa pequeña, siempre sobre su dibujo.
+- Solo brilla la zona en la que se está.
+
+**Para probar**
+
+- Entrar en el salón por primera vez. ¿Se va el ojo a la nota?
+- Buscar pelusas en la nieve y en la piscina.
+- ¿Se nota la diferencia entre lo que se coge y lo que solo se curiosea?
+
 ## Iteración 55 — Tocar sin apuntar tanto (1.5.0)
 
 **Entregado**

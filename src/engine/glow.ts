@@ -19,11 +19,11 @@ export class Glow {
   private level = 0;
 
   constructor(private readonly scene: Phaser.Scene, private readonly silhouettes: Silhouettes) {
-    this.image = scene.add.image(0, 0, 'atlas', 'efecto/brillo').setVisible(false);
+    this.image = scene.add.image(0, 0, 'atlas', 'efecto/chispa_1').setVisible(false);
   }
 
-  /** Rodea a `lit`. Sin él, se apaga poco a poco donde estaba. */
-  update(seconds: number, time: number, lit: Lit | undefined): void {
+  /** Rodea a `lit`. Sin él, se apaga poco a poco donde estaba. `strength`: de 0 a 1. */
+  update(seconds: number, time: number, lit: Lit | undefined, strength = 1): void {
     const { image } = this;
     if (lit) {
       const { h } = this.silhouettes.of(lit.name);
@@ -32,7 +32,11 @@ export class Glow {
     }
     this.level = Math.min(1, Math.max(0, this.level + ((lit ? 1 : -1) * seconds) / FADE_SECONDS));
     const breath = calm.matches ? 1 : 1 - BREATH.depth * (0.5 - 0.5 * Math.cos((time / BREATH.seconds) * Math.PI * 2));
-    image.setAlpha(this.level * breath).setVisible(this.level > 0);
+    image.setAlpha(this.level * breath * strength).setVisible(this.level > 0);
+  }
+
+  destroy(): void {
+    this.image.destroy();
   }
 
   /** El de cada dibujo se calcula la primera vez que hace falta. */

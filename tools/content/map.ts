@@ -19,14 +19,14 @@ const MAX_FPS = 12;
 
 export function compileFurniture(node: Node, sounds: SoundReader): Record<string, FurnitureDef> {
   return Object.fromEntries(Object.entries(node.fields()).map(([id, def]) => {
-    const { base, plano, ritmo, resplandor, ambiente, al_pasar, alfombra, suelta_nieve, posadero, de_frente } = def.fields(['base', 'plano', 'ritmo', 'resplandor', 'ambiente', 'al_pasar', 'alfombra', 'suelta_nieve', 'posadero', 'de_frente']);
+    const { base, plano, ritmo, resplandor, ambiente, al_pasar, alfombra, suelta_nieve, posadero, de_frente, destaca } = def.fields(['base', 'plano', 'ritmo', 'resplandor', 'ambiente', 'al_pasar', 'alfombra', 'suelta_nieve', 'posadero', 'de_frente', 'destaca']);
     if (!al_pasar.missing && plano.value !== 'dintel') al_pasar.fail('solo puede llevarlo una puerta (plano: dintel)');
     if (!alfombra.missing && plano.value !== 'suelo') alfombra.fail('solo puede llevarlo algo que esté en el suelo (plano: suelo)');
     if (!ritmo.missing && !(Number(ritmo.value) > 0 && Number(ritmo.value) <= MAX_FPS)) ritmo.fail(`se esperaba un número de dibujos por segundo, hasta ${MAX_FPS}`);
     if (!plano.missing) for (const n of [suelta_nieve, posadero]) if (!n.missing) n.fail('no puede llevarlo algo plano');
     const alive = { ...(!ritmo.missing && { fps: Number(ritmo.value) }), ...(!resplandor.missing && resplandor.flag() && { glow: true }),
       ...(!ambiente.missing && { ambience: sounds.one(ambiente, true) }), ...(!al_pasar.missing && { passing: sounds.one(al_pasar) }), ...(!alfombra.missing && alfombra.flag() && { rug: true }),
-      ...(!suelta_nieve.missing && { sheds: sounds.one(suelta_nieve) }), ...(!posadero.missing && { perch: posadero.number() }), ...(!de_frente.missing && de_frente.flag() && { frontal: true }),
+      ...(!suelta_nieve.missing && { sheds: sounds.one(suelta_nieve) }), ...(!posadero.missing && { perch: posadero.number() }), ...(!de_frente.missing && de_frente.flag() && { frontal: true }), ...(!destaca.missing && destaca.flag() && { key: true }),
     };
     if (!plano.missing) return [id, { shape: 'rect', w: 0, h: 0, flat: plano.one(['suelo', 'pared', 'dintel'], 'el tipo'), ...alive }];
     const [kind, w, h] = Array.isArray(base.value) ? base.value : [];

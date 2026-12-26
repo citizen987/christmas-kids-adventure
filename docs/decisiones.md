@@ -238,3 +238,12 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Medido:** simulando dedos imprecisos por toda la casa (14 px de desviación típica), los toques que se perdían en el suelo bajan de 13 a 7 de cada 100, y los que acertaban suben de 84 a 90. Con 20 px se ganaba 1 o 2 puntos más, pero en las estancias pequeñas ya costaba andar.
 **Alternativas:** agrandar los rectángulos (se pisan); un ajuste (una opción más que nadie buscaría, y ayuda a todos); agrandar los dibujos (rompe la escala); preguntar entre dos candidatos (un paso más en cada toque).
 **Coste:** junto a algo que contesta hay menos suelo donde tocar para andar.
+
+## 36. Suelos apagados, no oscurecidos, y dos clases de chispa
+
+**Por qué:** costaba distinguir a los personajes de la madera, y lo importante de lo decorativo.
+**Suelo:** la rampa de cada uno se acerca a su tono medio y pierde color, con la misma luz.
+**Medido:** con un velo oscuro y cálido, la parte de Zuco que se confunde con el suelo de la cocina sube del 17 al 54 %, y la de Damián en la espiga, del 20 al 29 %. Apagando el suelo no empeoran. Además, oscuro ya significa «aquí no se está».
+**Chispas:** se compararon tres animaciones: una grande que respira, tres casi a la vez y tres por turnos. Por turnos siempre hay una encendida y ninguna tapa el objeto.
+**Alternativas:** una estrella grande con contorno (parecía una pegatina); la misma señal para todo (no dice qué importa); hacer brillar toda la casa (distrae de la estancia).
+**Coste:** el regalo de la bañera y el del muñeco son parte del mueble y llevan la chispa pequeña.
