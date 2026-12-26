@@ -470,6 +470,22 @@ test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va 
   expect(await sounds()).toContain('aleteo');
 });
 
+for (const [type, room, behind, away] of [['abeto_grande', 'jardin', [502, 822], [440, 850]], ['perchero', 'recibidor', [298, 390], [316, 440]]] as const) {
+  test(`detrás de un mueble alto se ve al protagonista: ${type}`, async ({ page }) => {
+    await page.goto('./?debug=4');
+    await page.evaluate(([k, room, [x, y]]) => localStorage.setItem(k, JSON.stringify({
+      version: 5, hero: 'nora', heroName: 'Copo', pos: { x, y }, facing: 'down',
+      visitedRooms: [room], talks: {}, taken: [], inventory: [], seen: [], flags: [], finished: false,
+    })), [SAVE, room, behind] as const);
+    await page.reload();
+    await boton(page, 'Continuar').tap();
+    const alpha = () => page.evaluate((t) => Math.min(...window.__juego.alphas(t)), type);
+    await expect.poll(alpha).toBeCloseTo(0.45);
+    await tocar(page, { x: away[0], y: away[1] });
+    await expect.poll(alpha).toBe(1);
+  });
+}
+
 test('un objeto del suelo se coge aunque el protagonista lo tape', async ({ page }) => {
   await page.goto('./?debug');
   await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
