@@ -154,6 +154,8 @@ test('capturas', async ({ page }) => {
   await foto(page, '37-delante-de-una-pelusa');
   await en(page, 270, 858, 'down', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
   await foto(page, '38-porton');
+  await en(page, 502, 822, 'down', gifts, { taken: gifts, flags: ['invitado', 'fin'], finished: true });
+  await foto(page, '39-detras-del-abeto');
   await en(page, 440, 346, 'up', [...gifts, ...tufts], { taken: [...gifts, ...tufts], flags: ['invitado', 'fin', 'pelusin'], finished: true });
   await foto(page, '33-pelusin');
   await en(page, 445, 420, 'up', []);

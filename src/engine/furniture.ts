@@ -18,7 +18,7 @@ const MARGIN = 3;
 
 /** Dibujo de un mueble y el hueco que ocupa en el atlas. */
 const lookOf = (f: FurniturePlacement) => f.look ?? f.type;
-const picture = (f: FurniturePlacement) => `mueble/${lookOf(f)}`;
+export const picture = (f: FurniturePlacement) => `mueble/${lookOf(f)}`;
 const sizeOf = (f: FurniturePlacement) => frames[picture(f)].frame;
 
 export class FurnitureSprites {
@@ -92,6 +92,17 @@ export class FurnitureSprites {
 
   animate(time: number): void {
     for (const shine of this.shines.values()) shine.setVisible(time % 1.2 < 0.6);
+  }
+
+  /** Lo deja a medio ver, con su brillo. Su sombra no cambia. */
+  fade(index: number, alpha: number): void {
+    this.shown.get(index)?.images[0]?.setAlpha(alpha);
+    this.shines.get(index)?.setAlpha(alpha);
+  }
+
+  /** Opacidad de los muebles de un tipo. Para las pruebas. */
+  alphasOf(type: string): number[] {
+    return this.session.world.map.furniture.flatMap((f, index) => (f.type === type ? this.shown.get(index)?.images[0]?.alpha ?? [] : []));
   }
 
   /** Se ha tocado un mueble: da un saltito, tenga o no algo que decir. Lo plano no se mueve. */

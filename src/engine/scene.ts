@@ -25,6 +25,7 @@ import { Soundscape } from './soundscape.ts';
 import { Robin } from './robin.ts';
 import { Sparks } from './sparks.ts';
 import { targetAt, touchables } from './targets.ts';
+import { Through } from './through.ts';
 import { listenTouches } from './touch.ts';
 
 /** Hasta esta distancia, un personaje que cambia de sitio va andando. */
@@ -46,6 +47,7 @@ export class WorldScene extends Phaser.Scene {
   private breath!: Breath;
   private dust!: Dust;
   private snowfall!: Snowfall;
+  private through!: Through;
   robin!: Robin;
   sparks!: Sparks;
   beacon!: Beacon;
@@ -79,6 +81,7 @@ export class WorldScene extends Phaser.Scene {
     this.snowfall = new Snowfall(this, this.dust);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
     drawFence(this, session.world, this.lighting);
+    this.through = new Through(this, session, this.furniture);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);
@@ -199,6 +202,7 @@ export class WorldScene extends Phaser.Scene {
       bubble.setVisible(visible && !talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
     }
     this.furniture.animate(this.clock);
+    this.through.update(seconds, this.hero);
     this.items.animate(this.clock);
     this.beacon.animate(this.clock);
     const view = this.cameras.main.worldView;

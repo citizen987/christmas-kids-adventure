@@ -19,6 +19,7 @@ export interface GameView {
   refreshBeacon(): void;
   /** Dibujo en el que está un mueble que se mueve solo. */
   frameOf(type: string): number | undefined;
+  alphasOf(type: string): number[];
   /** Hacia dónde mira un personaje. */
   facingOf(id: string): Facing | undefined;
   /** Dónde está posado el pájaro, si lo está. */
@@ -55,7 +56,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, toggleFar, refreshBeacon: () => scene.beacon.refresh(), screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), facingOf: (id) => scene.facingOf(id), birdAt: () => scene.robin.bird.perch && { ...scene.robin.bird.at }, sparks: () => scene.sparks.count }),
+      () => resolve({ destroy, toggleFar, refreshBeacon: () => scene.beacon.refresh(), screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), alphasOf: (type) => scene.furniture.alphasOf(type), facingOf: (id) => scene.facingOf(id), birdAt: () => scene.robin.bird.perch && { ...scene.robin.bird.at }, sparks: () => scene.sparks.count }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

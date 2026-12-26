@@ -14,6 +14,7 @@ interface Debug {
   sparks(): number;
   beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
+  alphas(type: string): number[];
   bird(): { x: number; y: number } | null;
   facing(id: string): string | undefined;
   discovered(p: { x: number; y: number }): boolean;

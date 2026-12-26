@@ -185,6 +185,13 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Salida de emergencia:** poner `OFFLINE = false` en `vite.config.ts` y publicar. En el sitio de `sw.js` queda `tools/pwa/retired.js`, que al abrir el juego con conexión borra lo guardado, se quita y deja la página leyendo de internet. No toca la partida ni otros proyectos del mismo sitio. Hay que dejarlo publicado así, no borrar `sw.js`: un móvil que no lo haya abierto desde entonces aún lo necesita.
 **Coste:** al abrir tras publicar se ve un momento el menú anterior antes de cambiar.
 
+## 29. Lo que tapa al protagonista se transparenta
+
+**Por qué:** detrás de un abeto o de la leñera desaparecía del todo, y un niño lo daba por perdido.
+**Cómo:** cuando tiene tapado medio cuerpo, lo que lo tapa se queda al 45 %, y vuelve al salir. Cuenta el dibujo de verdad, no su caja: por eso el portón, que deja ver entre los barrotes, no cambia.
+**Alternativas:** una silueta clara sobre el mueble (se pierde en la nieve y no se reconoce a nadie); impedir pasar por detrás (quita sitio para andar).
+**Coste:** solo vale para el protagonista; los demás pueden quedar tapados.
+
 ## 30. La cámara centra en el hueco libre
 
 **Por qué:** abajo del jardín, la carta y los objetos tapaban al protagonista y a quien hablaba con él. Tumbado pasaba en toda la casa.
