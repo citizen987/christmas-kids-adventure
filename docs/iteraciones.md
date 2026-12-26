@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 62 — Entregas más rápidas (1.9.1)
+## Iteración 63 — Entregas más rápidas (1.10.1)
 
 **Entregado**
 
@@ -11,7 +11,25 @@
 
 **Para probar**
 
-- Abrir el juego y ver que en el menú pone 1.9.1. Lo demás, como estaba.
+- Abrir el juego y ver que en el menú pone 1.10.1. Lo demás, como estaba.
+
+## Iteración 62 — Patinar sobre el hielo (1.10.0)
+
+**Entregado**
+
+- En la piscina helada se patina: impulsos con un pie y con el otro, algo más deprisa que andando, y frenada con los brazos abiertos. Se llega justo a donde se toca.
+- Al tocar otro sitio a medio camino se traza una curva.
+- Posturas nuevas de Nora y de Aleix, de frente, de espaldas y de lado.
+- Rayas finas que se borran en un segundo y unas pocas virutas de hielo. El sonido es un susurro por impulso, sin vibración.
+- Por el bordillo de la piscina se anda y suena a piedra: antes contaba como hielo.
+- Con «menos movimiento», se cruza despacio, en una postura quieta y sin rastro.
+
+**Para probar**
+
+- Cruzar la piscina de lado a lado, y tocar otro sitio antes de llegar. ¿Es divertido? ¿Se nota distinto?
+- Hablar con Siro, darle la pelota y coger el regalo azul y la pelusa. ¿Cuesta lo mismo que antes?
+- El sonido. ¿Se oye lo justo?
+- ¿Va deprisa, despacio o así?
 
 ## Iteración 61 — La bañera se vacía a la vista (1.9.0)
 

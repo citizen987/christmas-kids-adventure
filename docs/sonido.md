@@ -56,6 +56,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | Qué | Dónde se escribe | Ahora |
 |---|---|---|
 | Pasos | `pisadas`, en `sonidos.yaml`: un sonido por suelo. Alfombras, con `alfombra: true` en `mobiliario.yaml` | Madera, baldosa, alfombra, piedra, nieve y hielo |
+| Patinar | `paso_hielo`: es la pisada del hielo, un susurro por impulso. Al frenar, nada | La piscina |
 | Ambiente de un mueble | `ambiente: fuego`, en `mobiliario.yaml` | Chimeneas, fuente, reloj y olla |
 | Ambiente de una zona | `ambiente: viento`, en la estancia que tiene `luz` | Viento en el jardín |
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |

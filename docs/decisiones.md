@@ -258,7 +258,17 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** una estrella grande con contorno (parecía una pegatina); la misma señal para todo (no dice qué importa); hacer brillar toda la casa (distrae de la estancia).
 **Coste:** el regalo de la bañera y el del muñeco son parte del mueble y llevan la chispa pequeña.
 
-## 38. Entregar más deprisa sin probar menos
+## 38. En el hielo cambia cómo se va, no adónde se llega
+
+**Por qué:** la piscina se cruzaba como cualquier suelo, y en ella pasan el regalo azul, Siro y una pelusa.
+**Qué hacen otros:** los niveles de hielo tienen fama de [pesados](https://www.giantbomb.com/ice-stage/3015-2076/), sobre todo porque quitan control. En los [puzles de hielo](https://arxiv.org/pdf/1507.00559) se resbala hasta chocar con algo. En Terraria, unos [patines](https://terraria.wiki.gg/wiki/Ice_Skates) lo vuelven una ventaja: se acelera más y se resbala menos. Para niños se pide [tolerar los toques imprecisos](https://www.nngroup.com/articles/children-ux-physical-development/). Frenar al acercarse al destino es la [«llegada» de Reynolds](https://slsdo.github.io/steering-behaviors). Se consultaron por resúmenes de buscador, no enteras. No se encontró cómo lo resuelve ningún juego de tocar para moverse.
+**Cómo:** el camino es el de siempre y solo cambia la velocidad: impulso, hasta 1,4 veces la de andar, y frenada en los últimos 28 px. Al cambiar de idea, una curva que acaba en el mismo sitio, comprobada tramo a tramo; si no cabe, se gira en seco.
+**Medido:** entre todos los pares de una malla de puntos del hielo se para en el píxel tocado, sin entrar en nada. En los trayectos muy cortos se tarda como mucho una décima más que andando; en conjunto, menos.
+**Alternativas:** pasarse y volver (los toques sobre Siro o el regalo parecerían fallos); física de verdad, con choques (hay que corregirla con más toques); resbalar hasta el borde (es un puzle, y cambia la historia); caídas graciosas (hacen gracia una vez y cuestan tiempo todas); patines en los pies (saldrían de la nada).
+**Vibración:** ninguna. Es algo que se repite, como los pasos.
+**Coste:** una hoja de dibujos más por niño.
+
+## 39. Entregar más deprisa sin probar menos
 
 **Por qué:** cada entrega esperaba unos 15 minutos, y publicar había pasado de 2,5 a 6 en un día.
 **Cómo:** cuatro pruebas a la vez, tres máquinas en GitHub, nada de pruebas de móvil si el juego no cambia y capturas repetibles.

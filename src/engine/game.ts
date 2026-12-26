@@ -30,6 +30,8 @@ export interface GameView {
   lit(): boolean;
   /** ¿Está dando un saltito un personaje? */
   hopping(id: string): boolean;
+  /** ¿Está patinando el protagonista? */
+  skating(): boolean;
   /** Dónde está posado el pájaro, si lo está. */
   birdAt(): Point | undefined;
   fugitiveAt(): Point | undefined;
@@ -65,7 +67,7 @@ export function startGame(options: GameOptions): Promise<GameView> {
     const view = firstCanvas({ w: world.width, h: world.height });
     const scene = new WorldScene(
       options,
-      () => resolve({ destroy, toggleFar, refreshBeacon: () => scene.beacon.refresh(), screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), changing: () => scene.changing, alphasOf: (type) => scene.furniture.alphasOf(type), facingOf: (id) => scene.facingOf(id), lit: () => scene.goal.lit, markAt: () => scene.goal.marked, hopping: (id) => scene.hopping(id), birdAt: () => scene.robin.bird.perch && { ...scene.robin.bird.at }, fugitiveAt: () => scene.fugitives.filter((f) => f.visible).map((f) => ({ ...f.runaway.at }))[0], sparks: () => scene.sparks.count }),
+      () => resolve({ destroy, toggleFar, refreshBeacon: () => scene.beacon.refresh(), screenOf: (p) => scene.lens.screenOf(p), touchable: (type) => scene.furniture.touchable(type), frameOf: (type) => scene.ambient.frameOf(type), changing: () => scene.changing, alphasOf: (type) => scene.furniture.alphasOf(type), facingOf: (id) => scene.facingOf(id), lit: () => scene.goal.lit, markAt: () => scene.goal.marked, hopping: (id) => scene.hopping(id), skating: () => scene.skating, birdAt: () => scene.robin.bird.perch && { ...scene.robin.bird.at }, fugitiveAt: () => scene.fugitives.filter((f) => f.visible).map((f) => ({ ...f.runaway.at }))[0], sparks: () => scene.sparks.count }),
       () => { destroy(); reject(new Error('No se ha podido cargar el atlas')); },
     );
     const game = new Phaser.Game({

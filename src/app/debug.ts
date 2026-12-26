@@ -34,6 +34,8 @@ export function exposeDebug(play: Play): void {
       facing: (id: string) => play.view?.facingOf(id),
       /** ¿Está dando un saltito? Vale para cualquiera, también el protagonista. */
       hopping: (id: string) => play.view?.hopping(id) ?? false,
+      /** ¿Está patinando el protagonista? */
+      skating: () => play.view?.skating() ?? false,
       /** Lo que se ha tocado, mientras se va hacia ello. */
       heading: () => play.session?.heading ?? null,
       /** Dónde está el círculo del suelo, mientras se va hacia él. */

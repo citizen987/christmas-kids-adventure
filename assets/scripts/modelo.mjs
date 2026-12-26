@@ -94,6 +94,9 @@ export const reclinar = (piezas, grados, y0, z0) => {
   return piezas.map((p) => mover(p, (x, y, z) => [x, y0 + (y - y0) * c + (z - z0) * s, z0 - (y - y0) * s + (z - z0) * c]));
 };
 
+/** Echa el cuerpo hacia delante desde la altura `z0`: cada píxel de alto adelanta `k`. */
+export const inclinar = (piezas, k, z0) => piezas.map((p) => mover(p, (x, y, z) => [x, y - k * max(0, z - z0), z]));
+
 /** Pinta el modelo en `lienzo`, con el centro de su base en `cx, cy`. `camara` cambia lo que haga falta de `CAMARA`. */
 export function pintar(lienzo, piezas, cx, cy, camara = {}) {
   const { altura, escala, luz: LUZ } = { ...CAMARA, ...camara };
