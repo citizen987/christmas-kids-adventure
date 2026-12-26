@@ -49,6 +49,13 @@ it('cada mueble con ritmo tiene su tira de dibujos, y ninguna sobra (si falla: n
   }
 });
 
+it('cada mueble que cambia a la vista tiene su tira (si falla: npm run assets)', () => {
+  const read = (path: string) => PNG.sync.read(readFileSync(path));
+  const changing = Object.entries(compile().furniture).filter(([, f]) => f.arrives).map(([id]) => id);
+  expect(readdirSync('assets/graficos/cambio').map((f) => f.replace('.png', '')).sort()).toEqual(changing.sort());
+  for (const id of changing) expect(Number.isInteger(read(`assets/graficos/cambio/${id}.png`).width / read(`assets/graficos/mueble/${id}.png`).width), id).toBe(true);
+});
+
 it('cada personaje tiene todas sus posturas en las tres vistas (si falla: npm run assets)', () => {
   for (const file of readdirSync('assets/graficos/personaje')) {
     const { width, height, data } = PNG.sync.read(readFileSync(`assets/graficos/personaje/${file}`));

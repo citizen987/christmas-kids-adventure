@@ -250,6 +250,7 @@ primera:
     ['dirección que no existe', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: lejos, mira: 'norte' }] } }) }, 'no existe la dirección «norte»'],
     ['marca de un estado que nadie pone', { 'personajes.yaml': (p: Record<string, object>) => ({ ...p, zuco: { ...p.zuco, estados: [{ si: [{ marca: 'magia' }], oculto: true }] } }) }, 'ninguna escena hace {marcar: magia}'],
     ['mueble con un dibujo que no existe', { 'estancias/bano.yaml': (r: object) => ({ ...r, muebles: [{ banera: { lugar: [70, 470], estados: [{ si: lejos, dibujo: 'jacuzzi' }] } }] }) }, 'no existe el dibujo «jacuzzi»'],
+    ['mueble que cambia demasiado deprisa', { 'mobiliario.yaml': (m: object) => ({ ...m, banera_vacia: { base: ['rect', 48, 22], al_cambiar: { ritmo: 60 } } }) }, 'al_cambiar › ritmo: se esperaba un número de dibujos por segundo'],
     ['colección vacía', { 'juego.yaml': (j: object) => ({ ...j, colecciones: { bolas: 'Bolas', cromos: 'Cromos' } }) }, 'ningún objeto es de la colección «cromos»'],
   ])('%s', (_, more, message) => expect(problems(chapter, { ...change, ...more } as never)).toContain(message));
 

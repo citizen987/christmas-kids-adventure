@@ -24,7 +24,7 @@ const TONOS = ['#8fa3d6', '#aebfe8', '#cbdaf5', '#e6f0fd', '#ffffff'];
 const IRIS = ['#e3b9e4', '#a9dcec', '#c4b8ee'];
 
 /** Una pompa de la espuma: brillo arriba a la izquierda y borde en sombra abajo a la derecha. */
-function pompa(c, cx, cy, r, iris) {
+export function pompa(c, cx, cy, r, iris) {
   for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) {
     const [i, j] = [(x - cx) / r, (y - cy) / r];
     const d = i * i + j * j;
@@ -36,7 +36,7 @@ function pompa(c, cx, cy, r, iris) {
 }
 
 /** Cuatro gotitas que saltan donde ha estallado una. */
-function estallido(c, x, y, r, fuerza) {
+export function estallido(c, x, y, r, fuerza) {
   for (const [i, j] of [[-1, -0.7], [1, -0.8], [-0.8, 0.7], [0.9, 0.6]]) velo(c, Math.round(x + i * r), Math.round(y + j * r), '#ffffff', fuerza);
 }
 
@@ -69,7 +69,7 @@ export function pintarEspuma(c, pompas, t) {
 }
 
 /** Pompa de jabón suelta: casi transparente, con su borde y su destello. */
-function burbuja(c, cx, cy, r, fuerza) {
+export function burbuja(c, cx, cy, r, fuerza) {
   const [x0, y0] = [Math.round(cx), Math.round(cy)];
   const R = Math.ceil(r);
   for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {

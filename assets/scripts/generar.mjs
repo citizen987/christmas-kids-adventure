@@ -35,8 +35,10 @@ const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([i
 
 const decorado = enUso({ ...muebles(), ...jardin() });
 const animados = Object.fromEntries(Object.entries(decorado).filter(([, d]) => d.cuadros).map(([id, d]) => [id, tira(d.cuadros)]));
+/** Lo que un mueble enseña una vez, al ponerse así durante la partida. */
+const cambios = Object.fromEntries(Object.entries(decorado).filter(([, d]) => d.cambio).map(([id, d]) => [id, tira(d.cambio)]));
 
-const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado, animacion: animados, objeto: objetos(), efecto: efectos(), valla: vallas() };
+const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado, animacion: animados, cambio: cambios, objeto: objetos(), efecto: efectos(), valla: vallas() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }

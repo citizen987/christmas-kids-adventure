@@ -4,12 +4,13 @@ import { frames } from 'virtual:atlas';
 import type { FurnitureDef } from '../logic/types.ts';
 import { calm } from '../motion.ts';
 
-/** Cuántos dibujos tiene la tira de un mueble. Las hace `assets/scripts/muebles/animado.mjs`. */
-function framesOf(id: string): number {
+/** Cuántos dibujos tiene una tira. Las hace `assets/scripts/muebles/animado.mjs`. */
+export function framesOf(strip: string): number {
   let count = 0;
-  while (`animacion/${id}/${count}` in frames) count++;
+  while (`${strip}/${count}` in frames) count++;
   return count;
 }
+
 /** Fuerza de la luz del fuego en cada dibujo. Cambia poco: alumbra, no parpadea. */
 const GLOW = [0.86, 0.9, 0.95, 1, 0.96, 0.9, 0.85, 0.83];
 
@@ -22,7 +23,7 @@ export class Ambient {
   add(image: Phaser.GameObjects.Image, id: string, { fps }: FurnitureDef, glow?: Phaser.GameObjects.Image): void {
     this.things = this.things.filter((t) => t.image.active);
     // Dos chimeneas no arden a la vez igual.
-    const count = framesOf(id);
+    const count = framesOf(`animacion/${id}`);
     if (fps) this.things.push({ image, glow, id, fps, count, offset: image.x % count, frame: 0 });
   }
 

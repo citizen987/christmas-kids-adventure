@@ -10,6 +10,7 @@
 #   destaca: hace avanzar la historia. Hasta que se toca, lleva halo y chispas como un objeto.
 #   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
 #   aire: píxeles que lleva su dibujo por arriba para pompas o vapor. El brillo sale por debajo de ahí.
+#   al_cambiar: si se pone así durante la partida, antes pasa una vez su tira de assets/graficos/cambio/, a ese ritmo y con ese sonido.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
 alfombra_oro: {plano: suelo, alfombra: true}
@@ -59,7 +60,7 @@ armario: {base: [rect, 32, 12]}
 aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
 banera: {base: [rect, 48, 22], ritmo: 7, aire: 22}
-banera_vacia: {base: [rect, 48, 22]}
+banera_vacia: {base: [rect, 48, 22], al_cambiar: {ritmo: 10, suena: vaciado}}
 chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 sofa_espalda: {base: [rect, 68, 18]}

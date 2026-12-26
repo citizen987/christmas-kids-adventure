@@ -61,6 +61,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | Ambiente de una zona | `ambiente: viento`, en la estancia que tiene `luz` | Viento en el jardín |
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
 | Nieve que cae | `suelta_nieve: nevada`, en `mobiliario.yaml` | Árboles, setos y leñera, al tocarlos |
+| Un mueble que cambia a la vista | `al_cambiar: {ritmo: 10, suena: vaciado}`, en `mobiliario.yaml` | La bañera, al vaciarse |
 | El pájaro | `pajaro: {se_posa: trino, se_va: aleteo}`, en `escenario.yaml` | El petirrojo del jardín |
 | Un personaje al tocarlo | `al_tocarlo: {suena: ladrido_zuco}`, en `personajes.yaml` o en un estado. Sin decirlo, saluda con su voz | Los perros, y el Pelusón cuando es un cojín |
 | Quien huye | `huye: {…, suena: correteo}`, en `personajes.yaml` | El Pelusón, al correr a la cabaña |

@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 61 — Patinar sobre el hielo (1.9.0)
+## Iteración 62 — Patinar sobre el hielo (1.10.0)
 
 **Entregado**
 
@@ -17,6 +17,22 @@
 - Hablar con Siro, darle la pelota y coger el regalo azul y la pelusa. ¿Cuesta lo mismo que antes?
 - El sonido. ¿Se oye lo justo?
 - ¿Va deprisa, despacio o así?
+
+## Iteración 61 — La bañera se vacía a la vista (1.9.0)
+
+**Entregado**
+
+- Al quitar el tapón y cerrar el diálogo, la bañera se vacía en tres segundos: baja el agua, la espuma gira hacia el desagüe, el patito da una vuelta y se posa, y salen unas últimas pompas. El regalo queda al descubierto poco a poco.
+- Sonido nuevo mientras baja: burbujeo cada vez más rápido y un ronquido al final.
+- El regalo que flota es ya el mismo dibujo que luego se coge.
+- Un toque se salta el vaciado. Los primeros instantes no, para no perdérselo por un toque de más al pasar el diálogo.
+- Cualquier mueble puede enseñar así cómo cambia, con `al_cambiar` en `data/mobiliario.yaml`.
+
+**Para probar**
+
+- Quitar el tapón con el bastón. ¿Se entiende? ¿Dura lo justo?
+- El «glu, glu» suena en el diálogo y otra vez al vaciarse. ¿Sobra uno?
+- Coger el regalo al acabar.
 
 ## Iteración 60 — Un halo en la puerta (1.8.2)
 

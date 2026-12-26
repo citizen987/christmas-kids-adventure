@@ -57,6 +57,8 @@ export interface FurnitureDef {
   sheds?: string;
   /** Un pájaro puede posarse en él, a esta altura. */
   perch?: number;
+  /** Si se pone durante la partida, antes pasa una vez su tira, con este sonido. */
+  arrives?: { fps: number; sound?: string };
   /** Píxeles de su dibujo que son aire, por encima de él. */
   air?: number;
   /** Hace avanzar la historia: mientras tenga algo nuevo, se señala como un objeto. */

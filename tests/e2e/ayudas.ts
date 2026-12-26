@@ -17,6 +17,7 @@ interface Debug {
   beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
   alphas(type: string): number[];
+  changing(): boolean;
   bird(): { x: number; y: number } | null;
   fugitive(): { x: number; y: number } | null;
   facing(id: string): string | undefined;

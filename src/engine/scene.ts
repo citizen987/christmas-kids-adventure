@@ -69,6 +69,8 @@ export class WorldScene extends Phaser.Scene {
   private company?: Box;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
   private outdated = false;
+  /** Un mueble está cambiando a la vista, y los objetos esperan. */
+  private uncovering = false;
 
   constructor(private readonly options: GameOptions, private readonly onReady: () => void, private readonly onFail: () => void) {
     super('world');
@@ -137,10 +139,12 @@ export class WorldScene extends Phaser.Scene {
 
   /** Señala todo lo que se puede tocar. */
   private point(finger: Point): void {
+    if (!this.settle()) return;
     this.sparks.show(touchables(this.drawn), this.lens.worldAt(finger), this.lens.zoom);
   }
 
   private tap(finger: Point): void {
+    if (!this.settle()) return;
     this.sparks.clear();
     const { session, using } = this.options;
     const { lens, actors, furniture } = this;
@@ -245,6 +249,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.goal.update(seconds, this.clock);
     this.furniture.animate(seconds, this.clock);
+    this.uncover();
     this.through.update(seconds, this.hero);
     this.items.animate(seconds, this.clock);
     this.beacon.animate(seconds, this.clock);
@@ -265,14 +270,35 @@ export class WorldScene extends Phaser.Scene {
     const { session } = this.options;
     for (const c of session.world.map.characters) this.actors.get(c.id)!.known = session.discovered(c);
     // Si además algo ha cambiado de sitio, los objetos se colocan tras el diálogo, con el resto.
-    if (!this.outdated) this.items.sync(session.itemsInSight);
+    if (!this.outdated && !this.furniture.changing) this.items.sync(session.itemsInSight);
+  }
+
+  /** ¿Falta por enseñar algo que ha cambiado, o está en ello? Para las pruebas. */
+  get changing(): boolean {
+    return this.outdated || this.furniture.changing;
+  }
+
+  /** Quien toca no espera: lo que está a medio cambiar se da por acabado. Devuelve `false` si ese toque no cuenta. */
+  private settle(): boolean {
+    if (!this.furniture.settle()) return false;
+    this.uncover();
+    return true;
+  }
+
+  /** Acabado el cambio de un mueble, se colocan los objetos. */
+  private uncover(): void {
+    if (!this.uncovering || this.furniture.changing) return;
+    this.uncovering = false;
+    this.items.sync(this.options.session.itemsInSight);
   }
 
   private showChanges(): void {
     const { session } = this.options;
     this.outdated = false;
     this.furniture.sync();
-    this.items.sync(session.itemsInSight);
+    // Lo que deja a la vista un mueble que cambia sale cuando ha acabado.
+    this.uncovering = this.furniture.changing;
+    if (!this.uncovering) this.items.sync(session.itemsInSight);
     for (const c of session.world.map.characters) {
       const actor = this.actors.get(c.id)!;
       const at = { x: actor.sprite.x, y: actor.sprite.y - 3 };
