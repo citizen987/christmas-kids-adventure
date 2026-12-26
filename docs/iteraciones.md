@@ -1,5 +1,17 @@
 # Registro de iteraciones
 
+## Iteración 39 — Se ve a través (0.39.0)
+
+**Entregado**
+
+- Si un abeto, una farola o un mueble alto tapa al protagonista, se vuelve medio transparente hasta que sale de detrás.
+- Con «menos movimiento» en el móvil, cambia de golpe, sin fundido.
+
+**Para probar**
+
+- Pasar por detrás de los abetos, la leñera, la fuente, el perchero y el árbol de Navidad.
+- ¿Se reconoce siempre dónde está? ¿Distrae al pasar deprisa por detrás de una farola?
+
 ## Iteración 38 — Todos con expresión (0.38.0)
 
 **Entregado**

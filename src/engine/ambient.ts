@@ -26,10 +26,11 @@ export class Ambient {
       const { image, glow, id, fps, offset } = thing;
       if (!image.active || image.x + image.width < view.x || image.x - image.width > view.right || image.y < view.y || image.y - image.height > view.bottom) continue;
       const frame = calm.matches ? 0 : Math.floor(time * fps + offset) % FRAMES;
+      // La luz se atenúa con lo que alumbra, si está a medio ver.
+      glow?.setAlpha((calm.matches ? 1 : GLOW[frame]) * image.alpha);
       if (frame === thing.frame) continue;
       thing.frame = frame;
       image.setFrame(`animacion/${id}/${frame}`);
-      glow?.setAlpha(GLOW[frame]);
     }
   }
 

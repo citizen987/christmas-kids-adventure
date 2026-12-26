@@ -100,6 +100,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - `alrededores.png` es lo de fuera del escenario, que asoma al verlo de lejos o al bajar la cámara: el bosque (`alrededores.mjs`) y la calle de detrás del portón (`calle.mjs`). Se guarda con paleta (`paleta-png.mjs`) para que pese menos: caben 256 colores.
 - Cada estancia pertenece a una zona de luz. El motor pone un velo sobre el fondo de las demás zonas y tiñe igual sus muebles y personajes.
 - Personajes, muebles, objetos y valla se ordenan por la altura de su base: lo de más abajo tapa a lo de más arriba. Un objeto encima de un mueble se adelanta lo justo para verse sobre él (`itemDepth`, en `logic/world/things`). Alfombras y cuadros ya van pintados en el fondo.
+- `logic/world/cover` decide qué muebles tapan demasiado al protagonista, con un umbral para empezar y otro más bajo para acabar; `engine/through` los transparenta. Solo cambia la opacidad: el tinte es de la luz de cada zona.
 - La valla son piezas sueltas (`assets/graficos/valla/`). `logic/world/fence` calcula dónde va cada una a partir de `vallas`; lo usan el motor, para dibujarlas, y `escenario/vallas`, para pintar su sombra en el fondo. Un mueble apoyado en la línea de la valla, como el portón, abre un hueco en ella.
 - Phaser se descarga al empezar a jugar, no al abrir el menú.
 
