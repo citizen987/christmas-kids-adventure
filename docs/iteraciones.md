@@ -10,6 +10,8 @@
 
 - Pasear por la casa. ¿Ya no llama la atención?
 
+**Resultado:** aprobada. Se descarta la frase de «Qué hacer ahora».
+
 ## Iteración 65 — Personajes que saltan a la vista (1.11.0)
 
 **Entregado**
