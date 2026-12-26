@@ -5,7 +5,7 @@ import { SALIDA, bordeCalle, buzon, sueloDeFuera } from './calle.mjs';
 import { oscurecer } from './luces.mjs';
 import { W, H } from './plano.mjs';
 
-const [MX, MY] = [400, 200];
+const [MX, MY] = [400, 300];
 /** Cuadrícula de la que sale cada árbol, muy movido de su sitio. */
 const [PASO_X, PASO_Y] = [36, 26];
 const BRUMA = [141, 156, 196];

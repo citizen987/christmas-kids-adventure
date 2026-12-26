@@ -3,9 +3,8 @@ import { music, sounds } from '../audio/sounds.ts';
 import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
-import { Session, type GameEvent } from '../logic/session.ts';
+import { Session, type GameEvent, type SpokenLine } from '../logic/session.ts';
 import { caseSheet, isDiscovery, type CaseSheet } from '../logic/story/casefile.ts';
-import type { Line } from '../logic/story/types.ts';
 import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
 import { Hud } from '../ui/hud/hud.ts';
@@ -153,7 +152,7 @@ export class Play {
   private handle(events: GameEvent[]): void {
     const { session, hud } = this;
     if (!session || !hud) return;
-    const scenes: Line[][] = [];
+    const scenes: SpokenLine[][] = [];
     /** Lo que se enseña cuando acaban las conversaciones, para no taparlas. */
     const after: (() => void)[] = [];
     for (const event of events) {
@@ -183,9 +182,10 @@ export class Play {
     const next = () => {
       const lines = scenes.shift();
       if (!lines) return after.forEach((show) => show());
-      hud.talk(lines.map(({ who, text, sound, face }) => ({
+      hud.talk(lines.map(({ who, text, sound, face, look }) => ({
         sound,
         face,
+        look,
         character: who,
         name: who === session.state.hero ? session.state.heroName : t(`char.${who}`),
         text: t(text, { hero: session.state.heroName }),

@@ -86,6 +86,7 @@ Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntes
 
 - Cada personaje tiene dibujadas solo las que usa. Si estrenas una, `npm run datos` avisa de que falta el dibujo: se apunta en `caras` (`gente.mjs`) o en `retrato-peluson.mjs` y `retrato-perros.mjs`. Si dejas de usarla, `npm test` avisa de que sobra.
 - Si es quien juega o el otro niño, vale para los dos.
+- Si un personaje cambia de `dibujo` en sus `estados` y ese dibujo tiene retrato propio (`peluson_peinado`), también cambia en los diálogos, desde la escena siguiente.
 - Se combina con `{suena: …}`, en cualquier orden.
 - Sin nada, la cara normal. Mejor que falte a que sobre: si todas las frases gesticulan, ninguna destaca.
 

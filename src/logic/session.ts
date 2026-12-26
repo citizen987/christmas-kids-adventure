@@ -19,11 +19,14 @@ export type Target =
   | { kind: 'item'; id: string; using?: string }
   | { kind: 'furniture'; index: number; using?: string };
 
+/** `look`: el aspecto de quien habla al empezar la escena, si no es el de siempre. Lo que cambie con ella se nota en la siguiente. */
+export type SpokenLine = Line & { look?: string };
+
 export type GameEvent =
   | { type: 'room'; id: string; first: boolean }
   | { type: 'arrived' }
   /** Una escena del guion. `id` es el personaje al que se ha tocado, si lo hay. */
-  | { type: 'scene'; id?: string; lines: Line[] }
+  | { type: 'scene'; id?: string; lines: SpokenLine[] }
   | StoryEvent
   /** Se ha probado a usar un objeto, haya servido o no. */
   | { type: 'used'; id: string }
@@ -259,7 +262,10 @@ export class Session {
   private play(scene: Scene | undefined, events: GameEvent[], target?: Target): boolean {
     if (!scene) return false;
     const changes = this.story.run(scene, this.context);
-    const lines = nextLines(scene, this.state);
+    const lines = nextLines(scene, this.state).map((line): SpokenLine => {
+      const look = this.world.characters.find((c) => c.id === line.who)?.look;
+      return look ? { ...line, look } : line;
+    });
     if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }) });
     events.push(...changes);
     this.checkFinished(events);

@@ -29,7 +29,7 @@ Tres reglas mantienen las piezas separadas:
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles), `patience` (cuándo avisar a quien se atasca) y `casefile` (qué se sabe de cada regalo) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); qué se oye y qué se pisa (`soundscape`) |
-| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
+| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), a qué distancias (`scales`), qué retrato sale en los diálogos (`portrait`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game` | Arrancar y parar Phaser |

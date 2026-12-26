@@ -13,7 +13,7 @@ const LETTERS_PER_SECOND = 45;
 /** Segundos que espera la voz: a que suene el papel, o el sonido que lleve la frase. */
 const VOICE_DELAY = { paper: 0.06, sound: 0.35 };
 
-export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string; /** Con qué cara la dice. */ face?: Face }
+export interface Speech { character: string; name: string; text: string; /** Lo que suena al salir la frase. */ sound?: string; /** Con qué cara la dice. */ face?: Face; /** Su aspecto, si no es el de siempre. */ look?: string }
 
 /** `onSpeak` dice quién habla mientras se escribe su frase, y `undefined` al terminarla. */
 export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => void, onEnd: () => void): HTMLElement {
@@ -46,7 +46,7 @@ export function dialogBox(speeches: Speech[], onSpeak: (character?: string) => v
   const show = () => {
     const speech = speeches[index];
     const before = speeches[index - 1];
-    if (speech.character !== before?.character || speech.face !== before.face) stamp.replaceChildren(face(speech.character, speech.face));
+    if (speech.character !== before?.character || speech.face !== before.face) stamp.replaceChildren(face(speech.character, speech.face, speech.look));
     stamp.dataset.cara = speech.face ?? 'normal';
     name.textContent = speech.name;
     if (speech.sound) sounds.playWorld(speech.sound);

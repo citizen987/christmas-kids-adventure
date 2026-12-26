@@ -36,10 +36,11 @@ function temblona(c) {
   c.rect(17, 28, 2, 2, '#ffffff');
 }
 
-function retrato(cara) {
+/** `peinado`: después de abrir su regalo. */
+function retrato(cara, peinado = false) {
   const c = new Lienzo(44, 44);
   const e = CARAS[cara];
-  pintar(c, modelo(0, 0, e.cerrados), 22, 47, { ...CAMARA, altura: 8, escala: K });
+  pintar(c, modelo(0, 0, e.cerrados, peinado), 22, 47, { ...CAMARA, altura: 8, escala: K });
   CENTROS.forEach(([a, b], n) => {
     const [x, y] = e.blanco ? [a + (n ? 2 : -2), b - 2] : [a, b];
     e.ojo(c, x, y);
@@ -50,4 +51,10 @@ function retrato(cara) {
   return contorno(c);
 }
 
-export const retratosPeluson = () => Object.fromEntries(Object.keys(CARAS).map((cara) => [cara === 'normal' ? 'peluson' : `peluson_${cara}`, retrato(cara)]));
+/** Peinado, solo las que usa en el guion desde entonces. */
+const PEINADO = ['normal', 'contento', 'riendo', 'disimulando'];
+const nombre = (id, cara) => (cara === 'normal' ? id : `${id}_${cara}`);
+export const retratosPeluson = () => Object.fromEntries([
+  ...Object.keys(CARAS).map((cara) => [nombre('peluson', cara), retrato(cara)]),
+  ...PEINADO.map((cara) => [nombre('peluson_peinado', cara), retrato(cara, true)]),
+]);
