@@ -56,6 +56,27 @@ test('tocar justo al lado de alguien es tocarlo; más allá, el suelo', async ({
   expect(await tocarYMirar(page, { x: x - 17, y: y - 16 }, 'roman')).toMatchObject({ hopped: true, chosen: true, lit: true });
 });
 
+test('la corona del suelo señala adónde se va, y se quita al llegar', async ({ page }) => {
+  await continuar(page, { at: [216, 290], room: 'salon' });
+  await page.waitForTimeout(600);
+  const mark = () => page.evaluate(() => window.__juego.mark());
+  const tap = async (p: { x: number; y: number }) => {
+    const at = await page.evaluate((p) => window.__juego.screenOf(p)!, p);
+    await page.touchscreen.tap(at.x, at.y);
+  };
+  expect(await mark()).toBeNull();
+  await tap({ x: 262, y: 312 });
+  const at = (await mark())!;
+  expect(Math.hypot(at.x - 262, at.y - 312)).toBeLessThan(6);
+  await quieto(page);
+  await expect.poll(mark).toBeNull();
+  // Lo que se ilumina no la necesita.
+  await page.waitForTimeout(600);
+  const { x, y } = await quien(page, 'roman');
+  await tap({ x, y: y - 14 });
+  expect(await mark()).toBeNull();
+});
+
 test('si se cambia de idea, vuelve a mirar de frente', async ({ page }) => {
   await continuar(page, { at: [250, 330], room: 'salon' });
   await page.waitForTimeout(600);

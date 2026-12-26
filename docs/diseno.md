@@ -71,12 +71,13 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 | Un perro | Saltito y ladrido; dormido, ronquido | Lo mismo. Si paseaba, vuelve a su sitio y espera |
 | El Pelusón hecho cojín | Saltito y pito, como un cojín con pito | Resplandor. No se vuelve: disimula |
 | Un objeto | Saltito y golpecito | Resplandor |
-| Un mueble | Saltito y golpecito; los árboles sueltan nieve. Cuadros, ventanas, puertas y lo del suelo que contesta crecen un poco | Resplandor, si tiene algo que decir; si no, la marca del suelo |
-| El suelo | Marca | La marca, hasta llegar |
+| Un mueble | Saltito y golpecito; los árboles sueltan nieve. Cuadros, ventanas, puertas y lo del suelo que contesta crecen un poco | Resplandor, si tiene algo que decir; si no, la corona del suelo |
+| El suelo | Una corona de Navidad se abre en el suelo, con una onda | Sus luces parpadean. Al llegar suelta unas chispas y se cierra |
 | Uno mismo, estando parado | Saltito y saludo, sin andar | — |
 
 - **El resplandor es uno solo para todo:** una luz cálida y fina que sigue la silueta por fuera, se deshace en cuatro píxeles y respira despacio. Nunca pinta encima del dibujo.
-- Con «menos movimiento» no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada, el sonido y la vibración, que tiene su propio ajuste.
+- **La corona del suelo es pequeña y va por debajo de todos:** dice «te he oído, voy ahí» sin tapar nada. Se abre en una décima de segundo. Si se toca otro sitio, la anterior se cierra sin chispas. Si el sitio no se puede pisar, sale donde se va a parar.
+- Con «menos movimiento» la corona está quieta, no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada, el sonido y la vibración, que tiene su propio ajuste.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Los demás muebles son parte del paisaje.
 - **No hace falta acertar del todo.** Lo que contesta llega 16 px más allá de su dibujo, y nunca menos de 44 px en total:
   - Gana lo que está justo bajo el dedo; si no hay nada, **lo más cercano**. Así las zonas nunca se pisan.

@@ -34,6 +34,8 @@ export function exposeDebug(play: Play): void {
       hopping: (id: string) => play.view?.hopping(id) ?? false,
       /** Lo que se ha tocado, mientras se va hacia ello. */
       heading: () => play.session?.heading ?? null,
+      /** Dónde está la corona del suelo, mientras se va hacia ella. */
+      mark: () => play.view?.markAt() ?? null,
       /** ¿Hay algo iluminado porque se va hacia ello? */
       lit: () => play.view?.lit() ?? false,
       /** Dónde está posado el pájaro. */

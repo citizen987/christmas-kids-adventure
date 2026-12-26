@@ -1,5 +1,6 @@
 /** Objetos del inventario y efectos. */
 import { Lienzo } from './lienzo.mjs';
+import { marcas } from './marca.mjs';
 import { pelusa, rodando } from './personajes/peluson.mjs';
 import { P } from './paleta.mjs';
 import { M, cojin, dibujo, esfera } from './volumen.mjs';
@@ -114,7 +115,7 @@ export const efectos = () => ({
   ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((n) => [`bola_${n + 1}`, rodando(n, 6)])),
   /** Estrella que señala por dónde ir. */
   guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
-  marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
+  ...marcas(),
   globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
   /** Estrella que señala lo que se puede tocar, en tres tamaños. */
   ...Object.fromEntries([3, 6, 8].map((r, i) => [`destello_${i + 1}`, plano(r * 2 + 3, r * 2 + 3, (c) => {

@@ -239,7 +239,15 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** agrandar los rectángulos (se pisan); un ajuste (una opción más que nadie buscaría, y ayuda a todos); agrandar los dibujos (rompe la escala); preguntar entre dos candidatos (un paso más en cada toque).
 **Coste:** junto a algo que contesta hay menos suelo donde tocar para andar.
 
-## 36. Suelos apagados, no oscurecidos, y dos clases de chispa
+## 36. Una corona donde se toca el suelo
+
+**Por qué:** la marca era un óvalo quieto que solo se desvanecía: ni contestaba al dedo ni parecía de este juego.
+**Qué hacen otros:** los que se juegan tocando el suelo ponen una marca donde se ha tocado, casi siempre animada y breve. Las guías de Android piden [respuesta instantánea en el punto de contacto](https://developer.android.com/training/material/animations), y su onda se abre deprisa y se apaga.
+**Cómo:** tres momentos. Al tocar, una onda y la corona que se abre; al andar, luces que parpadean; al llegar, chispas. Cada tamaño es un dibujo, no uno estirado, para que siga siendo nítido.
+**Alternativas:** flechas que se juntan o una cruz (de juego de estrategia, frías); un copo de nieve (no se ve en la nieve); huellas por todo el camino (se confunden con las pistas del guion); solo la onda (en un camino largo se olvida adónde se iba).
+**Coste:** es algo que se ve a cada paso; por eso es pequeña y sin sonido propio.
+
+## 37. Suelos apagados, no oscurecidos, y dos clases de chispa
 
 **Por qué:** costaba distinguir a los personajes de la madera, y lo importante de lo decorativo.
 **Suelo:** la rampa de cada uno se acerca a su tono medio y pierde color, con la misma luz.

@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 56 — Suelos en calma y chispas (1.6.0)
+## Iteración 57 — Suelos en calma y chispas (1.7.0)
 
 **Análisis:** los suelos de madera y baldosa tenían entre dos y tres veces más contraste interno que las moquetas claras. Las estrellas eran iguales para un objeto y para un mueble, algunas caían fuera de su dibujo (la del árbol, sobre el sillón de los abuelos) y en la nieve no se veían.
 
@@ -16,6 +16,19 @@
 - Entrar en el salón por primera vez. ¿Se va el ojo a la nota?
 - Buscar pelusas en la nieve y en la piscina.
 - ¿Se nota la diferencia entre lo que se coge y lo que solo se curiosea?
+
+## Iteración 56 — Una corona en el suelo (1.6.0)
+
+**Entregado**
+
+- Al tocar el suelo se abre una corona de Navidad con una onda. Sus luces parpadean mientras se anda y, al llegar, suelta unas chispas y se cierra.
+- Con «menos movimiento», la corona sale quieta.
+- Visto bueno de las zonas táctiles (1.5.0).
+
+**Para probar**
+
+- Andar por casa, por la nieve y por el hielo. ¿Se ve bien? ¿Cansa después de un rato?
+- Tocar varios sitios seguidos.
 
 ## Iteración 55 — Tocar sin apuntar tanto (1.5.0)
 
