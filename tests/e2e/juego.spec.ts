@@ -356,7 +356,19 @@ test('la hoja del caso se abre al leer la nota y apunta lo que se descubre', asy
   await expect(red).toContainText('Sin noticias');
   await boton(page, 'Volver').tap();
   await expect(page.getByTestId('casefile')).toHaveCount(0);
+  // Se avisa al acabar de hablar, y solo la primera vez.
+  const toast = page.getByTestId('toast');
+  const noted = 'Apuntado en el caso de los regalos';
   await hablar(page, 'zuco');
+  await expect(page.getByTestId('dialog')).toHaveCount(0);
+  await expect(toast).toHaveText(noted);
+  await expect(toast).toHaveClass(/visible/);
+  await expect(toast).not.toHaveClass(/visible/);
+  await toast.evaluate((e) => e.replaceChildren());
+  await hablar(page, 'zuco');
+  await expect(page.getByTestId('dialog')).toHaveCount(0);
+  await page.waitForTimeout(300);
+  await expect(toast).not.toContainText(noted);
   // Desde la pausa, a la que se vuelve.
   await boton(page, 'Pausar').tap();
   await boton(page, 'El caso de los regalos').tap();

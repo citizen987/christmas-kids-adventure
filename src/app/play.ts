@@ -4,7 +4,7 @@ import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent } from '../logic/session.ts';
-import { caseSheet } from '../logic/story/casefile.ts';
+import { caseSheet, isDiscovery, type CaseSheet } from '../logic/story/casefile.ts';
 import type { Line } from '../logic/story/types.ts';
 import { Coach } from '../logic/view/coach.ts';
 import { el } from '../ui/dom.ts';
@@ -32,6 +32,8 @@ export class Play {
   view: GameView | null = null;
   private hud: Hud | null = null;
   private coachTimer = 0;
+  /** La hoja del caso tras lo último que pasó. */
+  private sheet: CaseSheet | undefined;
   /** Hay partida, aunque aún se esté cargando. */
   active = false;
 
@@ -56,6 +58,7 @@ export class Play {
       const coach = new Coach(GESTURES, settings.current.gestures as LookGesture[], (gestures) => settings.change({ ...settings.current, gestures }));
       this.hud = new Hud({ onPause: () => this.pause(), onLook: () => this.view?.toggleFar(), onCall: () => this.call(), onCase: () => this.showCase(() => overlay.close()) });
       this.showBelongings(this.hud, state);
+      this.sheet = caseSheet(game, state);
       this.view = await startGame({
         parent: stage,
         session,
@@ -173,6 +176,9 @@ export class Play {
       if (event.type === 'stuck') sounds.play('walkie');
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
+    const sheet = caseSheet(game, session.state);
+    if (sheet && isDiscovery(this.sheet, sheet)) after.push(() => hud.note(t('game.noted'), sheet.collection));
+    this.sheet = sheet;
     hud.setNudge(session.stuck);
     const next = () => {
       const lines = scenes.shift();

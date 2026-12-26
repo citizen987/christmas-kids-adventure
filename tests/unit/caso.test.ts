@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
 import { newState, progress, type GameState } from '../../src/logic/save/state.ts';
-import { caseSheet } from '../../src/logic/story/casefile.ts';
+import { caseSheet, isDiscovery } from '../../src/logic/story/casefile.ts';
 import { compile } from '../../tools/content/compile.ts';
 import { readSources } from '../../tools/content/read.ts';
 import { go, start } from './ayudas.ts';
@@ -37,6 +37,15 @@ describe('la hoja del caso', () => {
     expect(note(state())).toContain('Dice que no ha sido');
     expect(note(state({ inventory: gifts }))).toContain('huellas');
     expect(note(state({ inventory: gifts, flags: ['invitado'] }))).toContain('Caso cerrado');
+  });
+
+  it('averiguar dónde está algo es un descubrimiento; abrir la hoja o recuperar un regalo, no', () => {
+    const [closed, open, found, back] = [state({ seen: [] }), state(), state({ flags: ['quiere_baston'] }), state({ flags: ['quiere_baston'], inventory: ['regalo_morado'] })].map((s) => caseSheet(game, s));
+    expect(isDiscovery(open, found)).toBe(true);
+    expect(isDiscovery(found, found)).toBe(false);
+    expect(isDiscovery(found, back)).toBe(false);
+    expect(isDiscovery(closed, open)).toBe(false);
+    expect(isDiscovery(closed, found)).toBe(false);
   });
 
   it('avisa de lo que está mal escrito', () => {
