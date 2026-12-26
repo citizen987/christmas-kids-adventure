@@ -1,5 +1,29 @@
 # Registro de iteraciones
 
+## Iteración 35 — Retratos con expresión (0.35.0)
+
+**Entregado**
+
+- Aleix, Nora y Román cambian de cara al hablar: contentos, sorprendidos, preocupados o riendo, además de la de siempre.
+- En el guion se escribe `{cara: riendo}` delante de la frase. Hay 77 repartidas, sin cambiar ningún texto.
+
+**Para probar**
+
+- ¿Se distinguen las cuatro caras de un vistazo? ¿Se nota que son los mismos?
+- ¿Alguna no pega con lo que dice?
+- ¿Gustan para hacer al resto de la familia, los perros y el Pelusón?
+
+## Iteración 34 — El regalo está libre (0.34.0)
+
+**Entregado**
+
+- La hoja del caso tiene una frase para cuando el regalo ya se puede coger y sigue en el suelo. Antes seguía diciendo que lo tenía Zuco, Siro o Bruno.
+- En ese momento, la bañera de la hoja sale vacía.
+
+**Para probar**
+
+- Dar la galleta a Zuco y mirar la hoja antes de coger el regalo.
+
 ## Iteración 33 — Apuntado en el caso (0.33.0)
 
 **Entregado**
