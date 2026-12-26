@@ -1,0 +1,36 @@
+# Vibraciones del juego. Qué estilo siguen y cuándo se usan: docs/vibracion.md.
+
+# pulsos: milésimas que vibra, que calla, que vibra… El navegador no deja elegir la fuerza: lo corto se nota menos.
+# importancia: 1, un roce; 2, algo ha pasado; 3, un premio. Lo menos importante nunca corta a lo más importante.
+patrones:
+  roce: {importancia: 1, pulsos: [12]}
+  toque: {importancia: 1, pulsos: [18]}
+  encaje: {importancia: 2, pulsos: [14, 70, 26]}
+  llamada: {importancia: 2, pulsos: [22, 110, 22]}
+  premio: {importancia: 3, pulsos: [16, 60, 40]}
+  tesoro: {importancia: 3, pulsos: [16, 60, 16, 60, 40]}
+  fiesta: {importancia: 3, pulsos: [20, 80, 20, 80, 20, 80, 60]}
+
+# Qué se nota en cada momento. Son los mismos nombres que en sonidos.yaml; los que no están aquí suenan sin vibrar.
+momentos:
+  # Interfaz
+  boton: roce
+  principal: roce
+  peligro: roce
+  volver: roce
+  elegir: roce
+  campana: roce
+  pausa: roce
+  walkie: roce
+  sacar: roce
+  guardar: roce
+  # Juego
+  destello: toque
+  objeto: premio
+  tesoro: tesoro
+  final: fiesta
+  # Solo se notan: su sonido es otro, o ninguno.
+  contesta: toque # Se ha tocado algo que contesta. El suelo y el decorado no vibran.
+  encaja: encaje # El objeto usado era el que hacía falta.
+  llaman: llamada # El walkie-talkie avisa de que se puede pedir ayuda.
+  muestra: encaje # Se cambia la vibración: así se nota la elegida.

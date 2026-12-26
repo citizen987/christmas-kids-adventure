@@ -15,6 +15,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `interfaz.yaml` | Textos de menús y botones |
 | `musica.yaml` | Partituras de la música. [Guía](../docs/sonido.md#la-música) |
 | `sonidos.yaml` | Instrumentos, sonidos, pisadas y vocales de las voces. [Guía](../docs/sonido.md) |
+| `vibraciones.yaml` | Patrones de vibración y en qué momento va cada uno. [Guía](../docs/vibracion.md) |
 | `traducciones/` | Todo lo anterior en catalán y en inglés, con el original al lado |
 
 Cada nombre y cada frase está junto a lo que describe. El juego les pone una clave (`char.elisa`, `room.cocina`, `guion.saludos.elisa_saludo.1`) y la busca en el idioma elegido.

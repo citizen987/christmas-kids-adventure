@@ -1,8 +1,8 @@
-import { sounds } from '../audio/sounds.ts';
+import { feedback } from '../feedback.ts';
 import type { Cue } from '../logic/sound/types.ts';
 
 type Child = Node | string | null | undefined | false;
-/** `sound` es lo que suena al tocarlo. */
+/** `sound` es el momento que suena al tocarlo y, si lo dicen los datos, vibra. */
 type Props = { class?: string; onClick?: () => void; sound?: Cue } & Record<string, unknown>;
 
 /** Crea un elemento. Los textos entran siempre como texto, nunca como HTML. */
@@ -14,8 +14,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props =
     else if (value === true) node.setAttribute(key, '');
     else if (value !== false && value != null) node.setAttribute(key, String(value));
   }
-  // Después de la acción: así, al elegir un volumen, ya se oye con el nuevo.
-  if (props.sound) node.addEventListener('click', () => sounds.play(props.sound!));
+  // Después de la acción: así, al elegir un volumen, ya se oye y se nota con el nuevo.
+  if (props.sound) node.addEventListener('click', () => feedback(props.sound!));
   node.append(...children.filter((c): c is Node | string => !!c));
   return node;
 }

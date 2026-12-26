@@ -33,6 +33,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 - **Volumen:** los dibujos usan `assets/scripts/volumen.mjs` (luz arriba a la izquierda, rampas y contorno teñido). Nada de colores planos. Los muebles y objetos con cuerpo se modelan con `modelo.mjs`, que da la perspectiva exacta.
 - **La interfaz son objetos de Navidad** (libro, carta, cartel…), dibujados en `assets/scripts/interfaz/` y con una sola letra, pixel y gruesa. Nada de cajas planas de CSS. Ver «Interfaz» en `docs/diseno.md`.
 - **Los sonidos son recetas** en `data/sonidos.yaml`, sin grabaciones. Todo botón suena, y nada importante se dice solo con sonido. Ver `docs/sonido.md`.
+- **La vibración acompaña, no destaca:** patrones en `data/vibraciones.yaml`, cortos, y nada importante se dice solo con ella. Lo que se repite sin parar no vibra. Ver `docs/vibracion.md`.
 - **Ninguna pantalla se desplaza:** todo cabe en 360 × 603 (móvil con las barras del navegador), también con texto grande y tumbado. Lo comprueba `cabe()` en las pruebas.
 - **Espacios compactos:** ver «Escala» en `docs/diseno.md`.
 - **Sin CDN:** las librerías van por npm y dentro de la compilación.
@@ -58,6 +59,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | Reglas, controles o pantallas | `docs/diseno.md` |
 | Historia, diálogos o puzles | `docs/guion.md` |
 | Sonidos | `docs/sonido.md` |
+| Vibraciones | `docs/vibracion.md` |
 | Lo que se puede escribir en una escena | `docs/escribir-el-guion.md` |
 | Estructura del código o de los datos | `docs/arquitectura.md`, `data/README.md` |
 | Una decisión con alternativas | `docs/decisiones.md` |

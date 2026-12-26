@@ -25,6 +25,7 @@ export function settingsScreen(o: {
       volumes({
         sound: { level: settings.sound, onLevel: (sound) => { settings.sound = sound; o.onChange({ ...settings }); } },
         music: { level: settings.music, onLevel: (music) => { settings.music = music; o.onChange({ ...settings }); } },
+        vibration: { level: settings.vibration, onLevel: (vibration) => { settings.vibration = vibration; o.onChange({ ...settings }); } },
       }),
       // Cada idioma con su propio nombre, para encontrarlo aunque no se entienda el resto.
       choice('language', o.language, o.languages.map(({ id, name }) => ({ value: id, label: name, lang: id }))),

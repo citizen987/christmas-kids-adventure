@@ -1,5 +1,24 @@
 # Registro de iteraciones
 
+## Iteración 50 — Vibración (1.4.0)
+
+**Análisis:** Android, Apple y Meta coinciden: pocas, cortas y según lo que importe cada cosa. Xbox pide poder bajarla y quitarla. Está en [vibración](vibracion.md).
+
+**Entregado**
+
+- Un roce en los botones y en el inventario; un toque al tocar algo que contesta o al salir las estrellas.
+- Algo más cuando el objeto usado era el bueno, cuando llama el walkie-talkie y al conseguir algo. Un redoble corto en el final.
+- No vibran el suelo, el decorado, los pasos ni las frases. Tampoco los errores.
+- Su ajuste, un móvil dorado junto a la campanita, en Ajustes y Pausa: normal, suave o nada. Se nota al cambiarlo.
+- Funciona con los sonidos quitados. En iPhone no se puede y el ajuste no sale.
+
+**Para probar** (en Android)
+
+- Tocar a alguien, un mueble que brille y el suelo. ¿Se nota la diferencia?
+- Los botones: ¿acompañan o molestan?
+- Usar un objeto donde toca y coger un regalo.
+- ¿Normal o suave? Cada móvil vibra distinto.
+
 ## Iteración 49 — Que se vea lo que pasa (1.3.0)
 
 **Análisis:** se probó cada persona, objeto y mueble que contesta, saliendo de varios sitios y en tres momentos de la partida. El juego elegía el suelo más cercano sin mirar si se veía. El protagonista se quedaba escondido (maletas, espejo, cajas, Bruno), bajo una puerta, o tapaba lo que miraba (la diana al 92 %, el cuadro del perro, la nota, el horno).
@@ -19,7 +38,6 @@
 - La diana y el cuadro del perro: ¿se ven mientras se leen?
 - Las maletas de los tíos, el reloj, la bañera y la nota.
 - En la comida final, hablar con todos los de la mesa.
-
 
 ## Iteración 48 — Un resplandor suave (1.2.0)
 

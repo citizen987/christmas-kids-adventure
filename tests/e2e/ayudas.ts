@@ -9,6 +9,7 @@ interface Debug {
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
   sounds(): string[];
+  vibrations(): string[];
   around(): string[];
   music(): string | null;
   sparks(): number;
@@ -58,11 +59,11 @@ export async function empezar(page: Page, hero: 'aleix' | 'nora' = 'nora', name?
 }
 
 /** Continúa una partida preparada, con Nora en ese punto de esa estancia. `speed` es cuántas veces más rápido se camina. */
-export async function continuar(page: Page, { at: [x, y], room, flags = [], finished = false, speed = 1 }: { at: Punto; room: string; flags?: string[]; finished?: boolean; speed?: number }) {
+export async function continuar(page: Page, { at: [x, y], room, flags = [], inventory = [], finished = false, speed = 1 }: { at: Punto; room: string; flags?: string[]; inventory?: string[]; finished?: boolean; speed?: number }) {
   await page.goto(`./?debug=${speed}`);
   await page.evaluate(([key, save]) => localStorage.setItem(key, save), [SAVE, JSON.stringify({
     version: 5, hero: 'nora', heroName: 'Copo', pos: { x, y }, facing: 'down',
-    visitedRooms: [room], talks: {}, taken: [], inventory: [], seen: [], flags, finished,
+    visitedRooms: [room], talks: {}, taken: inventory, inventory, seen: [], flags, finished,
   })] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();

@@ -148,8 +148,9 @@ principal:
 ## Ponerlo en un componente
 
 - **Botón normal:** `button(texto, acción, clase)` ya suena según su clase. El cuarto parámetro lo cambia: `button(t('hero.back'), onBack, '', 'volver')`.
+- **Vibrar** va incluido en los botones, si lo dicen los datos: ver [vibración](vibracion.md).
 - **Cualquier otro elemento:** `el('button', { sound: 'elegir', onClick })`.
-- **Algo que no es un toque:** `sounds.play('objeto')`. Los del mundo, cuyo nombre viene de los datos, con `sounds.playWorld(nombre)`.
+- **Algo que no es un toque:** `feedback('objeto')`, o `sounds.play('pasar')` si nunca debe vibrar. Los del mundo, cuyo nombre viene de los datos, con `sounds.playWorld(nombre)`.
 - **Un momento nuevo:** se añade su nombre a `CUES`, en `src/logic/sound/types.ts`, y su receta a los datos. Si falta uno de los dos, no compila.
 
 Las pruebas fallan si un botón de una pantalla no tiene sonido.

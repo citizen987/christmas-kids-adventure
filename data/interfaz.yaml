@@ -41,6 +41,11 @@ settings:
     normal: Normal
     suave: Suave
     no: "No"
+  vibration:
+    label: Vibración
+    normal: Normal
+    suave: Suave
+    no: "No"
   delete: Borrar partida
   back: Volver
 pause:

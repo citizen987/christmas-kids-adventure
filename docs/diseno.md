@@ -76,7 +76,7 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 | Uno mismo, estando parado | Saltito y saludo, sin andar | — |
 
 - **El resplandor es uno solo para todo:** una luz cálida y fina que sigue la silueta por fuera, se deshace en cuatro píxeles y respira despacio. Nunca pinta encima del dibujo.
-- Con «menos movimiento» no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada y el sonido.
+- Con «menos movimiento» no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada, el sonido y la vibración, que tiene su propio ajuste.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.
@@ -86,10 +86,11 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **Menú:** Continuar (si hay partida), Nueva partida, Ajustes e Instalar (solo si el navegador lo ofrece). Mientras se baja una versión nueva, lo dice abajo, en el sitio del número de versión.
 - **Instalado:** se abre a pantalla completa, sin barras, de pie o tumbado. Se puede jugar sin conexión desde la primera visita, instalado o no. Cambia de versión solo, en el menú y nunca en plena partida.
-- **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, música, borrar partida.
-- **Pausa:** progreso, sonidos, música, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
+- **Ajustes:** idioma, tamaño del texto, velocidad al caminar, sonidos, música, vibración, borrar partida.
+- **Pausa:** progreso, sonidos, música, vibración, Reanudar, El caso de los regalos, Reiniciar, Salir. Se abre sola al cambiar de app.
 - **Walkie-talkie:** bajo el cartel de la estancia. Al tocarlo, el otro niño da una pista, más clara cada vez. Desde la segunda, una estrella señala la siguiente puerta del camino y se apaga al llegar. Si la historia lleva 75 segundos sin avanzar, tiembla con ondas en la antena, como si llamaran, hasta que se contesta o se avanza. Curiosear muebles, saludar o reunir pelusas no cuenta como avanzar.
 - **Campanita y nota dorada:** en las puntas del lazo de Ajustes y Pausa. Cada toque cambia el volumen de los sonidos o de la música: normal (dos ondas), suave (una) o nada (un aspa).
+- **Móvil dorado:** junto a la campanita, y funciona igual, con la vibración. Al cambiarla se nota cómo queda. No sale donde no se puede vibrar, como en iPhone.
 - **El caso de los regalos:** la hoja del detective. De cada regalo, una frase y un hueco: «?» al principio, una viñeta de dónde está al descubrirlo y un lacre al recuperarlo. Al pie, el sospechoso. Se abre desde la pausa y tocando el cartelito de los regalos, a partir de leer la nota. Solo cuenta lo ya descubierto: qué hacer lo dice el walkie-talkie. Al averiguar dónde está un regalo sale «Apuntado en el caso de los regalos», después del diálogo y de cualquier otro aviso, y el cartelito da un respingo.
 - **Colecciones:** los regalos no ocupan inventario; se cuentan en un cartelito bajo la lupa. El de los regalos sale al leer la nota, con 0/4, y se puede tocar. Las diez pelusas verdes, opcionales, se cuentan igual desde que se encuentra la primera.
 - Sustituir, reiniciar o borrar una partida pide confirmación. Al empezar otra, la anterior no se pierde hasta pulsar «¡A jugar!».
@@ -122,6 +123,10 @@ Castellano, catalán e inglés. La primera vez se usa el del móvil, si es uno d
 ### Sonido
 
 Una caja de juguetes de Navidad: madera, papel, cristal y campanillas. De fondo, una caja de música. Ver [sonido](sonido.md).
+
+### Vibración
+
+Acompaña al dedo sin hacerse notar: un roce en los botones, un toque en lo que contesta y algo más al acertar o conseguir algo. El suelo, los pasos y las frases no vibran. Ver [vibración](vibracion.md).
 
 ### Escenario
 

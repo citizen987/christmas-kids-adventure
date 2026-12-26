@@ -4,6 +4,7 @@ import { frames, url as atlasUrl } from 'virtual:atlas';
 import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
 import { sounds } from '../audio/sounds.ts';
+import { haptics } from '../haptics/haptics.ts';
 import { babble } from '../logic/sound/speech.ts';
 import type { Target } from '../logic/session.ts';
 import type { Facing, Point } from '../logic/types.ts';
@@ -137,6 +138,7 @@ export class WorldScene extends Phaser.Scene {
     if (target.kind === 'floor' && !lens.far && !session.moving && this.hero.covers(point)) return this.respond(session.state.hero, this.hero);
     const at = session.tap(target);
     if (target.kind === 'character') this.respond(target.id, actors.get(target.id)!);
+    else if (target.kind !== 'floor') haptics.play('contesta');
     if (target.kind === 'item') this.items.bounce(target.id);
     const touched = target.kind === 'furniture' ? target.index : target.kind === 'floor' && !lens.far ? furniture.drawnAt(point) : undefined;
     if (touched !== undefined) furniture.bounce(touched);
@@ -148,6 +150,7 @@ export class WorldScene extends Phaser.Scene {
   /** Quien se ha tocado contesta al momento, aunque el protagonista aún esté lejos: un saltito y su voz o su sonido. */
   private respond(id: string, actor: Actor): void {
     actor.hop();
+    haptics.play('contesta');
     const { voices, speech } = this.options.session.game.content.sounds;
     const sound = actor.home.touched?.sound;
     if (sound) sounds.playWorld(sound);

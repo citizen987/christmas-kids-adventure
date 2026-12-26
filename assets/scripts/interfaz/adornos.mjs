@@ -61,6 +61,15 @@ const campana = (ondas) => dibujo(26, 24, (c) => {
   volumen(c, ondas);
 });
 
+/** Móvil de juguete, dorado y con un copo en la pantalla: la vibración. */
+const movil = (ondas) => dibujo(26, 24, (c) => {
+  cojin(c, 8, 1, 10, 21, 2, M.oro, 2);
+  for (let y = 4; y < 17; y++) for (let x = 9; x < 17; x++) c.px(x, y, tono(M.azul, 0.75 - (y - 4) * 0.03, x, y, 0));
+  c.sprite(10, 7, ['#..#..', '.####.', '##..##', '##..##', '.####.', '#..#..'].map((f) => f.replace('#..#..', '#.##.#')), { '#': '#ffffff' });
+  c.rect(11, 19, 4, 1, M.oro[1]);
+  volumen(c, ondas);
+});
+
 export const adornos = () => ({
   /** Dos ondas que salen de la antena del walkie-talkie, hacia arriba a la derecha. */
   ondas: dibujo(11, 11, (c) => {
@@ -75,6 +84,9 @@ export const adornos = () => ({
   nota_normal: nota(2),
   nota_suave: nota(1),
   nota_no: nota(0),
+  movil_normal: movil(2),
+  movil_suave: movil(1),
+  movil_no: movil(0),
 
   acebo: dibujo(30, 16, (c) => {
     hoja(c, 1, 1, 1); hoja(c, 28, 1, -1);

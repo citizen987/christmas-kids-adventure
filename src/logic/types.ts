@@ -1,4 +1,5 @@
 /** Forma de los datos ya compilados. Los escribe `tools/content/` a partir de `data/`. */
+import type { HapticData } from './haptics/types.ts';
 import type { SoundData, Tune, TuneId } from './sound/types.ts';
 import type { Clause, StoryData } from './story/types.ts';
 
@@ -114,6 +115,7 @@ export interface Content {
   cover: string[];
   story: StoryData;
   sounds: SoundData;
+  haptics: HapticData;
   music: Record<TuneId, Tune>;
   /** Sonido de los pasos en cada tipo de suelo. */
   steps: Record<string, string>;

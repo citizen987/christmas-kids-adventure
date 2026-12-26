@@ -216,3 +216,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** se prueban los sitios de alrededor y cada uno lleva una nota: cuánto taparían al protagonista, cuánto taparía él, si está detrás, bajo una puerta o más cerca de otra persona, y lo que hay que andar. Gana la mejor. Misma estancia y sin muros de por medio es obligatorio. Los pesos están juntos en `src/logic/world/stand.ts`.
 **Alternativas:** un punto escrito a mano en `data/` por cada cosa (hay más de cincuenta, varias cambian de sitio durante la partida y habría que acordarse con cada mueble nuevo); prohibir ponerse detrás (en la mesa no hay otro sitio).
 **Coste:** a veces se anda un poco más para ponerse bien.
+
+## 33. La vibración comparte los momentos del sonido, pero va aparte
+
+**Por qué:** una pantalla no se nota en el dedo. Un golpecito dice «te he hecho caso» sin mirar ni oír, y muchas veces se juega sin sonido.
+**Cómo:** los componentes dicen qué momento es, con `feedback`, y los datos deciden si suena, vibra o las dos cosas. Los patrones llevan importancia, porque el móvil tiene un solo motor y cada vibración corta a la anterior. El motor está detrás de una interfaz pequeña: si un día el juego va dentro de una app, solo cambia ese archivo.
+**Alternativas:** que vibre todo lo que suena (los pasos y las frases la harían cansina); un solo control para sonido y vibración (quien quita el sonido es quien más la aprovecha); solo sí o no (las guías de accesibilidad piden poder bajarla); un truco con un interruptor oculto para que vibre el iPhone (no es para eso y puede dejar de funcionar en cualquier actualización).
+**Coste:** en iPhone no hay nada, y la fuerza real depende de cada móvil.
