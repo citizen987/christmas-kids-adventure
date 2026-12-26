@@ -1,4 +1,5 @@
 /** El juego guardado en el móvil: instalarlo, abrirlo sin conexión y que llegue siempre a la última versión. */
+import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { test as base, expect, boton, cabe } from './ayudas';
 import { compiled, later, Site } from './publicacion';
@@ -55,7 +56,8 @@ for (const network of ['cortada', 'colgada'] as const) {
     await guardado(page);
     site.network = network;
     site.asked.length = 0;
-    await page.goto(url, { timeout: 5000 });
+    await page.goto(`${url}?debug=4`, { timeout: 5000 });
+    expect(await page.evaluate(() => '__juego' in window)).toBe(true);
     // Phaser se carga ahora por primera vez: tenía que estar ya guardado.
     await jugar(page);
     // Lo único que se pregunta fuera es si hay versión nueva.
@@ -91,8 +93,8 @@ test('si sale una versión en plena partida, espera a volver al menú', async ({
   await jugar(page, 'Lía');
   await page.evaluate(() => Object.assign(window, { misma: true }));
   site.files = later(site.files, B);
-  // Como al volver de otra aplicación.
-  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())!.update(); });
+  // Al volver de otra aplicación, aunque lleve días abierta, pregunta por su cuenta.
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).length)).toBe(2);
   await guardado(page);
   await page.waitForTimeout(1500);
@@ -136,6 +138,38 @@ test('una versión a medio bajar no se usa, y se completa otro día', async ({ p
   await expect(version(page)).toContainText(B);
   // Lo que ya se había bajado no se repite.
   expect(site.asked.filter((f) => /atlas-/.test(f))).toEqual([]);
+});
+
+test('solo conserva las tres últimas versiones y no toca lo que guarden otros juegos del mismo sitio', async ({ page, site, url }) => {
+  await page.goto(url);
+  await guardado(page);
+  await page.evaluate(() => caches.open('otro-juego'));
+  const original = site.files;
+  for (const v of ['97.0.0', '98.0.0', B]) {
+    site.files = later(original, v);
+    await page.goto(url);
+    await expect(version(page)).toContainText(v);
+  }
+  const keys = await page.evaluate(() => caches.keys());
+  expect(keys).toContain('otro-juego');
+  expect(keys.filter((k) => k !== 'otro-juego').map((k) => k.replace(/.*:|-.*/g, ''))).toEqual(['97.0.0', '98.0.0', B]);
+});
+
+test('salida de emergencia: se retira solo, vuelve a internet y no borra la partida', async ({ page, site, url }) => {
+  await page.goto(url);
+  await guardado(page);
+  await jugar(page, 'Lía');
+  await page.evaluate(() => caches.open('otro-juego'));
+  site.files = new Map(later(site.files, B)).set('sw.js', readFileSync('tools/pwa/retired.js'));
+  let loads = 0;
+  page.on('load', () => loads++);
+  await page.goto(url);
+  await expect(version(page)).toContainText(B);
+  await expect(page.getByTestId('menu')).toContainText('Lía');
+  await page.waitForTimeout(2500);
+  expect(await page.evaluate(() => caches.keys())).toEqual(['otro-juego']);
+  // Abrir y cambiar: nada de recargas en bucle.
+  expect(loads).toBeLessThanOrEqual(2);
 });
 
 test('el botón de instalar sale solo cuando el navegador lo ofrece, y cabe', async ({ page }) => {

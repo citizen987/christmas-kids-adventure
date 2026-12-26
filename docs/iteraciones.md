@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 34 — En la pantalla de inicio (0.34.0)
+## Iteración 36 — En la pantalla de inicio (0.36.0)
 
 **Entregado**
 

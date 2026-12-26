@@ -5,6 +5,7 @@ import type { Plugin } from 'vite';
 import { compile } from '../content/compile.ts';
 
 const WORKER = new URL('./worker.js', import.meta.url);
+const RETIRED = new URL('./retired.js', import.meta.url);
 const NIGHT = '#141a3a';
 
 export function manifest() {
@@ -23,7 +24,8 @@ export function manifest() {
   };
 }
 
-export function pwa(build: string): Plugin {
+/** Sin `offline`, retira de los móviles lo que se hubiera guardado. */
+export function pwa(build: string, offline: boolean): Plugin {
   return {
     name: 'pwa',
     apply: 'build',
@@ -37,6 +39,7 @@ export function pwa(build: string): Plugin {
     ],
     /** Con todo ya escrito, también lo de `public/`. */
     writeBundle({ dir }) {
+      if (!offline) return writeFileSync(join(dir!, 'sw.js'), readFileSync(RETIRED));
       const files = readdirSync(dir!, { recursive: true, withFileTypes: true })
         .filter((f) => f.isFile() && f.name !== 'sw.js')
         .map((f) => join(f.parentPath, f.name).slice(dir!.length + 1).replaceAll('\\', '/')).sort();

@@ -6,10 +6,16 @@
 /** Margen para que quien iba a tocar algo lo toque antes. */
 const CALM = 600;
 
+/** Por qué versión se ha recargado ya: pase lo que pase, una vez por cada una y nunca en bucle. */
+const KEY = 'christmas-kids-adventure:recargada';
+const remembered = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
+const remember = (build: string) => { try { sessionStorage.setItem(KEY, build); } catch { /* Sin memoria, se confía en el número de versión. */ } };
+
 export class Updates {
   /** Se está bajando una versión nueva. */
   downloading = false;
   private ready = false;
+  private next = '';
   private timer = 0;
   private registration: ServiceWorkerRegistration | undefined;
 
@@ -17,11 +23,12 @@ export class Updates {
   constructor(private readonly idle: () => boolean, private readonly onChange: () => void) {}
 
   async start(): Promise<void> {
-    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+    if (!import.meta.env.PROD || !__OFFLINE__ || !('serviceWorker' in navigator)) return;
     const { serviceWorker } = navigator;
     serviceWorker.addEventListener('message', ({ data }: MessageEvent<{ build?: string }>) => {
-      if (!data.build || data.build === __BUILD__) return;
+      if (!data.build || data.build === __BUILD__ || data.build === remembered()) return;
       this.ready = true;
+      this.next = data.build;
       this.settle();
     });
     serviceWorker.startMessages();
@@ -58,6 +65,11 @@ export class Updates {
 
   private settle(): void {
     clearTimeout(this.timer);
-    if (this.ready) this.timer = window.setTimeout(() => this.idle() && location.reload(), CALM);
+    if (this.ready) this.timer = window.setTimeout(() => this.idle() && this.reload(), CALM);
+  }
+
+  private reload(): void {
+    remember(this.next);
+    location.reload();
   }
 }

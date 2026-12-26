@@ -23,7 +23,7 @@ Tres reglas mantienen las piezas separadas:
 | | `clauses`, `things` | Condiciones y efectos; lugar y estados de lo que se coloca |
 | | `map`, `story`, `sounds`, `translations`, `compile` | Convertirlos en un solo `Content` |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
-| `tools/pwa/` | `plugin`, `worker` | Manifiesto para instalar; `sw.js`, que guarda el juego en el móvil |
+| `tools/pwa/` | `plugin`, `worker`, `retired` | Manifiesto para instalar; `sw.js`, que guarda el juego en el móvil; cómo retirarlo |
 | `src/logic/` | `game` | El contenido listo para uno u otro protagonista, y el escenario en cada momento de la partida |
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
