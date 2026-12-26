@@ -181,7 +181,7 @@ muebles:
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
 - No hace falta deshacer nada: si deja de cumplirse, vuelve a como estaba. La partida guardada no apunta posiciones, solo lo que ha pasado.
-- El otro niño también puede: en `juego.yaml`, `acompanante: {lugar: [140, 152], estados: […]}`.
+- El otro niño también puede: en `juego.yaml`, `acompanante: {lugar: [136, 152], estados: […]}`.
 - Si a un mueble se le ponen o quitan `estados`, hay que repintar el fondo con `npm run assets`.
 
 ### Quien corre a esconderse
@@ -189,7 +189,7 @@ muebles:
 ```yaml
 # personajes.yaml
 peluson:
-  lugar: [118, 644]
+  lugar: [106, 644]
   huye: {desde: [156, 742], por: [[104, 742], [104, 700]], suena: correteo}
 ```
 

@@ -65,7 +65,7 @@ test('con menos movimiento no hay bola: el Pelusón está en su sitio, de cojín
   await tocar(page, { x: 200, y: 742 });
   expect(await fugitive()).toBeNull();
   expect(await page.evaluate(() => window.__juego.sounds())).not.toContain('correteo');
-  expect(await page.evaluate(() => window.__juego.characters().find((c) => c.id === 'peluson'))).toMatchObject({ x: 118, y: 644, look: 'peluson_cojin' });
+  expect(await page.evaluate(() => window.__juego.characters().find((c) => c.id === 'peluson'))).toMatchObject({ x: 106, y: 644, look: 'peluson_cojin' });
 });
 
 for (const [type, room, behind, away] of [['abeto_grande', 'jardin', [502, 822], [440, 850]], ['perchero', 'recibidor', [298, 390], [316, 440]]] as const) {

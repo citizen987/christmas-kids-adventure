@@ -43,7 +43,7 @@ muebles:
   - farola: [326, 864]
   - abeto_grande: [38, 888]
   - abeto_grande: [502, 884]
-  - abeto: [344, 884]
+  - abeto_pequeno: [344, 884]
   - abeto: [172, 888]
   - abeto: [518, 800]
   - abeto_pequeno: [430, 884]

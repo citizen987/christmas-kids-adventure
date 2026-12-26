@@ -213,7 +213,7 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 
 **Por qué:** se elegía el suelo más cercano. Al espejo del baño se le hablaba desde el salón, a través del muro; el protagonista acababa detrás de las maletas, bajo una puerta o tapando la diana.
 **Qué hacen otros:** las aventuras gráficas marcan a mano un punto por cosa, [en el suelo y junto a ella](https://www.adventuregamestudio.co.uk/site/ags/tutorial/ags/3/); los motores grandes, [un hueco y hacia dónde mirar](https://dev.epicgames.com/documentation/unreal-engine/smart-objects-in-unreal-engine-overview). Se consultaron por resúmenes de buscador, no enteras.
-**Cómo:** se prueban los sitios de alrededor y cada uno lleva una nota: cuánto taparían al protagonista, cuánto taparía él, si está detrás, bajo una puerta o más cerca de otra persona, y lo que hay que andar. Gana la mejor. Misma estancia y sin muros de por medio es obligatorio. Los pesos están juntos en `src/logic/world/stand.ts`.
+**Cómo:** se prueban los sitios de alrededor y cada uno lleva una nota: cuánto taparían al protagonista, cuánto taparía él, si está detrás, bajo una puerta o más cerca de otra persona, si cruza al otro lado, si queda desalineado con quien habla, y lo que hay que andar. Gana la mejor. Misma estancia y sin muros de por medio es obligatorio. Los pesos están juntos en `src/logic/world/stand.ts`.
 **Alternativas:** un punto escrito a mano en `data/` por cada cosa (hay más de cincuenta, varias cambian de sitio durante la partida y habría que acordarse con cada mueble nuevo); prohibir ponerse detrás (en la mesa no hay otro sitio).
 **Coste:** a veces se anda un poco más para ponerse bien.
 

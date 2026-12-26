@@ -1,5 +1,22 @@
 # Registro de iteraciones
 
+## Iteración 54 — Cara a cara (1.4.4)
+
+**Análisis:** se probó a llegar a cada persona, objeto y mueble desde su izquierda y desde su derecha. Al hablar, el protagonista quedaba hasta 11 píxeles más arriba o más abajo. Con Sira, Román, Bruno, Elisa y el Pelusón cruzaba siempre al mismo lado.
+
+**Entregado**
+
+- Se habla siempre a la misma altura, cara a cara.
+- Se queda en el lado del que viene, también con objetos y muebles. Solo cruza si ahí no cabe o no se le vería.
+- En la comida final, justo detrás de la silla de cada uno, y sin arrimarse a otro.
+- Sitio a los dos lados: el Pelusón, en el centro de su alfombra; un abeto pequeño junto a Bruno; Sira, Aleix y Livia, unos píxeles más lejos de la pared.
+
+**Para probar**
+
+- Sira y Román, llegando por la izquierda y por la derecha.
+- Bruno y el Pelusón, por los dos lados.
+- En la comida final, hablar con todos.
+
 ## Iteración 53 — Un consejo si no se nota (1.4.3)
 
 **Análisis:** en «No molestar» el móvil calla todas las vibraciones de una web, también las largas. Una web no puede saltárselo ni saber si está puesto: el navegador contesta que ha vibrado.

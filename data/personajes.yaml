@@ -37,7 +37,7 @@ damian:
 livia:
   nombre: Livia
   voz: {tono: sol4, timbre: 1.15, ritmo: 85}
-  lugar: [250, 174]
+  lugar: [246, 174]
   estados:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [379, 275]
@@ -46,7 +46,7 @@ livia:
 sira:
   nombre: Sira
   voz: {tono: la4, timbre: 1.1, ritmo: 100}
-  lugar: [258, 424]
+  lugar: [254, 424]
   estados:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [439, 275]
@@ -96,7 +96,7 @@ siro:
 peluson:
   nombre: Pelusón
   voz: {tono: re4, timbre: 1.45, ritmo: 75}
-  lugar: [118, 644]
+  lugar: [106, 644]
   huye: {desde: [156, 742], por: [[104, 742], [104, 700]], suena: correteo}
   estados:
     - si: [{marca: fin}]

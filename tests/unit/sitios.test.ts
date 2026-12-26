@@ -119,16 +119,31 @@ it('el espejo del baño se mira justo de frente, también si se toca desde el sa
   }
 });
 
-it('con quien está de pie se habla de lado, cara a cara', () => {
-  for (const c of casesOf(sessionAt([])).filter((c) => c.target.kind === 'character')) {
-    const s = sessionAt([]);
-    go(s, c.target);
-    expect(s.state.facing, c.name).toBe(s.state.pos.x < c.at.x ? 'right' : 'left');
-  }
-});
+describe('con quien está de pie', () => {
+  const people = casesOf(sessionAt([])).filter((c) => c.target.kind === 'character');
+  const { world } = sessionAt([]);
 
-it('va por el lado que le pilla más cerca', () => {
-  const { target, at } = named([], 'siro');
-  expect(spotFor([], target, { x: at.x + 60, y: at.y }).x).toBeGreaterThan(at.x);
-  expect(spotFor([], target, { x: at.x - 60, y: at.y }).x).toBeLessThan(at.x);
+  it('se habla a su lado, a su misma altura y cara a cara', () => {
+    for (const c of people) {
+      const s = sessionAt([]);
+      go(s, c.target);
+      expect(s.state.pos.y, c.name).toBe(c.at.y);
+      expect(Math.abs(s.state.pos.x - c.at.x), c.name).toBeLessThan(30);
+      expect(s.state.facing, c.name).toBe(s.state.pos.x < c.at.x ? 'right' : 'left');
+    }
+  });
+
+  it('se queda en el lado del que viene', () => {
+    let tried = 0;
+    // A la derecha de Livia, la punta del árbol del salón taparía al protagonista.
+    const covered = ['livia 1'];
+    for (const c of people) for (const side of [-1, 1]) for (const away of [18, 30, 45, 60]) {
+      if (covered.includes(`${c.name} ${side}`)) continue;
+      const from = { x: c.at.x + side * away, y: c.at.y };
+      if (!world.isFree(from) || !world.clearLine(from, { x: c.at.x + side * 18, y: c.at.y }) || world.roomAt(from)?.id !== world.roomAt(c.at)?.id) continue;
+      tried++;
+      expect(Math.sign(spotFor([], c.target, from).x - c.at.x), `${c.name} desde ${from.x},${from.y}`).toBe(side);
+    }
+    expect(tried).toBeGreaterThan(30);
+  });
 });

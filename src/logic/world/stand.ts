@@ -46,7 +46,7 @@ const DOORWAY = { half: 22, deep: 46 };
 const STEP = 3;
 const REACHES = [30, 52, 80];
 /** Más cerca que esto, dos personas se pisan, o se pisa el objeto que se iba a coger. */
-const ELBOW = { person: 15, item: 12 };
+const ELBOW = { person: 17, item: 12 };
 /** Con alguien así de cerca, parece que se está con él y no con lo que se mira. */
 const NEAR = 24;
 /** Para saber si a un lado de algo hay sitio: lo que se separa de él, y lo que se mete hacia atrás. */
@@ -61,7 +61,11 @@ const COST = {
   /** Estar por detrás, y por píxel más atrás que su mitad. */
   behind: 26, back: 0.8,
   /** Tener más cerca a otra persona: parecería que se habla con ella. Con las cosas importa menos. */
-  crowd: 60, near: 12,
+  crowd: 130, near: 12,
+  /** Con alguien, por píxel que falta para quedar a su altura, o justo delante o detrás si a los lados no se cabe. */
+  skew: 6,
+  /** Cruzar al otro lado, si ya se estaba a uno en la misma estancia. */
+  cross: 30,
   /** Estar delante y no a un lado: solo se le ve la espalda. */
   front: 5,
   /** Todo el protagonista tapado, y todo lo que mira tapado por él. */
@@ -109,20 +113,27 @@ export class Stands {
       .filter((f) => !f.hidden && !defOf(f, this.world.furnitureDefs).flat)
       .map((f) => ({ box: this.boxOf(f), depth: furnitureDepth(f, this.world.furnitureDefs) }))
       .concat(this.world.characters.map((c) => ({ box: around(c, PERSON), depth: c.y })));
+    // De qué lado se viene, si ya se estaba en su estancia.
+    const { start } = reach;
+    const came = this.world.roomAt(start)?.id === (it.room ?? this.world.roomAt({ x: it.x, y: it.y })?.id) && Math.abs(start.x - it.x) > it.w / 2 ? start.x - it.x : 0;
     const others = this.world.characters.filter((c) => c.id !== it.who);
     // De frente hay que poder apartarse lo bastante para no taparlo.
     for (const far of it.frontal ? REACHES.slice(1) : REACHES) {
       let best: Point | undefined;
       let least = Infinity;
-      const [left, right] = it.frontal ? [it.x, it.x] : [it.x - it.w / 2 - far, it.x + it.w / 2 + far];
-      for (let y = Math.round(it.y - it.h - far); y <= it.y + far; y += STEP) {
-        for (let x = Math.round(left); x <= right; x += STEP) {
+      // Se cuenta desde su centro, para que entren los sitios justo a su altura y justo delante.
+      const [cx, cy] = [Math.round(it.x), Math.round(it.y - it.h / 2)];
+      const across = it.frontal ? 0 : Math.floor((it.w / 2 + far) / STEP) * STEP;
+      const along = Math.floor((it.h / 2 + far) / STEP) * STEP;
+      for (let y = cy - along; y <= cy + along; y += STEP) {
+        for (let x = cx - across; x <= cx + across; x += STEP) {
           const p = { x, y };
           const apart = gapTo(it, p);
           if (apart > far || Math.hypot(x - it.x, y - it.y + it.h / 2) < it.elbow || !this.valid(it, p)) continue;
           const closest = it.who ? Math.hypot(it.x - x, it.y - y) : NEAR;
           const crowded = others.some((c) => Math.hypot(c.x - x, c.y - y) < closest);
-          const looks = this.looks(it, p, covers) + apart * COST.gap + (crowded ? COST[it.who ? 'crowd' : 'near'] : 0);
+          const looks = this.looks(it, p, covers) + apart * COST.gap + (crowded ? COST[it.who ? 'crowd' : 'near'] : 0)
+            + (it.who ? Math.min(Math.abs(x - it.x), Math.abs(y - cy)) * COST.skew : 0) + (came * (x - it.x) < 0 ? COST.cross : 0);
           if (looks >= least) continue;
           // Lo más lento, al final: solo de los que aún pueden ganar.
           const cost = looks + reach.distanceTo(p) * COST.walk;
