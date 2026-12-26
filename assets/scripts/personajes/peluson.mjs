@@ -6,12 +6,12 @@ import { M, contorno, esfera, rampa } from '../volumen.mjs';
 import { CAMARA, GRADOS, UN_PIXEL, proyectar } from './camara.mjs';
 import { AIRE, HABLA_A, HABLA_B, PARPADEO } from './posturas.mjs';
 
-const PELO = rampa('#6cc04a', '#123c40', '#eaff9a');
+export const PELO = rampa('#6cc04a', '#123c40', '#eaff9a');
 const PATA = rampa('#e2933a');
 const { atan2, hypot, max, abs, sin } = Math;
 const [W, H] = [32, 36];
 const Z = 13.4;
-const OJOS = [-1, 1].map((i) => [i * 3.9, 7.4, Z + 3.4]);
+export const OJOS = [-1, 1].map((i) => [i * 3.9, 7.4, Z + 3.4]);
 const R = 11;
 
 /** Mechones que caen: puntas en la silueta y vetas claras y oscuras. */
@@ -47,13 +47,13 @@ const tronco = (a, b, cerrados, liso, manos) => [
   barra(M.morado, [5.6, 10, 8], [7, 11, 2.6], 1.7, { color: (x, y, z) => (((Math.round(z / 1.6) % 2) + 2) % 2 ? M.oro : null) }),
 ];
 
-const modelo = (a, b, cerrados = false, liso = false, { aire = 0, manos = 0 } = {}) => [
+export const modelo = (a, b, cerrados = false, liso = false, { aire = 0, manos = 0 } = {}) => [
   ...llevar(tronco(a, b, cerrados, liso, manos), [0, 0, aire]),
   ...[[-1, a], [1, b]].flatMap(([i, d]) => [barra(PATA, [i * 4.2, d, 4], [i * 4.4, d, 1.4], 1.5), bola(PATA, [i * 4.6, d + 1.4, 1.2], [2.6, 3, 1.4])]),
 ];
 
 /** Boca con dos colmillos, a la escala `k`. */
-const boca = (c, x, y, k) => {
+export const boca = (c, x, y, k) => {
   c.rect(x - 4 * k, y, 8 * k, k, P.linea).rect(x - 5 * k, y - k, k, k, P.linea).rect(x + 4 * k, y - k, k, k, P.linea).rect(x - 3 * k, y + k, 6 * k, k, P.rojoO).rect(x - 3 * k, y + k, k, k, '#ffffff').rect(x + 2 * k, y + k, k, k, '#ffffff');
 };
 
@@ -114,17 +114,4 @@ export function pelusa() {
   // Pelos sueltos
   for (const [x, y] of [[10, 4], [11, 3], [12, 3], [4, 5], [3, 4], [14, 9], [15, 8]]) c.px(x, y, PELO[2]);
   return c;
-}
-
-/** Cara de los diálogos. */
-export function retratoPeluson() {
-  const c = new Lienzo(44, 44);
-  const k = 1.6;
-  pintar(c, modelo(0, 0), 22, 47, { ...CAMARA, altura: 8, escala: k });
-  for (const [x, , z] of OJOS) {
-    const [i, j] = [Math.round(22 + x * k * 0.84), Math.round(47 + 1.6 * k - z * k * 0.99)];
-    c.round(i - 2, j - 2, 5, 6, P.linea).rect(i - 1, j - 1, 2, 2, '#ffffff').px(i + 1, j + 2, '#7a6a90');
-  }
-  boca(c, 22, 29, 2);
-  return contorno(c);
 }

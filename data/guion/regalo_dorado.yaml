@@ -9,6 +9,7 @@ bruno_trato:
   dice:
     - {cara: sorprendido}
     - yo: Tío, ese muñeco lleva un regalo dorado de sombrero.
+    - {cara: preocupado}
     - Es que sin nariz ni bufanda estaba triste. Mira qué cara.
     - Hagamos un trato. Si le traes una nariz y una bufanda, el regalo es tuyo.
   hace: [{marcar: quiere_arreglar}]
@@ -18,6 +19,7 @@ bruno_espera:
   si: [{alguna: [{no: {marca: con_nariz}}, {no: {marca: con_bufanda}}]}]
   repite: true
   dice:
+    - {cara: riendo}
     - El muñeco y yo tenemos el mismo entrenador personal. Aquí seguimos, sin movernos.
 
 mira_muneco:
@@ -41,6 +43,7 @@ damian_zanahoria:
   dice:
     - yo: Papá, ¿tienes una zanahoria? Es para una nariz.
     - No voy a preguntar. Toma, era para la ensalada.
+    - {cara: riendo}
     - En Navidad nadie echa de menos la ensalada.
   hace: [{dar: zanahoria}]
 
@@ -58,7 +61,9 @@ sira_permiso:
   si: [{marca: quiere_arreglar}]
   dice:
     - yo: Tía, ¿me dejas una bufanda? Es para alguien que vive en la nieve.
+    - {cara: contento}
     - ¡Por fin alguien con más frío que yo! Llévate la roja, que está en nuestro cuarto.
+    - {cara: riendo}
     - Me quedan cinco. Puestas.
   hace: [{marcar: bufanda_permiso}]
 
@@ -67,6 +72,7 @@ nariz_y_listo:
   cuando: {usar: zanahoria, con: [muneco_nieve, bruno]}
   si: [{marca: con_bufanda}]
   dice:
+    - {cara: contento}
     - bruno: ¡Una nariz! Ya puede oler la comida desde aquí.
     - bruno: Un trato es un trato. Yo le pongo mi chistera y el regalo es tuyo.
   hace: [{quitar: zanahoria}, {marcar: con_nariz}]
@@ -74,7 +80,9 @@ nariz_y_listo:
 nariz:
   cuando: {usar: zanahoria, con: [muneco_nieve, bruno]}
   dice:
+    - {cara: contento}
     - bruno: ¡Una nariz! Ya puede oler la comida desde aquí.
+    - {cara: riendo}
     - bruno: Ahora falta la bufanda. Va con el cuello al aire, como los valientes.
   hace: [{quitar: zanahoria}, {marcar: con_nariz}]
 
@@ -82,6 +90,7 @@ bufanda_y_listo:
   cuando: {usar: bufanda, con: [muneco_nieve, bruno]}
   si: [{marca: con_nariz}]
   dice:
+    - {cara: contento}
     - bruno: ¡Qué elegante! Parece el alcalde del jardín.
     - bruno: Un trato es un trato. Yo le pongo mi chistera y el regalo es tuyo.
   hace: [{quitar: bufanda}, {marcar: con_bufanda}]
@@ -89,6 +98,7 @@ bufanda_y_listo:
 bufanda:
   cuando: {usar: bufanda, con: [muneco_nieve, bruno]}
   dice:
+    - {cara: contento}
     - bruno: ¡Qué elegante! Parece el alcalde del jardín.
     - bruno: Ahora falta la nariz. Sin ella no se entera de cuándo está la comida.
   hace: [{quitar: bufanda}, {marcar: con_bufanda}]
@@ -98,6 +108,7 @@ zanahoria_con_zuco:
   cuando: {usar: zanahoria, con: zuco}
   repite: true
   dice:
+    - {cara: suplicando}
     - (Zuco la huele y te mira con pena. Eso no es comida. Eso es verdura).
 
 bufanda_con_roman:
@@ -111,6 +122,7 @@ bufanda_con_peluson:
   cuando: {usar: bufanda, con: peluson}
   repite: true
   dice:
+    - {cara: disimulando}
     - Un cojín con bufanda llamaría la atención. Pero… ¿me queda bien?
 
 coge_regalo_dorado:

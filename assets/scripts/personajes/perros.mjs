@@ -10,24 +10,25 @@ import { AIRE, HABLA_A, HABLA_B, PARPADEO, PASO_A, PASO_B } from './posturas.mjs
 const { abs, hypot, max } = Math;
 const NEGRO = rampa('#3b3036', '#140c1a', '#a89a9c');
 
-const PERROS = {
+export const PERROS = {
   // Canela, con el lomo tostado, antifaz y orejas negros y la pechera blanca
   zuco: { pelo: rampa('#cf9f68', '#3a1c2c'), lomo: rampa('#94683f', '#2a1426'), mancha: NEGRO, oreja: NEGRO, dentro: rampa('#6e5358'), pechera: M.blanco, collar: M.rojo, ojeras: 2.5, hocico: 1 },
   // Blanco, con ojeras y morro oscuros, orejas moteadas y los dientes de abajo fuera
   siro: { pelo: rampa('#efe8e0', '#6a5c80', '#ffffff'), lomo: rampa('#e6d6bf', '#6a5c80', '#ffffff'), mancha: rampa('#6a5a5e', '#1c1020'), oreja: rampa('#e8dcd8', '#5a4a70', '#ffffff'), dentro: rampa('#e2a4a4'), pechera: M.blanco, collar: M.verde, ojeras: 2, hocico: 0.6, motas: true, dientes: true },
 };
 
-/** Cabeza con el centro en `c`. */
-const cabeza = (o, [cx, cy, cz]) => {
+/** Cabeza con el centro en `c`. `gachas`: las orejas, caídas hacia los lados. */
+const cabeza = (o, [cx, cy, cz], gachas = false) => {
+  const [alto, abre] = gachas ? [3.4, 4.6] : [6, 1.5];
   const cerca = (x, y, z) => Math.min(...[-1, 1].map((i) => hypot((x - i * 4.3) * 0.95, z - 0.9)));
   const oreja = (i) => {
     const e = { m: o.oreja, d: (x, y, z) => {
-      const t = (z - 3) / 6; // 0 en la base, 1 en la punta
-      const eje = i * (4.7 + 1.5 * t);
+      const t = (z - 3) / alto; // 0 en la base, 1 en la punta
+      const eje = i * (4.7 + abre * t);
       const r = 2.3 * Math.sqrt(max(0.03, 1 - max(0, t) ** 2.2));
-      return max(hypot(x - eje, (y + 0.6) * 1.7) - r, z - 9.2, 2 - z) * 0.6;
+      return max(hypot(x - eje, (y + 0.6) * 1.7) - r, z - 3.2 - alto, 2 - z) * 0.6;
     }, color: (x, y, z) => {
-      if (y < 0.1 || abs(x - i * (4.7 + (1.5 * (z - 3)) / 6)) > 1.4 || z > 8) return null;
+      if (y < 0.1 || abs(x - i * (4.7 + (abre * (z - 3)) / alto)) > 1.4 || z > 2 + alto) return null;
       return o.motas && ruido(Math.floor(x * 0.9), Math.floor(z * 0.8), 5) > 0.56 ? NEGRO : o.dentro;
     } };
     return e;
@@ -52,10 +53,10 @@ const collar = (o, [x, y, z]) => [mullido(o.collar, [x, y, z], [6.9, 5, 1.5], 2.
 const momento = (n) => ({ a: 0, b: 0, aire: 0, cola: 0, ...{ [PASO_A]: { a: 2.4, b: -2.4 }, [PASO_B]: { a: -2.4, b: 2.4 }, [AIRE]: { aire: UN_PIXEL }, [HABLA_A]: { cola: -1 }, [HABLA_B]: { cola: 1 } }[n] });
 
 /** Postura: piezas y dónde queda el centro de la cabeza. */
-const dePie = (o, { a, b, aire, cola } = momento(0)) => ({ c: [0, 7.4, 14 + aire], piezas: [
+export const dePie = (o, { a, b, aire, cola } = momento(0), gachas = false) => ({ c: [0, 7.4, 14 + aire], piezas: [
   mullido(o.pelo, [cola * 1.3, -2.4, 7.2 + aire * 0.4], [6.4, 7.2, 5], 2.4, { color: pelaje(o) }), mullido(o.pelo, [0, 3.6, 7.4 + aire * 0.6], [7.3, 4.8, 5.6], 2.4, { color: pelaje(o) }),
   ...pata(o, -4.6, 4.6, 5, a), ...pata(o, 4.6, 4.6, 5, b), ...pata(o, -4.2, -6.6, 5, b), ...pata(o, 4.2, -6.6, 5, a),
-  bola(o.lomo, [cola * 4, -9.4, 9.4 + abs(cola) * 1.2], [1.4, 1.5, 1.4]), ...collar(o, [0, 5, 10 + aire]), ...cabeza(o, [0, 7.4, 14 + aire]),
+  bola(o.lomo, [cola * 4, -9.4, 9.4 + abs(cola) * 1.2], [1.4, 1.5, 1.4]), ...collar(o, [0, 5, 10 + aire]), ...cabeza(o, [0, 7.4, 14 + aire], gachas),
 ] });
 const sentado = (o, { aire, cola } = momento(0)) => ({ c: [0, 4.4, 16.4 + aire], piezas: [
   mullido(o.pelo, [cola, -2, 6.4], [7, 5.8, 6.6], 2.4, { color: (x, y, z) => (y > 2 && abs(x) < 3 ? o.pechera : y < -2 && z > 7 ? o.lomo : null) }), mullido(o.pelo, [0, 0.6, 9.6 + aire * 0.7], [6.8, 4.6, 4], 2.3, { color: (x, y) => (y > 2 && abs(x) < 3 ? o.pechera : null) }),
@@ -135,21 +136,3 @@ export const perros = (dir, n) => ({
   zuco_en_silla: enSilla(PERROS.zuco, dir, n), siro_en_silla: enSilla(PERROS.siro, dir, n),
   zuco_sentado: zucoSentado(dir, n), siro_dormido: siroDormido(n), siro_con_pelota: siroConPelota(dir, n),
 });
-
-/** Cara de los diálogos. */
-const retrato = (o) => {
-  const c = new Lienzo(44, 44);
-  const camara = { ...CAMARA, altura: 8, escala: 2.05 };
-  const { piezas, c: centro } = dePie(o);
-  const a = [22, 25 + (centro[2] - centro[1] * 0.14) * 2.03];
-  pintar(c, piezas, ...a, camara);
-  for (const i of [-1, 1]) {
-    const x = 22 + i * 8.8 - 3;
-    c.round(Math.floor(x), 20, 6, 6, '#1a1018').rect(Math.floor(x) + 1, 23, 4, 2, '#7a4c34').rect(Math.floor(x) + 2, 22, 2, 2, '#1a1018').rect(Math.floor(x) + 1, 21, 2, 2, '#ffffff');
-  }
-  // Pliegue del morro y boca
-  c.rect(21, 28, 2, 4, '#1e131c').rect(17, 32, 10, 1, '#1e131c').rect(15, 33, 2, 1, '#1e131c').rect(27, 33, 2, 1, '#1e131c');
-  if (o.dientes) for (const x of [18, 20, 23, 25]) c.rect(x, 31, 1, 1, '#fffaf0');
-  return contorno(c);
-};
-export const retratosPerros = () => ({ zuco: retrato(PERROS.zuco), siro: retrato(PERROS.siro) });

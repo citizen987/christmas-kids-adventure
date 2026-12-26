@@ -40,13 +40,14 @@ it('cada personaje tiene todas sus posturas en las tres vistas (si falla: npm ru
   }
 });
 
-it('cada cara del guion está dibujada para quien la pone, y cada una es distinta', () => {
+it('cada cara del guion está dibujada para quien la pone, ninguna sobra y todas son distintas', () => {
   const { story, heroes } = compile();
   const drawn = readdirSync('assets/graficos/retrato');
   const used = story.scenes.flatMap((s) => [...s.lines, ...(s.hints ?? [])]).filter((l) => l.face);
   expect(used.length).toBeGreaterThan(0);
   // Quien juega y el otro niño pueden ser cualquiera de los dos.
-  for (const { who, face, text } of used) for (const id of [HERO, COMPANION].includes(who) ? heroes : [who]) expect(drawn, text).toContain(`${id}_${face}.png`);
+  const wanted = used.flatMap(({ who, face }) => ([HERO, COMPANION].includes(who) ? heroes : [who]).map((id) => `${id}_${face}.png`));
+  expect(drawn.filter((file) => file.includes('_')).sort()).toEqual([...new Set(wanted)].sort());
   const pictures = drawn.map((file) => readFileSync(`assets/graficos/retrato/${file}`).toString('base64'));
   expect(new Set(pictures).size).toBe(drawn.length);
 });

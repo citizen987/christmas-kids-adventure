@@ -7,9 +7,11 @@ siro_dormido:
   si: [{no: {marca: siro_se_despierta}}, {no: {tiene: pelota}}]
   dice:
     - {suena: ronquido}
+    - {cara: dormido}
     - Zzz… (Siro duerme abrazado a un regalo azul).
     - yo: Siro, ¿me lo das?
     - {suena: ronquido}
+    - {cara: dormido}
     - Zzz… pelota… zzz… (Siro habla en sueños. Mejor no darle vueltas).
     - {cara: sorprendido}
     - yo: ¿Su pelota? Estará junto a su cama, en el salón.
@@ -21,6 +23,7 @@ siro_huele_pelota:
   repite: true
   dice:
     - {suena: olfateo}
+    - {cara: dormido}
     - Zzz… ¿snif? (Siro ha olido la pelota. Mueve las cuatro patas sin despertarse).
 
 siro_ronca:
@@ -29,6 +32,7 @@ siro_ronca:
   repite: true
   dice:
     - {suena: ronquido}
+    - {cara: dormido}
     - Zzz… (Siro ronca en círculos y abraza el regalo todavía más fuerte).
 
 coge_pelota:
@@ -46,7 +50,9 @@ pelota_con_siro:
     - {cara: contento}
     - yo: ¡Siro, la pelota!
     - {suena: ladrido_siro}
+    - {cara: contento}
     - ¡Guau! (Siro sale disparado. Las patas van por un lado y Siro, por otro).
+    - {cara: contento}
     - (La atrapa patinando de culo y saluda al público. No hay público).
   hace: [{quitar: pelota}, {marcar: siro_se_despierta}]
 
@@ -55,18 +61,21 @@ pelota_con_zuco:
   cuando: {usar: pelota, con: zuco}
   repite: true
   dice:
+    - {cara: disimulando}
     - (Zuco mira la pelota. Si no se come, no es asunto suyo).
 
 pelota_con_damian:
   cuando: {usar: pelota, con: damian}
   repite: true
   dice:
+    - {cara: preocupado}
     - En casa no se juega a la pelota. Lo digo mirando la vajilla.
 
 pelota_con_peluson:
   cuando: {usar: pelota, con: peluson}
   repite: true
   dice:
+    - {cara: preocupado}
     - No me lances eso. Los cojines rebotamos.
 
 coge_regalo_azul:
