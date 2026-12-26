@@ -6,7 +6,7 @@ import { oscurecer, resplandor, haz, sombraDe, pegar } from './luces.mjs';
 import { muros } from './muros.mjs';
 import { mapa, huecos, W, H, CARA, mueble, enLosas, enRedondeado } from './plano.mjs';
 import { suelos } from './suelos.mjs';
-import { vallas } from './vallas.mjs';
+import { pieDeValla } from './vallas.mjs';
 
 /** Luz de cada mueble que alumbra: desplazamiento, radio y fuerza. */
 const LUCES = { chimenea: [0, -8, 74, 0.34], chimenea_piedra: [0, -8, 60, 0.3], lampara: [0, -34, 40, 0.26], mesilla: [0, -22, 30, 0.28], aplique: [0, -14, 34, 0.3], farola: [0, -10, 40, 0.3], ventana_luz: [0, 14, 30, 0.2], arbol: [0, -20, 60, 0.24], puerta_casa: [0, 14, 40, 0.3] };
@@ -145,8 +145,7 @@ function decoracion(c, cara) {
     else if (f.type.startsWith('alfombra')) sombraDe(c, dibujo, x + 1, y + 1);
   }
   for (const f of planos) { const d = mueble(f.type); pegar(c, d, Math.round(f.x - d.w / 2), f.y - d.h); }
-  vallas(c);
-  for (const f of planos.filter((f) => f.type === 'porton')) { const d = mueble(f.type); pegar(c, d, Math.round(f.x - d.w / 2), f.y - d.h); }
+  pieDeValla(c);
 }
 
 function sombras(c, cara) {

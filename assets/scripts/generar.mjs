@@ -8,6 +8,7 @@ import { Lienzo } from './lienzo.mjs';
 import { objetos, efectos } from './efectos.mjs';
 import { alrededores } from './escenario/alrededores.mjs';
 import { escenario } from './escenario/index.mjs';
+import { vallas } from './escenario/vallas.mjs';
 import { interfaz } from './interfaz/index.mjs';
 import { jardin } from './jardin.mjs';
 import { personajes, retratos } from './personajes/index.mjs';
@@ -34,7 +35,7 @@ const enUso = (dibujos) => Object.fromEntries(Object.entries(dibujos).filter(([i
 const decorado = enUso({ ...muebles(), ...jardin() });
 const animados = Object.fromEntries(Object.entries(decorado).filter(([, d]) => d.cuadros).map(([id, d]) => [id, tira(d.cuadros)]));
 
-const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado, animacion: animados, objeto: objetos(), efecto: efectos() };
+const grupos = { personaje: personajes(), retrato: retratos(), mueble: decorado, animacion: animados, objeto: objetos(), efecto: efectos(), valla: vallas() };
 for (const [grupo, dibujos] of Object.entries(grupos)) {
   for (const [id, dibujo] of Object.entries(dibujos)) guardar(`assets/graficos/${grupo}/${id}.png`, dibujo);
 }

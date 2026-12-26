@@ -5,11 +5,13 @@ import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
 import type { Target } from '../logic/session.ts';
 import type { Facing, Point } from '../logic/types.ts';
+import { itemDepth } from '../logic/world/things.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
 import { Beacon } from './beacon.ts';
 import { Breath } from './breath.ts';
 import { Dust } from './dust.ts';
+import { drawFence } from './fence.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
@@ -66,10 +68,11 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
-    this.items = new ItemSprites(this, this.lighting);
+    this.items = new ItemSprites(this, this.lighting, (item) => itemDepth(item, session.world.map.furniture, session.world.furnitureDefs));
     this.dust = new Dust(this, session.world);
     this.snowfall = new Snowfall(this, this.dust);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
+    drawFence(this, session.world, this.lighting);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);

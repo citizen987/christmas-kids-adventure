@@ -3,13 +3,10 @@ import type * as Phaser from 'phaser';
 import type { Placement } from '../logic/types.ts';
 import type { Lighting } from './lighting.ts';
 
-/** Para que un objeto se vea encima de la mesa en la que está. */
-const LIFT = 12;
-
 export class ItemSprites {
   private readonly sprites = new Map<string, { key: string; item: Phaser.GameObjects.Image; shine: Phaser.GameObjects.Image }>();
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lighting: Lighting) {}
+  constructor(private readonly scene: Phaser.Scene, private readonly lighting: Lighting, private readonly depthOf: (item: Placement) => number) {}
 
   /** Deja en pantalla los de la lista, cada uno en su sitio. */
   sync(items: Placement[]): void {
@@ -17,8 +14,9 @@ export class ItemSprites {
     for (const at of items) {
       const { id, x, y, look = id } = at;
       if (this.sprites.has(id)) continue;
-      const item = this.scene.add.image(x, y - 8, 'atlas', `objeto/${look}`).setDepth(y + LIFT);
-      const shine = this.scene.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(y + LIFT);
+      const depth = this.depthOf(at);
+      const item = this.scene.add.image(x, y - 8, 'atlas', `objeto/${look}`).setDepth(depth);
+      const shine = this.scene.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(depth);
       this.lighting.add(item, at);
       this.sprites.set(id, { key: keyOf(at), item, shine });
     }

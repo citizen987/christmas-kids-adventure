@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 33 — Cada cosa delante o detrás (0.33.0)
+
+**Entregado**
+
+- La valla y el portón tapan a quien está dentro del jardín, y a los abetos de abajo. Antes estaban pintados en el suelo.
+- El portón es más bajo y con los barrotes separados, entre dos pilares: detrás se sigue viendo al protagonista.
+- Las pelusas y los demás objetos del suelo ya no salen encima de quien está delante. Los que están sobre un mueble se ven igual que antes.
+
+**Para probar**
+
+- Pasear pegado a la valla de abajo, al portón y a los pilares de los lados.
+- Ponerse delante de una pelusa, y cogerla tocándola aunque quede tapada.
+- ¿Se sigue viendo algo por encima de lo que no debe?
+
 ## Retoque — La frase de la fuente (0.32.1)
 
 - Decía que el agua estaba quieta, pero en el dibujo corre y suena. Ahora la fuente ha salido a la tía Sira, pero al revés.

@@ -67,13 +67,14 @@ export const jardin = () => ({
     });
   }, false),
   huellas: dibujo(36, 24, (c) => { for (const [x, y] of [[4, 18], [10, 12], [17, 15], [22, 8], [29, 10], [31, 3]]) c.ellipse(x, y, 3, 2.2, '#ffffff').ellipse(x, y, 2.5, 1.8, '#a9c0de').ellipse(x + 0.5, y + 0.6, 1.8, 1, '#c6d7ec'); }, false),
-  porton: dibujo(92, 76, (c) => {
-    const alto = (x) => 26 - Math.round(Math.sin(Math.min(1, Math.min(x, 91 - x) / 44) * Math.PI / 2) * 21);
-    for (let x = 4; x < 89; x++) { const y = alto(x); c.px(x, y, M.hierro[5]).rect(x, y + 1, 1, 2, M.hierro[2]).px(x, y + 9, M.hierro[4]).px(x, y + 10, M.hierro[1]); if (y < 13) c.rect(x, y - 2, 1, 2, M.nieve[5]); }
-    for (let x = 4; x < 89; x += 6) cilindro(c, x, alto(x) + 1, 3, 72 - alto(x), M.hierro);
-    for (const y of [50, 69]) c.rect(4, y, 84, 1, M.hierro[5]).rect(4, y + 1, 84, 3, M.hierro[2]);
-    cilindro(c, 43, 5, 5, 69, M.hierro);
-    for (const x of [24, 66]) { for (let t = 0; t < 6.3; t += 0.07) c.px(x + Math.cos(t) * 9, 38 + Math.sin(t) * 9, M.oro[Math.sin(t + 0.8) < 0 ? 5 : 2]).px(x + Math.cos(t) * 5, 38 + Math.sin(t) * 5, M.oro[3]); esfera(c, x, 38, 2.5, 2.5, M.oro); }
-    esfera(c, 45, 46, 6, 7, M.hierro); esfera(c, 45, 46, 2.6, 3, M.oro);
+  /** Bajo y con los barrotes separados: detrás se tiene que ver a quien pase. */
+  porton: dibujo(92, 50, (c) => {
+    const alto = (x) => 17 - Math.round(Math.sin(Math.min(1, Math.min(x, 91 - x) / 44) * Math.PI / 2) * 13);
+    for (const d of [9, 18, 27, 36]) for (const x of [45 - d, 45 + d]) cilindro(c, x, alto(x) + 1, 2, 46 - alto(x), M.hierro);
+    for (let x = 3; x < 89; x++) { const y = alto(x); c.px(x, y, M.hierro[5]).rect(x, y + 1, 1, 2, M.hierro[2]); if (y < 11) c.rect(x, y - 2, 1, 2, M.nieve[5]); }
+    for (const y of [30, 44]) c.rect(3, y, 86, 1, M.hierro[5]).rect(3, y + 1, 86, 2, M.hierro[2]);
+    cilindro(c, 44, 4, 4, 44, M.hierro);
+    for (const x of [23, 68]) { for (let t = 0; t < 6.3; t += 0.07) c.px(x + Math.cos(t) * 6, 21 + Math.sin(t) * 6, M.oro[Math.sin(t + 0.8) < 0 ? 5 : 2]); esfera(c, x, 21, 2, 2, M.oro); }
+    esfera(c, 45.5, 31, 5, 5.5, M.hierro); esfera(c, 45.5, 31, 2.4, 2.6, M.oro);
   }),
 });
