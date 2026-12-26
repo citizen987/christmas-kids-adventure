@@ -13,7 +13,7 @@ menu:
   damaged: La partida guardada estaba dañada y no se puede recuperar.
   noStorage: Este navegador no permite guardar. Podrás jugar, pero la partida se perderá al cerrar.
   updating: Bajando la versión nueva…
-  version: Versión {version} · provisional
+  version: Versión {version}
 hero:
   title: ¿Quién eres?
   name: Tu nombre

@@ -1,5 +1,16 @@
 # Registro de iteraciones
 
+## Iteración 46 — Versión 1 (1.0.0)
+
+**Entregado**
+
+- Primera versión completa. El menú ya no dice «provisional».
+- El juego es el mismo que en la 0.45.0.
+
+**Para probar**
+
+- Abrir el juego y esperar un momento en el menú: abajo pone «Versión 1.0.0».
+
 ## Iteración 45 — Todo recogido (0.45.0)
 
 **Entregado**
@@ -12,6 +23,8 @@
 **Para probar**
 
 - Nada nuevo. La versión del menú es la 0.45.0.
+
+**Resultado:** aprobada. Se pide cerrar la primera versión mayor, sin «provisional».
 
 ## Iteración 44 — Viñetas en el caso (0.44.0)
 

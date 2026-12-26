@@ -57,4 +57,4 @@ Se puede instalar en la pantalla de inicio y jugar sin conexión. Se actualiza s
 
 ## Estado
 
-Completo: se juega de principio a fin en castellano, catalán e inglés, con sonido y música. Cada entrega está en las [iteraciones](docs/iteraciones.md) y lo que podría venir después, en el [backlog](docs/backlog.md).
+Versión 1, completa: se juega de principio a fin en castellano, catalán e inglés, con sonido y música. Cada entrega está en las [iteraciones](docs/iteraciones.md) y lo que podría venir después, en el [backlog](docs/backlog.md).

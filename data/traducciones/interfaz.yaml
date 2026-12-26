@@ -44,9 +44,9 @@
   ca: Aquest navegador no permet desar. Podràs jugar, però la partida es perdrà en tancar.
   en: This browser doesn't allow saving. You can play, but your game will be lost when you close it.
 
-- es: Versión {version} · provisional
-  ca: Versió {version} · provisional
-  en: Version {version} · work in progress
+- es: Versión {version}
+  ca: Versió {version}
+  en: Version {version}
 
 - es: ¿Quién eres?
   ca: Qui ets?
