@@ -28,7 +28,7 @@ Tres reglas mantienen las piezas separadas:
 | | `session` | La partida en marcha: recibe toques y tiempo, devuelve eventos |
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles), `patience` (cuándo avisar a quien se atasca) y `casefile` (qué se sabe de cada regalo) |
-| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); qué se oye y qué se pisa (`soundscape`) |
+| | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); quien corre a esconderse (`runaway`); qué se oye y qué se pisa (`soundscape`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), cómo se encuadra a dos que hablan (`framing`), a qué distancias (`scales`), qué retrato sale en los diálogos (`portrait`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
@@ -42,6 +42,7 @@ Tres reglas mantienen las piezas separadas:
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
 | | `hop`, `dust`, `snowfall` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
 | | `robin` | El petirrojo del jardín, en pantalla |
+| | `fugitive` | Quien corre a esconderse, hecho una bola que rueda |
 | `src/audio/` | `player`, `music` | Hacer sonar una onda; tocar la música de fondo |
 | | `device`, `levels` | La salida del navegador y los volúmenes |
 | | `sounds` | Punto único para pedir un sonido o una pieza |

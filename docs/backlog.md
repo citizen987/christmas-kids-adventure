@@ -4,7 +4,7 @@
 
 La historia ya se juega entera. Toca probarla con niños, medir cuánto dura y afinar textos y pistas. Después, una de estas:
 
-- **Vida:** patinar sobre el hielo, Pelusón que huye.
+- **Vida:** patinar sobre el hielo.
 - **Remate:** accesibilidad.
 
 ## Ideas sin compromiso

@@ -26,7 +26,9 @@ export interface Thing extends Point {
   roams?: number;
   states?: ThingState[];
 }
-export interface Placement extends Thing { id: string; /** Mueve la cola cuando se acerca el protagonista. */ wags?: boolean }
+/** Hasta que se entra donde está, espera en `from` y, al ver al protagonista, corre a su sitio pasando por `path`. */
+export interface Flight { from: Point; path: Point[]; sound: string }
+export interface Placement extends Thing { id: string; /** Mueve la cola cuando se acerca el protagonista. */ wags?: boolean; flees?: Flight }
 export interface FurniturePlacement extends Thing { type: string; /** Sin ella está fuera de alcance. */ room?: string }
 /**
  * Hueco que ocupa un mueble en el suelo, apoyado en su punto (centro de la base).

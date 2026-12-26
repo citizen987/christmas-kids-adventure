@@ -470,6 +470,27 @@ test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va 
   expect(await sounds()).toContain('aleteo');
 });
 
+test('una bola verde corre a esconderse en la cabaña y se hace pasar por cojín', async ({ page }) => {
+  await page.goto('./?debug=2');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 310, y: 690 }, facing: 'down',
+    visitedRooms: ['jardin'], talks: {}, taken: [], inventory: [], seen: [], flags: [], finished: false,
+  })), SAVE);
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  const fugitive = () => page.evaluate(() => window.__juego.fugitive());
+  const look = () => page.evaluate(() => window.__juego.characters().find((c) => c.id === 'peluson')!.look);
+  await expect.poll(fugitive).toEqual({ x: 156, y: 742 });
+  await tocar(page, { x: 200, y: 742 });
+  await expect.poll(fugitive, { intervals: [50] }).toBeNull();
+  expect(await page.evaluate(() => window.__juego.sounds())).toContain('correteo');
+  expect(await look()).toBe('peluson_cojin');
+  await tocar(page, { x: 104, y: 690 });
+  await quieto(page);
+  await hablar(page, 'peluson');
+  await expect.poll(look).not.toBe('peluson_cojin');
+});
+
 for (const [type, room, behind, away] of [['abeto_grande', 'jardin', [502, 822], [440, 850]], ['perchero', 'recibidor', [298, 390], [316, 440]]] as const) {
   test(`detrás de un mueble alto se ve al protagonista: ${type}`, async ({ page }) => {
     await page.goto('./?debug=4');

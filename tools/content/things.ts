@@ -1,7 +1,8 @@
 /** Lo que se coloca en el escenario: su lugar y sus estados. */
-import type { Facing, Thing, ThingState } from '../../src/logic/types.ts';
+import type { Facing, Flight, Thing, ThingState } from '../../src/logic/types.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
+import type { SoundReader } from './sounds.ts';
 
 const FACINGS: Record<string, Facing> = { abajo: 'down', arriba: 'up', izquierda: 'left', derecha: 'right' };
 
@@ -33,4 +34,10 @@ export class ThingReader {
   finish(clauses: ClauseReader): void {
     for (const { state, si } of this.waiting) state.when = clauses.conditions(si);
   }
+}
+
+/** Desde dónde y por dónde corre a esconderse alguien. */
+export function readFlight(node: Node, sounds: SoundReader): Flight {
+  const { desde, por, suena } = node.fields(['desde', 'por', 'suena']);
+  return { from: desde.point(), path: por.list().map((p) => p.point()), sound: sounds.one(suena) };
 }

@@ -1,6 +1,6 @@
 /** Objetos del inventario y efectos. */
 import { Lienzo } from './lienzo.mjs';
-import { pelusa } from './personajes/peluson.mjs';
+import { pelusa, rodando } from './personajes/peluson.mjs';
 import { P } from './paleta.mjs';
 import { M, cojin, dibujo, esfera } from './volumen.mjs';
 
@@ -100,6 +100,8 @@ export const efectos = () => ({
     ['..dd.......', '..ddd......', '..dddb.....', '...ddbbbbb.', '...ddbbbkb.', '.bbbbbbrrpp', 'dbbbbbrrrr.', 'd..bwwwrr..', '....www....'],
     ['...........', '......bbbb.', '.bbbbbbbkb.', 'dbbbdbbrrpp', 'd.bddbrrrr.', '..ddwwwrr..', '..ddww.....', '..dd.......', '..d........'],
   ].map((filas, i) => [`pajaro_${i + 1}`, plano(filas[0].length + 2, filas.length + 2, (c) => c.sprite(1, 1, filas, { b: M.madera[4], d: M.madera[2], r: '#f0642c', w: '#fbeedd', k: '#1c1420', p: '#e8b23a', l: '#8a5a34' }))])),
+  /** Alguien hecho una bola: quieto, y las posturas de una vuelta rodando. */
+  ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((n) => [`bola_${n + 1}`, rodando(n, 6)])),
   /** Estrella que señala por dónde ir. */
   guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),

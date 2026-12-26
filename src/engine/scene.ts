@@ -14,6 +14,7 @@ import { Beacon } from './beacon.ts';
 import { Breath } from './breath.ts';
 import { Dust } from './dust.ts';
 import { drawFence } from './fence.ts';
+import { Fugitive } from './fugitive.ts';
 import type { GameOptions } from './game.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
@@ -49,6 +50,7 @@ export class WorldScene extends Phaser.Scene {
   private snowfall!: Snowfall;
   private through!: Through;
   robin!: Robin;
+  fugitives: Fugitive[] = [];
   sparks!: Sparks;
   beacon!: Beacon;
   private marker!: Phaser.GameObjects.Image;
@@ -97,6 +99,7 @@ export class WorldScene extends Phaser.Scene {
     this.sparks = new Sparks(this);
     this.beacon = new Beacon(this, session);
     this.robin = new Robin(this, session);
+    this.fugitives = session.world.map.characters.filter((c) => c.flees && !c.hidden).map((c) => new Fugitive(this, session, c, this.dust, this.lighting));
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, (surroundings.height - session.world.height) / 2, onFar);
     const release = listenTouches(parent, {
@@ -212,6 +215,7 @@ export class WorldScene extends Phaser.Scene {
     this.dust.update(seconds);
     this.snowfall.update(seconds);
     this.robin.update(seconds);
+    for (const fugitive of this.fugitives) fugitive.update(seconds);
     this.sparks.update(seconds);
   }
 

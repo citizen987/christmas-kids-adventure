@@ -2,7 +2,7 @@
 import { Lienzo } from '../lienzo.mjs';
 import { persona } from './figura.mjs';
 import { GENTE } from './gente.mjs';
-import { peluson, pelusonSentado } from './peluson.mjs';
+import { cojin, peluson, pelusonSentado } from './peluson.mjs';
 import { perros } from './perros.mjs';
 import { POSTURAS } from './posturas.mjs';
 import { retrato } from './retrato.mjs';
@@ -24,7 +24,7 @@ export function personajes() {
       (out[id] ??= []).push(persona(o, dir, n));
       (out[`${id}_sentado`] ??= []).push(persona(o, dir, n, true));
     }
-    for (const [id, d] of Object.entries({ ...perros(dir, n), peluson: peluson(dir, n), peluson_sentado: pelusonSentado(dir, n), peluson_peinado: pelusonSentado(dir, n, true) })) (out[id] ??= []).push(d);
+    for (const [id, d] of Object.entries({ ...perros(dir, n), peluson: peluson(dir, n), peluson_cojin: cojin(dir, n), peluson_sentado: pelusonSentado(dir, n), peluson_peinado: pelusonSentado(dir, n, true) })) (out[id] ??= []).push(d);
   }
   return Object.fromEntries(Object.entries(out).map(([id, dibujos]) => [id, hoja(dibujos)]));
 }

@@ -59,6 +59,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
 | Nieve que cae | `suelta_nieve: nevada`, en `mobiliario.yaml` | Árboles, setos y leñera, al tocarlos |
 | El pájaro | `pajaro: {se_posa: trino, se_va: aleteo}`, en `escenario.yaml` | El petirrojo del jardín |
+| Quien huye | `huye: {…, suena: correteo}`, en `personajes.yaml` | El Pelusón, al correr a la cabaña |
 | Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta, el desagüe, el paquete del Pelusón y todos los muebles que contestan |
 
 - El ambiente de un mueble se oye entero a 30 píxeles y se pierde a 140. Desde otra zona llega apagado.

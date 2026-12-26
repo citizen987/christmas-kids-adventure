@@ -31,6 +31,8 @@ export function exposeDebug(play: Play): void {
       facing: (id: string) => play.view?.facingOf(id),
       /** Dónde está posado el pájaro. */
       bird: () => play.view?.birdAt() ?? null,
+      /** Por dónde va quien corre a esconderse, mientras se le ve. */
+      fugitive: () => play.view?.fugitiveAt() ?? null,
       /** Camino que se seguiría al tocar un punto, en coordenadas del escenario. */
       route: (p: Point) => play.session?.route({ kind: 'floor', ...p }) ?? [],
       /** ¿Se ve ya quién y qué hay en ese punto? */

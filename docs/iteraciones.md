@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 43 — Viñetas en el caso (0.43.0)
+## Iteración 44 — Viñetas en el caso (0.44.0)
 
 **Entregado**
 
@@ -12,6 +12,21 @@
 - Hablar con Zuco y abrir la hoja: ¿se entiende sin leer dónde está el regalo?
 - Ponerle solo la nariz al muñeco y volver a mirarla.
 - Vaciar la bañera y mirarla antes de coger el regalo.
+
+## Iteración 43 — ¿Qué ha sido eso? (0.43.0)
+
+**Entregado**
+
+- Junto a la cabaña hay una bola verde que parece un arbusto. Al acercarse, da un brinco, chilla y rueda hasta meterse dentro.
+- Dentro, el Pelusón se hace pasar por cojín, con los ojos cerrados. A ratos abre uno. Al hablar con él se levanta.
+- Solo huye hasta que se entra en la cabaña por primera vez. No cambia nada de la historia.
+- Con «menos movimiento» en el móvil, no hay bola.
+
+**Para probar**
+
+- Ir a la cabaña por primera vez, en una partida nueva. ¿Da tiempo a ver la bola y adónde va?
+- Entrar y esperar un poco antes de hablarle: ¿se le ve abrir el ojo?
+- ¿Estropea la sorpresa, o da más ganas de entrar?
 
 ## Iteración 42 — Al otro lado de la verja (0.42.0)
 
