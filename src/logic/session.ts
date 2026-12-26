@@ -46,7 +46,7 @@ export class Session {
   private path: Point[] = [];
   private goal: Target | null = null;
   private room: string | undefined;
-  private readonly patience = new Patience();
+  private readonly patience: Patience;
 
   constructor(
     readonly game: Game,
@@ -54,6 +54,7 @@ export class Session {
   ) {
     this.world = game.worldFor(state);
     this.story = game.storyFor(state.hero);
+    this.patience = new Patience(game.content);
     this.position = { ...state.pos };
   }
 

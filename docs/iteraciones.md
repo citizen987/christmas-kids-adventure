@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 39 — El walkie llama (0.39.0)
+
+**Análisis:** el walkie ya temblaba a los 75 segundos, pero casi nadie llegaba a verlo: cualquier chiste de un mueble ponía el reloj a cero.
+
+**Entregado**
+
+- Solo cuenta lo que hace avanzar la historia: coger algo de la trama, estrenar estancia o descubrir una pista. Muebles, saludos y pelusas ya no reinician la espera.
+- Tiembla como un teléfono, dos veces seguidas y descansa, con ondas saliendo de la antena.
+
+**Para probar**
+
+- Pasear por la casa tocando muebles sin seguir la historia: a los 75 segundos tiene que llamar.
+- ¿Llama demasiado pronto o demasiado tarde? ¿Molesta a quien solo quiere curiosear?
+
 ## Iteración 38 — Todos con expresión (0.38.0)
 
 **Entregado**
