@@ -44,7 +44,8 @@ function vineta(suelo, sombras, piezas) {
 const muneco = (id, piezas = []) => vineta(nieve, [], [[suelto(`mueble/${id}`), 2, 0], ...piezas]);
 /** El hielo de la piscina donde duerme Siro. */
 const helado = (x, y) => hielo(x + 403, y + 646);
-const banera = (id) => vineta(suelos.azulejo, [[21, 37, 24, 4.4]], [[suelto(`mueble/${id}`), -4, 0]]);
+/** Apoyada abajo: por arriba se corta el aire por donde suben las pompas. */
+const banera = (id) => { const d = suelto(`mueble/${id}`); return vineta(suelos.azulejo, [[21, 37, 24, 4.4]], [[d, -4, LADO - d.h]]); };
 
 export const vinetas = () => ({
   zuco_encima: vineta(suelos.baldosa, [[21, 39, 12, 3.4]], [[quieto('zuco_sentado'), 4, -1]]),

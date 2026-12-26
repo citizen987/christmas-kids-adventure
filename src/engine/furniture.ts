@@ -89,7 +89,8 @@ export class FurnitureSprites {
       const shine = this.shines.get(index);
       if (isNew && !shine) {
         const { w, h } = sizeOf(f);
-        this.shines.set(index, this.scene.add.image(f.x + w / 2 - 5, f.y - h + 7, 'atlas', 'efecto/brillo').setDepth(f.y + 1));
+        const { air = 0 } = defOf(f, this.session.world.furnitureDefs);
+        this.shines.set(index, this.scene.add.image(f.x + w / 2 - 5, f.y - h + air + 7, 'atlas', 'efecto/brillo').setDepth(f.y + 1));
       } else if (!isNew && shine) {
         shine.destroy();
         this.shines.delete(index);

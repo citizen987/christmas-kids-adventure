@@ -1,6 +1,11 @@
 /** Muebles: baño. */
-import { barra, bloque, bola, retrato, torno, vaciar } from '../modelo.mjs';
+import { Lienzo } from '../lienzo.mjs';
+import { barra, bloque, bola, pintar, retrato, torno, vaciar } from '../modelo.mjs';
 import { M } from '../volumen.mjs';
+import { animar } from './animado.mjs';
+import { espuma, gotear, pintarEspuma, pintarSueltas } from './espuma.mjs';
+
+const VUELTA = Math.PI * 2;
 
 const loza = { tono: (x, y) => (y > 3 ? 0.1 : 0) };
 
@@ -16,14 +21,59 @@ const cuba = () => [
   barra(M.metal, [-19, -11, 20], [-19, -11, 31], 1.1), barra(M.metal, [-19, -11, 31], [-13, -8, 31], 1.1), barra(M.metal, [-13, -8, 31], [-13, -8, 29], 1.1), ...[-22, -16].map((x) => bola(M.rojo, [x, -11, 24.5], 1.4)),
 ];
 
-/** Llena de espuma, con el regalo morado medio hundido. */
-const banera = () => [
-  ...cuba(),
-  bloque(M.agua, [0, 0, 9], [43, 21, 9], 7),
+/** Aire sobre la bañera, por donde suben las pompas. */
+const AIRE = 16;
+const DIBUJOS = 24;
+/** Hasta dónde se ven el regalo y el patito: de ahí para abajo, están bajo el agua. */
+const AGUA = AIRE + 19;
+/** La boca de la bañera, vista desde la cámara. */
+const dentro = (x, y) => ((x - 26.5) / 20) ** 4 + ((y - AIRE - 14.5) / 6.5) ** 4 < 1;
+/** Claros en la espuma, donde se ve el agua: uno deja sitio al patito. */
+const claro = (x, y) => Math.hypot((x - 27.5) / 4, (y - AIRE - 17) / 2.6) < 1 || Math.hypot((x - 38) / 7.5, (y - AIRE - 15.5) / 4.2) < 1;
+
+const DETRAS = espuma([6, AIRE + 8, 48, AIRE + 15], dentro, 30, 7);
+/** La de delante rebosa un poco por el borde. */
+const DELANTE = espuma([6, AIRE + 16, 48, AIRE + 22], (x, y) => (dentro(x, y) || (y > AIRE + 19 && Math.abs(x - 17) < 7)) && !claro(x, y), 30, 11);
+/** Pompas que se escapan: [x, y, radio, lo que sube, momento en que nace]. */
+const SUELTAS = [[33, AIRE + 10, 2.4, 20, 0.45], [19, AIRE + 9, 1.6, 15, 0.1], [43, AIRE + 13, 2, 23, 0.8], [27, AIRE + 10, 1.4, 21, 0.7]];
+
+const regalo = [
   bloque(M.morado, [-6, -1, 12], [12, 9, 12], 0.8), bloque(M.oro, [-6, -1, 12], [2.6, 9.6, 12.5], 0.5), bola(M.oro, [-8.6, -1, 25.6], [2.8, 1.6, 1.9]), bola(M.oro, [-3.4, -1, 25.6], [2.8, 1.6, 1.9]),
-  ...[[-17, 2, 4.4], [-13, 5.6, 3.6], [-6, 6, 3.8], [1.6, 5, 3.6], [2, -3, 3.6], [15, 4, 4.4], [17, -3, 3.8], [-17, -4, 3.6], [8, 5, 3.2]].map(([x, y, r]) => bola(M.blanco, [x, y, 18.6], [r, r, r * 0.7], { tono: () => 0.12 })),
-  ...patito(8, -1, 21),
 ];
+
+/** Pega lo que flota, subido `alto` píxeles y sin lo que queda bajo el agua. */
+const flotar = (c, pieza, dx, alto) => {
+  for (let y = 0; y < pieza.h; y++) for (let x = 0; x < pieza.w; x++) {
+    const o = (y * pieza.w + x) * 4;
+    if (pieza.data[o + 3] && y - alto < AGUA) c.data.set(pieza.data.subarray(o, o + 4), ((y - alto) * c.w + x + dx) * 4);
+  }
+};
+
+/** Reflejos que se mueven por el agua que se ve en los claros. */
+const reflejos = (c, t) => {
+  for (let y = AIRE + 8; y < AIRE + 22; y++) for (let x = 6; x < 48; x++) {
+    if (dentro(x, y) && Math.sin(x * 0.8 + y * 1.9 + t * VUELTA) + Math.sin(x * 0.5 - y - t * VUELTA) > 1.1) c.px(x, y, '#c6ecf8');
+  }
+};
+
+/** Llena de espuma, con el regalo morado y el patito meciéndose. */
+const llena = () => {
+  // Lo que flota va sin contorno: a su lado solo hay espuma.
+  const [paquete, pato] = [regalo, patito(8, -1, 21)].map((piezas) => pintar(new Lienzo(54, 42 + AIRE), piezas, 27, 30 + AIRE));
+  pato.px(38, AIRE + 10, '#2a1638');
+  const base = retrato(54, 42 + AIRE, [...cuba(), bloque(M.agua, [0, 0, 9], [43, 21, 9], 7)], 12);
+  return animar(base, (c, n, a) => {
+    const t = n / DIBUJOS;
+    reflejos(c, t);
+    pintarEspuma(c, DETRAS, t);
+    flotar(c, paquete, 0, Math.round(0.8 * Math.sin(a)));
+    // El patito navega un poco, a otro compás
+    flotar(c, pato, Math.round(1.3 * Math.sin(a + 2)), Math.round(0.8 * Math.sin(a * 2 + 1)));
+    pintarEspuma(c, DELANTE, t);
+    gotear(c, 14, AIRE + 3, AIRE + 11, (t + 0.3) % 1);
+    pintarSueltas(c, SUELTAS, t);
+  }, DIBUJOS);
+};
 
 /** Sin agua: el patito, varado en el fondo, y unas pompas. */
 const vacia = () => [
@@ -46,7 +96,7 @@ const vater = () => [
 ];
 
 export const bano = () => ({
-  banera: retrato(54, 42, banera(), 12),
+  banera: llena(),
   banera_vacia: retrato(54, 42, vacia(), 12),
   lavabo: retrato(24, 34, lavabo(), 7),
   vater: retrato(24, 44, vater(), 10),

@@ -57,6 +57,8 @@ export interface FurnitureDef {
   sheds?: string;
   /** Un pájaro puede posarse en él, a esta altura. */
   perch?: number;
+  /** Píxeles de su dibujo que son aire, por encima de él. */
+  air?: number;
   /** Solo se mira justo desde delante, aunque se tape: un espejo. */
   frontal?: boolean;
 }

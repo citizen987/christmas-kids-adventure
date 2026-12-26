@@ -1,13 +1,14 @@
 # Tipos de mueble. Cada uno tiene su dibujo en assets/graficos/mueble/.
 #   base: hueco que ocupa en el suelo, [forma, ancho, alto], apoyado en su punto.
 #   plano: no estorba. "suelo" y "pared" van pintados en el fondo; "dintel" es un marco por el que se pasa.
-#   ritmo: se mueve solo, a tantos dibujos por segundo. Su tira de ocho está en assets/graficos/animacion/.
+#   ritmo: se mueve solo, a tantos dibujos por segundo. Su tira de dibujos está en assets/graficos/animacion/.
 #   ambiente: lo que se oye al acercarse. al_pasar: lo que suena al cruzar una puerta. Son nombres de sonidos.yaml.
 #   alfombra: cambia el sonido de los pasos.
 #   resplandor: alumbra el suelo con la luz viva del fuego.
 #   suelta_nieve: al tocarlo se le cae la nieve, con ese sonido.
 #   de_frente: solo se mira justo desde delante, y no desde un lado.
 #   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
+#   aire: píxeles de aire que lleva su dibujo por arriba, para pompas o vapor. El brillo se pone por debajo.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
 alfombra_oro: {plano: suelo, alfombra: true}
@@ -56,7 +57,7 @@ estanteria: {base: [rect, 32, 12]}
 armario: {base: [rect, 32, 12]}
 aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
-banera: {base: [rect, 48, 22]}
+banera: {base: [rect, 48, 22], ritmo: 7, aire: 16}
 banera_vacia: {base: [rect, 48, 22]}
 chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}

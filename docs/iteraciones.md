@@ -1,5 +1,24 @@
 # Registro de iteraciones
 
+## Iteración 56 — Un baño de espuma (1.6.0)
+
+**Análisis:** los muebles que se mueven son tiras de dibujos en bucle; el motor pasa uno tras otro al `ritmo` de `data/mobiliario.yaml`. La bañera no tenía ni tira ni ritmo. Además, su espuma eran nueve bolas iguales, en fila y del mismo blanco que la loza: parecía de porcelana.
+
+**Entregado**
+
+- Espuma nueva: unas sesenta pompas de tamaños distintos, algo azuladas y con irisado de jabón. Rebosa un poco por el borde.
+- Se mece, y algunas pompas crecen y estallan. Otras se escapan y suben por el aire.
+- El regalo morado y el patito flotan, cada uno a su compás. El grifo gotea.
+- El bucle dura tres segundos y medio, el triple de dibujos que los demás, para que no se note que se repite.
+- La viñeta de la hoja del caso lleva la espuma nueva.
+- Al quitar el tapón, todo para: la bañera vacía sigue como estaba.
+
+**Para probar**
+
+- Entrar en el baño y mirar la bañera un rato. ¿Parece espuma? ¿Va deprisa, despacio o así?
+- ¿Se sigue viendo bien el regalo?
+- Con «menos movimiento» en el móvil, está quieta.
+
 ## Iteración 55 — Tocar sin apuntar tanto (1.5.0)
 
 **Entregado**
