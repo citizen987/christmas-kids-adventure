@@ -63,11 +63,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # En vertical hay el doble de pruebas: se reparten entre dos máquinas.
+        # En vertical hay el doble de pruebas: se reparten entre más máquinas.
         include:
-          - { project: vertical, shard: 1/2, name: vertical-1 }
-          - { project: vertical, shard: 2/2, name: vertical-2 }
-          - { project: horizontal, shard: 1/1, name: horizontal }
+          - { project: vertical, shard: 1/4, name: vertical-1 }
+          - { project: vertical, shard: 2/4, name: vertical-2 }
+          - { project: vertical, shard: 3/4, name: vertical-3 }
+          - { project: vertical, shard: 4/4, name: vertical-4 }
+          - { project: horizontal, shard: 1/2, name: horizontal-1 }
+          - { project: horizontal, shard: 2/2, name: horizontal-2 }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
