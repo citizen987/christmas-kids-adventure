@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 51 — Vibraciones que se notan (1.4.1)
+
+**Análisis:** en un Samsung, con el juego instalado, no se notaba nada. Los pulsos iban de 12 a 40 milésimas y hay motores que apenas responden por debajo de 25 o 30. Además, Android descarta estas vibraciones si la táctil está apagada en el móvil.
+
+**Entregado**
+
+- Todos los pulsos, más o menos el doble de largos. Siguen siendo golpecitos.
+- La muestra del ajuste es más clara, para saber si el móvil vibra.
+- Qué mirar si no se nota nada, en [vibración](vibracion.md#si-no-se-nota-nada).
+
+**Para probar**
+
+- El móvil dorado de Ajustes: ¿se nota al dejarlo en dos ondas?
+- Después, botones, personajes y un regalo. ¿Demasiado, poco o así?
+
 ## Iteración 50 — Vibración (1.4.0)
 
 **Análisis:** Android, Apple y Meta coinciden: pocas, cortas y según lo que importe cada cosa. Xbox pide poder bajarla y quitarla. Está en [vibración](vibracion.md).
@@ -18,6 +33,8 @@
 - Los botones: ¿acompañan o molestan?
 - Usar un objeto donde toca y coger un regalo.
 - ¿Normal o suave? Cada móvil vibra distinto.
+
+**Resultado:** en un Samsung no se nota nada.
 
 ## Iteración 49 — Que se vea lo que pasa (1.3.0)
 

@@ -8,8 +8,8 @@ Consultado por resúmenes de buscador, no página a página.
 
 | Referencia | Qué dice | Qué se hace aquí |
 |---|---|---|
-| [Android, principios](https://developer.android.com/develop/ui/views/haptics/haptics-principles) | Menos es más. Toques secos, no zumbidos. Según lo frecuente y lo importante que sea | Pulsos de 12 a 60 milésimas. Lo que se repite no vibra |
-| [Android, base de diseño](https://source.android.com/docs/core/interaction/haptics/haptics-ux-foundation) | Una vibración larga y de golpe sobresalta | Ninguna pasa de 400 milésimas, silencios incluidos |
+| [Android, principios](https://developer.android.com/develop/ui/views/haptics/haptics-principles) | Menos es más. Toques secos, no zumbidos. Según lo frecuente y lo importante que sea | Pulsos de 25 a 90 milésimas. Lo que se repite no vibra |
+| [Android, base de diseño](https://source.android.com/docs/core/interaction/haptics/haptics-ux-foundation) | Una vibración larga y de golpe sobresalta | Ninguna pasa de 500 milésimas, silencios incluidos |
 | [Apple](https://developer.apple.com/design/human-interface-guidelines/playing-haptics) | La mejor es la que no se nota y se echa de menos al quitarla. Que se pueda apagar | Roces en los botones y un ajuste con tres niveles |
 | [Meta](https://developers.meta.com/horizon/design/haptics-best-practices/) | Dar prioridad a unas sobre otras y evitar que se pisen | Tres importancias: un toque nunca corta un premio |
 | [Instant Games](https://developers.facebook.com/documentation/games/build/haptic-feedback) | Pulso corto en los botones; varios pulsos al completar un nivel | Igual: uno en los toques, varios en los premios |
@@ -27,7 +27,7 @@ Consultado por resúmenes de buscador, no página a página.
 | Importancia | Patrones | Cuándo |
 |---|---|---|
 | 1, un roce | `roce`, `toque` | Botones e inventario; algo contesta o salen las estrellas |
-| 2, ha pasado algo | `encaje`, `llamada` | El objeto encaja; avisa el walkie-talkie; se cambia el ajuste |
+| 2, ha pasado algo | `encaje`, `llamada`, `prueba` | El objeto encaja; avisa el walkie-talkie; se cambia el ajuste |
 | 3, un premio | `premio`, `tesoro`, `fiesta` | Un objeto, un regalo o una pelusa, el final |
 
 - **Va aparte del sonido:** con el juego en silencio ayuda aún más.
@@ -36,12 +36,12 @@ Consultado por resúmenes de buscador, no página a página.
 
 ```yaml
 patrones:
-  premio: {importancia: 3, pulsos: [16, 60, 40]}   # vibra 16 milésimas, calla 60, vibra 40
+  premio: {importancia: 3, pulsos: [40, 60, 80]}   # vibra 40 milésimas, calla 60, vibra 80
 momentos:
   objeto: premio
 ```
 
-- Un pulso, de 8 a 60. Un silencio, de 40 a 200: con menos, dos pulsos se notan como uno.
+- Un pulso, de 20 a 100. Un silencio, de 40 a 200: con menos, dos pulsos se notan como uno.
 - `npm run datos` avisa de patrones largos, cojos o sin usar y de momentos que no existen. `npm test`, si algo de poca importancia se nota más que un premio.
 - Un momento que ya suena solo necesita su línea en `momentos`. Quitarla lo deja sonando sin vibrar.
 - Uno que solo vibra: su nombre en `TOUCHES`, en `src/logic/haptics/types.ts`, y `haptics.play('nombre')` donde ocurra.
@@ -55,7 +55,13 @@ momentos:
 ## Límites del móvil
 
 - **iPhone:** ningún navegador deja vibrar. El ajuste no aparece y se juega igual. En Android, Firefox tampoco vibra desde 2024.
-- El navegador no deja elegir la fuerza, solo la duración. «Suave» acorta los pulsos al 60 %, sin bajar de 8.
+- El navegador no deja elegir la fuerza, solo la duración. «Suave» acorta los pulsos al 60 %, sin bajar de 15.
 - No vibra hasta el primer toque ni con el juego en segundo plano.
 - Cada motor es distinto: lo que en un móvil es un roce, en otro casi no se nota. Hay que probarlo en la mano; las pruebas solo comprueban qué se pide.
-- El móvil manda: si tiene la vibración quitada o ahorra batería, puede no vibrar.
+- **El móvil manda, y no avisa.** Android trata estas vibraciones como respuesta táctil. Con la vibración táctil apagada, en «No molestar» o ahorrando batería puede descartarlas, y el navegador responde igualmente que sí ha vibrado: el juego no puede saberlo.
+
+## Si no se nota nada
+
+1. Tocar el móvil dorado de Ajustes hasta que tenga dos ondas. Su muestra es de las más claras.
+2. Si no se nota, mirar en los ajustes del móvil, en Sonidos y vibración, que la vibración del sistema o táctil esté encendida y con intensidad.
+3. Si el móvil dorado no sale, ese navegador no sabe vibrar.

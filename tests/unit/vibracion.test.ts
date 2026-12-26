@@ -28,8 +28,8 @@ describe('las vibraciones del juego', () => {
 
 it('suave acorta los pulsos y conserva el ritmo; en «no», nada', () => {
   expect(soften([20, 80, 40], 'normal')).toEqual([20, 80, 40]);
-  expect(soften([20, 80, 40], 'suave')).toEqual([12, 80, 24]);
-  expect(soften([10], 'suave')).toEqual([8]);
+  expect(soften([30, 80, 40], 'suave')).toEqual([18, 80, 24]);
+  expect(soften([20], 'suave')).toEqual([15]);
   expect(soften([20, 80, 40], 'no')).toEqual([]);
   expect(duration([20, 80, 40])).toBe(140);
 });
@@ -60,7 +60,7 @@ it('los fallos de los datos dicen dónde están', () => {
   }, 'vibraciones.yaml', problems));
   const said = problems.join('\n');
   expect(said).toContain('vibraciones.yaml › patrones › largo › importancia: tiene que ser 1, 2 o 3');
-  expect(said).toContain('vibraciones.yaml › patrones › largo › pulsos › 1: un pulso dura entre 8 y 60');
+  expect(said).toContain('vibraciones.yaml › patrones › largo › pulsos › 1: un pulso dura entre 20 y 100');
   expect(said).toContain('patrones › cojo › pulsos: hace falta un número impar');
   expect(said).toContain('patrones › pegado › pulsos › 2: un silencio dura entre 40 y 200');
   expect(said).toContain('no existe el patrón «terremoto»');

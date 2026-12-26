@@ -5,10 +5,10 @@ import { CUES } from '../../src/logic/sound/types.ts';
 import type { Node } from './check.ts';
 
 /** Un pulso más corto no se nota; más largo, zumba. */
-const PULSE = [8, 60];
+const PULSE = [20, 100];
 /** Con menos silencio, dos pulsos se notan como uno. */
 const PAUSE = [40, 200];
-const LONGEST = 400;
+const LONGEST = 500;
 const IMPORTANCES = [1, 2, 3];
 
 function readPattern(node: Node): Pattern {
