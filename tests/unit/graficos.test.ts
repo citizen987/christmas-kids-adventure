@@ -43,7 +43,9 @@ it('cada mueble con ritmo tiene su tira de dibujos, y ninguna sobra (si falla: n
   expect(readdirSync('assets/graficos/animacion').map((f) => f.replace('.png', '')).sort()).toEqual(moving.sort());
   for (const id of moving) {
     const [w, h] = size(`assets/graficos/mueble/${id}.png`);
-    expect(size(`assets/graficos/animacion/${id}.png`), id).toEqual([w * FOTOGRAMAS, h]);
+    const [long, high] = size(`assets/graficos/animacion/${id}.png`);
+    expect(high, id).toBe(h);
+    expect(Number.isInteger(long / w) && long / w >= FOTOGRAMAS, id).toBe(true);
   }
 });
 

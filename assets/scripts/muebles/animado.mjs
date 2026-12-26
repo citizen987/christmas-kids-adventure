@@ -1,6 +1,6 @@
 /**
  * Lo que se mueve en los muebles: fuego, velas, vapor, luces y péndulo.
- * Un mueble animado son ocho dibujos en bucle. El primero es el mueble quieto, y los demás van en `cuadros`.
+ * Un mueble animado son ocho dibujos en bucle, o más si la repetición se notaría. El primero es el mueble quieto, y los demás van en `cuadros`.
  */
 import { Lienzo } from '../lienzo.mjs';
 
@@ -8,17 +8,17 @@ export const FOTOGRAMAS = 8;
 const VUELTA = Math.PI * 2;
 
 /** `pinta(copia, n, a)` dibuja encima lo que se mueve. `a` es el ángulo del bucle: con múltiplos enteros, el último enlaza con el primero. */
-export function animar(base, pinta) {
-  const cuadros = Array.from({ length: FOTOGRAMAS }, (_, n) => {
+export function animar(base, pinta, total = FOTOGRAMAS) {
+  const cuadros = Array.from({ length: total }, (_, n) => {
     const c = new Lienzo(base.w, base.h);
     c.data.set(base.data);
-    pinta(c, n, (n / FOTOGRAMAS) * VUELTA);
+    pinta(c, n, (n / total) * VUELTA);
     return c;
   });
   return Object.assign(cuadros[0], { cuadros: [...cuadros] });
 }
 
-/** Los ocho dibujos seguidos, en una sola imagen. */
+/** Todos los dibujos seguidos, en una sola imagen. */
 export function tira(cuadros) {
   const c = new Lienzo(cuadros[0].w * cuadros.length, cuadros[0].h);
   cuadros.forEach((k, n) => c.paste(k, n * k.w, 0));

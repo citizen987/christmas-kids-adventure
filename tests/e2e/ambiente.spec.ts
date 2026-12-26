@@ -2,12 +2,13 @@
 import type { Page } from '@playwright/test';
 import { boton, continuar, empezar, expect, hablar, leerDialogo, quieto, test, tocar } from './ayudas';
 
-/** Cuántos dibujos distintos del fuego se ven en un segundo. */
-const llamas = (page: Page) => page.evaluate(async () => {
+/** Cuántos dibujos distintos de un mueble se ven en un segundo. */
+const dibujos = (page: Page, type: string) => page.evaluate(async (t) => {
   const seen = new Set<number | undefined>();
-  for (let i = 0; i < 20; i++) { seen.add(window.__juego.frame('chimenea')); await new Promise((r) => setTimeout(r, 50)); }
+  for (let i = 0; i < 20; i++) { seen.add(window.__juego.frame(t)); await new Promise((r) => setTimeout(r, 50)); }
   return seen.size;
-});
+}, type);
+const llamas = (page: Page) => dibujos(page, 'chimenea');
 
 test('el fuego arde también durante un diálogo y se para en la pausa', async ({ page }) => {
   await empezar(page);
@@ -24,6 +25,15 @@ test('si el móvil pide menos movimiento, el ambiente se queda quieto', async ({
   await empezar(page);
   await tocar(page, { x: 140, y: 270 });
   expect(await llamas(page)).toBe(1);
+});
+
+test('la espuma de la bañera se mueve hasta que se vacía', async ({ page }) => {
+  await continuar(page, { at: [106, 452], room: 'bano' });
+  expect(await dibujos(page, 'banera')).toBeGreaterThan(3);
+  // Su bucle es más largo que el de los demás
+  await expect.poll(() => page.evaluate(() => window.__juego.frame('banera')), { intervals: [50] }).toBeGreaterThan(15);
+  await continuar(page, { at: [106, 452], room: 'bano', flags: ['quiere_baston', 'baston_permiso', 'banera_vacia'] });
+  expect(await page.evaluate(() => window.__juego.frame('banera'))).toBeUndefined();
 });
 
 test('en el jardín, los árboles sueltan su nieve y un pájaro se posa y se va al tocarlo', async ({ page }) => {

@@ -91,9 +91,12 @@ export class FurnitureSprites {
       const isNew = this.session.furnitureReaction(index) === 'new' && this.isDiscovered(f);
       const shine = this.shines.get(index);
       if (isNew && !shine) {
-        const { key } = defOf(f, this.session.world.furnitureDefs);
+        const { key, air = 0 } = defOf(f, this.session.world.furnitureDefs);
+        const { w, h, painted } = this.silhouettes.of(picture(f));
+        // Sobre el mueble, no sobre lo que sube por el aire.
+        const body = { w, h, painted: (x: number, y: number) => y >= air && painted(x, y) };
         this.shines.set(index, {
-          shine: new Shine(this.scene, key ? 'objeto' : 'mueble', this.silhouettes.of(picture(f)), f, f.y + 1),
+          shine: new Shine(this.scene, key ? 'objeto' : 'mueble', body, f, f.y + 1),
           ...(key && { halo: new Glow(this.scene, this.silhouettes) }),
           alpha: 1,
         });

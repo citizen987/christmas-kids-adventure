@@ -6,7 +6,6 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
-import { FOTOGRAMAS } from './muebles/animado.mjs';
 import { POSTURAS } from './personajes/posturas.mjs';
 
 const ORIGEN = fileURLToPath(new URL('../graficos/', import.meta.url));
@@ -15,11 +14,11 @@ const CACHE = fileURLToPath(new URL('../../node_modules/.cache/atlas/', import.m
 const ANCHO = 1024;
 const VISTAS = ['down', 'up', 'side'];
 
-/** Trozos de cada imagen. Los personajes son hojas de `POSTURAS` × 3 vistas; las animaciones, tiras de `FOTOGRAMAS`. */
+/** Trozos de cada imagen. Los personajes son hojas de `POSTURAS` × 3 vistas; las animaciones, tiras de dibujos tan anchos como el mueble quieto. */
 function trozos(grupo, id, png) {
   if (grupo === 'animacion') {
-    const w = png.width / FOTOGRAMAS;
-    return Array.from({ length: FOTOGRAMAS }, (_, n) => ({ id: `${grupo}/${id}/${n}`, png, sx: n * w, sy: 0, w, h: png.height }));
+    const w = PNG.sync.read(readFileSync(`${ORIGEN}mueble/${id}.png`)).width;
+    return Array.from({ length: png.width / w }, (_, n) => ({ id: `${grupo}/${id}/${n}`, png, sx: n * w, sy: 0, w, h: png.height }));
   }
   if (grupo !== 'personaje') return [{ id: `${grupo}/${id}`, png, sx: 0, sy: 0, w: png.width, h: png.height }];
   const w = png.width / POSTURAS;

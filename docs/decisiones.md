@@ -136,6 +136,7 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 
 **Por qué:** el escenario parecía una foto. El fuego y las luces dan vida sin tocar el guion.
 **Cómo:** cada mueble animado tiene ocho dibujos completos en bucle y un ritmo en `data/`. El motor solo cambia uno por otro.
+**Más de ocho:** cada tira puede ser más larga. La espuma de la bañera tiene 24 (unos tres segundos y medio): sus pompas nacen y estallan a destiempo, y en un bucle corto se vería la repetición. La cuenta sale del ancho de la tira, sin apuntarla en ningún sitio.
 **Excepción:** la nieve, el vaho y el polvo de los pies no son muebles; son unos pocos dibujos sueltos que mueve el motor.
 **Alternativas:** partículas también para el fuego (más gasto y píxeles sueltos que no casan con el estilo); cambiar colores en marcha, como los juegos clásicos (el motor no trabaja con paleta); piezas sueltas encima del mueble (hay que cuadrar su posición a mano).
 **Coste:** el atlas crece; como los ocho dibujos se parecen mucho, comprimidos ocupan poco.
@@ -161,7 +162,7 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Por qué:** las pistas ya existían, pero había que volver al cuarto de los niños a buscarlas y decían la solución a la primera.
 **Cómo:** un walkie-talkie siempre a mano, y pistas de vaga a clara. Si alguien se atasca, el walkie avisa pero no habla solo.
 **Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
-**Se quitó** en la 1.7.1 la estrella que señalaba la siguiente puerta desde la segunda pista: esa pista ya dice dónde mirar, y las puertas tienen su cartel.
+**Se quitó** en la 1.8.1 la estrella que señalaba la siguiente puerta desde la segunda pista: esa pista ya dice dónde mirar, y las puertas tienen su cartel.
 **Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.
 
 ## 26. Una hoja del caso en vez de «¿Qué me falta?»
