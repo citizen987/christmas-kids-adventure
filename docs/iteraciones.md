@@ -1,5 +1,15 @@
 # Registro de iteraciones
 
+## Iteración 33 — Apuntado en el caso (0.33.0)
+
+**Entregado**
+
+- Al averiguar dónde está un regalo, un aviso dice que se ha apuntado en la hoja y el cartelito da un respingo. Sale al acabar de hablar y una sola vez por regalo.
+
+**Para probar**
+
+- ¿Se nota el aviso? ¿Hace que abran la hoja?
+
 ## Retoque — La frase de la fuente (0.32.1)
 
 - Decía que el agua estaba quieta, pero en el dibujo corre y suena. Ahora la fuente ha salido a la tía Sira, pero al revés.
