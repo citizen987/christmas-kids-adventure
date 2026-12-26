@@ -240,13 +240,13 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** agrandar los rectángulos (se pisan); un ajuste (una opción más que nadie buscaría, y ayuda a todos); agrandar los dibujos (rompe la escala); preguntar entre dos candidatos (un paso más en cada toque).
 **Coste:** junto a algo que contesta hay menos suelo donde tocar para andar.
 
-## 36. Una corona donde se toca el suelo
+## 36. Un círculo de luz donde se toca el suelo
 
 **Por qué:** la marca era un óvalo quieto que solo se desvanecía: ni contestaba al dedo ni parecía de este juego.
 **Qué hacen otros:** los que se juegan tocando el suelo ponen una marca donde se ha tocado, casi siempre animada y breve. Las guías de Android piden [respuesta instantánea en el punto de contacto](https://developer.android.com/training/material/animations), y su onda se abre deprisa y se apaga.
-**Cómo:** tres momentos. Al tocar, una onda y la corona que se abre; al andar, luces que parpadean; al llegar, chispas. Cada tamaño es un dibujo, no uno estirado, para que siga siendo nítido.
-**Alternativas:** flechas que se juntan o una cruz (de juego de estrategia, frías); un copo de nieve (no se ve en la nieve); huellas por todo el camino (se confunden con las pistas del guion); solo la onda (en un camino largo se olvida adónde se iba).
-**Coste:** es algo que se ve a cada paso; por eso es pequeña y sin sonido propio.
+**Cómo:** tres momentos. Al tocar, una onda y un círculo que se abre; al andar, respira como el resplandor de lo que se toca; al llegar, chispas. Cada tamaño es un dibujo, no uno estirado, para que siga siendo nítido.
+**Alternativas:** una corona de Navidad con lucecitas (se probó en la 1.6.0: demasiado para algo que sale a cada paso, y distinta del resplandor); un aro hueco de la anchura del protagonista (seguía siendo grande); flechas que se juntan o una cruz (de juego de estrategia, frías); un copo de nieve (no se ve en la nieve); huellas por todo el camino (se confunden con las pistas del guion); solo la onda (en un camino largo se olvida adónde se iba).
+**Coste:** es algo que se ve a cada paso; por eso es pequeño y sin sonido propio.
 
 ## 37. Suelos apagados, no oscurecidos, y dos clases de chispa
 

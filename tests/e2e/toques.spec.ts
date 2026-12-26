@@ -56,7 +56,7 @@ test('tocar justo al lado de alguien es tocarlo; más allá, el suelo', async ({
   expect(await tocarYMirar(page, { x: x - 17, y: y - 16 }, 'roman')).toMatchObject({ hopped: true, chosen: true, lit: true });
 });
 
-test('la corona del suelo señala adónde se va, y se quita al llegar', async ({ page }) => {
+test('el círculo del suelo señala adónde se va, y se quita al llegar', async ({ page }) => {
   await continuar(page, { at: [216, 290], room: 'salon' });
   await page.waitForTimeout(600);
   const mark = () => page.evaluate(() => window.__juego.mark());

@@ -22,7 +22,7 @@ export interface GameView {
   alphasOf(type: string): number[];
   /** Hacia dónde mira un personaje. */
   facingOf(id: string): Facing | undefined;
-  /** Dónde está la corona del suelo, mientras se va hacia ella. */
+  /** Dónde está el círculo del suelo, mientras se va hacia él. */
   markAt(): Point | undefined;
   /** ¿Hay algo iluminado porque se va hacia ello? */
   lit(): boolean;

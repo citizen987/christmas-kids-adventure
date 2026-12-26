@@ -1,13 +1,12 @@
-/** Corona de luces en el suelo al que se va: se abre con una onda, parpadea mientras se anda y, al llegar, suelta chispas y se cierra. */
+/** Círculo de luz en el suelo al que se va, como el resplandor de lo que se toca: se abre con una onda, respira mientras se anda y, al llegar, suelta chispas y se cierra. */
 import type * as Phaser from 'phaser';
 import type { Point } from '../logic/types.ts';
 import { calm } from '../motion.ts';
+import { breathing } from './glow.ts';
 
 /** Segundos de cada dibujo al abrirse y al cerrarse. */
 const STEP = 0.06;
 const OPENING = 2 * STEP;
-/** Lo que dura encendida cada mitad de las luces. */
-const BLINK = 0.4;
 /** Aunque se llegue enseguida, se ve al menos esto. */
 const LEAST = 0.35;
 const WAVE = { seconds: 0.32, frames: 4 };
@@ -16,7 +15,7 @@ const SPARKS = { seconds: 0.4, out: 15, up: 9, count: 4 };
 const DEPTH = 0;
 
 export class Mark {
-  private readonly wreath: Phaser.GameObjects.Image;
+  private readonly ring: Phaser.GameObjects.Image;
   private readonly wave: Phaser.GameObjects.Image;
   private sparks: Phaser.GameObjects.Image[] = [];
   private age = 0;
@@ -27,7 +26,7 @@ export class Mark {
   constructor(private readonly scene: Phaser.Scene, readonly at: Point) {
     const add = (name: string) => scene.add.image(at.x, at.y, 'atlas', `efecto/${name}`).setDepth(DEPTH);
     this.wave = add('onda_1').setVisible(!calm.matches);
-    this.wreath = add(calm.matches ? 'marca_3' : 'marca_1');
+    this.ring = add(calm.matches ? 'marca_3' : 'marca_1');
   }
 
   get closing(): boolean {
@@ -58,10 +57,10 @@ export class Mark {
   }
 
   private draw(): void {
-    const { age, closed, wave, wreath } = this;
+    const { age, closed, wave, ring } = this;
     const open = calm.matches ? 2 : Math.floor((closed === undefined ? age : OPENING - closed) / STEP);
-    wreath.setVisible(open >= 0 && !(calm.matches && closed !== undefined));
-    if (open >= 0) wreath.setFrame(`efecto/marca_${open < 2 ? open + 1 : calm.matches ? 3 : 3 + (Math.floor(age / BLINK) % 2)}`);
+    ring.setVisible(open >= 0 && !(calm.matches && closed !== undefined));
+    if (open >= 0) ring.setFrame(`efecto/marca_${Math.min(open, 2) + 1}`).setAlpha(breathing(age));
     const t = age / WAVE.seconds;
     if (t >= 1) wave.setVisible(false);
     else wave.setFrame(`efecto/onda_${Math.floor(t * WAVE.frames) + 1}`).setAlpha(1 - t * 0.7);
@@ -81,6 +80,6 @@ export class Mark {
   }
 
   private destroy(): void {
-    for (const image of [this.wreath, this.wave, ...this.sparks]) image.destroy();
+    for (const image of [this.ring, this.wave, ...this.sparks]) image.destroy();
   }
 }

@@ -43,7 +43,7 @@ Tres reglas mantienen las piezas separadas:
 | | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
-| | `goal`, `mark` | Adónde va el protagonista: resplandor en lo que se ha tocado o corona en el suelo, con su animación |
+| | `goal`, `mark` | Adónde va el protagonista: resplandor en lo que se ha tocado o círculo en el suelo, con su animación |
 | | `glow`, `silhouette` | El resplandor, hecho a partir de la silueta de cualquier dibujo; leer esa silueta del atlas |
 | | `shine` | Las chispas de lo que se coge o tiene algo nuevo. Dónde y cuándo salen lo decide `logic/view/shine` |
 | | `hop`, `dust`, `snowfall` | Saltito de lo que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |

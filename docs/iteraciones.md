@@ -1,5 +1,17 @@
 # Registro de iteraciones
 
+## Iteración 59 — Un círculo dorado en el suelo (1.8.1)
+
+**Entregado**
+
+- La corona verde de la 1.6.0 era demasiado. Ahora es un círculo pequeño, con el interior semitransparente, de la misma luz dorada que rodea a personas y objetos al tocarlos. Respira a su ritmo.
+- La onda al tocar es más pequeña, a juego. Las chispas al llegar se quedan igual.
+
+**Para probar**
+
+- Tocar el suelo y luego a una persona. ¿Parecen de la misma familia?
+- El círculo en la nieve. ¿Se ve?
+
 ## Iteración 58 — Un baño de espuma (1.8.0)
 
 **Análisis:** los muebles que se mueven son tiras de dibujos en bucle; el motor pasa uno tras otro al `ritmo` de `data/mobiliario.yaml`. La bañera no tenía ni tira ni ritmo. Además, su espuma eran nueve bolas iguales, en fila y del mismo blanco que la loza: parecía de porcelana.

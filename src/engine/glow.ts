@@ -11,6 +11,9 @@ const FADE_SECONDS = 0.25;
 /** Respira despacio: cuánto baja y cuántos segundos dura cada vez. */
 const BREATH = { depth: 0.3, seconds: 1.8 };
 
+/** Fuerza de la luz en cada momento. La comparte el círculo del suelo. */
+export const breathing = (time: number): number => (calm.matches ? 1 : 1 - BREATH.depth * (0.5 - 0.5 * Math.cos((time / BREATH.seconds) * Math.PI * 2)));
+
 /** Un dibujo apoyado en el centro de su base, tal como está ahora en pantalla. */
 export type Lit = Pick<Phaser.GameObjects.Image, 'x' | 'y' | 'depth' | 'originY' | 'scaleX' | 'scaleY' | 'flipX'> & { name: string };
 
@@ -31,7 +34,7 @@ export class Glow {
         .setPosition(lit.x, lit.y).setScale(lit.scaleX, lit.scaleY).setFlipX(lit.flipX).setDepth(lit.depth);
     }
     this.level = Math.min(1, Math.max(0, this.level + ((lit ? 1 : -1) * seconds) / FADE_SECONDS));
-    const breath = calm.matches ? 1 : 1 - BREATH.depth * (0.5 - 0.5 * Math.cos((time / BREATH.seconds) * Math.PI * 2));
+    const breath = breathing(time);
     image.setAlpha(this.level * breath * strength).setVisible(this.level > 0);
   }
 

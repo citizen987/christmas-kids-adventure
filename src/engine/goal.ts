@@ -1,4 +1,4 @@
-/** Adónde va el protagonista: un resplandor en lo que se ha tocado o, si es el suelo, una corona. Dura hasta que llega. */
+/** Adónde va el protagonista: un resplandor en lo que se ha tocado o, si es el suelo, un círculo igual de dorado. Dura hasta que llega. */
 import type * as Phaser from 'phaser';
 import type { Session } from '../logic/session.ts';
 import type { Point } from '../logic/types.ts';
@@ -25,7 +25,7 @@ export class Goal {
     return !!this.chosen;
   }
 
-  /** Dónde está la corona, mientras se va hacia ella. */
+  /** Dónde está el círculo, mientras se va hacia él. */
   get marked(): Point | undefined {
     return this.marks.find((m) => !m.closing)?.at;
   }
