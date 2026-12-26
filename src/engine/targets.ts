@@ -1,16 +1,15 @@
-/** Qué hay bajo el dedo. */
+/** Qué hay bajo el dedo, según lo que se ve en pantalla. */
 import type { Session, Target } from '../logic/session.ts';
+import { targetAt, type Person, type Seen } from '../logic/touchables.ts';
 import type { Point } from '../logic/types.ts';
 import type { Actor } from './actor.ts';
-import type { FurnitureSprites } from './furniture.ts';
+import { picture, type FurnitureSprites } from './furniture.ts';
+import type { Silhouettes } from './silhouette.ts';
 
-/** Tamaño mínimo de la zona táctil, en píxeles CSS. */
-const MIN_TOUCH = 44;
-
-interface Touchables { session: Session; actors: ReadonlyMap<string, Actor>; furniture: FurnitureSprites; using?: string }
+interface Drawn { session: Session; hero: Actor; actors: ReadonlyMap<string, Actor>; furniture: FurnitureSprites; silhouettes: Silhouettes }
 
 /** Dónde está, en cada momento, el centro de todo lo que ahora responde al tocarlo: hay quien pasea. No tiene en cuenta el objeto elegido: sería chivar la solución. */
-export function touchables({ session, actors, furniture }: Touchables): (() => Point)[] {
+export function touchables({ session, actors, furniture }: Drawn): (() => Point)[] {
   return [
     ...[...actors.values()].filter((a) => a.visible).map(({ sprite, tall }) => () => ({ x: sprite.x, y: sprite.y - tall / 2 })),
     ...session.itemsInSight.map(({ x, y }) => () => ({ x, y: y - 8 })),
@@ -18,31 +17,17 @@ export function touchables({ session, actors, furniture }: Touchables): (() => P
   ];
 }
 
-/** Centro del bocadillo respecto a la cabeza, y lo que mide. */
-export const BUBBLE = { above: 7, height: 16 };
-
-/** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. `zoom`: píxeles CSS por píxel del escenario. */
-export function targetAt({ x, y }: Point, zoom: number, { session, actors, furniture, using }: Touchables): Target {
-  const min = MIN_TOUCH / zoom / 2;
-  let best: Target = { kind: 'floor', x, y };
-  let bestGap = Infinity;
-  const consider = (cx: number, cy: number, height: number, target: Target) => {
-    const inX = Math.abs(x - cx) <= Math.max(10, min);
-    const inY = Math.abs(y - cy) <= Math.max(height / 2, min);
-    const gap = Math.hypot(x - cx, y - cy);
-    if (inX && inY && gap < bestGap) {
-      best = target;
-      bestGap = gap;
-    }
+/** `zoom`: píxeles CSS por píxel del escenario. */
+export function targetUnder(finger: Point, zoom: number, { session, hero, actors, furniture, silhouettes }: Drawn, using?: string): Target {
+  const person = (id: string, { sprite, tall, home }: Actor): Person => ({
+    id, x: sprite.x, y: sprite.y, tall, flip: sprite.flipX, art: silhouettes.of(sprite.frame.name), ...(home.roams && { home }),
+  });
+  const seen: Seen = {
+    hero: person(session.state.hero, hero),
+    people: [...actors].filter(([, a]) => a.visible).map(([id, a]) => person(id, a)),
+    furnitureArt: (f) => silhouettes.of(picture(f)),
+    itemArt: ({ id, look = id }) => silhouettes.of(`objeto/${look}`),
+    shineOf: (index) => furniture.shineAt(index),
   };
-  for (const [id, { visible, sprite, tall, home }] of actors) {
-    if (!visible) continue;
-    // Quien pasea también vale donde estaba hace un momento, que es adonde va a volver.
-    for (const at of home.roams ? [sprite, home] : [sprite]) consider(at.x, at.y - tall / 2, tall, { kind: 'character', id, using });
-    // El bocadillo también es él.
-    if (!session.state.talks[id]) consider(sprite.x, sprite.y - tall - BUBBLE.above, BUBBLE.height, { kind: 'character', id, using });
-  }
-  for (const item of session.itemsInSight) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
-  if (best.kind !== 'floor') return best;
-  return furniture.at(x, y, min) ?? best;
+  return targetAt(finger, zoom, session, seen, using);
 }

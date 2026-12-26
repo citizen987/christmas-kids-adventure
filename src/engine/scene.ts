@@ -7,6 +7,7 @@ import { sounds } from '../audio/sounds.ts';
 import { haptics } from '../haptics/haptics.ts';
 import { babble } from '../logic/sound/speech.ts';
 import type { Target } from '../logic/session.ts';
+import { BUBBLE } from '../logic/touchables.ts';
 import type { Facing, Point } from '../logic/types.ts';
 import type { Shot } from '../logic/view/camera.ts';
 import type { Box } from '../logic/view/framing.ts';
@@ -30,7 +31,7 @@ import { Snowfall } from './snowfall.ts';
 import { Soundscape } from './soundscape.ts';
 import { Robin } from './robin.ts';
 import { Sparks } from './sparks.ts';
-import { BUBBLE, targetAt, touchables } from './targets.ts';
+import { targetUnder, touchables } from './targets.ts';
 import { Through } from './through.ts';
 import { listenTouches } from './touch.ts';
 
@@ -59,6 +60,7 @@ export class WorldScene extends Phaser.Scene {
   sparks!: Sparks;
   beacon!: Beacon;
   goal!: Goal;
+  private silhouettes!: Silhouettes;
   private clock = 0;
   /** Con quien, o con lo que, se está hablando. */
   private company?: Box;
@@ -88,7 +90,8 @@ export class WorldScene extends Phaser.Scene {
     this.snowfall = new Snowfall(this, this.dust);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
     drawFence(this, session.world, this.lighting);
-    const silhouettes = new Silhouettes(this);
+    this.silhouettes = new Silhouettes(this);
+    const { silhouettes } = this;
     this.through = new Through(silhouettes, session, this.furniture);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
@@ -123,9 +126,14 @@ export class WorldScene extends Phaser.Scene {
     this.onReady();
   }
 
+  private get drawn() {
+    const { hero, actors, furniture, silhouettes, options: { session } } = this;
+    return { session, hero, actors, furniture, silhouettes };
+  }
+
   /** Señala todo lo que se puede tocar. */
   private point(finger: Point): void {
-    this.sparks.show(touchables({ session: this.options.session, actors: this.actors, furniture: this.furniture }), this.lens.worldAt(finger), this.lens.zoom);
+    this.sparks.show(touchables(this.drawn), this.lens.worldAt(finger), this.lens.zoom);
   }
 
   private tap(finger: Point): void {
@@ -134,7 +142,7 @@ export class WorldScene extends Phaser.Scene {
     const { lens, actors, furniture } = this;
     const point = lens.worldAt(finger);
     // Desde lejos todo es pequeño para el dedo: se va hasta allí y ya se tocará de cerca.
-    const target: Target = lens.far ? { kind: 'floor', ...point } : targetAt(point, lens.zoom, { session, actors, furniture, using: using() });
+    const target: Target = lens.far ? { kind: 'floor', ...point } : targetUnder(point, lens.zoom, this.drawn, using());
     if (target.kind === 'floor' && !lens.far && !session.moving && this.hero.covers(point)) return this.respond(session.state.hero, this.hero);
     const at = session.tap(target);
     if (target.kind === 'character') this.respond(target.id, actors.get(target.id)!);

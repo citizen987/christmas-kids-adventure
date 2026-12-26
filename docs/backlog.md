@@ -2,12 +2,13 @@
 
 ## Después: por decidir
 
-No hay nada a medias. La historia se juega entera. Falta probarla con niños, medir cuánto dura y afinar textos y pistas. También falta oírla en un iPhone: las pruebas usan Chrome. Y notar la [vibración](vibracion.md) en varios Android, que cada motor es distinto. Después, una de estas:
+No hay nada a medias. La historia se juega entera. Falta probarla con niños, medir cuánto dura y afinar textos y pistas. También falta oírla en un iPhone: las pruebas usan Chrome. Y notar la [vibración](vibracion.md) en varios Android, que cada motor es distinto. Después, esto:
 
 - **Vida:** patinar sobre el hielo.
-- **Accesibilidad:** lo que se toca ya contesta siempre. Quedaría, por orden:
-  1. Leer los diálogos en voz alta, para quien aún lee despacio.
-  2. Zonas táctiles más grandes que 44 px, como opción.
+
+## Descartado
+
+- Leer los diálogos en voz alta: no hace falta.
 
 ## Ideas sin compromiso
 

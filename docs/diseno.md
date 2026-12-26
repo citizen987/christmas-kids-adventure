@@ -77,7 +77,12 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 - **El resplandor es uno solo para todo:** una luz cálida y fina que sigue la silueta por fuera, se deshace en cuatro píxeles y respira despacio. Nunca pinta encima del dibujo.
 - Con «menos movimiento» no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada, el sonido y la vibración, que tiene su propio ajuste.
-- Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
+- Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Los demás muebles son parte del paisaje.
+- **No hace falta acertar del todo.** Lo que contesta llega 16 px más allá de su dibujo, y nunca menos de 44 px en total:
+  - Gana lo que está justo bajo el dedo; si no hay nada, **lo más cercano**. Así las zonas nunca se pisan.
+  - Un objeto encima de un mueble va antes que el mueble, y lleva algo de ventaja a la persona de al lado, que es mucho más grande.
+  - Lo que está en otra estancia o sin descubrir no llega más lejos. Tampoco si el dedo está sobre otro mueble o sobre el protagonista.
+  - Las alfombras y las puertas no salen de su dibujo: por ahí se anda. En todas las estancias queda suelo libre.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.
 - Un bocadillo señala a quien aún no se ha saludado; un brillo, los objetos que se pueden coger y los muebles con algo nuevo.

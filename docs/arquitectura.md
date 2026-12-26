@@ -31,7 +31,7 @@ Tres reglas mantienen las piezas separadas:
 | | `i18n` | Idioma del móvil o elegido, y textos con parámetros |
 | | `story/` | Escenas: `conditions` (`si`), `effects` (`hace`), `matches` (`cuando`), `story` (cuál sale), `hints` (pistas por niveles), `patience` (cuándo avisar a quien se atasca) y `casefile` (qué se sabe de cada regalo) |
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); desde dónde se habla, se coge o se mira cada cosa (`stand`) y hacia dónde (`facing`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); quien corre a esconderse (`runaway`); qué se oye y qué se pisa (`soundscape`); qué señalar para llegar a una estancia (`way`); piezas de la valla (`fence`); qué muebles tapan al protagonista (`cover`) |
-| | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), cómo se encuadra a dos que hablan (`framing`), a qué distancias (`scales`), qué retrato sale en los diálogos (`portrait`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
+| | `view/` | Gestos de los dedos (`gestures`), a qué se refiere un dedo que no acierta del todo (`touch`), qué trozo se ve (`camera`), cómo se encuadra a dos que hablan (`framing`), a qué distancias (`scales`), qué retrato sale en los diálogos (`portrait`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
 | | `haptics/` | Momentos que se notan y forma de los datos (`types`); acortar los pulsos según el ajuste (`pattern`); cuál pasa si coinciden dos (`turn`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
@@ -75,7 +75,7 @@ Tres reglas mantienen las piezas separadas:
 ## Cómo fluye un toque
 
 1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, mantener, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban; mantener enciende las estrellas de `engine/sparks.ts`.
-2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
+2. Si es un toque, `engine/targets.ts` reúne lo que se ve y `logic/touchables.ts` decide a qué se refiere: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
 3. `Session.tap()` calcula el camino. Lo tocado contesta ya (`respond` en `scene`, `bounce` en muebles y objetos) y `Session.heading` dice qué es hasta que se llega: de ahí salen el resplandor y la mirada.
 4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
 5. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.

@@ -46,6 +46,16 @@ test('tocar el bocadillo es tocar a quien lo lleva', async ({ page }) => {
   expect(await tocarYMirar(page, { x, y: y - 48 }, 'roman')).toMatchObject({ hopped: true, chosen: true, lit: true });
 });
 
+test('tocar justo al lado de alguien es tocarlo; más allá, el suelo', async ({ page }) => {
+  await continuar(page, { at: [216, 290], room: 'salon' });
+  const { x, y } = await quien(page, 'roman');
+  const floor = await page.evaluate((p) => window.__juego.screenOf(p)!, { x: x - 32, y: y + 4 });
+  await page.touchscreen.tap(floor.x, floor.y);
+  expect(await page.evaluate(() => window.__juego.heading()?.kind)).toBe('floor');
+  await quieto(page);
+  expect(await tocarYMirar(page, { x: x - 17, y: y - 16 }, 'roman')).toMatchObject({ hopped: true, chosen: true, lit: true });
+});
+
 test('si se cambia de idea, vuelve a mirar de frente', async ({ page }) => {
   await continuar(page, { at: [250, 330], room: 'salon' });
   await page.waitForTimeout(600);

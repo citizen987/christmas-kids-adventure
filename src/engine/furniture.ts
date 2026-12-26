@@ -1,8 +1,8 @@
-/** Muebles en pantalla. Brillan los que tienen algo nuevo que decir, y se sabe cuál hay bajo el dedo. */
+/** Muebles en pantalla. Brillan los que tienen algo nuevo que decir. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import { sounds } from '../audio/sounds.ts';
-import type { Session, Target } from '../logic/session.ts';
+import type { Session } from '../logic/session.ts';
 import type { Box } from '../logic/view/framing.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
@@ -18,8 +18,6 @@ const FLAT_DEPTH = -1.5;
 const LIGHT_DEPTH = -1.45;
 /** Un respingo de lo que ya va pintado en el fondo: sobre él y bajo el velo. */
 const SWELL_DEPTH = -1.4;
-/** Hasta dónde llega el brillo de un mueble. */
-const SHINE = 7;
 /** Lo que se puede fallar al tocar el borde de un mueble. */
 const MARGIN = 3;
 
@@ -175,26 +173,10 @@ export class FurnitureSprites {
     return best;
   }
 
-  /**
-   * El mueble que se ve en ese punto, si responde. `min` es media zona táctil mínima. Cuenta el dibujo y no
-   * sus esquinas vacías: junto a la punta del árbol se toca el suelo de detrás. Si hay dos muy juntos, va antes
-   * el que está justo bajo el dedo; si lo están los dos, el de delante. Su brillo también es él.
-   */
-  at(x: number, y: number, min: number): Target | undefined {
-    const using = this.using();
-    let best: { index: number; inside: boolean; y: number } | undefined;
-    this.session.world.map.furniture.forEach((f, index) => {
-      const { w, h } = sizeOf(f);
-      const dx = Math.abs(x - f.x);
-      const dy = Math.abs(y - (f.y - h / 2));
-      if (dx > Math.max(w / 2, min) || dy > Math.max(h / 2, min)) return;
-      const shine = this.shines.get(index);
-      const inside = this.painted(f, x, y) || (!!shine && Math.hypot(x - shine.x, y - shine.y) <= SHINE);
-      if (!inside && (dx > min || dy > min)) return;
-      if (!this.session.furnitureReaction(index, using)) return;
-      if (!best || (inside === best.inside ? f.y > best.y : inside)) best = { index, inside, y: f.y };
-    });
-    return best && { kind: 'furniture', index: best.index, using };
+  /** Dónde brilla, si tiene algo nuevo que decir. */
+  shineAt(index: number): Point | undefined {
+    const shine = this.shines.get(index);
+    return shine && { x: shine.x, y: shine.y };
   }
 
   /** ¿Hay dibujo en ese punto, o casi? */

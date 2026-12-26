@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 55 — Tocar sin apuntar tanto (1.5.0)
+
+**Entregado**
+
+- Lo que contesta se puede tocar hasta 16 px más allá de su dibujo. Entre dos cosas juntas gana la más cercana, así que las zonas nunca se pisan.
+- Los objetos pequeños tienen algo de ventaja sobre la persona que tienen al lado.
+- El margen no pasa a otra estancia, ni se come las alfombras y las puertas.
+- Visto bueno de la vibración (1.4.3). Se descarta leer los diálogos en voz alta.
+
+**Para probar**
+
+- Tocar deprisa y sin apuntar: personas, regalos y pelusas.
+- Andar por el dormitorio de los padres y la cocina, que son las más llenas. ¿Alguna vez se quería andar y se ha tocado algo?
+
 ## Iteración 54 — Cara a cara (1.4.4)
 
 **Análisis:** se probó a llegar a cada persona, objeto y mueble desde su izquierda y desde su derecha. Al hablar, el protagonista quedaba hasta 11 píxeles más arriba o más abajo. Con Sira, Román, Bruno, Elisa y el Pelusón cruzaba siempre al mismo lado.

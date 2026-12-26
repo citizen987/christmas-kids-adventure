@@ -230,3 +230,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** al tocar el ajuste de la vibración, que es donde se busca, una etiqueta lo recuerda.
 **Alternativas:** saltárselo (una web no puede, y quien lo pone ha pedido calma); detectarlo (ningún navegador lo dice); mirar con el sensor de movimiento si el móvil tiembla (falla con el móvil en la mano y gasta batería); avisar al empezar la partida (molestaría a todos por algo que es un adorno); hacer una app de tienda (podría preguntar por el modo, pero es otro proyecto).
 **Coste:** el consejo sale también a quien sí lo nota.
+
+## 35. Zonas táctiles que se reparten el sitio
+
+**Por qué:** cada cosa tenía un mínimo de 44 px desde su centro. Al borde de algo grande no había margen, y entre dos muebles ganaba el de delante aunque el otro estuviera más cerca.
+**Cómo:** el margen, de 16 px, va alrededor del dibujo, y entre dos gana el más cercano. Es para todos, sin ajuste.
+**Medido:** simulando dedos imprecisos por toda la casa (14 px de desviación típica), los toques que se perdían en el suelo bajan de 13 a 7 de cada 100, y los que acertaban suben de 84 a 90. Con 20 px se ganaba 1 o 2 puntos más, pero en las estancias pequeñas ya costaba andar.
+**Alternativas:** agrandar los rectángulos (se pisan); un ajuste (una opción más que nadie buscaría, y ayuda a todos); agrandar los dibujos (rompe la escala); preguntar entre dos candidatos (un paso más en cada toque).
+**Coste:** junto a algo que contesta hay menos suelo donde tocar para andar.
