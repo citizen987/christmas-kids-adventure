@@ -143,12 +143,13 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 
 - **Datos** (`npm run datos`): nombres que no existen, frases largas, escenas que no saldrían nunca, objetos imposibles de conseguir.
 - **Lógica** (`tests/unit/`): escenario, partida, guion y guardado. El sistema de escenas se prueba con un guion inventado, así que reescribir los diálogos no rompe tests.
-- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `toques`, `ambiente`, `encuadre`, `gestos`, `sonido`, `vibracion`, `instalada` y `completa`, que juega la partida entera solo con toques. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
+- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `toques`, `ambiente`, `encuadre`, `gestos`, `sonido`, `vibracion`, `instalada` y `completa`, que juega la partida entera solo con toques. Se hacen cuatro a la vez. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
 - **Historia** (`historia.test.ts` y `jugador.ts`): partidas al azar, siempre las mismas, hasta que todas las escenas han salido. Usan la sesión real, caminando.
 - Con `?debug` en la dirección, `window.__juego` deja leer el estado y lo último que ha sonado o vibrado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
+- **Capturas** (`capturas.spec.ts` y `fotos.ts`): se hacen con el reloj del juego parado y el azar fijo, para que la misma versión dé la misma imagen. Solo se guarda la que cambia a simple vista; para forzar una, se borra antes. Ahí no se espera con `expect`, que no mueve el reloj, sino con `hasta`.
 
 ## Publicación
 
-`.github/workflows/ci.yml` prueba cada subida a `main` y, si todo está en verde, la publica en GitHub Pages. Si algo falla, sigue publicada la versión anterior.
+`.github/workflows/ci.yml` prueba cada subida a `main` y, si todo está en verde, la publica en GitHub Pages. Si algo falla, sigue publicada la versión anterior. Las pruebas de móvil se reparten entre tres máquinas. Si desde la última vez en verde solo han cambiado `docs/` o los `.md` de la raíz, no se repiten ni se publica nada: el juego es el mismo. A mano («Run workflow») se prueba y se publica siempre.
 
 El móvil compara `sw.js` con el publicado al abrir el juego, al volver a él y al salir al menú. Las pruebas de `instalada.spec.ts` publican una versión detrás de otra en un servidor propio; las demás bloquean `sw.js`, para ver siempre lo recién compilado.

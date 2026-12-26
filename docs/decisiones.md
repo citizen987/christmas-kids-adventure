@@ -257,3 +257,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Chispas:** se compararon tres animaciones: una grande que respira, tres casi a la vez y tres por turnos. Por turnos siempre hay una encendida y ninguna tapa el objeto.
 **Alternativas:** una estrella grande con contorno (parecía una pegatina); la misma señal para todo (no dice qué importa); hacer brillar toda la casa (distrae de la estancia).
 **Coste:** el regalo de la bañera y el del muñeco son parte del mueble y llevan la chispa pequeña.
+
+## 38. Entregar más deprisa sin probar menos
+
+**Por qué:** cada entrega esperaba unos 15 minutos, y publicar había pasado de 2,5 a 6 en un día.
+**Cómo:** cuatro pruebas a la vez, tres máquinas en GitHub, nada de pruebas de móvil si el juego no cambia y capturas repetibles.
+**Medido:** entre dos tandas de capturas iguales cambiaban 38 imágenes de 42; con el reloj parado, casi siempre ninguna y, en el peor caso visto, unas cinco. Las capturas eran casi todo el peso del repositorio.
+**Alternativas:** quitar pruebas o hacer solo parte (se colaría algo roto); comparar imágenes con más margen (la nieve cambia tanto como una mejora de verdad); borrar las capturas viejas del historial (obliga a reescribirlo).
+**Coste:** la partida completa dura dos minutos y marca el mínimo.

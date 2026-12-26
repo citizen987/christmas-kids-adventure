@@ -1,6 +1,6 @@
 /** Lo que se hace con los dedos: mirar alrededor, alejar la vista y no ampliar la página. */
 import type { Page } from '@playwright/test';
-import { boton, deslizar, empezar, estado, expect, hablar, quieto, test, tocar } from './ayudas';
+import { boton, deslizar, empezar, estado, expect, hablar, quieto, test, tocar, vistaQuieta } from './ayudas';
 
 /** Dónde se ve en pantalla el protagonista. */
 const heroe = (page: Page) => page.evaluate(() => window.__juego.screenOf(window.__juego.state()!.pos)!);
@@ -80,7 +80,8 @@ test('la lupa aleja la vista; al tocar un sitio se va hasta allí y se acerca', 
   await expect.poll(() => ancho(page)).toBe(cerca);
   await boton(page, 'Ver la casa desde lejos').tap();
   await expect.poll(() => ancho(page)).toBeLessThan(cerca * 0.7);
-  await page.waitForTimeout(400);
+  // Con la vista aún moviéndose, el toque caería en otro sitio.
+  await vistaQuieta(page);
   const alli = await page.evaluate(() => window.__juego.screenOf({ x: 220, y: 300 })!);
   await page.touchscreen.tap(alli.x, alli.y);
   await expect.poll(() => ancho(page)).toBe(cerca);

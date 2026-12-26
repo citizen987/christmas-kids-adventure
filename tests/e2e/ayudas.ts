@@ -88,8 +88,8 @@ export async function cabe(page: Page, cual: string) {
 export const estado = async (page: Page) => (await page.evaluate(() => window.__juego.state()))!;
 export const quieto = (page: Page) => expect.poll(() => page.evaluate(() => window.__juego.moving()), { timeout: 30_000 }).toBe(false);
 
-/** Al cerrarse la carta la vista vuelve a su sitio: como una persona, se espera a que pare antes de apuntar. */
-const vistaQuieta = (page: Page) => page.evaluate(async () => {
+/** Al cerrarse la carta o usar la lupa, la vista va a su sitio: como una persona, se espera a que pare antes de apuntar. */
+export const vistaQuieta = (page: Page) => page.evaluate(async () => {
   const at = () => JSON.stringify(window.__juego.screenOf({ x: 0, y: 0 }));
   for (let before = '', still = 0; still < 4;) {
     await new Promise(requestAnimationFrame);

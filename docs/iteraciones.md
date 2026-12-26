@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 62 — Entregas más rápidas (1.9.1)
+
+**Entregado**
+
+- El juego no cambia. Cambia cómo se prueba y se publica: más pruebas a la vez, mejor repartidas, y ninguna de menos.
+- Si solo cambian la documentación o las capturas, no se repiten las pruebas de móvil.
+- Las capturas salen siempre iguales si el juego no cambia, y solo se guardan las que cambian.
+- Arreglada la prueba de la lupa, que a veces tocaba con la vista aún en movimiento.
+
+**Para probar**
+
+- Abrir el juego y ver que en el menú pone 1.9.1. Lo demás, como estaba.
+
 ## Iteración 61 — La bañera se vacía a la vista (1.9.0)
 
 **Entregado**

@@ -17,7 +17,7 @@ La persona responsable trabaja solo desde la app de Claude en el móvil, sin ord
 | `npm run assets` | Redibujar todos los gráficos. Obligatorio tras cualquier cambio en `data/estancias/`, `data/escenario.yaml` o `data/mobiliario.yaml`, porque el fondo lleva las sombras de los muebles |
 | `npm run assets -- roman sofa` | Redibujar solo esos |
 | `npm run sonidos` | Guardar los sonidos en WAV para oírlos |
-| `npm run capturas` | Rehacer `docs/capturas/` |
+| `npm run capturas` | Rehacer `docs/capturas/`. Dice cuáles cambian y solo guarda esas |
 
 `@playwright/test` está fijado a la versión del Chromium preinstalado en las sesiones en la nube. No la subas sin comprobarlo.
 

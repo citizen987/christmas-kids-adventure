@@ -13,6 +13,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Si desde la última vez en verde solo ha cambiado la documentación o las capturas, el juego es el mismo:
+  # no se repiten las pruebas de móvil ni se publica. Ante cualquier duda, se prueba todo.
+  cambios:
+    name: Qué ha cambiado
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      juego: ${{ steps.mirar.outputs.juego }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: mirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          juego=true
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            # Se compara con lo último en verde, no con la subida anterior, que pudo fallar o no llegar a probarse.
+            verde=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+            if [ -n "$verde" ] && git fetch --quiet --depth=1 origin "$verde" \
+              && git diff --quiet "$verde" HEAD -- . ':(exclude)docs' ':(exclude,glob)*.md'; then
+              juego=false
+            fi
+          fi
+          echo "juego=$juego" | tee -a "$GITHUB_OUTPUT"
+
   logica:
     name: Tipos, lógica y compilación
     runs-on: ubuntu-latest
@@ -29,23 +56,29 @@ jobs:
         with: { path: dist }
 
   movil:
-    name: Móvil (${{ matrix.project }})
+    name: Móvil (${{ matrix.project }} ${{ matrix.shard }})
+    needs: cambios
+    if: needs.cambios.outputs.juego == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        project: [vertical, horizontal]
+        # En vertical hay el doble de pruebas: se reparten entre dos máquinas.
+        include:
+          - { project: vertical, shard: 1/2, name: vertical-1 }
+          - { project: vertical, shard: 2/2, name: vertical-2 }
+          - { project: horizontal, shard: 1/1, name: horizontal }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: informe-${{ matrix.project }}
+          name: informe-${{ matrix.name }}
           path: playwright-report/
 
   publicar:

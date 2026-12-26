@@ -1,10 +1,18 @@
 /** Genera las capturas de `docs/capturas/`. Solo se ejecuta con `npm run capturas`. */
 import type { Page } from '@playwright/test';
-import { boton, empezar, expect, leerDialogo, SAVE, SETTINGS, test } from './ayudas';
+import { boton, leerDialogo, SAVE, SETTINGS, test } from './ayudas';
+import { foto, hasta, pararReloj } from './fotos';
 
 test.skip(!process.env.CAPTURAS, 'solo bajo petición');
 
-const foto = (page: Page, name: string) => page.screenshot({ path: `docs/capturas/${name}.png` });
+const seVe = (page: Page, id: string) => hasta(page, () => page.getByTestId(id).isVisible());
+const pone = (page: Page, id: string, text: string) => hasta(page, async () => (await page.getByTestId(id).textContent())!.includes(text));
+const leer = async (page: Page) => {
+  await seVe(page, 'dialog');
+  await leerDialogo(page);
+};
+/** La frase, escrita entera. */
+const escrita = (page: Page) => hasta(page, async () => await page.locator('.escribiendo').count() === 0);
 
 /** Coloca la partida guardada en un punto del mapa para retratarlo. */
 async function en(page: Page, x: number, y: number, facing = 'down', inventory = ['galleta'], more: object = {}) {
@@ -14,12 +22,13 @@ async function en(page: Page, x: number, y: number, facing = 'down', inventory =
   }, [SAVE, x, y, facing, inventory, more] as const);
   await page.reload();
   await page.locator('.boton.principal').tap();
-  await expect(page.getByTestId('hud')).toBeVisible();
-  await expect(page.getByTestId('room')).not.toBeEmpty();
+  await seVe(page, 'hud');
+  await hasta(page, async () => !!(await page.getByTestId('room').textContent()));
   await page.waitForTimeout(400);
 }
 
 test('capturas', async ({ page }) => {
+  await pararReloj(page);
   // Lo que queda libre en un móvil corriente con las barras del navegador.
   await page.setViewportSize({ width: 360, height: 603 });
   await page.goto('./');
@@ -30,7 +39,11 @@ test('capturas', async ({ page }) => {
   await foto(page, '01-menu');
   await boton(page, 'Nueva partida').tap();
   await foto(page, '02-protagonista');
-  await empezar(page);
+  await page.goto('./?debug=4');
+  await boton(page, 'Nueva partida').tap();
+  await page.getByTestId('hero-nora').tap();
+  await boton(page, '¡A jugar!').tap();
+  await pone(page, 'room', 'Cuarto de los niños');
   await page.waitForTimeout(400);
   await foto(page, '03-cuarto-ninos');
   await page.getByTestId('magnifier').tap();
@@ -40,12 +53,12 @@ test('capturas', async ({ page }) => {
   await foto(page, '04-salon');
   const nota = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('nota')[0])!);
   await page.touchscreen.tap(nota.x, nota.y);
-  await expect(page.getByTestId('dialog')).toBeVisible();
-  await expect(page.locator('.escribiendo')).toHaveCount(0);
+  await seVe(page, 'dialog');
+  await escrita(page);
   await page.waitForTimeout(400);
   await page.getByTestId('dialog').tap();
-  await expect(page.getByTestId('dialog')).toContainText('Guay');
-  await expect(page.locator('.escribiendo')).toHaveCount(0);
+  await pone(page, 'dialog', 'Guay');
+  await escrita(page);
   await foto(page, '20-nota');
   await en(page, 236, 310, 'left');
   const roman = await page.evaluate(() => window.__juego.screenOf({ x: 150, y: 258 })!);
@@ -65,8 +78,8 @@ test('capturas', async ({ page }) => {
   await en(page, 376, 434, 'right');
   const elisa = await page.evaluate(() => window.__juego.screenOf({ x: 394, y: 416 })!);
   await page.touchscreen.tap(elisa.x, elisa.y);
-  await expect(page.getByTestId('dialog')).toBeVisible();
-  await expect(page.locator('.escribiendo')).toHaveCount(0);
+  await seVe(page, 'dialog');
+  await escrita(page);
   await foto(page, '05-dialogo');
   await en(page, 292, 640);
   await foto(page, '06-jardin');
@@ -90,13 +103,13 @@ test('capturas', async ({ page }) => {
   await foto(page, '14-usar-objeto');
   const zuco = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'zuco')!)!);
   await page.touchscreen.tap(zuco.x, zuco.y - 16);
-  await leerDialogo(page);
+  await leer(page);
   await page.waitForTimeout(1500);
   await foto(page, '18-zuco-se-aparta');
   const gift = await page.evaluate(() => window.__juego.screenOf(window.__juego.items().find((i) => i.id === 'regalo_rojo')!)!);
   await page.touchscreen.tap(gift.x, gift.y - 12);
-  await leerDialogo(page);
-  await expect(page.getByTestId('collections')).toContainText('1/4');
+  await leer(page);
+  await pone(page, 'collections', '1/4');
   await page.waitForTimeout(400);
   await foto(page, '19-regalos');
   await en(page, 392, 690, 'right', ['pelota']);
@@ -104,7 +117,7 @@ test('capturas', async ({ page }) => {
   await page.getByTestId('inventory').getByRole('button').tap();
   const siro = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'siro')!)!);
   await page.touchscreen.tap(siro.x, siro.y - 12);
-  await leerDialogo(page);
+  await leer(page);
   await page.waitForTimeout(1500);
   await foto(page, '22-siro-patina');
   await en(page, 408, 856, 'up', ['zanahoria', 'bufanda', 'pelota', 'galleta']);
@@ -113,7 +126,7 @@ test('capturas', async ({ page }) => {
     await page.getByTestId('inventory').getByRole('button').first().tap();
     const muneco = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('muneco_nieve')[0])!);
     await page.touchscreen.tap(muneco.x, muneco.y);
-    await leerDialogo(page);
+    await leer(page);
   }
   await page.waitForTimeout(600);
   await foto(page, '24-muneco-elegante');
@@ -122,7 +135,7 @@ test('capturas', async ({ page }) => {
   await page.getByTestId('inventory').getByRole('button').tap();
   const banera = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('banera')[0])!);
   await page.touchscreen.tap(banera.x, banera.y);
-  await leerDialogo(page);
+  await leer(page);
   await page.waitForTimeout(900);
   await foto(page, '43-banera-vaciandose');
   await page.waitForTimeout(3000);
@@ -156,8 +169,8 @@ test('capturas', async ({ page }) => {
   await page.getByTestId('inventory').getByRole('button').tap();
   const invitado = await page.evaluate(() => window.__juego.screenOf(window.__juego.characters().find((c) => c.id === 'peluson')!)!);
   await page.touchscreen.tap(invitado.x, invitado.y - 12);
-  await leerDialogo(page);
-  await expect(page.getByTestId('message')).toBeVisible();
+  await leer(page);
+  await seVe(page, 'message');
   await page.waitForTimeout(400);
   await foto(page, '30-final');
   await page.getByTestId('message').getByRole('button').tap();
@@ -177,12 +190,12 @@ test('capturas', async ({ page }) => {
   await en(page, 445, 420, 'up', []);
   const horno = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('horno')[0])!);
   await page.touchscreen.tap(horno.x, horno.y);
-  await expect(page.getByTestId('dialog')).toBeVisible();
+  await seVe(page, 'dialog');
   await page.waitForTimeout(2500);
   await foto(page, '35-horno');
   await en(page, 100, 166, 'down', [], { flags: [], taken: [], seen: ['saludos.acompanante_saludo', 'pistas.primera_llamada', 'inicio.nota'], talks: { aleix: 1 }, hint: { id: 'pistas.mirar_a_zuco', calls: 1 }, finished: false });
   await page.getByTestId('walkie').tap();
-  await expect(page.getByTestId('dialog')).toBeVisible();
+  await seVe(page, 'dialog');
   await page.waitForTimeout(2500);
   await foto(page, '36-walkie');
 });
