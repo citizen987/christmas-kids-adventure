@@ -1,6 +1,6 @@
 /** El Pelusón: una bola de pelo con patitas, dos mechones, ojos saltones y bufanda a rayas. */
 import { Lienzo, ruido } from '../lienzo.mjs';
-import { barra, bola, girar, llevar, pintar } from '../modelo.mjs';
+import { barra, bola, girar, llevar, pintar, rodar } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, esfera, rampa } from '../volumen.mjs';
 import { CAMARA, GRADOS, UN_PIXEL, proyectar } from './camara.mjs';
@@ -37,11 +37,11 @@ const tupe = [bola(PELO, [2.6, 3.4, Z + R - 0.6], [6.4, 4.4, 2.8], { tono: (x) =
 /** Mechones de la coronilla. */
 const mechones = [barra(PELO, [-1, 0, Z + R - 1], [-3.4, 0, Z + R + 6], 0.9), bola(PELO, [-3.8, 0, Z + R + 6.4], 1.5, { tono: () => 0.2 }), barra(PELO, [1, 0, Z + R - 1], [3, 0, Z + R + 3.6], 0.9), bola(PELO, [3.6, 0, Z + R + 4], 1.4, { tono: () => 0.2 })];
 
-/** Sin las patas, que van aparte: así puede subir y bajar al respirar. `manos`: cuánto las levanta. */
+/** Sin las patas, que van aparte: así puede subir y bajar al respirar. `cerrados`: los dos ojos, o uno por uno. `manos`: cuánto las levanta. */
 const tronco = (a, b, cerrados, liso, manos) => [
   ...(liso ? [peinado, ...tupe] : [pelaje, ...mechones]),
   ...[[-1, b], [1, a]].map(([i, d]) => bola(PELO, [i * (11 + manos * 0.25), d + 2.4 + manos * 0.3, 9.6 + manos], [2, 2.2, 3], { tono: () => 0.08 })),
-  ...OJOS.map((s) => bola(cerrados ? PELO : M.blanco, s, [3.5, 3.4, 3.9], { tono: () => 0.12 })),
+  ...OJOS.map((s, i) => bola((Array.isArray(cerrados) ? cerrados[i] : cerrados) ? PELO : M.blanco, s, [3.5, 3.4, 3.9], { tono: () => 0.12 })),
   // Bufanda
   { m: M.morado, d: (x, y, z) => (hypot(max(0, abs(hypot(x, y) - 10.7) - 0.6), max(0, abs(z - 8.6 + 0.08 * y) - 0.7)) - 0.8) * 0.8, color: (x, y) => (((Math.round(atan2(x, y) * 4.4) % 2) + 2) % 2 ? M.oro : null) },
   barra(M.morado, [5.6, 10, 8], [7, 11, 2.6], 1.7, { color: (x, y, z) => (((Math.round(z / 1.6) % 2) + 2) % 2 ? M.oro : null) }),
@@ -88,6 +88,37 @@ export function pelusonSentado(dir, n, liso = false) {
   const c = new Lienzo(W, H + 3);
   c.paste(peluson(dir, n < 3 ? 0 : n, liso), 0, 0);
   return c;
+}
+
+/** Hecho una bola y de espaldas, en `n` de `total` posturas de una vuelta entera. */
+export function rodando(n, total) {
+  const c = new Lienzo(42, 36);
+  pintar(c, rodar(girar(llevar(tronco(0, 0, true, false, -2), [0, 0, -2]), GRADOS.up), (n * 360) / total, Z - 2), 21, 32, CAMARA);
+  return contorno(c);
+}
+
+/** Haciéndose pasar por un cojín: sin patas, aplastado y con los ojos cerrados. De vez en cuando abre uno. */
+export function cojin(dir, n) {
+  const c = new Lienzo(W, H);
+  const pie = [W / 2, H - 4];
+  const hundido = -3.4;
+  const [espia, habla] = [n === AIRE, n === HABLA_A || n === HABLA_B];
+  const cerrado = (i) => !(habla || (espia && i === 1));
+  pintar(c, girar(llevar(tronco(0, 0, OJOS.map((_, i) => cerrado(i)), false, -1), [0, 0, hundido]), GRADOS[dir]), ...pie, CAMARA);
+  if (dir === 'down') {
+    OJOS.forEach(([x, y, z], k) => {
+      const [i, j] = proyectar([x * 0.82, y + 3.4, z + hundido], pie).map(Math.round);
+      if (cerrado(k)) c.rect(i - 1, j + 1, 2, 1, P.linea).px(i - 2, j, P.linea).px(i + 1, j, P.linea);
+      else c.rect(i - 1, j - 1, 2, 3, P.linea).px(i - 1, j - 1, '#ffffff');
+    });
+    const [i, j] = proyectar([0, 10.4, Z - 1.2 + hundido], pie).map(Math.round);
+    if (n === HABLA_A) boca(c, i, j, 1); else c.rect(i - 2, j, 4, 1, P.linea);
+  } else if (dir === 'side') {
+    const [i, j] = proyectar([10.4, 0, Z + 3.4 + hundido], pie).map(Math.round);
+    if (cerrado(1)) c.rect(i - 3, j + 1, 3, 1, P.linea); else c.rect(i - 2, j - 1, 2, 3, P.linea);
+    c.rect(i - 3, j + 6, 3, 1, P.linea);
+  }
+  return contorno(c);
 }
 
 /** El Pelusín: el mismo, a la mitad y con los ojos igual de grandes. */

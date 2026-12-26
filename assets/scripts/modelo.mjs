@@ -145,6 +145,12 @@ export function pintar(lienzo, piezas, cx, cy, camara = {}) {
   return lienzo;
 }
 
+/** Hace rodar un grupo de piezas hacia un lado, como una rueda con el eje a la altura `alto`. */
+export const rodar = (piezas, grados, alto) => {
+  const [s, c] = [Math.sin((grados * Math.PI) / 180), Math.cos((grados * Math.PI) / 180)];
+  return piezas.map((p) => mover(p, (x, y, z) => [x * c - (z - alto) * s, y, x * s + (z - alto) * c + alto]));
+};
+
 /** Mueve un grupo de piezas. */
 export const llevar = (piezas, [i, j, k]) => piezas.map((p) => mover(p, (x, y, z) => [x - i, y - j, z - k]));
 

@@ -377,6 +377,10 @@ sonidos:
     volumen: 0.12
     variacion: 8
     notas: [{con: hoja, en: [0, 75, 150, 225]}, {con: hoja, en: [300, 380, 460], fuerza: 0.5}]
+  correteo: # El Pelusón, del susto a la carrera: un chillido y pasitos en la nieve.
+    volumen: 0.2
+    variacion: 5
+    notas: [{con: goma, nota: do6}, {con: goma, nota: mi6, en: 120, fuerza: 0.7}, {con: pelo, en: [400, 500, 600, 700], fuerza: 0.8}, {con: crujido, en: [420, 560, 690], fuerza: 0.35}, {con: pelo, en: [800, 900, 1000], fuerza: 0.4}]
   nevada: # La nieve de un árbol, al tocarlo.
     volumen: 0.2
     variacion: 8

@@ -4,7 +4,7 @@ import type { GameState } from '../../src/logic/save/state.ts';
 interface Debug {
   state(): GameState | null;
   moving(): boolean;
-  characters(): { id: string; x: number; y: number }[];
+  characters(): { id: string; x: number; y: number; look?: string }[];
   items(): { id: string; x: number; y: number }[];
   route(p: { x: number; y: number }): { x: number; y: number }[];
   furniture(type: string): { x: number; y: number }[];
@@ -16,6 +16,7 @@ interface Debug {
   frame(type: string): number | undefined;
   alphas(type: string): number[];
   bird(): { x: number; y: number } | null;
+  fugitive(): { x: number; y: number } | null;
   facing(id: string): string | undefined;
   discovered(p: { x: number; y: number }): boolean;
   screenOf(p: { x: number; y: number }): { x: number; y: number } | null;

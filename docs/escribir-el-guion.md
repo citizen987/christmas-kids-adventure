@@ -181,6 +181,17 @@ muebles:
 - El otro niño también puede: en `juego.yaml`, `acompanante: {lugar: [140, 152], estados: […]}`.
 - Si a un mueble se le ponen o quitan `estados`, hay que repintar el fondo con `npm run assets`.
 
+### Quien corre a esconderse
+
+```yaml
+# personajes.yaml
+peluson:
+  lugar: [118, 644]
+  huye: {desde: [156, 742], por: [[104, 742], [104, 700]], suena: correteo}
+```
+
+Hasta que se entra donde está, se le ve en `desde` hecho una bola. Al ver llegar al protagonista, rueda por esos puntos hasta su `lugar`. Es solo un adorno: para el guion siempre está en su sitio. `desde` tiene que estar al aire libre y el camino, sin muebles en medio. Las pruebas lo comprueban.
+
 ## Colecciones
 
 Los objetos con `coleccion` no ocupan inventario: se cuentan en un cartelito («2/4») y en la pausa, desde que se tiene el primero. Los nombres están en `colecciones`, en `data/juego.yaml`.

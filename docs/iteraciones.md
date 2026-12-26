@@ -1,5 +1,20 @@
 # Registro de iteraciones
 
+## Iteración 43 — ¿Qué ha sido eso? (0.43.0)
+
+**Entregado**
+
+- Junto a la cabaña hay una bola verde que parece un arbusto. Al acercarse, da un brinco, chilla y rueda hasta meterse dentro.
+- Dentro, el Pelusón se hace pasar por cojín, con los ojos cerrados. A ratos abre uno. Al hablar con él se levanta.
+- Solo huye hasta que se entra en la cabaña por primera vez. No cambia nada de la historia.
+- Con «menos movimiento» en el móvil, no hay bola.
+
+**Para probar**
+
+- Ir a la cabaña por primera vez, en una partida nueva. ¿Da tiempo a ver la bola y adónde va?
+- Entrar y esperar un poco antes de hablarle: ¿se le ve abrir el ojo?
+- ¿Estropea la sorpresa, o da más ganas de entrar?
+
 ## Iteración 42 — Al otro lado de la verja (0.42.0)
 
 **Entregado**

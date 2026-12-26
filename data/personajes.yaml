@@ -1,5 +1,6 @@
 # Quién sale en el juego y dónde está. El dibujo de cada uno está en assets/graficos/personaje/.
 # `cola: true`: la mueve cuando se acerca el protagonista. `pasea: 20`: da paseos cortos, como mucho a 20 píxeles.
+# `huye`: hasta que se entra donde está, espera fuera hecho una bola. Al ver al protagonista, corre a su sitio pasando por esos puntos.
 # Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
 # voz: su balbuceo al hablar. Cómo se escribe: docs/sonido.md. Los perros no tienen: ladran en el guion.
 aleix: {nombre: Aleix, protagonista: true, voz: {tono: do5, timbre: 1.3, ritmo: 90}}
@@ -91,6 +92,7 @@ peluson:
   nombre: Pelusón
   voz: {tono: re4, timbre: 1.45, ritmo: 75}
   lugar: [118, 644]
+  huye: {desde: [156, 742], por: [[104, 742], [104, 700]], suena: correteo}
   estados:
     - si: [{marca: fin}]
       lugar: [461, 329]
@@ -100,3 +102,5 @@ peluson:
       lugar: [461, 329]
       mira: abajo
       dibujo: peluson_sentado
+    - si: [{no: {saludado: peluson}}] # «Soy un cojín».
+      dibujo: peluson_cojin
