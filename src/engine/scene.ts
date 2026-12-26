@@ -12,6 +12,7 @@ import type { Facing, Point } from '../logic/types.ts';
 import type { Shot } from '../logic/view/camera.ts';
 import type { Box } from '../logic/view/framing.ts';
 import { itemDepth } from '../logic/world/things.ts';
+import { calm } from '../motion.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
 import { Beacon } from './beacon.ts';
@@ -25,6 +26,7 @@ import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
+import { Scratches } from './scratches.ts';
 import { Silhouettes } from './silhouette.ts';
 import { Snow } from './snow.ts';
 import { Snowfall } from './snowfall.ts';
@@ -53,6 +55,7 @@ export class WorldScene extends Phaser.Scene {
   private snow!: Snow;
   private breath!: Breath;
   private dust!: Dust;
+  private scratches!: Scratches;
   private snowfall!: Snowfall;
   private through!: Through;
   robin!: Robin;
@@ -88,6 +91,7 @@ export class WorldScene extends Phaser.Scene {
     this.silhouettes = new Silhouettes(this);
     this.items = new ItemSprites(this, this.lighting, this.silhouettes, (item) => itemDepth(item, session.world.map.furniture, session.world.furnitureDefs));
     this.dust = new Dust(this, session.world);
+    this.scratches = new Scratches(this);
     this.snowfall = new Snowfall(this, this.dust);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall, this.silhouettes);
     drawFence(this, session.world, this.lighting);
@@ -175,6 +179,7 @@ export class WorldScene extends Phaser.Scene {
     this.soundscape.listen(seconds, frozen());
     if (frozen()) {
       const speaker = speaking();
+      this.hero.skate.update(seconds, undefined);
       this.hero.animate(this.clock, false, speaker === session.state.hero);
       for (const [id, actor] of this.actors) {
         actor.animate(this.clock, false, speaker === id);
@@ -187,10 +192,13 @@ export class WorldScene extends Phaser.Scene {
     this.company = undefined;
     if (this.outdated) this.showChanges();
     const walking = session.moving;
+    session.slides = !calm.matches;
     const events = session.update(seconds, speed());
     this.hero.place(session.position);
     this.lighting.update(session.state.pos, seconds);
     this.hero.facing = session.state.facing;
+    this.hero.skate.update(seconds, session.skating, session.moving);
+    this.scratches.follow(this.hero.skate, session.position);
     this.soundscape.move(this.walk(this.hero, walking && session.moving));
 
     for (const event of events) {
@@ -220,7 +228,9 @@ export class WorldScene extends Phaser.Scene {
   /** Devuelve si acaba de pisar. */
   private walk(actor: Actor, walking: boolean): boolean {
     const step = actor.animate(this.clock, walking);
-    if (walking) this.dust.follow(actor);
+    if (actor.skate.on) {
+      if (step) this.dust.scrape(actor, actor.skate.side);
+    } else if (walking) this.dust.follow(actor);
     return step;
   }
 
@@ -243,6 +253,7 @@ export class WorldScene extends Phaser.Scene {
     this.snow.update(seconds, view);
     this.breath.update(this.clock, this.hero, this.actors.values());
     this.dust.update(seconds);
+    this.scratches.update(seconds);
     this.snowfall.update(seconds);
     this.robin.update(seconds);
     for (const fugitive of this.fugitives) fugitive.update(seconds);
@@ -274,6 +285,11 @@ export class WorldScene extends Phaser.Scene {
   /** Hacia dónde mira alguien. */
   facingOf(id: string): Facing | undefined {
     return this.actors.get(id)?.facing;
+  }
+
+  /** ¿Está patinando el protagonista? Con los brazos aún abiertos al parar, también. */
+  get skating(): boolean {
+    return this.hero.skate.on;
   }
 
   /** ¿Está dando un saltito? */

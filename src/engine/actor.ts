@@ -7,6 +7,7 @@ import { facingFor, follow } from '../logic/world/facing.ts';
 import { Stroll } from '../logic/world/stroll.ts';
 import { calm } from '../motion.ts';
 import { hop } from './hop.ts';
+import { Skate } from './skate.ts';
 
 const STEP_SECONDS = 0.14;
 const WALK_SPEED = 80;
@@ -41,6 +42,8 @@ export class Actor {
   /** Pie que está en el aire al andar. */
   private foot = 0;
   private look: string;
+  /** Cómo se mueve por el hielo, si es de los que patinan. */
+  readonly skate = new Skate();
   /** Su sitio, cómo mira en él y si pasea. */
   home: Placement;
   /** Está vuelto hacia el protagonista, tras hablar con él. */
@@ -206,12 +209,20 @@ export class Actor {
 
   /** Devuelve si acaba de apoyar un pie. */
   animate(time: number, walking: boolean, talking = false): boolean {
+    if (!talking && this.skate.on && `personaje/${this.look}_patinando/down/0` in frames) {
+      this.show(`${this.look}_patinando`, this.skate.pose);
+      return this.skate.pushed;
+    }
     const n = this.pose(time, walking, talking);
-    const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
-    this.sprite.setFrame(`personaje/${this.look}/${view}/${n}`).setFlipX(this.facing === 'left');
+    this.show(this.look, n);
     const step = walking && n !== STILL && n !== this.foot;
     this.foot = walking ? n : 0;
     return step;
+  }
+
+  private show(look: string, n: number): void {
+    const view = this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing;
+    this.sprite.setFrame(`personaje/${look}/${view}/${n}`).setFlipX(this.facing === 'left');
   }
 
   private pose(time: number, walking: boolean, talking: boolean): number {

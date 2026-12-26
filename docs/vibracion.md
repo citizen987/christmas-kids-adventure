@@ -21,7 +21,7 @@ Consultado por resúmenes de buscador, no página a página.
 
 - **Se nota lo que contesta.** Tocar a alguien, un objeto o un mueble con algo que decir vibra; el suelo y el decorado, no. Así el dedo aprende con qué se puede jugar.
 - **Acertar se nota.** Si el objeto usado era el bueno, dos pulsos. Si no, nada: no hay vibraciones que riñan.
-- **Lo que se repite, callado:** pasos, frases, puertas, ambientes, perros y lo que hace el mundo solo. La única que llega sin tocar nada es la llamada del walkie-talkie.
+- **Lo que se repite, callado:** pasos, patinar, frases, puertas, ambientes, perros y lo que hace el mundo solo. La única que llega sin tocar nada es la llamada del walkie-talkie.
 - **Tres importancias:**
 
 | Importancia | Patrones | Cuándo |

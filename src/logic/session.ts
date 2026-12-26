@@ -8,11 +8,16 @@ import type { Story } from './story/story.ts';
 import type { Line, Scene } from './story/types.ts';
 import type { Placement, Point } from './types.ts';
 import { facingFor } from './world/facing.ts';
+import { bend, Glide, type Skating } from './world/glide.ts';
 import { Reach } from './world/pathfinding.ts';
+import { groundAt } from './world/soundscape.ts';
 import { Stands, type Subject } from './world/stand.ts';
 import { defOf } from './world/things.ts';
 import { firstDoor } from './world/way.ts';
 import type { World } from './world/world.ts';
+
+/** Cada cuántos píxeles se mira si se pisa hielo. */
+const SLICE = 2;
 
 /** `using`: objeto del inventario que se quiere usar sobre eso. `index`: posición del mueble en el mapa. */
 export type Target =
@@ -52,6 +57,11 @@ export class Session {
   private goal: Target | null = null;
   private room: string | undefined;
   private readonly patience: Patience;
+  private readonly glide = new Glide();
+  /** Hacia dónde se movía hace un momento. */
+  private way: Point = { x: 0, y: 0 };
+  /** Si no, el hielo se cruza a paso tranquilo: siempre a la misma velocidad y sin curvas. */
+  slides = true;
 
   constructor(
     readonly game: Game,
@@ -65,6 +75,11 @@ export class Session {
 
   get moving(): boolean {
     return this.path.length > 0;
+  }
+
+  /** Cómo patina, si está cruzando el hielo. */
+  get skating(): Skating | undefined {
+    return this.moving ? this.glide.skating : undefined;
   }
 
   /** Lo que se ha tocado, mientras se va hacia ello. */
@@ -116,7 +131,7 @@ export class Session {
   tap(target: Target): Point {
     const path = this.route(target);
     if (path.length === 0) return this.state.pos;
-    this.path = path;
+    this.path = this.slides && this.skating ? bend(this.world, this.position, this.way, path) : path;
     this.goal = target;
     return path[path.length - 1];
   }
@@ -132,8 +147,11 @@ export class Session {
       const dy = next.y - this.position.y;
       const gap = Math.hypot(dx, dy);
       if (gap > 1) this.state.facing = facingFor(dx, dy);
-      const step = Math.min(gap, budget);
-      budget -= step;
+      if (gap > 0) this.way = { x: dx / gap, y: dy / gap };
+      const slice = Math.min(budget, SLICE);
+      const pace = this.pace(slice);
+      const step = Math.min(gap, slice * pace);
+      budget -= step / pace;
       if (step < gap) {
         this.position.x += (dx / gap) * step;
         this.position.y += (dy / gap) * step;
@@ -141,6 +159,7 @@ export class Session {
         this.position.x = next.x;
         this.position.y = next.y;
         this.path.shift();
+        if (this.path.length === 0) this.glide.stop();
       }
       // El redondeo podría caer dentro de un mueble; en ese caso vale el punto anterior.
       const rounded = { x: Math.round(this.position.x), y: Math.round(this.position.y) };
@@ -155,6 +174,21 @@ export class Session {
     if (this.patience.wait(seconds, this.state)) events.push({ type: 'stuck' });
     if (events.length) this.settle(events);
     return events;
+  }
+
+  /** Veces la velocidad de andar a la que se va ahora. */
+  private pace(px: number): number {
+    const onIce = groundAt(this.world, this.position) === 'hielo';
+    let left = 0;
+    let from = this.position;
+    for (const to of this.path) {
+      left += Math.hypot(to.x - from.x, to.y - from.y);
+      from = to;
+    }
+    const pace = this.glide.advance(px, onIce, left);
+    if (this.slides) return pace;
+    this.glide.ratio = 1;
+    return 1;
   }
 
   /** Se ha avisado de que puede pedir ayuda, y sigue igual. */
@@ -267,7 +301,10 @@ export class Session {
     }
     if (this.goal) path.push(...this.route(this.goal));
     this.path = path;
-    if (path.length === 0) this.goal = null;
+    if (path.length === 0) {
+      this.goal = null;
+      this.glide.stop();
+    }
   }
 
   /** Pone en marcha una escena, si la hay. */

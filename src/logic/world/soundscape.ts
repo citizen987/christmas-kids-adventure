@@ -12,6 +12,10 @@ const MUFFLED = 0.3;
 const THRESHOLD = 20;
 const DOORWAY = 26;
 
+/** Lo que ocupan en la piscina el bordillo y, arriba, la pared de azulejos que baja hasta el hielo. */
+const RIM = 10;
+const WALL = 24;
+
 /** Suelos al aire libre, que no se declaran como los de casa. */
 export const OUTDOOR = ['hielo', 'losas', 'camino', 'nieve'] as const;
 
@@ -20,7 +24,10 @@ export function groundAt({ map }: World, { x, y }: Point): string {
   const inside = ([a, b, w, h]: number[]) => x >= a && y >= b && x < a + w && y < b + h;
   const floor = map.floors.filter((f) => f.rects.some(inside)).at(-1);
   if (floor) return floor.type;
-  if (inside(map.pool)) return 'hielo';
+  if (inside(map.pool)) {
+    const [left, top, w, h] = map.pool;
+    return inside([left + RIM, top + WALL, w - RIM * 2, h - WALL - RIM]) ? 'hielo' : 'losas';
+  }
   if (map.decks.some(([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1)) return 'losas';
   const onPath = map.path.lines.some((line) => line.slice(1).some((to, i) => distance({ x, y }, line[i], to) <= map.path.width / 2));
   return onPath ? 'camino' : 'nieve';

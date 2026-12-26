@@ -104,6 +104,12 @@ export const efectos = () => ({
     ['...www....', '.wwwwwmww.', 'wwwmmwwwms', 'wwmmmmmmms', 'smmmssmmss', '.ssss.sss.'],
     ['..ww...w..', '.wwms.wwm.', '.smss.smms', 'ww...w.ss.', 'smsswms.ws', '.ss.sss.s.'],
   ].map((filas, i) => [`${nombre}_${i + 1}`, new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, color)]))),
+  /** Virutas de hielo que saltan al patinar: pocas y pequeñas, con su sombra para que se vean sobre el hielo. */
+  ...Object.fromEntries([
+    ['.w.w.', 'wwsw.', '.sws.'],
+    ['.w...w.', '...w...', 'w.ws.w.', 's.s..s.'],
+    ['w.....w', '.......', '...w...', 'w.....s'],
+  ].map((filas, i) => [`hielo_${i + 1}`, new Lienzo(filas[0].length, filas.length).sprite(0, 0, filas, { w: '#ffffff', s: '#4f8fc0' })])),
   /** Petirrojo, mirando a la derecha: quieto, picoteando, y con las alas arriba y abajo. */
   ...Object.fromEntries([
     ['....bbbb...', '...bbbkb...', '...bbrrrpp.', '.bbbbrrrr..', 'bbdbbrrrr..', 'bddddbwww..', '.dddbwww...', 'dd...l.l...'],

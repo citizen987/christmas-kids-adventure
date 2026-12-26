@@ -1,6 +1,6 @@
 /** Personajes: 3 vistas (de frente, de espaldas, de lado) × los fotogramas de `posturas.mjs`. */
 import { Lienzo } from '../lienzo.mjs';
-import { persona } from './figura.mjs';
+import { patinador, persona } from './figura.mjs';
 import { GENTE } from './gente.mjs';
 import { cojin, peluson, pelusonSentado } from './peluson.mjs';
 import { perros } from './perros.mjs';
@@ -23,6 +23,8 @@ export function personajes() {
     for (const [id, o] of Object.entries(GENTE)) {
       (out[id] ??= []).push(persona(o, dir, n));
       (out[`${id}_sentado`] ??= []).push(persona(o, dir, n, true));
+      // Solo los niños: son los que se manejan.
+      if (o.nino) (out[`${id}_patinando`] ??= []).push(patinador(o, dir, n));
     }
     for (const [id, d] of Object.entries({ ...perros(dir, n), peluson: peluson(dir, n), peluson_cojin: cojin(dir, n), peluson_sentado: pelusonSentado(dir, n), peluson_peinado: pelusonSentado(dir, n, true) })) (out[id] ??= []).push(d);
   }

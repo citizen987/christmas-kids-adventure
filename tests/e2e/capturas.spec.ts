@@ -107,6 +107,11 @@ test('capturas', async ({ page }) => {
   await leerDialogo(page);
   await page.waitForTimeout(1500);
   await foto(page, '22-siro-patina');
+  await en(page, 366, 715, 'right', []);
+  const hielo = await page.evaluate(() => window.__juego.screenOf({ x: 440, y: 722 })!);
+  await page.touchscreen.tap(hielo.x, hielo.y);
+  await page.waitForTimeout(200);
+  await foto(page, '43-patinar');
   await en(page, 408, 856, 'up', ['zanahoria', 'bufanda', 'pelota', 'galleta']);
   await foto(page, '23-muneco-sin-nariz');
   for (let i = 0; i < 2; i++) {

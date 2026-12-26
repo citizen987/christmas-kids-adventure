@@ -1,12 +1,13 @@
 /** Una persona entera: cuerpo, ropa y pasos en volumen, y la cara pintada encima. */
 import { ruido, Lienzo } from '../lienzo.mjs';
-import { barra, bola, bloque, girar, pintar, torno } from '../modelo.mjs';
+import { barra, bola, bloque, girar, inclinar, pintar, torno } from '../modelo.mjs';
 import { P } from '../paleta.mjs';
 import { M, contorno, mezcla } from '../volumen.mjs';
 import { C, CAMARA, GRADOS, S, UN_PIXEL } from './camara.mjs';
 import { PIEL, cabeza } from './cabeza.mjs';
 import { GESTOS } from './gestos.mjs';
-import { AIRE, HABLA_A, HABLA_B, PARPADEO } from './posturas.mjs';
+import { PATINANDO, SALIENTE } from './patinaje.mjs';
+import { AIRE, HABLA_A, HABLA_B, PARPADEO, QUIETO } from './posturas.mjs';
 
 const [W, H] = [38, 50];
 
@@ -49,6 +50,10 @@ export function cuerpo(o, izq = 0, der = 0, gesto = {}) {
     const [x, y, z] = [i * cadera * 1.1, barriga * 0.3 + 5, pierna + 0.6];
     const pie = o.nino ? 3.6 : 1.4;
     return [barra(o.muslo, [i * cadera, 0, z], [x, y, z], grueso + 0.2), barra(o.pantalon, [x, y, z], [x, y + 0.6, pie + 0.6], grueso * 0.9), bola(o.zapato, [x, y + 1.8, pie], [grueso + 0.2, grueso + 1.2, 1.6])];
+  } : o.pies ? (i) => {
+    // Patinando, cada pie va por su lado.
+    const [x, y, z] = o.pies[i < 0 ? 0 : 1];
+    return [barra(o.pantalon, [i * cadera, 0, pierna + 1], [x, y, z + 1.8], grueso), bola(o.zapato, [x, y + 0.9, z + 1.4], [grueso + 0.3, grueso + 1.2, 1.7])];
   } : (i, d) => [
     barra(o.pantalon, [i * cadera, 0, pierna + 1], [i * cadera, d * paso, 1.8], grueso),
     bola(o.zapato, [i * cadera, d * paso + 0.9, 1.4], [grueso + 0.3, grueso + 1.2, 1.7]),
@@ -88,13 +93,27 @@ export function persona(quien, dir, n, asiento = false) {
   return contorno(c);
 }
 
+/** Alguien patinando: agachado, echado hacia delante y con los brazos abiertos. `n`, de `patinaje.mjs`. */
+export function patinador(quien, dir, n) {
+  const { pies, manos, agacha } = PATINANDO[n];
+  const o = { ...quien, pierna: quien.pierna - agacha, pies };
+  const c = new Lienzo(W, H);
+  const pie = H - 3;
+  // De perfil la figura gira y se ve el otro brazo: los dos hacen lo suyo.
+  pintar(c, girar(inclinar(cuerpo(o, 0, 0, manos), SALIENTE, o.pierna), GRADOS[dir]), W / 2, pie, CAMARA);
+  const avance = SALIENTE * (centro(o) - o.pierna);
+  if (dir === 'side') cara(c, o, true, pie, QUIETO, Math.round(avance));
+  else if (dir === 'down') cara(c, o, false, pie + Math.round(avance * S), QUIETO);
+  return contorno(c);
+}
+
 /** Ojos, gafas y boca, píxel a píxel: a este tamaño no pueden salir del modelo. */
-function cara(c, o, lado, pie, n) {
+function cara(c, o, lado, pie, n, avance = 0) {
   const parpadeo = n === PARPADEO;
   const abierta = n === HABLA_A;
   const [rx, ry, rz] = o.cabeza;
   const y = Math.round(pie + ry * 0.95 * S - (centro(o) - rz * 0.02) * C) - 1;
-  const cx = W / 2;
+  const cx = W / 2 + avance;
   const ojo = o.nino ? 3 : 2;
   const sitios = lado ? [cx + Math.round(ry) - 4] : [cx - 4, cx + 2];
   for (const [i, x] of sitios.entries()) {

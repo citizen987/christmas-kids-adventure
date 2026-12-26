@@ -1,5 +1,6 @@
-/** Nubecillas a los pies de quien anda: polvo dentro de casa, nieve al aire libre. */
+/** Nubecillas a los pies de quien anda: polvo dentro de casa, nieve al aire libre y virutas en el hielo. */
 import type * as Phaser from 'phaser';
+import { groundAt } from '../logic/world/soundscape.ts';
 import type { World } from '../logic/world/world.ts';
 import { calm } from '../motion.ts';
 import type { Actor } from './actor.ts';
@@ -41,11 +42,16 @@ export class Dust {
     }
   }
 
+  /** Alguien se ha impulsado en el hielo con el pie de ese lado. */
+  scrape(actor: Actor, side: number): void {
+    if (!calm.matches && actor.visible) this.raise({ x: actor.sprite.x, y: actor.sprite.y - 3 }, side);
+  }
+
   /** Una nubecilla ahí mismo. */
   raise({ x, y }: { x: number; y: number }, side: number): void {
     let puff = this.puffs.find((p) => !p.image.visible);
     if (!puff) this.puffs.push(puff = { image: this.scene.add.image(0, 0, 'atlas', 'efecto/polvo_1'), kind: '', age: 0, side });
-    Object.assign(puff, { kind: this.world.isOpen({ x, y }) ? 'nieve' : 'polvo', age: 0, side });
+    Object.assign(puff, { kind: !this.world.isOpen({ x, y }) ? 'polvo' : groundAt(this.world, { x, y }) === 'hielo' ? 'hielo' : 'nieve', age: 0, side });
     puff.image.setPosition(x + side * 8, y).setDepth(y + 0.1).setVisible(true);
   }
 }

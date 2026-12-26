@@ -135,3 +135,35 @@ test('quien ha hablado se queda mirando al protagonista y, cuando se va, vuelve 
   await tocar(page, { x: 60, y: 200 });
   await expect.poll(facing).toBe('down');
 });
+
+for (const calma of [false, true]) {
+  test(`por la piscina helada se patina${calma ? ', también con menos movimiento,' : ''} y se para donde se toca`, async ({ page }) => {
+    if (calma) await page.emulateMedia({ reducedMotion: 'reduce' });
+    await continuar(page, { at: [430, 740], room: 'piscina' });
+    const skating = () => page.evaluate(() => window.__juego.skating());
+    expect(await skating()).toBe(false);
+    const at = (await page.evaluate(() => window.__juego.screenOf({ x: 470, y: 706 })))!;
+    await page.touchscreen.tap(at.x, at.y);
+    await expect.poll(skating, { intervals: [30] }).toBe(true);
+    await quieto(page);
+    await expect.poll(skating).toBe(false);
+    const { pos } = (await page.evaluate(() => window.__juego.state()))!;
+    expect(Math.hypot(pos.x - 470, pos.y - 706)).toBeLessThan(2);
+    expect(await page.evaluate(() => window.__juego.sounds())).toContain('paso_hielo');
+    // Fuera del hielo se anda.
+    await tocar(page, { x: 316, y: 690 });
+    expect(await skating()).toBe(false);
+  });
+}
+
+test('patinando se despierta a Siro con su pelota y se coge el regalo azul', async ({ page }) => {
+  await continuar(page, { at: [450, 735], room: 'piscina', inventory: ['pelota'] });
+  await page.getByTestId('inventory').getByRole('button').tap();
+  await hablar(page, 'siro');
+  expect((await page.evaluate(() => window.__juego.state()))!.flags).toContain('siro_se_despierta');
+  await page.waitForTimeout(1200);
+  const gift = (await page.evaluate(() => window.__juego.items())).find((i) => i.id === 'regalo_azul')!;
+  await tocar(page, { x: gift.x, y: gift.y - 6 });
+  await leerDialogo(page);
+  expect((await page.evaluate(() => window.__juego.state()))!.inventory).toContain('regalo_azul');
+});

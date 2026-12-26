@@ -64,8 +64,9 @@ instrumentos:
     soplo: {de: 900, a: 400, fuerza: 1, ataque: 10, apagado: 90}
   crujido:
     soplo: {de: 3600, a: 2000, fuerza: 1, ataque: 4, apagado: 34}
+  # Un impulso al patinar: sube y se pierde.
   patinazo:
-    soplo: {de: 3500, a: 6500, fuerza: 1, ataque: 45, apagado: 120}
+    soplo: {de: 2600, a: 5200, fuerza: 1, ataque: 70, apagado: 230}
   # Una gota que cae: la nota sube de golpe.
   gota:
     ondas: [[1, 1, 1], [2, 0.12, 0.6]]
@@ -300,9 +301,9 @@ sonidos:
     variacion: 10
     notas: [{con: crujido, en: [0, 48]}, {con: crujido, en: [22, 80], fuerza: 0.6}]
   paso_hielo:
-    volumen: 0.07
+    volumen: 0.06
     variacion: 8
-    notas: [{con: patinazo}, {con: loseta, nota: mi6, fuerza: 0.25}]
+    notas: [{con: patinazo}]
 
   # — Ambientes: suben al acercarse —
   fuego:
