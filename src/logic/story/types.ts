@@ -41,8 +41,6 @@ export interface Scene {
   lines: Line[];
   /** Lo que se dice antes que `lines`, de más vago a más claro: una frase cada vez que se pregunta. */
   hints?: Line[];
-  /** Estancia a la que hay que ir: se señala a la segunda pista. */
-  place?: string;
   effects: Clause[];
   repeat: boolean;
 }

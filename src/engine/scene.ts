@@ -14,7 +14,6 @@ import type { Box } from '../logic/view/framing.ts';
 import { itemDepth } from '../logic/world/things.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
-import { Beacon } from './beacon.ts';
 import { Breath } from './breath.ts';
 import { Dust } from './dust.ts';
 import { drawFence } from './fence.ts';
@@ -58,7 +57,6 @@ export class WorldScene extends Phaser.Scene {
   robin!: Robin;
   fugitives: Fugitive[] = [];
   sparks!: Sparks;
-  beacon!: Beacon;
   goal!: Goal;
   private silhouettes!: Silhouettes;
   private clock = 0;
@@ -106,7 +104,6 @@ export class WorldScene extends Phaser.Scene {
     this.snow = new Snow(this, session.world, this.lighting);
     this.breath = new Breath(this, session.world);
     this.sparks = new Sparks(this);
-    this.beacon = new Beacon(this, session);
     this.robin = new Robin(this, session);
     this.fugitives = session.world.map.characters.filter((c) => c.flees && !c.hidden).map((c) => new Fugitive(this, session, c, this.dust, this.lighting));
     this.goal = new Goal(this, session, silhouettes, { actors: this.actors, items: this.items, furniture: this.furniture });
@@ -209,10 +206,7 @@ export class WorldScene extends Phaser.Scene {
     const { heading } = session;
     for (const [id, actor] of this.actors) actor.called = heading?.kind === 'character' && heading.id === id;
     for (const actor of this.actors.values()) this.walk(actor, actor.live(seconds, this.hero.sprite));
-    if (events.length) {
-      this.furniture.refresh();
-      this.beacon.refresh();
-    }
+    if (events.length) this.furniture.refresh();
     this.lens.update(seconds, this.shot);
     if (events.length) onEvents(events);
   }
@@ -237,7 +231,6 @@ export class WorldScene extends Phaser.Scene {
     this.furniture.animate(seconds, this.clock);
     this.through.update(seconds, this.hero);
     this.items.animate(seconds, this.clock);
-    this.beacon.animate(this.clock);
     const view = this.cameras.main.worldView;
     this.ambient.animate(this.clock, view);
     this.snow.update(seconds, view);

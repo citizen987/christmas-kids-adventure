@@ -1,5 +1,16 @@
 # Registro de iteraciones
 
+## Iteración 58 — Puertas sin estrella (1.7.1)
+
+**Entregado**
+
+- Fuera la estrella que señalaba la siguiente puerta al pedir ayuda dos veces. La pista ya dice dónde mirar.
+- Visto bueno de los suelos en calma y las chispas (1.7.0).
+
+**Para probar**
+
+- Pedir dos pistas seguidas por el walkie-talkie. ¿Se sabe adónde ir solo con la frase y los carteles de las puertas?
+
 ## Iteración 57 — Suelos en calma y chispas (1.7.0)
 
 **Análisis:** los suelos de madera y baldosa tenían entre dos y tres veces más contraste interno que las moquetas claras. Las estrellas eran iguales para un objeto y para un mueble, algunas caían fuera de su dibujo (la del árbol, sobre el sillón de los abuelos) y en la nieve no se veían.

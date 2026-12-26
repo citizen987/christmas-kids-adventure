@@ -13,7 +13,6 @@ interface Debug {
   around(): string[];
   music(): string | null;
   sparks(): number;
-  beacon(): { x: number; y: number } | null;
   frame(type: string): number | undefined;
   alphas(type: string): number[];
   bird(): { x: number; y: number } | null;

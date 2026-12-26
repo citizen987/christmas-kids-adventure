@@ -77,21 +77,19 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
 
   const scenes = chapters.flatMap(([chapter, node]) => Object.entries(node.fields()).map(([name, scene]): [Scene, Node] => {
     const id = `${chapter}.${name}`;
-    const f = scene.fields(['cuando', 'si', 'pistas', 'donde', 'dice', 'hace', 'repite']);
+    const f = scene.fields(['cuando', 'si', 'pistas', 'dice', 'hace', 'repite']);
     const on = trigger(f.cuando);
     // Con varios destinatarios no se sabe a quién se ha tocado: habla quien juega, salvo que se diga otra cosa.
     const target = on.on === 'hablar' || on.on === 'llamar' ? on.id : on.with?.length === 1 ? on.with[0] : undefined;
     const speaker = target && people.includes(target) ? target : HERO;
     if (f.dice.missing && f.hace.missing) scene.fail('no dice ni hace nada');
     if (!f.pistas.missing && (f.dice.missing || !f.hace.missing || !f.repite.flag())) f.pistas.fail('solo en una escena con «dice», con «repite: true» y sin «hace»');
-    if (!f.donde.missing && f.pistas.missing) f.donde.fail('solo sirve junto a «pistas»');
     return [{
       id,
       trigger: on,
       when: clauses.conditions(f.si),
       lines: lines(f.dice, speaker, id),
       ...(!f.pistas.missing && { hints: lines(f.pistas, speaker, `${id}.pista`) }),
-      ...(!f.donde.missing && { place: clauses.ref(f.donde, 'estancia') }),
       effects: clauses.effects(f.hace),
       repeat: f.repite.flag(),
     }, scene];

@@ -82,7 +82,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 ## Ayudas para los 7 años
 
 - Frases de una o dos líneas. Lo importante no depende de entender un chiste.
-- El otro niño da siempre una pista del siguiente paso, en persona o por el walkie-talkie. La primera es vaga; la segunda dice dónde y enciende una estrella en la puerta; la tercera dice qué hacer. Los pasos fáciles tienen solo dos.
+- El otro niño da siempre una pista del siguiente paso, en persona o por el walkie-talkie. La primera es vaga; la segunda dice dónde; la tercera dice qué hacer. Los pasos fáciles tienen solo dos.
 - Tras 75 segundos sin que avance la historia, el walkie tiembla, como si llamaran, y dice «¿Krrr?». Los chistes, los saludos y las pelusas no cuentan como avance. No se abre solo: contestar es cosa de quien juega.
 - No se puede perder ni quedarse atascado. Un objeto mal usado da una respuesta graciosa.
 - Pocos objetos a la vez en el inventario: tres si se va regalo a regalo, cuatro si se empiezan todos.

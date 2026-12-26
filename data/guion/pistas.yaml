@@ -1,7 +1,7 @@
 # Lo que dice el otro niño después de saludar: siempre el siguiente paso.
 # Primero lo que esté a medias, de lo último a lo primero; luego, por dónde empezar otro regalo.
 # Si se le pregunta otra vez por lo mismo, ayuda más: primero salen las «pistas», una cada vez, y al final «dice».
-# A la segunda, además, brilla la puerta que lleva a «donde».
+# La segunda dice dónde mirar.
 
 # Por el walkie-talkie.
 primera_llamada:
@@ -24,7 +24,6 @@ dar_paquete:
   cuando: {hablar: acompanante}
   si: [{tiene: paquete}]
   repite: true
-  donde: comedor
   pistas:
     - Ese paquete tiene nombre. Y el nombre tiene mucho pelo.
   dice:
@@ -35,7 +34,6 @@ coger_paquete:
   cuando: {hablar: acompanante}
   si: [{marca: invitado}]
   repite: true
-  donde: comedor
   pistas:
     - Mira tu plato. Alguien se ha acordado de alguien.
   dice:
@@ -45,7 +43,6 @@ regalos_conseguidos:
   cuando: {hablar: acompanante}
   si: [{coleccion: regalos}]
   repite: true
-  donde: caseta
   pistas:
     - Ya están los cuatro regalos. Falta el culpable.
     - En la nieve hay huellas redondas. Empiezan en la fuente.
@@ -59,7 +56,6 @@ coger_regalo_rojo:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: zuco_se_aparta}]
   repite: true
-  donde: cocina
   pistas:
     - En la cocina se ha quedado un sitio libre. Y calentito.
   dice:
@@ -70,7 +66,6 @@ dar_galleta:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: galleta}]
   repite: true
-  donde: cocina
   pistas:
     - {cara: sorprendido}
     - Llevas una galleta encima. ¿Cómo lo aguantas?
@@ -82,7 +77,6 @@ coger_galleta:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: galleta_permiso}]
   repite: true
-  donde: cocina
   pistas:
     - Tienes permiso de abuela. Es el más alto que existe.
   dice:
@@ -93,7 +87,6 @@ pedir_galleta:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_rojo}}, {marca: quiere_galleta}]
   repite: true
-  donde: cocina
   pistas:
     - Zuco no se mueve gratis. Tiene tarifas.
     - En la cocina hay una galleta. Y una abuela que las cuenta.
@@ -105,7 +98,6 @@ coger_regalo_azul:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_azul}}, {marca: siro_se_despierta}]
   repite: true
-  donde: piscina
   pistas:
     - Algo azul se ha quedado sin nadie que lo abrace.
   dice:
@@ -116,7 +108,6 @@ lanzar_pelota:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: pelota}]
   repite: true
-  donde: piscina
   pistas:
     - Tienes una pelota llena de babas. Su dueño la echará de menos.
     - Llévala a la piscina. Hay un perro que se despierta por menos.
@@ -127,7 +118,6 @@ buscar_pelota:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_azul}}, {marca: quiere_pelota}]
   repite: true
-  donde: salon
   pistas:
     - Siro habla en sueños. Hazle caso, que despierto no se le entiende.
     - Los perros guardan sus tesoros junto a su cama. Está en el salón.
@@ -139,7 +129,6 @@ coger_regalo_dorado:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_dorado}}, {marca: con_nariz}, {marca: con_bufanda}]
   repite: true
-  donde: jardin
   pistas:
     - El muñeco ha cambiado de sombrero. ¿Y el otro?
   dice:
@@ -150,7 +139,6 @@ poner_nariz:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: zanahoria}]
   repite: true
-  donde: jardin
   pistas:
     - {cara: riendo}
     - Llevas una nariz en el bolsillo. Eso no se puede decir todos los días.
@@ -163,7 +151,6 @@ poner_bufanda:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: bufanda}]
   repite: true
-  donde: jardin
   pistas:
     - Una bufanda sin cuello es solo una alfombra muy estrecha.
     - En el jardín hay alguien con el cuello al aire. Y lleva ahí toda la noche.
@@ -174,7 +161,6 @@ coger_bufanda:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {marca: bufanda_permiso}, {no: {marca: con_bufanda}}]
   repite: true
-  donde: dorm_tios
   pistas:
     - Ya puedes entrar en el cuarto de los tíos. Busca algo rojo entre tanta maleta.
   dice:
@@ -184,7 +170,6 @@ pedir_zanahoria:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {marca: quiere_arreglar}, {no: {marca: con_nariz}}]
   repite: true
-  donde: comedor
   pistas:
     - ¿Qué es naranja, crujiente y sirve de nariz?
     - Busca a quien iba a preparar una ensalada en Navidad. Está en el comedor.
@@ -195,7 +180,6 @@ pedir_bufanda:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {marca: quiere_arreglar}, {no: {marca: con_bufanda}}]
   repite: true
-  donde: sala_juegos
   pistas:
     - Para encontrar una bufanda, busca a alguien con mucho frío.
     - En la sala de juegos hay una tía con tres abrigos. Algo le sobrará.
@@ -207,7 +191,6 @@ coger_regalo_morado:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {no: {tiene: regalo_morado}}, {marca: banera_vacia}]
   repite: true
-  donde: bano
   pistas:
     - Una bañera sin agua ya no puede esconder nada.
   dice:
@@ -218,7 +201,6 @@ usar_baston:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: baston}]
   repite: true
-  donde: bano
   pistas:
     - Tienes un bastón con gancho. ¿Qué se podría pescar en casa?
     - En el baño hay un tapón esperándote.
@@ -229,7 +211,6 @@ coger_baston:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {marca: baston_permiso}, {no: {marca: banera_vacia}}]
   repite: true
-  donde: dorm_abuelos
   pistas:
     - El abuelo ha dicho que sí. Corre, antes de que se despierte y lo diga otra vez.
   dice:
@@ -239,7 +220,6 @@ pedir_baston:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {marca: quiere_baston}, {no: {marca: banera_vacia}}]
   repite: true
-  donde: salon
   pistas:
     - {cara: preocupado}
     - El tapón está muy hondo. Hace falta un brazo más largo. O un abuelo.
@@ -252,7 +232,6 @@ mirar_al_bano:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}, {tiene: regalo_dorado}]
   repite: true
-  donde: bano
   pistas:
     - {cara: preocupado}
     - Alguien ha preparado un baño y no se ha bañado nadie. Muy sospechoso.
@@ -265,7 +244,6 @@ mirar_a_bruno:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: regalo_rojo}, {tiene: regalo_azul}]
   repite: true
-  donde: jardin
   pistas:
     - En el jardín hay alguien muy elegante y muy frío.
     - Mira el sombrero del muñeco de nieve. Los sombreros no llevan lazo.
@@ -277,7 +255,6 @@ mirar_a_siro:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {tiene: regalo_rojo}]
   repite: true
-  donde: piscina
   pistas:
     - Hay alguien capaz de dormir encima del hielo. Y no es el abuelo.
     - Mira en la piscina. Siro abraza algo que no es una manta.
@@ -290,7 +267,6 @@ mirar_a_zuco:
   cuando: {hablar: acompanante}
   si: [{saludado: acompanante}, {vista: inicio.nota}]
   repite: true
-  donde: cocina
   pistas:
     - Huele a galleta. Donde hay galletas, hay un perro vigilando.
     - Ve a la cocina y fíjate en qué usa Zuco de cojín.
