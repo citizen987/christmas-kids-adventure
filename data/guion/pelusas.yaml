@@ -25,12 +25,14 @@ guardamelas:
   cuando: {hablar: peluson}
   si: [{coleccion: pelusas}, {no: {coleccion: regalos}}]
   dice:
+    - {cara: disimulando}
     - ¿Pelusas verdes? No son mías. Pero guárdamelas, que las echo de menos.
 
 encargo:
   cuando: {hablar: peluson}
   si: [{marca: fin}, {no: {coleccion: pelusas}}]
   dice:
+    - {cara: contento}
     - ¡Qué ligero me siento! Se me han caído pelusas por toda la casa. Diez, las tengo contadas.
     - Si me las traes todas, te enseño un truco. No es magia. Es higiene.
 
@@ -38,12 +40,16 @@ nace_pelusin:
   cuando: {hablar: peluson}
   si: [{marca: fin}, {coleccion: pelusas}, {no: {marca: pelusin}}]
   dice:
+    - {cara: contento}
     - ¡Mis diez pelusas! Trae, trae. Se juntan, se amasan, se peinan un poco…
     - (Sopla. La bola verde estornuda. Abre un ojo. Luego, el otro).
+    - {cara: contento}
     - ¡Es un Pelusín! Igual que yo, pero cabe en una taza.
     - {cara: contento}
     - yo: ¡Hola, Pelusín! ¿Qué come?
+    - {cara: disimulando}
     - Calcetines. Por eso siempre os falta uno.
+    - {cara: sorprendido}
     - damian: ¡¿Doce?! ¡Pero si por fin me cuadraban las sillas!
   hace: [{marcar: pelusin}]
 
@@ -53,6 +59,7 @@ peluson_con_pelusin:
   si: [{marca: pelusin}]
   repite: true
   dice:
+    - {cara: riendo}
     - Ahora somos dos. El año que viene escondemos el turrón en equipo.
 
 # El Pelusín y lo que cuentan de él.
@@ -67,6 +74,7 @@ damian_doce:
   si: [{marca: pelusin}]
   repite: true
   dice:
+    - {cara: preocupado}
     - Doce comensales y once sillas. El pequeño dice que no se sienta, que rueda.
 
 elisa_y_el_pequeno:
@@ -74,6 +82,7 @@ elisa_y_el_pequeno:
   si: [{marca: pelusin}]
   repite: true
   dice:
+    - {cara: preocupado}
     - ¿El pequeñín no come? Está en los huesos. Bueno, en los pelos. Le pongo un poquito.
 
 # El otro niño, después del final: primero cuenta qué pasa y luego dice dónde queda alguna.

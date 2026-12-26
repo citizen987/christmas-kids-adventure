@@ -28,7 +28,7 @@ export function rasgos(c, o, cx, y, cara) {
     const x = Math.round(cx + i * d - 2.5);
     e.ojos(c, o, x, y, i);
     // Subidas caen sobre el flequillo: más oscuras, para que se vean.
-    ceja(c, o, x, y - (o.gafas ? 7 : 6) - e.cejas, i, e.pena, e.cejas && o.nino ? mezcla(o.cejas, P.linea, 0.55) : o.cejas);
+    ceja(c, o, x, y - (o.gafas ? (e.pena ? 8 : 7) : 6) - e.cejas, i, e.pena, e.cejas && !o.barba ? mezcla(o.cejas, P.linea, 0.55) : o.cejas);
     if (o.gafas) gafa(c, o, x, y, i);
   }
   if (o.gafas) c.rect(cx - 1, y - 2, 2, 1, o.gafas);

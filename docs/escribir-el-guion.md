@@ -80,8 +80,11 @@ Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntes
 | `sorprendido` | Descubrir algo, no creérselo |
 | `preocupado` | Un problema, un reparo, pedir perdón |
 | `riendo` | El remate de un chiste. Pocas, para que haga gracia |
+| `disimulando` | «Yo no he sido»: el Pelusón, Zuco y Siro |
+| `suplicando` | Pedir comida con los ojos: Zuco |
+| `dormido` | Siro, con su pompa |
 
-- De momento las tienen Aleix, Nora y Román. En los demás, `npm test` avisa de que falta el dibujo.
+- Cada personaje tiene dibujadas solo las que usa. Si estrenas una, `npm run datos` avisa de que falta el dibujo: se apunta en `caras` (`gente.mjs`) o en `retrato-peluson.mjs` y `retrato-perros.mjs`. Si dejas de usarla, `npm test` avisa de que sobra.
 - Si es quien juega o el otro niño, vale para los dos.
 - Se combina con `{suena: …}`, en cualquier orden.
 - Sin nada, la cara normal. Mejor que falte a que sobre: si todas las frases gesticulan, ninguna destaca.

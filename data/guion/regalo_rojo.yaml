@@ -10,6 +10,7 @@ zuco_sentado:
     - {suena: ladrido_zuco}
     - ¡Guau! (Zuco está sentado encima de un regalo rojo).
     - yo: Zuco, ¿me lo das?
+    - {cara: suplicando}
     - (Zuco mira la galleta de la mesa. Te mira a ti. Mira la galleta).
     - {cara: preocupado}
     - yo: Vale. Ya sé cuánto cuesta.
@@ -21,6 +22,7 @@ zuco_huele:
   repite: true
   dice:
     - {suena: olfateo}
+    - {cara: contento}
     - ¡Snif, snif! (Zuco ha olido tu galleta. Empieza a llover baba).
 
 zuco_no_se_mueve:
@@ -29,6 +31,7 @@ zuco_no_se_mueve:
   repite: true
   dice:
     - {suena: pedorreta}
+    - {cara: disimulando}
     - Prrrf. (Ha sido Zuco. El regalo aguanta como puede).
 
 galleta_sin_permiso:
@@ -46,7 +49,9 @@ elisa_permiso:
   dice:
     - {cara: preocupado}
     - yo: Abuela, ¿puedo coger la galleta? Es una emergencia.
+    - {cara: sorprendido}
     - ¿Una emergencia de canela? Son las más serias. Cógela, {hero}.
+    - {cara: contento}
     - ¿No quieres más? Entonces te pongo solo un poco más.
   hace: [{marcar: galleta_permiso}]
 
@@ -55,13 +60,16 @@ elisa_despues:
   si: [{alguna: [{marca: galleta_permiso}, {marca: zuco_se_aparta}]}]
   repite: true
   dice:
+    - {cara: preocupado}
     - Te veo con cara de no haber merendado. Ya sé que es por la mañana.
 
 galleta_con_zuco:
   cuando: {usar: galleta, con: zuco}
   dice:
     - {suena: bocado}
+    - {cara: contento}
     - ¡Ñam! (De un bocado. Masticar es para otros perros).
+    - {cara: disimulando}
     - (Zuco se levanta muy despacio, como si fuera idea suya).
     - {cara: contento}
     - yo: ¡El regalo rojo! Está calentito.
@@ -72,6 +80,7 @@ galleta_con_elisa:
   cuando: {usar: galleta, con: elisa}
   repite: true
   dice:
+    - {cara: riendo}
     - Guárdala para tu emergencia. Yo ya he probado doce, por si acaso.
 
 galleta_con_siro_dormido:
@@ -80,18 +89,21 @@ galleta_con_siro_dormido:
   repite: true
   dice:
     - {suena: ronquido}
+    - {cara: dormido}
     - Zzz… (Siro la huele sin despertarse y estornuda. Sueña con otra cosa).
 
 galleta_con_siro:
   cuando: {usar: galleta, con: siro}
   repite: true
   dice:
+    - {cara: disimulando}
     - (Siro la huele, estornuda y mira a otro lado. Prefiere las pelotas).
 
 galleta_con_peluson:
   cuando: {usar: galleta, con: peluson}
   repite: true
   dice:
+    - {cara: disimulando}
     - Los cojines no comemos galletas. ¿Es de canela? No, no. Soy un cojín.
 
 coge_regalo_rojo:

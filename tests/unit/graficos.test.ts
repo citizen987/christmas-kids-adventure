@@ -7,8 +7,8 @@ import { escenario } from '../../assets/scripts/escenario/index.mjs';
 import { FOTOGRAMAS } from '../../assets/scripts/muebles/animado.mjs';
 // @ts-expect-error: igual.
 import { POSTURAS } from '../../assets/scripts/personajes/posturas.mjs';
-import { COMPANION, HERO } from '../../src/logic/story/types.ts';
 import { compile } from '../../tools/content/compile.ts';
+import { drawnFaces, missingFaces, usedFaces } from '../../tools/content/faces.ts';
 
 it('el fondo guardado corresponde al mapa actual (si falla: npm run assets)', () => {
   const saved = PNG.sync.read(readFileSync('assets/graficos/escenario.png'));
@@ -40,13 +40,17 @@ it('cada personaje tiene todas sus posturas en las tres vistas (si falla: npm ru
   }
 });
 
-it('cada cara del guion está dibujada para quien la pone, y cada una es distinta', () => {
-  const { story, heroes } = compile();
-  const drawn = readdirSync('assets/graficos/retrato');
-  const used = story.scenes.flatMap((s) => [...s.lines, ...(s.hints ?? [])]).filter((l) => l.face);
-  expect(used.length).toBeGreaterThan(0);
-  // Quien juega y el otro niño pueden ser cualquiera de los dos.
-  for (const { who, face, text } of used) for (const id of [HERO, COMPANION].includes(who) ? heroes : [who]) expect(drawn, text).toContain(`${id}_${face}.png`);
-  const pictures = drawn.map((file) => readFileSync(`assets/graficos/retrato/${file}`).toString('base64'));
-  expect(new Set(pictures).size).toBe(drawn.length);
+it('cada cara del guion está dibujada para quien la pone, ninguna sobra y todas son distintas', () => {
+  const content = compile();
+  expect(missingFaces(content)).toEqual([]);
+  expect(drawnFaces().sort()).toEqual([...usedFaces(content).keys()].sort());
+  const pictures = readdirSync('assets/graficos/retrato').map((file) => readFileSync(`assets/graficos/retrato/${file}`).toString('base64'));
+  expect(new Set(pictures).size).toBe(pictures.length);
+});
+
+it('si falta el dibujo de una cara, dice de quién, cuál y en qué frase', () => {
+  const drawn = drawnFaces().filter((id) => id !== 'zuco_suplicando' && id !== 'nora_riendo');
+  const missing = missingFaces(compile(), drawn).join('\n');
+  expect(missing).toContain('«zuco» no tiene dibujada la cara «suplicando», que pide guion.');
+  expect(missing).toContain('«nora» no tiene dibujada la cara «riendo»');
 });

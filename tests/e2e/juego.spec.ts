@@ -486,6 +486,32 @@ for (const [type, room, behind, away] of [['abeto_grande', 'jardin', [502, 822],
   });
 }
 
+test('con menos movimiento, lo que tapa al protagonista cambia sin fundido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?debug=4');
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 5, hero: 'nora', heroName: 'Copo', pos: { x: 298, y: 390 }, facing: 'down',
+    visitedRooms: ['recibidor'], talks: {}, taken: [], inventory: [], seen: [], flags: [], finished: false,
+  })), SAVE);
+  await page.reload();
+  await boton(page, 'Continuar').tap();
+  const alpha = () => page.evaluate(() => window.__juego.alphas('perchero')[0]);
+  await expect.poll(alpha).toBeCloseTo(0.45);
+  // Se apunta la opacidad en cada fotograma mientras sale de detrás.
+  const levels = page.evaluate(() => new Promise<number[]>((done) => {
+    const seen = new Set<number>();
+    const look = () => {
+      const now = window.__juego.alphas('perchero')[0];
+      seen.add(Math.round(now * 100));
+      if (now === 1) done([...seen]);
+      else requestAnimationFrame(look);
+    };
+    look();
+  }));
+  await tocar(page, { x: 316, y: 440 });
+  expect(await levels).toEqual([45, 100]);
+});
+
 test('un objeto del suelo se coge aunque el protagonista lo tape', async ({ page }) => {
   await page.goto('./?debug');
   await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({

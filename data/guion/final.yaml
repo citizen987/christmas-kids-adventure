@@ -14,15 +14,20 @@ confesion:
   cuando: {hablar: peluson}
   si: [{coleccion: regalos}]
   dice:
+    - {cara: riendo}
     - ¡Ji, ji! Aquí no hay nadie. Solo un cojín.
     - yo: Los cojines no sudan.
+    - {cara: preocupado}
     - Soy un cojín nervioso.
     - {cara: preocupado}
     - yo: Pelusón… ¿por qué escondiste los regalos?
+    - {cara: preocupado}
     - Cada Navidad oigo la fiesta desde aquí. Y nunca hay un paquete para mí.
+    - {cara: disimulando}
     - Quería saber qué se siente al tener un regalo. No he abierto ninguno. Bueno, uno lo he olido.
     - {cara: contento}
     - yo: ¿Y si vienes a comer? En la mesa sobra una banqueta verde.
+    - {cara: sorprendido}
     - ¡Es la mía! La dejé hace tres años, por si algún día me invitabais.
     - {cara: riendo}
     - yo: ¡Pues corre al comedor, que la abuela ya está sirviendo!
@@ -33,7 +38,9 @@ a_comer:
   cuando: {entrar: comedor}
   si: [{marca: invitado}]
   dice:
+    - {cara: contento}
     - damian: ¡Once sillas y once a comer! ¡Lo sabía! Llevo desde el día 23 diciendo que sobraba una.
+    - {cara: contento}
     - elisa: ¡A la mesa! He hecho poca cosa. Solo cuatro primeros.
     - {cara: sorprendido}
     - yo: En mi plato hay un paquete pequeño. Tiene una etiqueta…
@@ -48,12 +55,15 @@ coge_paquete:
 paquete_con_peluson:
   cuando: {usar: paquete, con: peluson}
   dice:
+    - {cara: sorprendido}
     - ¿Para mí? ¿Seguro que no es para otro cojín?
     - {suena: envoltorio}
     - (Lo abre muy despacio y guarda el papel. La abuela asiente, orgullosa).
+    - {cara: contento}
     - ¡Un peine! ¡Es lo más bonito que me han regalado! Y lo único.
     - {cara: contento}
     - yo: ¡Feliz Navidad, Pelusón!
+    - {cara: riendo}
     - ¡Feliz Navidad! El año que viene no escondo nada. Bueno… el turrón.
   hace: [{quitar: paquete}, {marcar: fin}]
 
@@ -69,6 +79,7 @@ peluson_peinado:
   si: [{marca: fin}]
   repite: true
   dice:
+    - {cara: contento}
     - ¿Se me nota el peinado? Ahora soy un cojín de gala.
 
 peluson_ve_paquete:
@@ -76,6 +87,7 @@ peluson_ve_paquete:
   si: [{tiene: paquete}]
   repite: true
   dice:
+    - {cara: disimulando}
     - ¿Eso que llevas es un paquete? Qué lazo tan bonito. No lo miro. Lo estoy mirando.
 
 peluson_en_la_mesa:
@@ -83,6 +95,7 @@ peluson_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: contento}
     - ¡Así que esto es la fiesta por dentro! Desde fuera no olía tan bien.
 
 roman_en_la_mesa:
@@ -98,6 +111,7 @@ elisa_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: contento}
     - Come, {hero}, que esto es solo para abrir boca. Lo que sobre, al táper.
 
 damian_en_la_mesa:
@@ -105,6 +119,7 @@ damian_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: riendo}
     - Tu silla venía con instrucciones. Me sobró una pieza. Tú siéntate despacio.
 
 livia_en_la_mesa:
@@ -112,6 +127,7 @@ livia_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: contento}
     - Estoy sentada y mi plato aún está caliente. Que nadie se mueva.
 
 sira_en_la_mesa:
@@ -119,6 +135,7 @@ sira_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: riendo}
     - Yo solo venía a merendar. Eso fue el lunes.
 
 bruno_en_la_mesa:
@@ -126,6 +143,7 @@ bruno_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: riendo}
     - He invitado al muñeco de nieve. Dice que en las comidas familiares se derrite.
 
 zuco_en_la_mesa:
@@ -140,6 +158,7 @@ siro_en_la_mesa:
   si: [{marca: invitado}]
   repite: true
   dice:
+    - {cara: disimulando}
     - (Siro ha traído la pelota. La ha dejado en la sopa del tío Bruno).
 
 regalos_en_su_sitio:

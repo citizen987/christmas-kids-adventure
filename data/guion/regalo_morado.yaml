@@ -36,6 +36,7 @@ livia_banera:
   dice:
     - yo: Mamá, ¿la bañera la has llenado tú?
     - Era para mí. Hace siete años que no voy sola al baño.
+    - {cara: contento}
     - Por mí, busca sin prisa. Yo me quedo vigilando la cama.
 
 # El bastón.
@@ -96,6 +97,7 @@ baston_con_peluson:
   cuando: {usar: baston, con: peluson}
   repite: true
   dice:
+    - {cara: riendo}
     - ¡Ji, ji, ji! ¡Cosquillas no! Digo… los cojines no tenemos cosquillas.
 
 # Mojar lo que no toca.

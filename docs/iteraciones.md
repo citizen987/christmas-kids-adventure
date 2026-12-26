@@ -1,6 +1,6 @@
 # Registro de iteraciones
 
-## Iteración 38 — Se ve a través (0.38.0)
+## Iteración 39 — Se ve a través (0.39.0)
 
 **Entregado**
 
@@ -11,6 +11,20 @@
 
 - Pasar por detrás de los abetos, la leñera, la fuente, el perchero y el árbol de Navidad.
 - ¿Se reconoce siempre dónde está? ¿Distrae al pasar deprisa por detrás de una farola?
+
+## Iteración 38 — Todos con expresión (0.38.0)
+
+**Entregado**
+
+- El Pelusón y el resto de la familia también cambian de cara al hablar, cada uno con las que pide su texto.
+- Tres caras nuevas: el Pelusón y los perros disimulan, Zuco suplica y Siro duerme con una pompa.
+- `npm run datos` avisa si el guion pide una cara que ese personaje no tiene dibujada.
+
+**Para probar**
+
+- El Pelusón en la cabaña: ¿se le nota que disimula, y que se ilusiona con su regalo?
+- ¿Hacen gracia Zuco y Siro?
+- ¿Alguna cara no pega con lo que dice?
 
 ## Iteración 37 — Cada cosa delante o detrás (0.37.0)
 
