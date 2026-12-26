@@ -23,6 +23,8 @@ export interface Subject {
   depth: number;
   /** Colgado de la pared: se mira desde abajo y nunca se llega a tocar. */
   hung?: boolean;
+  /** Solo vale justo desde delante. */
+  frontal?: boolean;
   /** Solo vale desde esta estancia. */
   room?: string;
   /** Lo que hay que separarse de su centro. */
@@ -91,7 +93,7 @@ export class Stands {
     const box = this.boxOf(f);
     // Lo pintado en el suelo no estorba, pero no hay que pisarlo.
     const { w, h } = def.flat ? { w: box.w, h: hung ? 0 : box.h } : def;
-    return { x: f.x, at: f.x, y: f.y, w, h, box, depth: def.flat ? -1 : furnitureDepth(f, this.world.furnitureDefs), hung, room: f.room, elbow: 0 };
+    return { x: f.x, at: f.x, y: f.y, w, h, box, depth: def.flat ? -1 : furnitureDepth(f, this.world.furnitureDefs), hung, frontal: def.frontal, room: f.room, elbow: 0 };
   }
 
   private boxOf(f: FurniturePlacement): Box {
@@ -109,7 +111,7 @@ export class Stands {
     for (const far of REACHES) {
       let best: Point | undefined;
       let least = Infinity;
-      const [left, right] = [it.x - it.w / 2 - far, it.x + it.w / 2 + far];
+      const [left, right] = it.frontal ? [it.x, it.x] : [it.x - it.w / 2 - far, it.x + it.w / 2 + far];
       for (let y = Math.round(it.y - it.h - far); y <= it.y + far; y += STEP) {
         for (let x = Math.round(left); x <= right; x += STEP) {
           const p = { x, y };
@@ -147,6 +149,7 @@ export class Stands {
   private valid(it: Subject, p: Point): boolean {
     const { world } = this;
     if (!world.isFree(p) || (it.room && world.roomAt(p)?.id !== it.room)) return false;
+    if (it.frontal && p.y <= it.y) return false;
     return it.hung ? p.y > it.y : world.clearLine(p, { x: clamp(p.x, it.x - it.w / 2, it.x + it.w / 2), y: clamp(p.y, it.y - it.h, it.y) }, true);
   }
 

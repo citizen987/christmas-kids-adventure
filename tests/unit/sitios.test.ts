@@ -70,6 +70,8 @@ describe.each(Object.entries(MOMENTS))('%s', (_moment, flags) => {
     for (const { name, target, spot } of spots) {
       if (target.kind !== 'furniture') continue;
       const f = world.map.furniture[target.index];
+      // Delante de un espejo hay que ponerse.
+      if (defOf(f, defs).frontal) continue;
       const art = artOf(f);
       let [all, under] = [0, 0];
       for (let y = 0; y < art.h; y++) for (let x = 0; x < art.w; x++) {
@@ -92,12 +94,13 @@ describe.each(Object.entries(MOMENTS))('%s', (_moment, flags) => {
   });
 });
 
-it('el espejo del baño se mira desde el baño, también si se toca desde el salón', () => {
+it('el espejo del baño se mira justo de frente, también si se toca desde el salón', () => {
   const { target, at } = named([], 'espejo');
   for (const from of [{ x: 60, y: 344 }, { x: 170, y: 344 }, spawn]) {
     const s = sessionAt([], from);
     go(s, target);
     expect(s.world.roomAt(s.state.pos)?.id).toBe('bano');
+    expect(s.state.pos.x).toBe(at.x);
     expect(s.state.pos.y).toBeGreaterThan(at.y);
     expect(s.state.facing).toBe('up');
   }

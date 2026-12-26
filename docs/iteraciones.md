@@ -1,5 +1,16 @@
 # Registro de iteraciones
 
+## Iteración 50 — Al espejo, de frente (1.3.1)
+
+**Entregado**
+
+- El protagonista se mira en el espejo del baño justo desde delante del lavabo, no desde un lado.
+- Cualquier mueble puede pedir lo mismo con `de_frente` en `data/mobiliario.yaml`.
+
+**Para probar**
+
+- Tocar el espejo desde el salón y desde el baño.
+
 ## Iteración 49 — Que se vea lo que pasa (1.3.0)
 
 **Análisis:** se probó cada persona, objeto y mueble que contesta, saliendo de varios sitios y en tres momentos de la partida. El juego elegía el suelo más cercano sin mirar si se veía. El protagonista se quedaba escondido (maletas, espejo, cajas, Bruno), bajo una puerta, o tapaba lo que miraba (la diana al 92 %, el cuadro del perro, la nota, el horno).

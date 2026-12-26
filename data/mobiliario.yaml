@@ -6,6 +6,7 @@
 #   alfombra: cambia el sonido de los pasos.
 #   resplandor: alumbra el suelo con la luz viva del fuego.
 #   suelta_nieve: al tocarlo se le cae la nieve, con ese sonido.
+#   de_frente: solo se mira justo desde delante, y no desde un lado.
 #   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
@@ -21,7 +22,7 @@ escalerilla: {plano: suelo}
 reflejo: {plano: suelo, ritmo: 4}
 cuadro: {plano: pared}
 cuadro_perro: {plano: pared}
-espejo: {plano: pared}
+espejo: {plano: pared, de_frente: true}
 diana: {plano: pared}
 calcetines: {plano: pared}
 banderines: {plano: pared}
