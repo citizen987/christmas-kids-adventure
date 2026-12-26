@@ -23,6 +23,7 @@ import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
 import { Lighting } from './lighting.ts';
+import { Silhouettes } from './silhouette.ts';
 import { Snow } from './snow.ts';
 import { Snowfall } from './snowfall.ts';
 import { Soundscape } from './soundscape.ts';
@@ -56,7 +57,7 @@ export class WorldScene extends Phaser.Scene {
   fugitives: Fugitive[] = [];
   sparks!: Sparks;
   beacon!: Beacon;
-  private goal!: Goal;
+  goal!: Goal;
   private clock = 0;
   /** Con quien, o con lo que, se está hablando. */
   private company?: Box;
@@ -86,7 +87,8 @@ export class WorldScene extends Phaser.Scene {
     this.snowfall = new Snowfall(this, this.dust);
     this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
     drawFence(this, session.world, this.lighting);
-    this.through = new Through(this, session, this.furniture);
+    const silhouettes = new Silhouettes(this);
+    this.through = new Through(silhouettes, session, this.furniture);
     for (const c of session.world.map.characters) {
       const actor = new Actor(this, c, c.facing ?? 'down', session.discovered(c), (from, to) => session.world.isFree(to) && session.world.clearLine(from, to, true));
       this.actors.set(c.id, actor);
@@ -103,7 +105,7 @@ export class WorldScene extends Phaser.Scene {
     this.beacon = new Beacon(this, session);
     this.robin = new Robin(this, session);
     this.fugitives = session.world.map.characters.filter((c) => c.flees && !c.hidden).map((c) => new Fugitive(this, session, c, this.dust, this.lighting));
-    this.goal = new Goal(this, session, this.actors);
+    this.goal = new Goal(this, session, silhouettes, { actors: this.actors, items: this.items, furniture: this.furniture });
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, (surroundings.height - session.world.height) / 2, onFar);
     const release = listenTouches(parent, {
       onTap: (at) => { if (!frozen()) this.tap(at); },
@@ -218,9 +220,9 @@ export class WorldScene extends Phaser.Scene {
     for (const [id, bubble] of this.bubbles) {
       const { sprite, tall, visible } = this.actors.get(id)!;
       const chosen = heading?.kind === 'character' && heading.id === id;
-      bubble.setVisible(visible && (chosen || !talks[id])).setFrame(chosen ? 'efecto/globo_elegido' : 'efecto/globo').setPosition(sprite.x, sprite.y - tall - BUBBLE.above + bob);
+      bubble.setVisible(visible && (chosen || !talks[id])).setPosition(sprite.x, sprite.y - tall - BUBBLE.above + bob);
     }
-    this.goal.update(this.clock);
+    this.goal.update(seconds, this.clock);
     this.furniture.animate(this.clock);
     this.through.update(seconds, this.hero);
     this.items.animate(this.clock);

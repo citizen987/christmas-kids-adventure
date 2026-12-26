@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 48 — Un resplandor suave (1.2.0)
+
+**Entregado**
+
+- Fuera el aro y el bocadillo dorados. En su lugar, un resplandor fino y cálido rodea la silueta de lo que se ha tocado hasta que se llega.
+- Es el mismo para personas, perros, objetos y muebles que contestan, también los de la pared y la nota del suelo.
+- No tapa el dibujo: solo pinta por fuera.
+
+**Para probar**
+
+- Tocar a alguien, la pelota, el reloj, la diana y el trineo en la nieve. ¿Se nota sin molestar?
+- ¿Más suave, más fuerte o así?
+
 ## Iteración 47 — Todos contestan (1.1.0)
 
 **Análisis:** solo los muebles reaccionaban al dedo. Las personas, los perros y los objetos no hacían nada hasta que llegaba el protagonista, y tampoco lo que va pintado en el fondo: la nota, el espejo, la diana, los cuadros y la escalerilla. Tocar el bocadillo rojo de alguien, o la estrella de un mueble, podía no contar.
@@ -19,6 +32,8 @@
 - Tocar solo el bocadillo rojo.
 - Siro dormido y el Pelusón en la cabaña, antes de hablarles.
 - ¿Cansa el golpecito de los muebles, o el saludo de la familia, después de un rato?
+
+**Resultado:** aprobada, salvo el aro, demasiado llamativo. Se pide algo suave que sirva también para los muebles.
 
 ## Iteración 46 — Versión 1 (1.0.0)
 

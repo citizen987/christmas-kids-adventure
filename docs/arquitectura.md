@@ -42,7 +42,8 @@ Tres reglas mantienen las piezas separadas:
 | | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
-| | `goal` | Adónde va el protagonista: aro en lo que se ha tocado o marca en el suelo |
+| | `goal` | Adónde va el protagonista: resplandor en lo que se ha tocado o marca en el suelo |
+| | `glow`, `silhouette` | El resplandor, hecho a partir de la silueta de cualquier dibujo; leer esa silueta del atlas |
 | | `hop`, `dust`, `snowfall` | Saltito de lo que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
 | | `beacon`, `sparks` | Estrella en la puerta a la que ir; ola de estrellas sobre lo que se puede tocar |
 | | `fence`, `through` | La valla, pieza a pieza; transparentar lo que tapa al protagonista |
@@ -71,7 +72,7 @@ Tres reglas mantienen las piezas separadas:
 
 1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, mantener, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban; mantener enciende las estrellas de `engine/sparks.ts`.
 2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
-3. `Session.tap()` calcula el camino. Lo tocado contesta ya (`respond` en `scene`, `bounce` en muebles y objetos) y `Session.heading` dice qué es hasta que se llega: de ahí salen el aro, el bocadillo dorado y la mirada.
+3. `Session.tap()` calcula el camino. Lo tocado contesta ya (`respond` en `scene`, `bounce` en muebles y objetos) y `Session.heading` dice qué es hasta que se llega: de ahí salen el resplandor y la mirada.
 4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
 5. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
 6. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.

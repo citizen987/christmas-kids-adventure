@@ -33,6 +33,8 @@ export function exposeDebug(play: Play): void {
       hopping: (id: string) => play.view?.hopping(id) ?? false,
       /** Lo que se ha tocado, mientras se va hacia ello. */
       heading: () => play.session?.heading ?? null,
+      /** ¿Hay algo iluminado porque se va hacia ello? */
+      lit: () => play.view?.lit() ?? false,
       /** Dónde está posado el pájaro. */
       bird: () => play.view?.birdAt() ?? null,
       /** Por dónde va quien corre a esconderse, mientras se le ve. */

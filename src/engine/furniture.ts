@@ -8,11 +8,14 @@ import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
 import { hop, rest, swell } from './hop.ts';
+import { lightOf, type Lit } from './glow.ts';
 import type { Lighting } from './lighting.ts';
 import type { Snowfall } from './snowfall.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
 const FLAT_DEPTH = -1.5;
+/** El resplandor de lo pintado en el fondo: sobre él y bajo el velo. */
+const LIGHT_DEPTH = -1.45;
 /** Un respingo de lo que ya va pintado en el fondo: sobre él y bajo el velo. */
 const SWELL_DEPTH = -1.4;
 /** Hasta dónde llega el brillo de un mueble. */
@@ -134,6 +137,14 @@ export class FurnitureSprites {
     const copy = this.scene.add.image(f.x, f.y, 'atlas', picture(f)).setOrigin(0.5, 1).setDepth(SWELL_DEPTH);
     this.copies.add(index);
     swell(this.scene, copy, () => { copy.destroy(); this.copies.delete(index); });
+  }
+
+  /** Lo que rodea su resplandor. Lo pintado en el fondo no tiene dibujo propio. */
+  light(index: number): Lit {
+    const image = this.shown.get(index)?.images[0];
+    if (image) return lightOf(image);
+    const f = this.session.world.map.furniture[index];
+    return { x: f.x, y: f.y, originY: 1, scaleX: 1, scaleY: 1, flipX: false, name: picture(f), depth: LIGHT_DEPTH };
   }
 
   /** Lo que ocupa en pantalla. */

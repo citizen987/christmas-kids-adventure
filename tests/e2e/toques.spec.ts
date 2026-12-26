@@ -7,15 +7,16 @@ async function tocarYMirar(page: Page, p: { x: number; y: number }, id: string) 
   // La vista tiene que estar quieta para acertar.
   await page.waitForTimeout(600);
   const at = (await page.evaluate((p) => window.__juego.screenOf(p), p))!;
-  const seen = page.evaluate((id) => new Promise<{ hopped: boolean; chosen: boolean; facing: string[]; sounds: string[] }>((done) => {
+  const seen = page.evaluate((id) => new Promise<{ hopped: boolean; chosen: boolean; lit: boolean; facing: string[]; sounds: string[] }>((done) => {
     const before = window.__juego.sounds().length;
-    const log = { hopped: false, chosen: false, facing: new Set<string>() };
+    const log = { hopped: false, chosen: false, lit: false, facing: new Set<string>() };
     const until = performance.now() + 1500;
     const look = () => {
       const talking = !!document.querySelector('[data-testid=dialog]');
       if (!talking) {
         log.hopped ||= window.__juego.hopping(id);
         log.chosen ||= window.__juego.heading()?.id === id;
+        log.lit ||= window.__juego.lit();
         log.facing.add(window.__juego.facing(id) ?? '');
       }
       if (talking || performance.now() > until) done({ ...log, facing: [...log.facing], sounds: window.__juego.sounds().slice(before) });
@@ -32,7 +33,7 @@ test('quien se toca da un saltito, saluda con su voz y mira al protagonista mien
   await continuar(page, { at: [216, 290], room: 'salon' });
   const { x, y } = await quien(page, 'roman');
   const seen = await tocarYMirar(page, { x, y: y - 14 }, 'roman');
-  expect(seen).toMatchObject({ hopped: true, chosen: true });
+  expect(seen).toMatchObject({ hopped: true, chosen: true, lit: true });
   expect(seen.facing).toContain('right');
   expect(seen.sounds).toContain('voz_roman');
   await expect(page.getByTestId('dialog')).toBeVisible();
@@ -42,7 +43,7 @@ test('quien se toca da un saltito, saluda con su voz y mira al protagonista mien
 test('tocar el bocadillo es tocar a quien lo lleva', async ({ page }) => {
   await continuar(page, { at: [216, 290], room: 'salon' });
   const { x, y } = await quien(page, 'roman');
-  expect(await tocarYMirar(page, { x, y: y - 48 }, 'roman')).toMatchObject({ hopped: true, chosen: true });
+  expect(await tocarYMirar(page, { x, y: y - 48 }, 'roman')).toMatchObject({ hopped: true, chosen: true, lit: true });
 });
 
 test('si se cambia de idea, vuelve a mirar de frente', async ({ page }) => {
@@ -67,7 +68,7 @@ test('Siro dormido ronca y no se vuelve', async ({ page }) => {
   await continuar(page, { at: [380, 720], room: 'piscina' });
   const { x, y } = await quien(page, 'siro');
   const seen = await tocarYMirar(page, { x, y: y - 8 }, 'siro');
-  expect(seen).toMatchObject({ hopped: true, chosen: true, facing: ['down'] });
+  expect(seen).toMatchObject({ hopped: true, chosen: true, lit: true, facing: ['down'] });
   expect(seen.sounds).toContain('ronquido');
 });
 
@@ -84,7 +85,7 @@ test('con menos movimiento nadie salta, pero contesta y mira', async ({ page }) 
   await continuar(page, { at: [216, 290], room: 'salon' });
   const { x, y } = await quien(page, 'roman');
   const seen = await tocarYMirar(page, { x, y: y - 14 }, 'roman');
-  expect(seen).toMatchObject({ hopped: false, chosen: true });
+  expect(seen).toMatchObject({ hopped: false, chosen: true, lit: true });
   expect(seen.facing).toContain('right');
   expect(seen.sounds).toContain('voz_roman');
 });
@@ -94,7 +95,10 @@ for (const type of ['nota', 'reloj']) {
   test(`un mueble contesta al dedo antes de llegar: ${type}`, async ({ page }) => {
     await continuar(page, { at: [180, 330], room: 'salon' });
     const at = (await page.evaluate((t) => window.__juego.furniture(t), type))[0];
-    expect((await tocarYMirar(page, at, type)).sounds).toContain('toque');
+    const seen = await tocarYMirar(page, at, type);
+    expect(seen.lit).toBe(true);
+    expect(seen.sounds).toContain('toque');
     await expect(page.getByTestId('dialog')).toBeVisible();
+    expect(await page.evaluate(() => window.__juego.lit())).toBe(false);
   });
 }

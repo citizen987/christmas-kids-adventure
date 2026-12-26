@@ -66,15 +66,16 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 
 | Se toca | Al momento | Hasta llegar |
 |---|---|---|
-| Una persona | Saltito, y saluda con su voz | Aro dorado a sus pies, bocadillo dorado, y sigue al protagonista con la mirada |
+| Una persona | Saltito, y saluda con su voz | Resplandor, y sigue al protagonista con la mirada |
 | Un perro | Saltito y ladrido; dormido, ronquido | Lo mismo. Si paseaba, vuelve a su sitio y espera |
-| El Pelusón hecho cojín | Saltito y pito, como un cojín con pito | Aro y bocadillo. No se vuelve: disimula |
-| Un objeto | Saltito y golpecito | Aro dorado |
-| Un mueble | Saltito y golpecito; los árboles sueltan nieve. Cuadros, ventanas, puertas y lo del suelo que contesta crecen un poco | Marca en el suelo adonde va |
+| El Pelusón hecho cojín | Saltito y pito, como un cojín con pito | Resplandor. No se vuelve: disimula |
+| Un objeto | Saltito y golpecito | Resplandor |
+| Un mueble | Saltito y golpecito; los árboles sueltan nieve. Cuadros, ventanas, puertas y lo del suelo que contesta crecen un poco | Resplandor, si tiene algo que decir; si no, la marca del suelo |
 | El suelo | Marca | La marca, hasta llegar |
 | Uno mismo, estando parado | Saltito y saludo, sin andar | — |
 
-- Con «menos movimiento» no hay saltitos ni late el aro, pero se ven el aro, el bocadillo y la mirada, y se oye el sonido.
+- **El resplandor es uno solo para todo:** una luz cálida y fina que sigue la silueta por fuera, se deshace en cuatro píxeles y respira despacio. Nunca pinta encima del dibujo.
+- Con «menos movimiento» no hay saltitos ni respira el resplandor, pero se ve, y siguen la mirada y el sonido.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.

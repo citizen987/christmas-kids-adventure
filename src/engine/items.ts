@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import type { Placement } from '../logic/types.ts';
 import { sounds } from '../audio/sounds.ts';
+import { lightOf, type Lit } from './glow.ts';
 import { hop, rest } from './hop.ts';
 import type { Lighting } from './lighting.ts';
 
@@ -42,6 +43,12 @@ export class ItemSprites {
     if (!sprite) return;
     hop(this.scene, sprite.item);
     sounds.play('toque');
+  }
+
+  /** Lo que rodea su resplandor. */
+  light(id: string): Lit | undefined {
+    const sprite = this.sprites.get(id);
+    return sprite && lightOf(sprite.item);
   }
 
   animate(time: number): void {
