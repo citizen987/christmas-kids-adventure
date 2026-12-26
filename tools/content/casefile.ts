@@ -19,10 +19,11 @@ export function compileCasefile(node: Node, clauses: ClauseReader, texts: Record
     collection,
     when: clauses.conditions(f.si),
     entries: items.filter((id) => !entries[id].missing).map((id) => {
-      const e = entries[id].fields(['perdido', 'descubierto', 'recuperado']);
+      const e = entries[id].fields(['perdido', 'descubierto', 'libre', 'recuperado']);
       const found = e.descubierto.fields(['si', 'personaje', 'mueble', 'texto']);
       texts[`case.${id}.lost`] = e.perdido.text();
       texts[`case.${id}.found`] = found.texto.text();
+      texts[`case.${id}.free`] = e.libre.text();
       texts[`case.${id}.back`] = e.recuperado.text();
       if (found.personaje.missing === found.mueble.missing) e.descubierto.fail('hace falta «personaje» o «mueble», y solo uno');
       const art = found.mueble.missing ? `retrato/${clauses.ref(found.personaje, 'personaje')}` : `mueble/${clauses.ref(found.mueble, 'mueble')}`;

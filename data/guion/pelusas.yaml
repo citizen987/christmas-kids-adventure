@@ -5,16 +5,19 @@
 primera:
   cuando: {reunir: [pelusas, 1]}
   dice:
+    - {cara: contento}
     - ¡Una pelusa verde! Está calentita y hace cosquillas. Seguro que hay más.
 
 mitad:
   cuando: {reunir: [pelusas, 5]}
   dice:
+    - {cara: riendo}
     - ¡Cinco pelusas! O el Pelusón se está quedando calvo, o en esta casa nadie barre.
 
 todas:
   cuando: {reunir: pelusas}
   dice:
+    - {cara: contento}
     - ¡Diez pelusas! Con todo esto casi sale otro Pelusón. A ver qué dice él.
 
 # El Pelusón: antes de confesar, después del final y cuando ya las tiene todas.
@@ -38,6 +41,7 @@ nace_pelusin:
     - ¡Mis diez pelusas! Trae, trae. Se juntan, se amasan, se peinan un poco…
     - (Sopla. La bola verde estornuda. Abre un ojo. Luego, el otro).
     - ¡Es un Pelusín! Igual que yo, pero cabe en una taza.
+    - {cara: contento}
     - yo: ¡Hola, Pelusín! ¿Qué come?
     - Calcetines. Por eso siempre os falta uno.
     - damian: ¡¿Doce?! ¡Pero si por fin me cuadraban las sillas!
@@ -78,6 +82,7 @@ pista_pelusin:
   si: [{marca: pelusin}]
   repite: true
   dice:
+    - {cara: riendo}
     - ¡Me pido enseñarle a decir «yo no he sido»!
 
 
@@ -86,6 +91,7 @@ pista_todas:
   si: [{marca: fin}, {coleccion: pelusas}]
   repite: true
   dice:
+    - {cara: contento}
     - ¡Las tienes todas! Habla con el Pelusón. ¡Corre, que quiero ver el truco!
 
 
@@ -93,6 +99,7 @@ pista_empezar:
   cuando: {hablar: acompanante}
   si: [{marca: fin}]
   dice:
+    - {cara: contento}
     - ¡Once en la mesa! Y a ti te toca la silla de la pieza que sobró.
     - El Pelusón ha soltado diez pelusas por la casa y el jardín. ¿Jugamos a encontrarlas?
 
@@ -102,6 +109,7 @@ queda_ninos:
   si: [{marca: fin}, {no: {tiene: pelusa_1}}]
   repite: true
   dice:
+    - {cara: preocupado}
     - Debajo de mi litera hay algo verde. No es un monstruo. Bueno, es un trozo.
 
 queda_padres:

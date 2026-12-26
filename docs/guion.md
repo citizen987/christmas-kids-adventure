@@ -89,7 +89,7 @@ Unos 10 o 12 minutos, calculado por la cantidad de pasos. Hay que medirlo con ni
 
 ## El caso de los regalos
 
-La hoja del detective, en `data/caso.yaml`. Resume lo que ya se sabe, con tres frases por regalo: sin noticias, descubierto y recuperado.
+La hoja del detective, en `data/caso.yaml`. Resume lo que ya se sabe, con cuatro frases por regalo: sin noticias, descubierto, libre y recuperado.
 
 - **El sospechoso** va al pie: «El Pelusón. Dice que no ha sido. Nadie le había preguntado». Con los cuatro regalos, se habla de sus huellas. Cuando confiesa: «Caso cerrado. El culpable se queda a comer».
 - El regalo morado no lo tiene nadie: sale la bañera.

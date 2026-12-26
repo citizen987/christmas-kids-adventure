@@ -33,6 +33,16 @@ describe('la hoja del caso', () => {
     expect(caseSheet(game, state({ flags: ['quiere_baston'] }))!.entries.at(-1)).toEqual({ item: 'regalo_morado', status: 'found', art: 'mueble/banera' });
   });
 
+  it.each([
+    ['regalo_rojo', ['zuco_se_aparta'], 'retrato/zuco'], ['regalo_azul', ['siro_se_despierta'], 'retrato/siro'],
+    ['regalo_dorado', ['quiere_arreglar', 'con_nariz', 'con_bufanda'], 'retrato/bruno'], ['regalo_morado', ['quiere_baston', 'banera_vacia'], 'mueble/banera_vacia'],
+  ])('%s: libre desde que se puede coger hasta que se coge', (item, flags, art) => {
+    const entry = (change: Partial<GameState>) => caseSheet(game, state({ flags, ...change }))!.entries.find((e) => e.item === item);
+    expect(entry({ flags: flags.slice(0, -1) })?.status).not.toBe('free');
+    expect(entry({})).toEqual({ item, status: 'free', art });
+    expect(entry({ inventory: [item], taken: [item] })).toEqual({ item, status: 'back' });
+  });
+
   it('el pie cambia con los cuatro regalos y al cerrar el caso', () => {
     expect(note(state())).toContain('Dice que no ha sido');
     expect(note(state({ inventory: gifts }))).toContain('huellas');
@@ -43,6 +53,10 @@ describe('la hoja del caso', () => {
     const [closed, open, found, back] = [state({ seen: [] }), state(), state({ flags: ['quiere_baston'] }), state({ flags: ['quiere_baston'], inventory: ['regalo_morado'] })].map((s) => caseSheet(game, s));
     expect(isDiscovery(open, found)).toBe(true);
     expect(isDiscovery(found, found)).toBe(false);
+    // Que quede libre solo es novedad si no se sabía dónde estaba.
+    const free = caseSheet(game, state({ flags: ['quiere_baston', 'banera_vacia'] }));
+    expect(isDiscovery(found, free)).toBe(false);
+    expect(isDiscovery(open, free)).toBe(true);
     expect(isDiscovery(found, back)).toBe(false);
     expect(isDiscovery(closed, open)).toBe(false);
     expect(isDiscovery(closed, found)).toBe(false);

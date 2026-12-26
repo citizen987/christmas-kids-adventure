@@ -4,7 +4,9 @@
 acompanante_saludo:
   cuando: {hablar: acompanante}
   dice:
+    - {cara: preocupado}
     - ¡{hero}, despierta del todo! He mirado bajo el árbol y no hay ni un regalo.
+    - {cara: sorprendido}
     - Solo hay pelusa verde y una nota. No la he leído, por si era una factura.
 
 acompanante_despues:
@@ -21,12 +23,14 @@ roman_saludo:
   cuando: {hablar: roman}
   dice:
     - Buenos días, {hero}. Estaba descansando los ojos.
+    - {cara: riendo}
     - Llevo descansándolos desde las diez de anoche.
 
 roman_despues:
   cuando: {hablar: roman}
   repite: true
   dice:
+    - {cara: preocupado}
     - Si ves mis gafas, avisa. Las llevo puestas, pero por si acaso.
 
 elisa_saludo:

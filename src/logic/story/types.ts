@@ -26,8 +26,12 @@ export interface Clause {
   /** En `alguna`: basta con que se cumpla una de estas. */
   any?: Clause[];
 }
-/** `text` es una clave de texto; `sound`, lo que suena al salir la frase. */
-export interface Line { who: string; text: string; sound?: string }
+/** Expresiones de los retratos. Cada una es un dibujo, `retrato/<personaje>_<cara>`. */
+export const FACES = ['contento', 'sorprendido', 'preocupado', 'riendo'] as const;
+export type Face = (typeof FACES)[number];
+
+/** `text` es una clave de texto; `sound`, lo que suena al salir la frase; `face`, la cara con que se dice, si no es la de siempre. */
+export interface Line { who: string; text: string; sound?: string; face?: Face }
 
 export interface Scene {
   /** `capitulo.escena` */

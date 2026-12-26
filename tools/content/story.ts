@@ -1,5 +1,5 @@
 /** Guion: un archivo por capítulo en `data/guion/`. Formato en `docs/escribir-el-guion.md`. */
-import { ANY, COMPANION, HERO, type ArgKind, type Happening, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
+import { ANY, COMPANION, FACES, HERO, type ArgKind, type Face, type Happening, type Line, type Scene, type StoryData, type Trigger, type TriggerKind } from '../../src/logic/story/types.ts';
 import { matches } from '../../src/logic/story/matches.ts';
 import type { Node } from './check.ts';
 import type { ClauseReader } from './clauses.ts';
@@ -57,19 +57,21 @@ export function compileStory(chapters: [id: string, node: Node][], ending: Node,
     return { who, text: key };
   };
 
-  /** `{suena: ladrido}` se oye con la frase que lleva detrás. */
+  /** `{suena: ladrido}` y `{cara: riendo}` valen para la frase que llevan detrás. */
   const lines = (node: Node, speaker: string, id: string): Line[] => {
     const result: Line[] = [];
-    let sound: string | undefined;
+    let extra: Pick<Line, 'sound' | 'face'> = {};
     for (const item of node.list()) {
-      const pair = typeof item.value === 'object' && item.value !== null && 'suena' in item.value && item.pair();
-      if (pair) sound = sounds.one(pair[1]);
+      const has = (key: string) => typeof item.value === 'object' && item.value !== null && key in item.value;
+      if (has('suena')) extra.sound = sounds.one(item.fields(['suena']).suena);
+      else if (has('cara')) extra.face = item.fields(['cara']).cara.one([...FACES], 'la cara') as Face;
       else {
-        result.push({ ...line(item, speaker, `guion.${id}.${result.length + 1}`), ...(sound && { sound }) });
-        sound = undefined;
+        result.push({ ...line(item, speaker, `guion.${id}.${result.length + 1}`), ...extra });
+        extra = {};
       }
     }
-    if (sound) node.fail(`detrás de {suena: ${sound}} falta la frase con la que se oye`);
+    if (extra.sound) node.fail(`detrás de {suena: ${extra.sound}} falta la frase con la que se oye`);
+    if (extra.face) node.fail(`detrás de {cara: ${extra.face}} falta la frase que se dice con ella`);
     return result;
   };
 

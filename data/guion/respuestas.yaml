@@ -4,4 +4,5 @@ no_sirve:
   cuando: {usar: cualquiera}
   repite: true
   dice:
+    - {cara: preocupado}
     - Mmm… Aquí esto no pega ni con cola.
