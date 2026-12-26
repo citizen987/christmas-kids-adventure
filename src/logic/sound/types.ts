@@ -8,7 +8,7 @@ export const CUES = [
 ] as const;
 export type Cue = (typeof CUES)[number];
 
-/** Volumen. Los sonidos y la música tienen cada uno el suyo. */
+/** Volumen. Los sonidos, la música y la vibración tienen cada uno el suyo. */
 export const LEVELS = ['normal', 'suave', 'no'] as const;
 export type Level = (typeof LEVELS)[number];
 

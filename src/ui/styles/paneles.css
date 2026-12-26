@@ -42,7 +42,7 @@
   border: 0 solid transparent;
   border-image: url('../../../assets/interfaz/cinta.png') 8 14 10 fill / calc(8 * var(--px)) calc(14 * var(--px)) calc(10 * var(--px)) round stretch;
 }
-/* Los volúmenes, en las puntas del lazo: la campana de los sonidos y la nota de la música. */
+/* Los volúmenes, en las puntas del lazo: la campana de los sonidos y la nota de la música. Junto a la campana, el móvil de la vibración. */
 .volumenes { display: contents; }
 .volumen {
   position: absolute;
@@ -59,6 +59,11 @@
 .nota[data-level='no'] { background-image: url('../../../assets/interfaz/nota_no.png'); }
 .campana[data-level='suave'] { background-image: url('../../../assets/interfaz/campana_suave.png'); }
 .campana[data-level='no'] { background-image: url('../../../assets/interfaz/campana_no.png'); }
+.movil { right: 46px; background-image: url('../../../assets/interfaz/movil_normal.png'); }
+.movil[data-level='suave'] { background-image: url('../../../assets/interfaz/movil_suave.png'); }
+.movil[data-level='no'] { background-image: url('../../../assets/interfaz/movil_no.png'); }
+/* El título deja sitio al segundo adorno. */
+.libro:has(.movil) h2 { padding-right: 88px; }
 .volumen:active { transform: rotate(-12deg); }
 h2 { font-size: 1.2em; line-height: 1.2; }
 

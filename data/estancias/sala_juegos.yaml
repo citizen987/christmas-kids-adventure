@@ -8,10 +8,10 @@ suelo:
     - [152, 356, 129, 122]
     - [236, 352, 36, 40]
 muebles:
-  - billar: [198, 466]
+  - billar: [198, 471]
   - tacos: [166, 388]
-  - diana: [196, 384]
-  - cuadro_perro: [218, 382]
+  - diana: [196, 380]
+  - cuadro_perro: [218, 379]
   - cajas_juegos: [172, 404]
   - puf: [264, 472]
   - puerta_juegos: [254, 392]

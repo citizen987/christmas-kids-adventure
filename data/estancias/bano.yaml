@@ -15,7 +15,7 @@ muebles:
           dibujo: banera_vacia
   - vater: [56, 400]
   - lavabo: [80, 398]
-  - espejo: [80, 378]
+  - espejo: [80, 376]
   - alfombrilla: [116, 452]
   - planta: [136, 472]
   - puerta_bano: [112, 392]

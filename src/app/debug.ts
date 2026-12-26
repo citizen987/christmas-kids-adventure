@@ -3,6 +3,7 @@
  * el estado, nunca cambiarlo; con `?debug=4` además se camina cuatro veces más rápido.
  */
 import { music, sounds } from '../audio/sounds.ts';
+import { haptics } from '../haptics/haptics.ts';
 import type { Point } from '../logic/types.ts';
 import type { Play } from './play.ts';
 
@@ -47,6 +48,8 @@ export function exposeDebug(play: Play): void {
       beacon: () => play.session?.beacon ?? null,
       /** Lo último que ha sonado de verdad. */
       sounds: () => [...sounds.recent],
+      /** Lo último que ha vibrado de verdad. */
+      vibrations: () => [...haptics.recent],
       /** Ambientes que se oyen ahora. */
       around: () => sounds.around,
       /** Pieza de música que suena, o `null`. */

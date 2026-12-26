@@ -20,10 +20,10 @@ huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
 escalerilla: {plano: suelo}
 reflejo: {plano: suelo, ritmo: 4}
-cuadro: {plano: pared}
-cuadro_perro: {plano: pared}
+cuadro: {plano: pared, de_frente: true}
+cuadro_perro: {plano: pared, de_frente: true}
 espejo: {plano: pared, de_frente: true}
-diana: {plano: pared}
+diana: {plano: pared, de_frente: true}
 calcetines: {plano: pared}
 banderines: {plano: pared}
 aplique: {plano: pared, ritmo: 6}

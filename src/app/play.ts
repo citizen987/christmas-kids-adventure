@@ -2,6 +2,8 @@
 import { music, sounds } from '../audio/sounds.ts';
 import { game, t } from '../content.ts';
 import type { GameView, LookGesture } from '../engine/game.ts';
+import { feedback } from '../feedback.ts';
+import { haptics } from '../haptics/haptics.ts';
 import { newState, progress, usable, type GameState } from '../logic/save/state.ts';
 import { Session, type GameEvent, type SpokenLine } from '../logic/session.ts';
 import { caseSheet, isDiscovery, type CaseSheet } from '../logic/story/casefile.ts';
@@ -70,7 +72,7 @@ export class Play {
         onEvents: (events) => this.handle(events),
         onFar: (far) => this.hud?.setFar(far),
         onGesture: (gesture) => {
-          if (gesture === 'hold') sounds.play('destello');
+          if (gesture === 'hold') feedback('destello');
           coach.learn(gesture);
         },
       });
@@ -101,6 +103,7 @@ export class Play {
       volumes: {
         sound: { level: settings.current.sound, onLevel: (sound) => settings.change({ ...settings.current, sound }) },
         music: { level: settings.current.music, onLevel: (level) => settings.change({ ...settings.current, music: level }) },
+        vibration: { level: settings.current.vibration, onLevel: (vibration) => settings.change({ ...settings.current, vibration }) },
       },
       ...(caseSheet(game, session.state) && { onCase: () => this.showCase(() => { overlay.close(); this.pause(); }) }),
       onResume: () => overlay.close(),
@@ -169,11 +172,16 @@ export class Play {
           if (this.view) hud.receive({ id: event.id, look, collection: treasure?.id }, this.view.screenOf({ x, y: y - HEAD }));
           hud.toast(t('game.picked', { item: t(`item.${event.id}`) }));
           // Si con esto se acaba, ya suena el final.
-          if (!events.some((e) => e.type === 'finished')) sounds.play(treasure ? 'tesoro' : 'objeto');
+          if (!events.some((e) => e.type === 'finished')) feedback(treasure ? 'tesoro' : 'objeto');
         });
       }
       if (['gained', 'lost', 'scene'].includes(event.type)) this.showBelongings(hud, session.state);
-      if (event.type === 'stuck') sounds.play('walkie');
+      // Solo se pierde un objeto al usarlo donde hacía falta.
+      if (event.type === 'lost') haptics.play('encaja');
+      if (event.type === 'stuck') {
+        sounds.play('walkie');
+        haptics.play('llaman');
+      }
       if (event.type === 'finished') after.push(() => this.showEnding());
     }
     const sheet = caseSheet(game, session.state);
@@ -197,7 +205,7 @@ export class Play {
   }
 
   private showEnding(): void {
-    sounds.play('final');
+    feedback('final');
     music.play('fiesta', FANFARE);
     this.app.overlay.message({ title: t('end.title'), text: t('end.text'), ok: t('end.ok'), characters: game.content.ending.art, party: true });
   }

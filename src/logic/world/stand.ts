@@ -66,6 +66,8 @@ const COST = {
   front: 5,
   /** Todo el protagonista tapado, y todo lo que mira tapado por él. */
   hidden: 90, hiding: 45,
+  /** Lo mismo para lo que se mira justo de frente: mejor un paso atrás. */
+  hidingFrontal: 110,
   doorway: 120,
 };
 
@@ -108,7 +110,8 @@ export class Stands {
       .map((f) => ({ box: this.boxOf(f), depth: furnitureDepth(f, this.world.furnitureDefs) }))
       .concat(this.world.characters.map((c) => ({ box: around(c, PERSON), depth: c.y })));
     const others = this.world.characters.filter((c) => c.id !== it.who);
-    for (const far of REACHES) {
+    // De frente hay que poder apartarse lo bastante para no taparlo.
+    for (const far of it.frontal ? REACHES.slice(1) : REACHES) {
       let best: Point | undefined;
       let least = Infinity;
       const [left, right] = it.frontal ? [it.x, it.x] : [it.x - it.w / 2 - far, it.x + it.w / 2 + far];
@@ -161,7 +164,7 @@ export class Stands {
     const aside = Math.abs(p.x - it.x) > it.w / 2;
     const inDoorway = this.world.map.furniture.some((d) => defOf(d, this.world.furnitureDefs).flat === 'dintel'
       && Math.abs(p.x - d.x) < DOORWAY.half && p.y < d.y && p.y > d.y - DOORWAY.deep);
-    return hidden * COST.hidden + hiding * COST.hiding + (inDoorway ? COST.doorway : 0)
+    return hidden * COST.hidden + hiding * (it.frontal ? COST.hidingFrontal : COST.hiding) + (inDoorway ? COST.doorway : 0)
       + Math.max(0, Math.abs(p.x - it.at) - ELBOW.person) * (it.at === it.x ? 0 : COST.along)
       + Math.max(0, it.y - it.h / 2 - p.y) * COST.back + (p.y < it.y - it.h ? COST.behind : aside ? 0 : COST.front);
   }

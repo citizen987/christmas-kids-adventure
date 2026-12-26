@@ -1,15 +1,56 @@
 # Registro de iteraciones
 
-## Iteración 50 — Al espejo, de frente (1.3.1)
+## Iteración 52 — De frente (1.4.2)
+
+**Análisis:** la 1.3.0 miraba el espejo desde un lado, y a un espejo se mira uno de frente. Además, el lavabo era tan alto que lo tapaba casi entero.
 
 **Entregado**
 
-- El protagonista se mira en el espejo del baño justo desde delante del lavabo, no desde un lado.
+- El espejo, la diana y los cuadros se miran justo de frente, un paso atrás para que se sigan viendo por encima de la cabeza.
+- El lavabo es más bajo, a la altura de un niño, y el espejo queda a la vista.
+- El billar, un poco más abajo, para que quepa quien mira la diana sin meterse detrás de la mesa.
 - Cualquier mueble puede pedir lo mismo con `de_frente` en `data/mobiliario.yaml`.
 
 **Para probar**
 
-- Tocar el espejo desde el salón y desde el baño.
+- El espejo, tocándolo desde el salón y desde el baño.
+- La diana y el cuadro del perro, en la sala de juegos.
+
+## Iteración 51 — Vibraciones que se notan (1.4.1)
+
+**Análisis:** en un Samsung, con el juego instalado, no se notaba nada. Los pulsos iban de 12 a 40 milésimas y hay motores que apenas responden por debajo de 25 o 30. Además, Android descarta estas vibraciones si la táctil está apagada en el móvil.
+
+**Entregado**
+
+- Todos los pulsos, más o menos el doble de largos. Siguen siendo golpecitos.
+- La muestra del ajuste es más clara, para saber si el móvil vibra.
+- Qué mirar si no se nota nada, en [vibración](vibracion.md#si-no-se-nota-nada).
+
+**Para probar**
+
+- El móvil dorado de Ajustes: ¿se nota al dejarlo en dos ondas?
+- Después, botones, personajes y un regalo. ¿Demasiado, poco o así?
+
+## Iteración 50 — Vibración (1.4.0)
+
+**Análisis:** Android, Apple y Meta coinciden: pocas, cortas y según lo que importe cada cosa. Xbox pide poder bajarla y quitarla. Está en [vibración](vibracion.md).
+
+**Entregado**
+
+- Un roce en los botones y en el inventario; un toque al tocar algo que contesta o al salir las estrellas.
+- Algo más cuando el objeto usado era el bueno, cuando llama el walkie-talkie y al conseguir algo. Un redoble corto en el final.
+- No vibran el suelo, el decorado, los pasos ni las frases. Tampoco los errores.
+- Su ajuste, un móvil dorado junto a la campanita, en Ajustes y Pausa: normal, suave o nada. Se nota al cambiarlo.
+- Funciona con los sonidos quitados. En iPhone no se puede y el ajuste no sale.
+
+**Para probar** (en Android)
+
+- Tocar a alguien, un mueble que brille y el suelo. ¿Se nota la diferencia?
+- Los botones: ¿acompañan o molestan?
+- Usar un objeto donde toca y coger un regalo.
+- ¿Normal o suave? Cada móvil vibra distinto.
+
+**Resultado:** en un Samsung no se nota nada.
 
 ## Iteración 49 — Que se vea lo que pasa (1.3.0)
 
@@ -30,7 +71,6 @@
 - La diana y el cuadro del perro: ¿se ven mientras se leen?
 - Las maletas de los tíos, el reloj, la bañera y la nota.
 - En la comida final, hablar con todos los de la mesa.
-
 
 ## Iteración 48 — Un resplandor suave (1.2.0)
 

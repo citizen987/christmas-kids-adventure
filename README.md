@@ -48,8 +48,8 @@ Se puede instalar en la pantalla de inicio y jugar sin conexión. Se actualiza s
 
 | Carpeta | Contenido |
 |---|---|
-| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [cómo escribirlo](docs/escribir-el-guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [sonido](docs/sonido.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
-| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos), `ui` (menús), `audio` (sonidos) y `app` (los une) |
+| [`docs/`](docs/) | [Diseño](docs/diseno.md), [guion](docs/guion.md), [cómo escribirlo](docs/escribir-el-guion.md), [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md), [sonido](docs/sonido.md), [vibración](docs/vibracion.md), [backlog](docs/backlog.md) e [iteraciones](docs/iteraciones.md) |
+| [`src/`](src/) | Código: `logic` (reglas), `engine` (gráficos), `ui` (menús), `audio` (sonidos), `haptics` (vibración) y `app` (los une) |
 | [`data/`](data/) | Guion, personajes, objetos, estancias y textos, sin código |
 | [`tools/`](tools/) | Comprueba y compila `data/` |
 | [`assets/`](assets/) | Gráficos y los scripts que los dibujan |

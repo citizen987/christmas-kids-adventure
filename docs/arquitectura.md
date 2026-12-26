@@ -22,7 +22,7 @@ Tres reglas mantienen las piezas separadas:
 | `tools/content/` | `read`, `check` | Leer los YAML y explicar los errores con archivo y lugar |
 | | `clauses`, `things` | Condiciones y efectos; lugar y estados de lo que se coloca |
 | | `map`, `story`, `sounds`, `translations`, `compile` | Convertirlos en un solo `Content` |
-| | `casefile`, `music` | La hoja del caso; las partituras |
+| | `casefile`, `music`, `haptics` | La hoja del caso; las partituras; las vibraciones |
 | | `faces`, `vignettes` | Avisar si falta por dibujar una cara o una viñeta |
 | | `plugin`, `cli` | Dárselo a Vite como `virtual:contenido`; `npm run datos` |
 | `tools/pwa/` | `plugin`, `worker`, `retired` | Manifiesto para instalar; `sw.js`, que guarda el juego en el móvil; cómo retirarlo |
@@ -33,6 +33,7 @@ Tres reglas mantienen las piezas separadas:
 | | `world/` | Colisiones, estancias y zonas (`world`); caminos (`pathfinding`); desde dónde se habla, se coge o se mira cada cosa (`stand`) y hacia dónde (`facing`); lo que cambia según la partida (`things`); paseos de los animales (`stroll`); visitas del pájaro (`bird`); quien corre a esconderse (`runaway`); qué se oye y qué se pisa (`soundscape`); qué señalar para llegar a una estancia (`way`); piezas de la valla (`fence`); qué muebles tapan al protagonista (`cover`) |
 | | `view/` | Gestos de los dedos (`gestures`), qué trozo se ve (`camera`), cómo se encuadra a dos que hablan (`framing`), a qué distancias (`scales`), qué retrato sale en los diálogos (`portrait`) y qué gesto toca enseñar (`coach`). No saben nada de este juego |
 | | `sound/` | Momentos que suenan y forma de los datos (`types`); de receta a onda (`synth`); de frase a balbuceo (`speech`) y de vocal a onda (`voice`) |
+| | `haptics/` | Momentos que se notan y forma de los datos (`types`); acortar los pulsos según el ajuste (`pattern`); cuál pasa si coinciden dos (`turn`) |
 | | `save/` | Datos de la partida (`state`), reparación y versiones (`parse`), almacén (`storage`) |
 | `src/engine/` | `game` | Arrancar y parar Phaser |
 | | `scene` | Colocar todo y responder a los gestos |
@@ -52,13 +53,16 @@ Tres reglas mantienen las piezas separadas:
 | `src/audio/` | `player`, `music` | Hacer sonar una onda; tocar la música de fondo |
 | | `device`, `levels` | La salida del navegador y los volúmenes |
 | | `sounds` | Punto único para pedir un sonido o una pieza |
+| `src/haptics/` | `motor` | El motor del móvil, a través del navegador. Lo único que cambiaría para otra plataforma |
+| | `player`, `haptics` | Hacer vibrar un momento; punto único para pedirlo |
+| `src/feedback.ts` | | Un momento que suena y, si lo dicen los datos, vibra |
 | `src/ui/` | `screens/` | Una función por pantalla: menú, protagonista, ajustes, pausa, el caso, avisos |
 | | `hud/` | `hud` junta inventario, colecciones, caja de diálogo, walkie-talkie, lupa (`magnifier`), pista de un gesto (`hint`) y vuelo de lo que se consigue (`flight`) |
 | | `confetti` | Confeti del final |
 | | `page` | Que el navegador no amplíe la página |
 | | `back` | El botón Atrás del móvil: pulsa el de volver de cada pantalla |
-| | `volume` | Campanita y nota dorada del volumen, en Ajustes y Pausa |
-| | `dom`, `picture` | Crear elementos y botones con su sonido; dibujos del atlas dentro de la página |
+| | `volume` | Campanita, nota dorada y móvil: volúmenes y vibración, en Ajustes y Pausa |
+| | `dom`, `picture` | Crear elementos y botones con su sonido y su vibración; dibujos del atlas dentro de la página |
 | | `scale` | Píxeles dibujados de tamaño exacto y pantallas que caben sin desplazar |
 | | `overlay` | Capa de pausa y preguntas |
 | | `styles/` | Un CSS por parte: `base`, `botones`, `paneles` (libro y carta), `menus`, `hud`, `dialogo` |
@@ -125,13 +129,21 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 - La música: `tools/content/music` convierte la partitura en notas con su segundo; `audio/music` programa las del próximo segundo y calcula cada nota distinta una sola vez. Una pieza entera calculada de golpe pararía el juego y ocuparía varios megas.
 - `audio/device` tiene la única salida de audio, que comparten sonidos y música. Se abre con el primer toque. Si no se puede, el juego sigue en silencio.
 
+## Vibración
+
+- `vibraciones.yaml` tiene los patrones y qué momento usa cada uno. Los momentos son los mismos que suenan, más unos pocos que solo se notan (`TOUCHES`).
+- Los componentes piden `feedback('objeto')`: no saben si suena, si vibra o las dos cosas. Los botones de `ui/dom` ya lo hacen. Lo que solo vibra se pide con `haptics.play('contesta')`.
+- Va aparte del sonido: con los sonidos quitados se sigue notando.
+- El móvil solo tiene un motor y cada vibración corta a la anterior. `turn` deja pasar la más importante.
+- Si no se puede vibrar, `motor` lo dice: no se intenta y el ajuste no sale.
+
 ## Pruebas
 
 - **Datos** (`npm run datos`): nombres que no existen, frases largas, escenas que no saldrían nunca, objetos imposibles de conseguir.
 - **Lógica** (`tests/unit/`): escenario, partida, guion y guardado. El sistema de escenas se prueba con un guion inventado, así que reescribir los diálogos no rompe tests.
-- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `toques`, `ambiente`, `encuadre`, `gestos`, `sonido`, `instalada` y `completa`, que juega la partida entera solo con toques. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
+- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `toques`, `ambiente`, `encuadre`, `gestos`, `sonido`, `vibracion`, `instalada` y `completa`, que juega la partida entera solo con toques. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
 - **Historia** (`historia.test.ts` y `jugador.ts`): partidas al azar, siempre las mismas, hasta que todas las escenas han salido. Usan la sesión real, caminando.
-- Con `?debug` en la dirección, `window.__juego` deja leer el estado y lo último que ha sonado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
+- Con `?debug` en la dirección, `window.__juego` deja leer el estado y lo último que ha sonado o vibrado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
 
 ## Publicación
 

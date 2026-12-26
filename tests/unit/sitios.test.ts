@@ -94,6 +94,19 @@ describe.each(Object.entries(MOMENTS))('%s', (_moment, flags) => {
   });
 });
 
+it('el espejo, la diana y los cuadros se miran justo de frente, sin taparlos del todo', () => {
+  for (const { name, target, at } of casesOf(sessionAt([])).filter((c) => ['espejo', 'diana', 'cuadro_perro'].includes(c.name))) {
+    const s = sessionAt([]);
+    go(s, target);
+    expect(s.state.pos.x, name).toBe(at.x);
+    expect(s.state.facing, name).toBe('up');
+    const billar = s.world.map.furniture.find((f) => f.type === 'billar')!;
+    if (name !== 'espejo') expect(billar.y - artOf(billar).h - s.state.pos.y, `${name}, tras el billar`).toBeGreaterThan(-12);
+    // La cabeza queda por debajo de su mitad.
+    expect(s.state.pos.y - TALL, name).toBeGreaterThan(at.y - 12);
+  }
+});
+
 it('el espejo del baño se mira justo de frente, también si se toca desde el salón', () => {
   const { target, at } = named([], 'espejo');
   for (const from of [{ x: 60, y: 344 }, { x: 170, y: 344 }, spawn]) {

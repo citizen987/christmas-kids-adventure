@@ -32,9 +32,9 @@ const vacia = () => [
 ];
 
 const lavabo = () => [
-  torno(M.blanco, [0, -1, 0], 21, (t) => 4.4 - 2.4 * Math.sin(t * Math.PI) ** 0.7 + t, loza),
-  vaciar(bloque(M.blanco, [0, 0, 19], [20, 15, 8], 3.4, loza), torno(M.agua, [0, 1, 22], 12, (t) => 3 + 5 * t, {}, 0.66), M.blanco), torno(M.agua, [0, 1, 20], 4, 5, {}, 0.6),
-  barra(M.metal, [0, -5.6, 26], [0, -5.6, 32], 1), barra(M.metal, [0, -5.6, 32], [0, -1, 31], 1), ...[-4.4, 4.4].map((x) => bola(M.metal, [x, -5.6, 28], 1.4)),
+  torno(M.blanco, [0, -1, 0], 13, (t) => 4.4 - 2.4 * Math.sin(t * Math.PI) ** 0.7 + t, loza),
+  vaciar(bloque(M.blanco, [0, 0, 11], [20, 13, 7], 3.4, loza), torno(M.agua, [0, 1, 14], 12, (t) => 3 + 5 * t, {}, 0.66), M.blanco), torno(M.agua, [0, 1, 12], 4, 5, {}, 0.6),
+  barra(M.metal, [0, -5, 16], [0, -5, 19], 1), barra(M.metal, [0, -5, 19], [0, -1, 18.5], 1), ...[-4.4, 4.4].map((x) => bola(M.metal, [x, -5, 17], 1.4)),
 ];
 
 const vater = () => [
