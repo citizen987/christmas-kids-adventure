@@ -160,9 +160,9 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 ## 25. Pedir ayuda sin que lo resuelva todo
 
 **Por qué:** las pistas ya existían, pero había que volver al cuarto de los niños a buscarlas y decían la solución a la primera.
-**Cómo:** un walkie-talkie siempre a mano, y pistas de vaga a clara. Si alguien se atasca, el walkie avisa pero no habla solo.
+**Cómo:** un walkie-talkie siempre a mano, pistas de vaga a clara y un halo en la siguiente puerta solo cuando se pide ayuda dos veces. Si alguien se atasca, el walkie avisa pero no habla solo.
 **Alternativas:** flechas permanentes (los niños seguirían la flecha en vez de mirar la casa); pistas que saltan solas (quitan la gracia a quien está pensando); una lista de tareas (ayuda, pero hay que leerla).
-**Se quitó** en la 1.8.1 la estrella que señalaba la siguiente puerta desde la segunda pista: esa pista ya dice dónde mirar, y las puertas tienen su cartel.
+**Desde la 1.8.1** la puerta se señala con un halo suave en su marco y no con una estrella dorada, que resultaba exagerada.
 **Coste:** hay que escribir una o dos frases más por cada paso nuevo del guion.
 
 ## 26. Una hoja del caso en vez de «¿Qué me falta?»

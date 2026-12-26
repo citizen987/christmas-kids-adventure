@@ -126,6 +126,7 @@ export class Play {
   private call(): void {
     if (!this.session || this.paused || this.hud?.talking) return;
     this.handle(this.session.call());
+    this.view?.refreshBeacon();
   }
 
   /** Lo que se lleva encima y lo que se va reuniendo. */

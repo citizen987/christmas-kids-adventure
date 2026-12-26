@@ -1,15 +1,15 @@
 # Registro de iteraciones
 
-## Iteración 59 — Puertas sin estrella (1.8.1)
+## Iteración 59 — Un halo en la puerta (1.8.1)
 
 **Entregado**
 
-- Fuera la estrella que señalaba la siguiente puerta al pedir ayuda dos veces. La pista ya dice dónde mirar.
+- Al pedir la segunda pista, la puerta por la que ir ya no lleva una estrella grande: su marco tiene un halo dorado suave que respira.
 - Visto bueno de los suelos en calma y las chispas (1.7.0).
 
 **Para probar**
 
-- Pedir dos pistas seguidas por el walkie-talkie. ¿Se sabe adónde ir solo con la frase y los carteles de las puertas?
+- Pedir dos pistas seguidas por el walkie-talkie. ¿Se ve la puerta señalada? ¿Es discreto, o se escapa?
 
 ## Iteración 58 — Un baño de espuma (1.8.0)
 

@@ -103,7 +103,7 @@ test('tocar un mueble que tiene algo que decir', async ({ page }) => {
   expect(state.visitedRooms).toContain('salon');
 });
 
-test('el walkie-talkie ayuda cada vez más', async ({ page }) => {
+test('el walkie-talkie ayuda cada vez más y señala la puerta', async ({ page }) => {
   await empezar(page);
   const llamar = async (dice: string) => {
     await page.getByTestId('walkie').tap();
@@ -117,8 +117,14 @@ test('el walkie-talkie ayuda cada vez más', async ({ page }) => {
   // La primera llamada se presenta, y detrás viene el saludo.
   await llamar('Base Litera');
   await llamar('Los detectives empiezan por las pruebas');
+  expect(await page.evaluate(() => window.__juego.beacon())).toBeNull();
   await llamar('En el salón hay un papel');
+  const at = await page.evaluate(() => window.__juego.beacon());
+  expect(at).not.toBeNull();
   await llamar('La nota está en el salón');
+  // Se cruza la puerta señalada y, al llegar, se apaga.
+  await tocar(page, { x: at!.x, y: at!.y + 30 });
+  await expect.poll(() => page.evaluate(() => window.__juego.beacon())).toBeNull();
 });
 
 test('si dos muebles están muy juntos, contesta el que se toca', async ({ page }) => {

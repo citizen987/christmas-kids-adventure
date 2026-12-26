@@ -167,6 +167,13 @@ export class FurnitureSprites {
     return { x: f.x, y: f.y, originY: 1, scaleX: 1, scaleY: 1, flipX: false, name: picture(f), depth: LIGHT_DEPTH };
   }
 
+  /** El marco de la puerta que está en ese punto, para rodearlo de luz. */
+  doorAt({ x, y }: Point): Lit | undefined {
+    const { map, furnitureDefs } = this.session.world;
+    const index = map.furniture.findIndex((f) => f.x === x && f.y === y && defOf(f, furnitureDefs).flat === 'dintel');
+    return index < 0 ? undefined : this.light(index);
+  }
+
   /** Lo que ocupa en pantalla. */
   box(index: number): Box {
     const f = this.session.world.map.furniture[index];

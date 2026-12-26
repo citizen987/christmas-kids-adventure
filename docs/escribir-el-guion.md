@@ -100,13 +100,14 @@ Las personas y el Pelusón balbucean solos sus frases. Lo que va entre paréntes
 
 ### Pistas por niveles
 
-Quien pregunta otra vez por lo mismo recibe más ayuda. Las `pistas` salen de una en una, de la más vaga a la más clara (la segunda dice dónde mirar), y luego `dice`, que ya se repite. Si entretanto toca otra escena, se vuelve a empezar.
+Quien pregunta otra vez por lo mismo recibe más ayuda. Las `pistas` salen de una en una, de la más vaga a la más clara, y luego `dice`, que ya se repite. Si entretanto toca otra escena, se vuelve a empezar.
 
 ```yaml
 pedir_galleta:
   cuando: {hablar: acompanante}
   si: [{marca: quiere_galleta}]
   repite: true
+  donde: cocina                # opcional: a la segunda, un halo en la puerta señala el camino
   pistas:
     - Zuco no se mueve gratis. Tiene tarifas.
     - En la cocina hay una galleta. Y una abuela que las cuenta.
