@@ -1,9 +1,9 @@
 /** Un personaje en pantalla: dibujo, sombra, pasos, respiración, gestos al hablar, paseos y cambios de sitio. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
-import { facingFor, follow } from '../logic/session.ts';
 import type { Facing, Placement, Point } from '../logic/types.ts';
 import type { Box } from '../logic/view/framing.ts';
+import { facingFor, follow } from '../logic/world/facing.ts';
 import { Stroll } from '../logic/world/stroll.ts';
 import { calm } from '../motion.ts';
 import { hop } from './hop.ts';

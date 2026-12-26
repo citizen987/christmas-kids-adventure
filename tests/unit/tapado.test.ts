@@ -1,18 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
 import { expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
 import type { FurniturePlacement } from '../../src/logic/types.ts';
-import { Cover, type Art } from '../../src/logic/world/cover.ts';
+import { Cover } from '../../src/logic/world/cover.ts';
+import { artOf, TALL } from './ayudas.ts';
 
 const { map: { furniture }, furniture: defs } = game.content;
-const TALL = 47;
-
-const arts: Record<string, Art> = {};
-const artOf = (f: FurniturePlacement): Art => arts[f.look ?? f.type] ??= (() => {
-  const { width: w, height: h, data } = PNG.sync.read(readFileSync(`assets/graficos/mueble/${f.look ?? f.type}.png`));
-  return { w, h, painted: (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] > 0 };
-})();
 const seen = (cover: Cover, x: number, y: number) => [...cover.update({ x, y }, TALL, furniture, defs, artOf)].map((i) => furniture[i].type);
 
 it('detrás de un abeto grande se ve al protagonista, y delante el abeto queda entero', () => {

@@ -6,8 +6,10 @@ import { nextLines, placeToShow } from './story/hints.ts';
 import { Patience } from './story/patience.ts';
 import type { Story } from './story/story.ts';
 import type { Line, Scene } from './story/types.ts';
-import type { Facing, Placement, Point } from './types.ts';
+import type { Placement, Point } from './types.ts';
+import { facingFor } from './world/facing.ts';
 import { Reach } from './world/pathfinding.ts';
+import { Stands, type Subject } from './world/stand.ts';
 import { defOf } from './world/things.ts';
 import { firstDoor } from './world/way.ts';
 import type { World } from './world/world.ts';
@@ -102,10 +104,9 @@ export class Session {
   /** Tramos que se caminarían al tocar `target`. No cambia nada. */
   route(target: Target): Point[] {
     const reach = new Reach(this.world, this.state.pos);
-    const thing = this.locate(target);
-    if (!thing && target.kind !== 'floor') return [];
-    const destination = target.kind === 'furniture' ? reach.nextTo(this.world.map.furniture[target.index])
-      : thing ? reach.besides(thing) : reach.nearestTo(target as Point);
+    const { stands } = this;
+    const it = target.kind === 'floor' ? undefined : this.subject(target, stands);
+    const destination = target.kind === 'floor' ? reach.nearestTo(target) : it && stands.best(it, reach);
     if (!destination) return [];
     const path = reach.pathTo(destination);
     return path.length > 0 ? path : [{ ...this.state.pos }];
@@ -197,14 +198,18 @@ export class Session {
     return this.game.companionOf(this.state.hero);
   }
 
-  private locate(target: Target): Point | undefined {
-    if (target.kind === 'floor') return undefined;
+  private get stands(): Stands {
+    return new Stands(this.world, this.game.sizeOf);
+  }
+
+  /** Aquello a lo que hay que acercarse, si sigue ahí. */
+  private subject(target: Exclude<Target, { kind: 'floor' }>, stands: Stands): Subject | undefined {
     if (target.kind === 'furniture') {
       const f = this.world.map.furniture[target.index];
-      return f.hidden ? undefined : { x: f.x, y: f.y - defOf(f, this.world.furnitureDefs).h / 2 };
+      return f.hidden ? undefined : stands.furniture(f);
     }
-    const list = target.kind === 'character' ? this.world.characters : this.itemsInWorld;
-    return list.find((p) => p.id === target.id);
+    const thing = (target.kind === 'character' ? this.world.characters : this.itemsInWorld).find((p) => p.id === target.id);
+    return thing && (target.kind === 'character' ? stands.person(thing) : stands.item(thing));
   }
 
   /** La escena que saldría ahora al llegar junto a `target`. */
@@ -230,9 +235,10 @@ export class Session {
     let goal = this.goal;
     this.goal = null;
     if (!goal || goal.kind === 'floor') return;
-    const thing = this.locate(goal);
-    if (!thing) return;
-    this.state.facing = facingFor(thing.x - this.state.pos.x, thing.y - this.state.pos.y);
+    const { stands } = this;
+    const it = this.subject(goal, stands);
+    if (!it) return;
+    this.state.facing = stands.facing(it, this.state.pos);
     if (goal.using && !this.state.inventory.includes(goal.using)) goal = { ...goal, using: undefined };
     if (goal.using) events.push({ type: 'used', id: goal.using });
     else if (goal.kind === 'character') this.state.talks[goal.id] = (this.state.talks[goal.id] ?? 0) + 1;
@@ -304,21 +310,4 @@ export class Session {
     this.state.finished = true;
     events.push({ type: 'finished' });
   }
-}
-
-/** Lo que tiene que ganar un lado al otro para girarse. Sin este margen, quien mira a alguien que llega en diagonal no pararía de girar. */
-const CLEARLY = 1.25;
-
-/** Como `facingFor`, para quien ya mira hacia `current` y sigue a alguien con la vista. */
-export function follow(current: Facing, dx: number, dy: number): Facing {
-  const next = facingFor(dx, dy);
-  const [across, along] = [Math.abs(dx), Math.abs(dy)];
-  const sideways = current === 'left' || current === 'right';
-  const stays = (sideways ? dx > 0 === (current === 'right') : dy > 0 === (current === 'down')) && Math.max(across, along) < Math.min(across, along) * CLEARLY;
-  return stays ? current : next;
-}
-
-export function facingFor(dx: number, dy: number): Facing {
-  if (Math.abs(dx) >= Math.abs(dy) && dx !== 0) return dx > 0 ? 'right' : 'left';
-  return dy < 0 ? 'up' : 'down';
 }

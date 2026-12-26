@@ -1,5 +1,26 @@
 # Registro de iteraciones
 
+## Iteración 49 — Que se vea lo que pasa (1.3.0)
+
+**Análisis:** se probó cada persona, objeto y mueble que contesta, saliendo de varios sitios y en tres momentos de la partida. El juego elegía el suelo más cercano sin mirar si se veía. El protagonista se quedaba escondido (maletas, espejo, cajas, Bruno), bajo una puerta, o tapaba lo que miraba (la diana al 92 %, el cuadro del perro, la nota, el horno).
+
+**Entregado**
+
+- El protagonista se pone a un lado o por delante, donde se le ve a él y a lo que toca. Por detrás, solo con quien está sentado al fondo de la mesa.
+- El espejo del baño se mira desde el baño, aunque se toque desde el salón.
+- Nunca se queda bajo una puerta, tras un mueble ni al otro lado de un muro.
+- Con las personas, de lado y cara a cara. Si hay varias juntas, más cerca de la que se ha tocado.
+- Lo que está sobre un mueble se coge arrimándose a él.
+- Vale para todo lo que se añada, sin escribir nada.
+
+**Para probar**
+
+- El espejo, tocándolo desde el salón.
+- La diana y el cuadro del perro: ¿se ven mientras se leen?
+- Las maletas de los tíos, el reloj, la bañera y la nota.
+- En la comida final, hablar con todos los de la mesa.
+
+
 ## Iteración 48 — Un resplandor suave (1.2.0)
 
 **Entregado**
@@ -12,6 +33,8 @@
 
 - Tocar a alguien, la pelota, el reloj, la diana y el trineo en la nieve. ¿Se nota sin molestar?
 - ¿Más suave, más fuerte o así?
+
+**Resultado:** aprobada.
 
 ## Iteración 47 — Todos contestan (1.1.0)
 

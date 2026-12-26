@@ -66,23 +66,11 @@ describe('datos del escenario', () => {
 describe.each(game.heroes)('recorrido con %s', (hero) => {
   const w = game.worldFor(newState(game, hero, ''));
 
-  it('todas las estancias, personajes y objetos son alcanzables', () => {
+  it('todas las estancias son alcanzables', () => {
     const reach = new Reach(w, map.spawn);
     for (const room of map.rooms) {
       const target = reach.nearestTo(center(room.shapes[0]));
       expect(w.roomAt(target)?.id, room.id).toBe(room.id);
-    }
-    for (const thing of [...w.characters, ...map.items.filter((i) => !i.hidden)]) expect(reach.besides(thing), thing.id).toBeDefined();
-  });
-
-  it('se llega junto a todos los muebles de los que habla el guion', () => {
-    const reach = new Reach(w, map.spawn);
-    const named = new Set(game.content.story.scenes.flatMap(({ trigger: t }) => [t.on === 'tocar' ? t.id : '', ...(t.with ?? [])]));
-    for (const f of map.furniture.filter((f) => f.room && named.has(f.type))) {
-      const spot = reach.nextTo(f)!;
-      expect(w.roomAt(spot)?.id, f.type).toBe(f.room);
-      expect(Math.abs(spot.x - f.x) - furniture[f.type].w / 2, f.type).toBeLessThan(24);
-      expect(Math.abs(spot.y - f.y), f.type).toBeLessThan(40);
     }
   });
 
@@ -129,13 +117,6 @@ describe('caminar', () => {
     go(s, { kind: 'floor', x: 39, y: 172 });
     expect(world.isFree(s.state.pos)).toBe(true);
     expect(world.roomAt(s.state.pos)?.id).toBe('dorm_ninos');
-  });
-
-  it('no habla con nadie a través de un muro', () => {
-    for (const c of world.characters) {
-      const spot = new Reach(world, map.spawn).besides(c)!;
-      expect(world.clearLine(spot, c, true), c.id).toBe(true);
-    }
   });
 
   it('se puede cambiar de destino a mitad de camino', () => {

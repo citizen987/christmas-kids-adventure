@@ -1,11 +1,9 @@
-import type { FurniturePlacement, Point } from '../types.ts';
-import { defOf } from './things.ts';
+import type { Point } from '../types.ts';
 import type { World } from './world.ts';
 
 /** Separación de los puntos que se exploran. El recorrido final no se ajusta a ellos. */
 const GRID = 8;
 const LINK = GRID * 1.8;
-const AROUND = 16;
 const DETOUR = 0.05;
 
 const STEPS: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
@@ -165,41 +163,6 @@ export class Reach {
       if (g < bestGap) { best = this.node(i); bestGap = g; }
     }
     return best;
-  }
-
-  /** Sitio de la misma estancia más cercano a un mueble, mejor por delante que por detrás. */
-  nextTo(f: FurniturePlacement): Point | undefined {
-    const { w, h } = defOf(f, this.world.furnitureDefs);
-    let best: Point | undefined;
-    let bestCost = Infinity;
-    for (let i = 0; i < this.dist.length; i++) {
-      if (!Number.isFinite(this.dist[i])) continue;
-      const p = this.node(i);
-      const dx = Math.max(Math.abs(p.x - f.x) - w / 2, 0);
-      const dy = Math.max(p.y - f.y, f.y - h - p.y, 0);
-      const cost = Math.hypot(dx, dy) + Math.abs(p.x - f.x) * 0.1 + (p.y < f.y ? 6 : 0) + this.dist[i] * DETOUR;
-      if (cost < bestCost && this.world.roomAt(p)?.id === f.room) { best = p; bestCost = cost; }
-    }
-    return best;
-  }
-
-  /**
-   * Mejor sitio desde el que tocar algo situado en `p`: cerca, sin muro en medio
-   * y a ser posible de lado, para no taparlo.
-   */
-  besides(p: Point): Point | undefined {
-    for (const radius of [17, 23, 30, 38, 48]) {
-      let best: Point | undefined;
-      let bestCost = Infinity;
-      for (let k = 0; k < AROUND; k++) {
-        const angle = (k / AROUND) * Math.PI * 2;
-        const q = { x: Math.round(p.x + Math.cos(angle) * radius), y: Math.round(p.y + Math.sin(angle) * radius * 0.75) };
-        const cost = this.distanceTo(q) + Math.abs(Math.sin(angle)) * 30;
-        if (cost < bestCost && this.world.clearLine(q, p, true)) { best = q; bestCost = cost; }
-      }
-      if (best) return best;
-    }
-    return undefined;
   }
 }
 

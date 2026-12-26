@@ -24,6 +24,7 @@ Cada nombre y cada frase está junto a lo que describe. El juego les pone una cl
 - Todo va en píxeles. Los rectángulos son `[x, y, ancho, alto]`.
 - `forma` es `[rect, x, y, ancho, alto]` o `[ellipse, centro x, centro y, radio x, radio y]`. Si dos estancias se solapan, gana la más pequeña.
 - Muebles, personajes y objetos se colocan por el centro de su base.
+- No se escribe desde dónde se toca cada cosa: el juego elige el sitio donde mejor se ve. Basta con dejar suelo libre a un lado o por delante.
 - Lo que cambia durante la partida lleva `estados`. Un mueble así se escribe `tipo: {lugar: [x, y], estados: […]}`.
 - Los muros indican su remate; la cara frontal, de `cara_muro` píxeles, se pinta debajo y también bloquea el paso.
 - `luz` es la zona que se ilumina al entrar, sin contar los muros. Con `luz_de` se comparte la de otra estancia.

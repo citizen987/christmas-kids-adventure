@@ -3,6 +3,7 @@ import { castClauses, type ConditionContext } from './story/conditions.ts';
 import { Story } from './story/story.ts';
 import { COMPANION } from './story/types.ts';
 import type { Content, MapData, Thing } from './types.ts';
+import type { SizeOf } from './world/stand.ts';
 import { settle, stateOf } from './world/things.ts';
 import { World } from './world/world.ts';
 
@@ -12,7 +13,8 @@ export class Game {
   /** El último de cada protagonista: rehacerlo cuesta unas centésimas. */
   private readonly worlds = new Map<string, { key: string; world: World }>();
 
-  constructor(readonly content: Content) {}
+  /** `sizeOf`: lo que mide cada dibujo. Sin él, cada mueble mide lo que ocupa en el suelo. */
+  constructor(readonly content: Content, readonly sizeOf: SizeOf = () => undefined) {}
 
   get heroes(): string[] {
     return this.content.heroes;

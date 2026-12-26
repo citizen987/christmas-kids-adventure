@@ -123,7 +123,9 @@ export async function tocar(page: Page, target: { x: number; y: number }) {
         from = to;
         return line;
       });
-      const next = points.filter((p) => visible(p) && alone(p)).at(-1);
+      // Parado justo delante, el siguiente toque le daría al propio protagonista, que saluda y no anda.
+      const covers = (p: { x: number; y: number }) => Math.abs(target.x - p.x) < 16 && target.y <= p.y + 4 && target.y > p.y - 56;
+      const next = points.filter((p) => visible(p) && alone(p) && !covers(p)).at(-1);
       return next ? { at: game.screenOf(next)!, last: false } : null;
     }, target);
     expect(step, `hay por dónde seguir hacia ${target.x},${target.y}`).not.toBeNull();

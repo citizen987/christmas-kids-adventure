@@ -208,3 +208,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** un aro dorado en el suelo y un bocadillo dorado (se probó en la 1.1.0: llamaba más que el personaje); una luz en el suelo (los muebles altos la tapan y lava lo que está en la pared); que el personaje venga hacia el protagonista (rompe los puzles de quien no se mueve, como Zuco); abrir el diálogo desde lejos (el protagonista dejaría de andar y no se verían los dos).
 **El resplandor** sale de la silueta de cada dibujo, así que vale para cualquier cosa que se añada sin dibujar nada.
 **Coste:** un sonido más por toque. Las puertas de dentro siguen sin sonar.
+
+## 32. El sitio desde el que se toca se elige por cómo se ve
+
+**Por qué:** se elegía el suelo más cercano. Al espejo del baño se le hablaba desde el salón, a través del muro; el protagonista acababa detrás de las maletas, bajo una puerta o tapando la diana.
+**Qué hacen otros:** las aventuras gráficas marcan a mano un punto por cosa, [en el suelo y junto a ella](https://www.adventuregamestudio.co.uk/site/ags/tutorial/ags/3/); los motores grandes, [un hueco y hacia dónde mirar](https://dev.epicgames.com/documentation/unreal-engine/smart-objects-in-unreal-engine-overview). Se consultaron por resúmenes de buscador, no enteras.
+**Cómo:** se prueban los sitios de alrededor y cada uno lleva una nota: cuánto taparían al protagonista, cuánto taparía él, si está detrás, bajo una puerta o más cerca de otra persona, y lo que hay que andar. Gana la mejor. Misma estancia y sin muros de por medio es obligatorio. Los pesos están juntos en `src/logic/world/stand.ts`.
+**Alternativas:** un punto escrito a mano en `data/` por cada cosa (hay más de cincuenta, varias cambian de sitio durante la partida y habría que acordarse con cada mueble nuevo); prohibir ponerse detrás (en la mesa no hay otro sitio).
+**Coste:** a veces se anda un poco más para ponerse bien.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { game } from '../../src/content.ts';
-import { follow, facingFor } from '../../src/logic/session.ts';
+import { follow, facingFor } from '../../src/logic/world/facing.ts';
 import { babble } from '../../src/logic/sound/speech.ts';
 import { Node } from '../../tools/content/check.ts';
 import { readSources } from '../../tools/content/read.ts';

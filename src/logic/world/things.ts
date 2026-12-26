@@ -24,11 +24,14 @@ export const isFixed = (f: FurniturePlacement, defs: Record<string, FurnitureDef
 /** Altura por la que se ordena un mueble al dibujarlo: lo de más abajo tapa a lo de más arriba. */
 export const furnitureDepth = (f: FurniturePlacement, defs: Record<string, FurnitureDef>): number => f.y - defOf(f, defs).h / 2;
 
-/** La de un objeto es su base, como todo. Solo si está encima de un mueble se adelanta lo justo para verse sobre él. */
-export function itemDepth({ x, y }: Point, furniture: FurniturePlacement[], defs: Record<string, FurnitureDef>): number {
-  const under = furniture.filter((f) => {
+/** Los muebles sobre los que está un objeto. */
+export const supportsOf = ({ x, y }: Point, furniture: FurniturePlacement[], defs: Record<string, FurnitureDef>): FurniturePlacement[] =>
+  furniture.filter((f) => {
     const { flat, w, h } = defOf(f, defs);
     return !flat && !f.hidden && Math.abs(x - f.x) <= w / 2 && y <= f.y && y >= f.y - h;
   });
-  return Math.max(y, ...under.map((f) => furnitureDepth(f, defs) + 0.5));
+
+/** La de un objeto es su base, como todo. Solo si está encima de un mueble se adelanta lo justo para verse sobre él. */
+export function itemDepth(p: Point, furniture: FurniturePlacement[], defs: Record<string, FurnitureDef>): number {
+  return Math.max(p.y, ...supportsOf(p, furniture, defs).map((f) => furnitureDepth(f, defs) + 0.5));
 }
