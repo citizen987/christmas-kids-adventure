@@ -1,7 +1,7 @@
 /** Une la cámara del juego con Phaser: tamaño del lienzo, lo que se ve y de qué punto es cada píxel. */
 import type * as Phaser from 'phaser';
 import type { Point } from '../logic/types.ts';
-import { Camera, type Size } from '../logic/view/camera.ts';
+import { Camera, type Shot, type Size } from '../logic/view/camera.ts';
 import type { Pinch } from '../logic/view/gestures.ts';
 import { scalesFor, settled, within, type Scales } from '../logic/view/scales.ts';
 import { calm } from '../motion.ts';
@@ -32,11 +32,12 @@ export class Lens {
   /** Distancia elegida: una de las nítidas. */
   private level: number;
 
-  constructor(private readonly scene: Phaser.Scene, private readonly world: Size, private readonly onFar: (far: boolean) => void) {
+  /** `outside`: píxeles dibujados por debajo del escenario. */
+  constructor(private readonly scene: Phaser.Scene, private readonly world: Size, outside: number, private readonly onFar: (far: boolean) => void) {
     this.scales = scalesFor(physical(), world);
     this.level = this.scales.near;
     this.canvas = canvasFor(physical(), this.level);
-    this.camera = new Camera(world, physical(), this.scales.near, () => calm.matches);
+    this.camera = new Camera(world, outside, physical(), this.scales.near, () => calm.matches);
   }
 
   /** ¿Se está viendo la casa lo más lejos posible? */
@@ -87,14 +88,15 @@ export class Lens {
     this.camera.fling({ x: velocity.x * density(), y: velocity.y * density() });
   }
 
-  /** Vuelve a `focus`. Si se estaba lejos, se acerca; si no, respeta la distancia elegida. */
-  comeBack(focus: Point): void {
+  /** Vuelve a quien toca. Si se estaba lejos, se acerca; si no, respeta la distancia elegida. */
+  comeBack(): void {
     this.choose(this.far ? this.scales.near : this.level);
-    this.camera.follow(focus);
+    this.camera.follow();
   }
 
-  update(seconds: number, focus: Point): void {
-    this.camera.update(seconds, focus);
+  /** `shot.covered`, en píxeles de la página. */
+  update(seconds: number, shot: Shot): void {
+    this.camera.update(seconds, { ...shot, covered: shot.covered * density() });
     this.apply();
   }
 

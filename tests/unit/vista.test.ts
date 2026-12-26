@@ -2,8 +2,9 @@ import { describe, expect, test } from 'vitest';
 import { game } from '../../src/content.ts';
 import { newState } from '../../src/logic/save/state.ts';
 import { Session } from '../../src/logic/session.ts';
-import { Camera } from '../../src/logic/view/camera.ts';
+import { Camera, type Shot } from '../../src/logic/view/camera.ts';
 import { Coach } from '../../src/logic/view/coach.ts';
+import { framed } from '../../src/logic/view/framing.ts';
 import { Gestures } from '../../src/logic/view/gestures.ts';
 import { scalesFor, settled } from '../../src/logic/view/scales.ts';
 
@@ -123,28 +124,29 @@ describe('gestos', () => {
 
 describe('cámara', () => {
   const world = { w: 500, h: 900 };
-  const nueva = (calm = false) => new Camera(world, { w: 800, h: 1600 }, 4, () => calm);
-  const pasar = (c: Camera, focus: { x: number; y: number }, seconds: number) => {
+  const nueva = (calm = false) => new Camera(world, 200, { w: 800, h: 1600 }, 4, () => calm);
+  const punto = (x: number, y: number, covered = 0): Shot => ({ main: { x, y, w: 0, h: 0 }, covered });
+  const pasar = (c: Camera, focus: Shot, seconds: number) => {
     for (let t = 0; t < seconds; t += 1 / 60) c.update(1 / 60, focus);
   };
 
   test('sigue a quien toca sin enseñar más allá del borde', () => {
     const c = nueva();
-    c.update(0, { x: 250, y: 450 });
+    c.update(0, punto(250, 450));
     expect(c.corner).toEqual({ x: 150, y: 250 });
-    c.update(0, { x: 5, y: 895 });
+    c.update(0, punto(5, 895));
     expect(c.corner).toEqual({ x: 0, y: 500 });
   });
 
   test('arrastrada, se queda donde se deja, y vuelve al seguir', () => {
     const c = nueva();
-    const focus = { x: 250, y: 450 };
+    const focus = punto(250, 450);
     c.update(0, focus);
     c.drag({ x: -200, y: 400 });
     expect(c.corner).toEqual({ x: 200, y: 150 });
     pasar(c, focus, 1);
     expect(c.corner).toEqual({ x: 200, y: 150 });
-    c.follow(focus);
+    c.follow();
     c.update(1 / 60, focus);
     expect(c.corner.x).toBeGreaterThan(150);
     pasar(c, focus, 1.5);
@@ -153,7 +155,7 @@ describe('cámara', () => {
 
   test('la inercia se frena y no se sale', () => {
     const c = nueva();
-    const focus = { x: 250, y: 450 };
+    const focus = punto(250, 450);
     c.update(0, focus);
     c.drag({ x: 0, y: -4 });
     c.fling({ x: 0, y: -100_000 });
@@ -163,7 +165,7 @@ describe('cámara', () => {
 
   test('se aleja poco a poco y acaba en la distancia exacta', () => {
     const c = nueva();
-    const focus = { x: 250, y: 450 };
+    const focus = punto(250, 450);
     c.update(0, focus);
     c.zoomTo(2);
     c.update(1 / 60, focus);
@@ -176,7 +178,7 @@ describe('cámara', () => {
 
   test('al pellizcar, lo que hay entre los dedos se queda donde está, también al ajustarse', () => {
     const c = nueva();
-    const focus = { x: 250, y: 450 };
+    const focus = punto(250, 450);
     c.update(0, focus);
     const at = { x: 600, y: 400 };
     const bajo = () => ({ x: c.corner.x + at.x / c.scale, y: c.corner.y + at.y / c.scale });
@@ -196,16 +198,67 @@ describe('cámara', () => {
 
   test('si el móvil pide menos movimiento, todo va de golpe', () => {
     const c = nueva(true);
-    const focus = { x: 250, y: 450 };
+    const focus = punto(250, 450);
     c.drag({ x: -200, y: 0 });
     c.fling({ x: 5000, y: 0 });
     c.update(1 / 60, focus);
     expect(c.corner.x).toBe(200);
-    c.follow(focus);
+    c.follow();
     c.zoomTo(2);
     c.update(1 / 60, focus);
     expect(c.scale).toBe(2);
     expect(c.corner).toEqual({ x: 50, y: 50 });
+  });
+
+  // Pantalla de 200 × 400 píxeles del escenario.
+  test('lo que tapa la interfaz no cuenta: el hueco libre llega justo al borde', () => {
+    const c = nueva();
+    c.update(0, punto(250, 450, 400));
+    expect(c.corner.y).toBe(300);
+    c.update(0, punto(250, 895, 400));
+    expect(c.corner.y).toBe(600);
+  });
+
+  test('al abrirse y cerrarse la carta la vista va poco a poco, y sin tocar nada no se mueve', () => {
+    const c = nueva();
+    c.update(0, punto(250, 846));
+    const other = { x: 300, y: 800, w: 20, h: 40 };
+    const talking = { ...punto(250, 846, 800), other };
+    const ys = [c.corner.y];
+    for (let i = 0; i < 90; i++) { c.update(1 / 60, talking); ys.push(c.corner.y); }
+    const steps = ys.slice(1).map((y, i) => y - ys[i]);
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...steps)).toBeLessThan(30);
+    expect(steps.slice(-20)).toEqual(Array(20).fill(0));
+    expect(c.corner.y).toBe(700);
+    c.update(1 / 60, punto(250, 846));
+    expect(ys.at(-1)! - c.corner.y).toBeLessThan(30);
+    pasar(c, punto(250, 846), 1.5);
+    expect(c.corner.y).toBe(500);
+  });
+
+  test('con menos movimiento, la carta mueve la vista de golpe', () => {
+    const c = nueva(true);
+    c.update(0, punto(250, 846));
+    c.update(1 / 60, punto(250, 846, 800));
+    expect(c.corner.y).toBe(700);
+  });
+
+  test('si alguien arrastra la vista, que aparezca un objeto no la mueve', () => {
+    const c = nueva();
+    c.update(0, punto(250, 450));
+    c.drag({ x: 0, y: 200 });
+    const { corner } = c;
+    pasar(c, punto(250, 450, 280), 1);
+    expect(c.corner).toEqual(corner);
+  });
+
+  test('nunca enseña más nieve de la que hay dibujada debajo', () => {
+    for (const scale of [1, 1.5, 2, 3, 4, 6]) for (const covered of [0, 280, 900, 1300]) {
+      const c = new Camera(world, 200, { w: 800, h: 1200 }, scale, () => false);
+      c.update(0, punto(250, 895, covered));
+      expect(c.corner.y + c.view.h, `×${scale}, ${covered} tapados`).toBeLessThanOrEqual(1100 + 1);
+    }
   });
 
   test('de lejos siempre se ve más que de cerca, en cualquier móvil', () => {
@@ -214,6 +267,24 @@ describe('cámara', () => {
       expect(far, `${w}×${h}`).toBeLessThan(near);
       expect(far).toBeGreaterThanOrEqual(1);
     }
+  });
+});
+
+describe('encuadre', () => {
+  const nora = { x: 100, y: 100, w: 20, h: 40 };
+
+  test('los dos en el centro si caben', () => {
+    expect(framed(nora, { w: 200, h: 100 })).toEqual({ x: 110, y: 120 });
+    expect(framed(nora, { w: 200, h: 100 }, { x: 130, y: 60, w: 20, h: 40 })).toEqual({ x: 125, y: 100 });
+  });
+
+  test('si no caben, el protagonista entero y del otro lo que se pueda', () => {
+    expect(framed(nora, { w: 200, h: 60 }, { x: 100, y: 40, w: 20, h: 40 }).y).toBe(110);
+    expect(framed(nora, { w: 200, h: 60 }, { x: 100, y: 160, w: 20, h: 40 }).y).toBe(130);
+  });
+
+  test('si ni él cabe, se le ve la cara', () => {
+    expect(framed(nora, { w: 200, h: 20 }).y).toBe(110);
   });
 });
 

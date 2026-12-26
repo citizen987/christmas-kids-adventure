@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import { facingFor } from '../logic/session.ts';
 import type { Facing, Placement, Point } from '../logic/types.ts';
+import type { Box } from '../logic/view/framing.ts';
 import { Stroll } from '../logic/world/stroll.ts';
 import { calm } from '../motion.ts';
 
@@ -24,6 +25,8 @@ const GONE = 46;
 /** A esta, un animal se alegra de verlo; y a la otra, deja de pasear y vuelve a su sitio. */
 const HAPPY = 60;
 const COMPANY = 85;
+/** Aire que se deja alrededor al encuadrarlo. */
+const AIR = 5;
 
 export class Actor {
   readonly sprite: Phaser.GameObjects.Sprite;
@@ -61,6 +64,13 @@ export class Actor {
   /** Altura real del personaje, sin el margen vacío de su dibujo. */
   get tall(): number {
     return this.sprite.height - frames[`personaje/${this.look}/down/0`].top;
+  }
+
+  /** Lo que tiene que verse de él, con algo de aire. `above`: lo que lleva sobre la cabeza. */
+  box(above = AIR): Box {
+    const { x, y, width } = this.sprite;
+    const top = this.tall + above;
+    return { x: x - width / 2, y: y - top, w: width, h: top + AIR };
   }
 
   get visible(): boolean {

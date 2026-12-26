@@ -36,6 +36,8 @@ export interface GameOptions {
   using: () => string | undefined;
   /** Quien está diciendo una frase en este momento. */
   speaking: () => string | undefined;
+  /** Píxeles de la página que tapa la interfaz por abajo. */
+  covered: () => number;
   /** Mientras devuelva `true`, nadie anda ni se atienden toques, pero el ambiente sigue. */
   frozen: () => boolean;
   /** Mientras devuelva `true`, no se mueve nada. */

@@ -184,3 +184,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** pedir primero la página a internet (con mala cobertura llega la página, que es pequeña, y luego se espera a un juego de 2 MB teniendo uno entero guardado); esperar a que se cierren todas las pestañas (en el móvil casi nunca se cierran); una librería (de terceros, para cien líneas).
 **Salida de emergencia:** poner `OFFLINE = false` en `vite.config.ts` y publicar. En el sitio de `sw.js` queda `tools/pwa/retired.js`, que al abrir el juego con conexión borra lo guardado, se quita y deja la página leyendo de internet. No toca la partida ni otros proyectos del mismo sitio. Hay que dejarlo publicado así, no borrar `sw.js`: un móvil que no lo haya abierto desde entonces aún lo necesita.
 **Coste:** al abrir tras publicar se ve un momento el menú anterior antes de cambiar.
+
+## 30. La cámara centra en el hueco libre
+
+**Por qué:** abajo del jardín, la carta y los objetos tapaban al protagonista y a quien hablaba con él. Tumbado pasaba en toda la casa.
+**Cómo:** la interfaz dice cuántos píxeles tapa por abajo y la cámara trabaja con lo que queda. El límite del escenario se aplica a ese hueco y no a la pantalla entera, así que la vista baja justo lo tapado. La carta se mide al abrirse con su frase más larga, para no moverse entre frases. Nunca se enseña más nieve de fuera que la que hay dibujada: la cámara lo lee del tamaño de `alrededores.png`, que sobresale lo mismo por arriba que por abajo.
+**Alternativas:** agrandar el jardín por abajo (no arregla el móvil tumbado, donde pasaba en toda la casa); poner la carta arriba cuando moleste (cambia de sitio y tapa otras cosas); centrar siempre en la pantalla entera pasando del borde (tumbado, el centro también queda bajo la carta).
+**Arriba no hace falta:** el cartel y la bola solo ocupan las esquinas.
+**Coste:** la vista se desliza un poco al abrir y cerrar cada conversación. Con «menos movimiento» cambia de golpe.

@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 40 — Nadie detrás de la carta (0.40.0)
+
+**Entregado**
+
+- La carta y los objetos ya no tapan a quien juega ni a quien habla con él: la vista los coloca en el hueco libre, también con el móvil tumbado y con texto grande.
+- Abajo del jardín la vista baja un poco más y enseña la nieve de fuera, que no se puede pisar.
+- La vista se desliza al abrir y cerrar una conversación, y se queda quieta de una frase a otra.
+
+**Para probar**
+
+- Abajo del jardín, hablar con Bruno y tocar el muñeco de nieve, de pie y tumbado: ¿se ven los dos?
+- Con varios objetos, pegarse a la valla de abajo: ¿se ve bien al protagonista?
+- ¿Marea el movimiento al empezar y acabar de hablar?
+
 ## Iteración 38 — Todos con expresión (0.38.0)
 
 **Entregado**

@@ -65,6 +65,7 @@ export class Play {
         speed: () => SPEED[settings.current.speed] * this.haste,
         using: () => this.hud?.using ?? undefined,
         speaking: () => this.hud?.speaking,
+        covered: () => this.hud?.covered ?? 0,
         frozen: () => this.paused || !!this.hud?.talking,
         paused: () => this.paused,
         onEvents: (events) => this.handle(events),

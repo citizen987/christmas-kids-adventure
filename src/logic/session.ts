@@ -22,8 +22,8 @@ export type Target =
 export type GameEvent =
   | { type: 'room'; id: string; first: boolean }
   | { type: 'arrived' }
-  /** Una escena del guion. `id` es el personaje al que se ha tocado, si lo hay. */
-  | { type: 'scene'; id?: string; lines: Line[] }
+  /** Una escena del guion. `id` es el personaje al que se ha tocado, y `furniture`, el mueble. */
+  | { type: 'scene'; id?: string; furniture?: number; lines: Line[] }
   | StoryEvent
   /** Se ha probado a usar un objeto, haya servido o no. */
   | { type: 'used'; id: string }
@@ -260,7 +260,7 @@ export class Session {
     if (!scene) return false;
     const changes = this.story.run(scene, this.context);
     const lines = nextLines(scene, this.state);
-    if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }) });
+    if (lines.length > 0) events.push({ type: 'scene', lines, ...(target?.kind === 'character' && { id: target.id }), ...(target?.kind === 'furniture' && { furniture: target.index }) });
     events.push(...changes);
     this.checkFinished(events);
     return true;

@@ -3,7 +3,7 @@ import { t } from '../../content.ts';
 import type { Point } from '../../logic/types.ts';
 import { calm } from '../../motion.ts';
 import { el } from '../dom.ts';
-import { dialogBox, type Speech } from './dialog.ts';
+import { dialogBox, type Dialog, type Speech } from './dialog.ts';
 import { collectionList, type CollectionCount } from './collections.ts';
 import { bump, fly } from './flight.ts';
 import { gestureHint, type HintedGesture } from './hint.ts';
@@ -22,7 +22,9 @@ export class Hud {
   private readonly walkie: Walkie;
   private readonly collections = el('div', { class: 'colecciones', 'data-testid': 'collections' });
   private readonly onCase: () => void;
-  private dialog: HTMLElement | null = null;
+  private dialog: Dialog | null = null;
+  /** Lo que se tapa, y con qué tamaño de pantalla se midió. */
+  private measured: { screen: string; covered: number } | null = null;
   /** Quien está diciendo una frase, mientras se escribe. */
   speaking: string | undefined;
   private toastTimer = 0;
@@ -41,6 +43,17 @@ export class Hud {
 
   get talking(): boolean {
     return this.dialog !== null;
+  }
+
+  /** Píxeles que tapa por abajo: la carta o, si no hay, los objetos. Solo se mide cuando algo cambia. */
+  get covered(): number {
+    const screen = `${window.innerWidth}×${window.innerHeight}`;
+    if (this.measured?.screen !== screen && this.root.isConnected) {
+      const { root } = this.inventory;
+      const items = root.childElementCount ? this.root.clientHeight - root.offsetTop : 0;
+      this.measured = { screen, covered: this.dialog ? this.dialog.covered() : items };
+    }
+    return this.measured?.covered ?? 0;
   }
 
   /** Hay algo que leer: no es momento de pistas. */
@@ -77,6 +90,7 @@ export class Hud {
 
   setInventory(ids: string[]): void {
     this.inventory.set(ids);
+    this.measured = null;
   }
 
   /** `openable`: la colección cuyo cartelito abre la hoja del caso. */
@@ -149,13 +163,15 @@ export class Hud {
     this.walkie.busy = true;
     this.collections.inert = true;
     this.dialog = dialogBox(speeches, (character) => { this.speaking = character; }, () => {
-      this.dialog?.remove();
+      this.dialog?.root.remove();
       this.dialog = null;
+      this.measured = null;
       this.walkie.busy = false;
       this.collections.inert = false;
       onEnd();
       this.showWaiting();
     });
-    this.root.append(this.dialog);
+    this.root.append(this.dialog.root);
+    this.measured = null;
   }
 }

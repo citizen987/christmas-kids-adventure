@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import { sounds } from '../audio/sounds.ts';
 import type { Session, Target } from '../logic/session.ts';
+import type { Box } from '../logic/view/framing.ts';
 import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
@@ -103,6 +104,13 @@ export class FurnitureSprites {
     if (!sheds) return;
     sounds.playWorld(sheds);
     this.snowfall.drop((part) => this.crown(f, part), f);
+  }
+
+  /** Lo que ocupa en pantalla. */
+  box(index: number): Box {
+    const f = this.session.world.map.furniture[index];
+    const { w, h } = sizeOf(f);
+    return { x: f.x - w / 2, y: f.y - h, w, h };
   }
 
   /** Un punto pintado de un mueble, de arriba (0) hacia la mitad (1). */

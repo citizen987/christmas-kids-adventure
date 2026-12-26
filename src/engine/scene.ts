@@ -5,6 +5,8 @@ import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
 import type { Target } from '../logic/session.ts';
 import type { Facing, Point } from '../logic/types.ts';
+import type { Shot } from '../logic/view/camera.ts';
+import type { Box } from '../logic/view/framing.ts';
 import { itemDepth } from '../logic/world/things.ts';
 import { Actor } from './actor.ts';
 import { Ambient } from './ambient.ts';
@@ -27,6 +29,8 @@ import { listenTouches } from './touch.ts';
 
 /** Hasta esta distancia, un personaje que cambia de sitio va andando. */
 const WALK_MAX = 150;
+/** Lo que ocupa el bocadillo sobre la cabeza. */
+const BUBBLE = 16;
 
 export class WorldScene extends Phaser.Scene {
   private hero!: Actor;
@@ -47,6 +51,8 @@ export class WorldScene extends Phaser.Scene {
   beacon!: Beacon;
   private marker!: Phaser.GameObjects.Image;
   private clock = 0;
+  /** Con quien, o con lo que, se está hablando. */
+  private company?: Box;
   /** Algo ha cambiado de sitio. Se enseña al acabar el diálogo, para que se vea. */
   private outdated = false;
 
@@ -65,7 +71,7 @@ export class WorldScene extends Phaser.Scene {
     const { session, parent, frozen, onFar, onGesture } = this.options;
     if (!this.textures.exists('atlas') || !this.textures.exists('background')) return;
     this.cameras.main.setBackgroundColor('#1c2440');
-    this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
+    const surroundings = this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
     this.items = new ItemSprites(this, this.lighting, (item) => itemDepth(item, session.world.map.furniture, session.world.furnitureDefs));
@@ -89,7 +95,7 @@ export class WorldScene extends Phaser.Scene {
     this.beacon = new Beacon(this, session);
     this.robin = new Robin(this, session);
     this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
-    this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, onFar);
+    this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, (surroundings.height - session.world.height) / 2, onFar);
     const release = listenTouches(parent, {
       onTap: (at) => { if (!frozen()) this.tap(at); },
       onHold: (at) => { if (!frozen()) { this.point(at); onGesture('hold'); } },
@@ -101,7 +107,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.events.once('destroy', release);
     this.lighting.update(session.state.pos, Infinity);
-    this.lens.update(0, this.focus);
+    this.lens.update(0, this.shot);
     this.onReady();
   }
 
@@ -121,7 +127,7 @@ export class WorldScene extends Phaser.Scene {
     const touched = target.kind === 'furniture' ? target.index : target.kind === 'floor' && !lens.far ? furniture.drawnAt(point) : undefined;
     if (touched !== undefined) furniture.bounce(touched);
     if (!lens.far) this.robin.startle(point, lens.zoom, touched === undefined ? undefined : session.world.map.furniture[touched]);
-    lens.comeBack(this.focus);
+    lens.comeBack();
     this.tweens.killTweensOf(this.marker);
     this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
     this.tweens.add({ targets: this.marker, alpha: 0, scale: 0.5, duration: 600 });
@@ -142,10 +148,11 @@ export class WorldScene extends Phaser.Scene {
         actor.animate(this.clock, false, speaker === id);
         actor.brighten(seconds);
       }
-      this.lens.update(seconds, this.focus);
+      this.lens.update(seconds, this.shot);
       return;
     }
     // Con el juego en marcha no hay ninguna conversación abierta.
+    this.company = undefined;
     if (this.outdated) this.showChanges();
     const walking = session.moving;
     const events = session.update(seconds, speed());
@@ -159,15 +166,20 @@ export class WorldScene extends Phaser.Scene {
       if (event.type === 'changed') this.outdated = true;
       if (event.type === 'room' && event.first) this.discover();
       // Quien habla tiene que verse.
-      if (event.type === 'scene') this.lens.comeBack(this.focus);
-      if (event.type === 'scene' && event.id) this.actors.get(event.id)?.attend(this.hero.sprite);
+      if (event.type !== 'scene') continue;
+      this.lens.comeBack();
+      if (event.furniture !== undefined) this.company = this.furniture.box(event.furniture);
+      const other = event.id && this.actors.get(event.id);
+      if (!other) continue;
+      other.attend(this.hero.sprite);
+      this.company = other.box(BUBBLE);
     }
     for (const actor of this.actors.values()) this.walk(actor, actor.live(seconds, this.hero.sprite));
     if (events.length) {
       this.furniture.refresh();
       this.beacon.refresh();
     }
-    this.lens.update(seconds, this.focus);
+    this.lens.update(seconds, this.shot);
     if (events.length) onEvents(events);
   }
 
@@ -226,8 +238,8 @@ export class WorldScene extends Phaser.Scene {
     return this.actors.get(id)?.facing;
   }
 
-  /** Lo que la cámara tiene que enseñar: el protagonista, a media altura. */
-  private get focus(): Point {
-    return { x: this.hero.sprite.x, y: this.hero.sprite.y - 12 };
+  /** Lo que la cámara tiene que enseñar: el protagonista y, si habla con alguien, los dos. */
+  private get shot(): Shot {
+    return { main: this.hero.box(), other: this.company, covered: this.options.covered() };
   }
 }
