@@ -8,6 +8,9 @@ const leer = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const escribir = (c) => `#${c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
 export const mezcla = (a, b, t) => { const [p, q] = [leer(a), leer(b)]; return escribir(p.map((v, i) => v + (q[i] - v) * t)); };
 
+/** Pierde color sin cambiar de luz. `t`: de 0, igual, a 1, gris. */
+export const apagar = (k, t) => { const [r, g, b] = leer(k); const gris = r * 0.3 + g * 0.59 + b * 0.11; return mezcla(k, escribir([gris, gris, gris]), t); };
+
 /** Las sombras tiran a violeta y los brillos a amarillo: oscurecer sin más queda sucio. */
 export const rampa = (base, sombra = '#2a1638', brillo = '#fff0bd') =>
   [0.62, 0.4, 0.19].map((t) => mezcla(base, sombra, t)).concat(base, mezcla(base, brillo, 0.24), mezcla(base, brillo, 0.52));

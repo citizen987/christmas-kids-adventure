@@ -85,12 +85,12 @@ export class WorldScene extends Phaser.Scene {
     const surroundings = this.add.image(session.world.width / 2, session.world.height / 2, 'surroundings').setDepth(-2);
     this.add.image(0, 0, 'background').setOrigin(0).setDepth(-2);
     this.lighting = new Lighting(this, session.world);
-    this.items = new ItemSprites(this, this.lighting, (item) => itemDepth(item, session.world.map.furniture, session.world.furnitureDefs));
+    this.silhouettes = new Silhouettes(this);
+    this.items = new ItemSprites(this, this.lighting, this.silhouettes, (item) => itemDepth(item, session.world.map.furniture, session.world.furnitureDefs));
     this.dust = new Dust(this, session.world);
     this.snowfall = new Snowfall(this, this.dust);
-    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall);
+    this.furniture = new FurnitureSprites(this, session, this.options.using, this.lighting, this.ambient, this.snowfall, this.silhouettes);
     drawFence(this, session.world, this.lighting);
-    this.silhouettes = new Silhouettes(this);
     const { silhouettes } = this;
     this.through = new Through(silhouettes, session, this.furniture);
     for (const c of session.world.map.characters) {
@@ -234,9 +234,9 @@ export class WorldScene extends Phaser.Scene {
       bubble.setVisible(visible && (chosen || !talks[id])).setPosition(sprite.x, sprite.y - tall - BUBBLE.above + bob);
     }
     this.goal.update(seconds, this.clock);
-    this.furniture.animate(this.clock);
+    this.furniture.animate(seconds, this.clock);
     this.through.update(seconds, this.hero);
-    this.items.animate(this.clock);
+    this.items.animate(seconds, this.clock);
     this.beacon.animate(this.clock);
     const view = this.cameras.main.worldView;
     this.ambient.animate(this.clock, view);

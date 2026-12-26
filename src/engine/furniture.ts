@@ -1,4 +1,4 @@
-/** Muebles en pantalla. Brillan los que tienen algo nuevo que decir. */
+/** Muebles en pantalla. Los que tienen algo nuevo que decir llevan una chispa; los que hacen avanzar la historia, halo y chispas, como un objeto. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
 import { sounds } from '../audio/sounds.ts';
@@ -8,8 +8,11 @@ import type { FurniturePlacement, Point } from '../logic/types.ts';
 import { defOf, furnitureDepth, isFixed } from '../logic/world/things.ts';
 import type { Ambient } from './ambient.ts';
 import { hop, rest, swell } from './hop.ts';
-import { lightOf, type Lit } from './glow.ts';
+import { Glow, lightOf, type Lit } from './glow.ts';
+import { HALO } from './items.ts';
 import type { Lighting } from './lighting.ts';
+import { Shine } from './shine.ts';
+import type { Silhouettes } from './silhouette.ts';
 import type { Snowfall } from './snowfall.ts';
 
 /** Lo plano que se mueve va entre el fondo y el velo que lo atenúa. */
@@ -27,7 +30,7 @@ export const picture = (f: FurniturePlacement) => `mueble/${lookOf(f)}`;
 const sizeOf = (f: FurniturePlacement) => frames[picture(f)].frame;
 
 export class FurnitureSprites {
-  private readonly shines = new Map<number, Phaser.GameObjects.Image>();
+  private readonly shines = new Map<number, { shine: Shine; halo?: Glow; alpha: number }>();
   /** Los pintados en el fondo que ahora se mueven. */
   private readonly copies = new Set<number>();
   private readonly shown = new Map<number, { key: string; images: Phaser.GameObjects.Image[] }>();
@@ -39,6 +42,7 @@ export class FurnitureSprites {
     private readonly lighting: Lighting,
     private readonly ambient: Ambient,
     private readonly snowfall: Snowfall,
+    private readonly silhouettes: Silhouettes,
   ) {
     this.sync();
   }
@@ -51,8 +55,7 @@ export class FurnitureSprites {
       const before = this.shown.get(index);
       if (before?.key === key) return;
       before?.images.forEach((image) => { rest(this.scene, image); image.destroy(); });
-      this.shines.get(index)?.destroy();
-      this.shines.delete(index);
+      this.dull(index);
       this.shown.set(index, { key, images: f.hidden ? [] : this.draw(f, index) });
     });
     this.refresh();
@@ -88,24 +91,42 @@ export class FurnitureSprites {
       const isNew = this.session.furnitureReaction(index) === 'new' && this.isDiscovered(f);
       const shine = this.shines.get(index);
       if (isNew && !shine) {
-        const { w, h } = sizeOf(f);
-        const { air = 0 } = defOf(f, this.session.world.furnitureDefs);
-        this.shines.set(index, this.scene.add.image(f.x + w / 2 - 5, f.y - h + air + 7, 'atlas', 'efecto/brillo').setDepth(f.y + 1));
-      } else if (!isNew && shine) {
-        shine.destroy();
-        this.shines.delete(index);
-      }
+        const { key, air = 0 } = defOf(f, this.session.world.furnitureDefs);
+        const { w, h, painted } = this.silhouettes.of(picture(f));
+        // Sobre el mueble, no sobre lo que sube por el aire.
+        const body = { w, h, painted: (x: number, y: number) => y >= air && painted(x, y) };
+        this.shines.set(index, {
+          shine: new Shine(this.scene, key ? 'objeto' : 'mueble', body, f, f.y + 1),
+          ...(key && { halo: new Glow(this.scene, this.silhouettes) }),
+          alpha: 1,
+        });
+      } else if (!isNew) this.dull(index);
     });
   }
 
-  animate(time: number): void {
-    for (const shine of this.shines.values()) shine.setVisible(time % 1.2 < 0.6);
+  /** Deja de brillar. */
+  private dull(index: number): void {
+    const { shine, halo } = this.shines.get(index) ?? {};
+    shine?.destroy();
+    halo?.destroy();
+    this.shines.delete(index);
+  }
+
+  /** Solo brillan los de la zona en la que se está. */
+  animate(seconds: number, time: number): void {
+    for (const [index, { shine, halo, alpha }] of this.shines) {
+      const { x, y } = this.session.world.map.furniture[index];
+      const light = this.lighting.lightAt({ x, y: y - 1 }) * alpha;
+      shine.animate(time, light);
+      halo?.update(seconds, time, this.light(index), light * HALO);
+    }
   }
 
   /** Lo deja a medio ver, con su brillo. Su sombra no cambia. */
   fade(index: number, alpha: number): void {
     this.shown.get(index)?.images[0]?.setAlpha(alpha);
-    this.shines.get(index)?.setAlpha(alpha);
+    const shine = this.shines.get(index);
+    if (shine) shine.alpha = alpha;
   }
 
   /** Opacidad de los muebles de un tipo. Para las pruebas. */
@@ -176,8 +197,7 @@ export class FurnitureSprites {
 
   /** Dónde brilla, si tiene algo nuevo que decir. */
   shineAt(index: number): Point | undefined {
-    const shine = this.shines.get(index);
-    return shine && { x: shine.x, y: shine.y };
+    return this.shines.get(index)?.shine.places[0];
   }
 
   /** ¿Hay dibujo en ese punto, o casi? */

@@ -40,6 +40,11 @@ export class Lighting {
     thing.setTint(tint(zone?.dim ?? 0));
   }
 
+  /** Luz que hay en un punto: 1 donde se está, 0 en las demás zonas. */
+  lightAt(at: Point): number {
+    return 1 - (this.zones.get(this.world.zoneAt(at) ?? '')?.dim ?? 0);
+  }
+
   /** Fundido hacia la zona en la que está `at`. Con `Infinity`, de golpe. */
   update(at: Point, seconds: number): void {
     const here = this.world.roomAt(at)?.zone;

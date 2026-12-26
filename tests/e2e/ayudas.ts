@@ -19,6 +19,7 @@ interface Debug {
   bird(): { x: number; y: number } | null;
   fugitive(): { x: number; y: number } | null;
   facing(id: string): string | undefined;
+  mark(): { x: number; y: number } | null;
   lit(): boolean;
   hopping(id: string): boolean;
   heading(): { kind: string; id?: string } | null;

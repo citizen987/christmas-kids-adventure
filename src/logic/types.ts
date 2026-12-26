@@ -59,6 +59,8 @@ export interface FurnitureDef {
   perch?: number;
   /** Píxeles de su dibujo que son aire, por encima de él. */
   air?: number;
+  /** Hace avanzar la historia: mientras tenga algo nuevo, se señala como un objeto. */
+  key?: boolean;
   /** Solo se mira justo desde delante, aunque se tape: un espejo. */
   frontal?: boolean;
 }

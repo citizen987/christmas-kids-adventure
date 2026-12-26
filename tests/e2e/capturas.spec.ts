@@ -52,6 +52,11 @@ test('capturas', async ({ page }) => {
   await page.touchscreen.tap(roman.x, roman.y);
   await page.waitForTimeout(250);
   await foto(page, '40-tocar-a-alguien');
+  await en(page, 216, 290, 'down');
+  const suelo = await page.evaluate(() => window.__juego.screenOf({ x: 262, y: 312 })!);
+  await page.touchscreen.tap(suelo.x, suelo.y);
+  await page.waitForTimeout(200);
+  await foto(page, '42-tocar-el-suelo');
   await en(page, 250, 310, 'left');
   const reloj = await page.evaluate(() => window.__juego.screenOf(window.__juego.furniture('reloj')[0])!);
   await page.touchscreen.tap(reloj.x, reloj.y);

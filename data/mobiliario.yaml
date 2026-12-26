@@ -7,15 +7,16 @@
 #   resplandor: alumbra el suelo con la luz viva del fuego.
 #   suelta_nieve: al tocarlo se le cae la nieve, con ese sonido.
 #   de_frente: solo se mira justo desde delante, y no desde un lado.
+#   destaca: hace avanzar la historia. Hasta que se toca, lleva halo y chispas como un objeto.
 #   posadero: ahí se puede posar el pájaro del jardín, a esa altura del suelo.
-#   aire: píxeles de aire que lleva su dibujo por arriba, para pompas o vapor. El brillo se pone por debajo.
+#   aire: píxeles que lleva su dibujo por arriba para pompas o vapor. El brillo sale por debajo de ahí.
 alfombra_grande: {plano: suelo, alfombra: true}
 alfombra_comedor: {plano: suelo, alfombra: true}
 alfombra_oro: {plano: suelo, alfombra: true}
 alfombra_persa: {plano: suelo, alfombra: true}
 alfombra_juegos: {plano: suelo, alfombra: true}
 alfombrilla: {plano: suelo, alfombra: true}
-nota: {plano: suelo}
+nota: {plano: suelo, destaca: true}
 huellas: {plano: suelo}
 huellas_redondas: {plano: suelo}
 ramas: {plano: suelo}
@@ -57,7 +58,7 @@ estanteria: {base: [rect, 32, 12]}
 armario: {base: [rect, 32, 12]}
 aparador: {base: [rect, 32, 12]}
 vitrina: {base: [rect, 44, 12]}
-banera: {base: [rect, 48, 22], ritmo: 7, aire: 16}
+banera: {base: [rect, 48, 22], ritmo: 7, aire: 22}
 banera_vacia: {base: [rect, 48, 22]}
 chimenea: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
 chimenea_piedra: {base: [rect, 54, 14], ritmo: 5, resplandor: true, ambiente: fuego}
