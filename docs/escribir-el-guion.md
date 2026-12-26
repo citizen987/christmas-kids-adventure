@@ -176,6 +176,7 @@ muebles:
 | `oculto: true` | lo quita |
 | `mira: arriba` | hacia dónde mira un personaje si nadie le habla: `arriba`, `abajo`, `izquierda` o `derecha`. Sin decirlo, de frente |
 | `pasea: 20` | un personaje da paseos cortos alrededor de su sitio, como mucho a esos píxeles. Vuelve al acercarse el protagonista |
+| `al_tocarlo: {suena: ronquido, quieto: true}` | cómo responde un personaje al dedo mientras el protagonista va hacia él. `suena`: ese sonido en vez de su voz. `quieto`: no se vuelve a mirar, porque duerme o disimula. También puede ir fuera de `estados`, para siempre |
 | `dibujo: nombre` | le cambia el dibujo. En un mueble, otro tipo de `mobiliario.yaml` (ocupa lo que ese tipo); en un personaje, otra hoja de `assets/graficos/personaje/`, por ejemplo otra postura. Para quien acompaña, `acompanante_sentado` vale sea quien sea |
 
 - El cambio se ve al acabar el diálogo. Un personaje va andando si es cerca y no hay muros; si no, se desvanece y aparece allí.
@@ -238,7 +239,7 @@ Se escribe en castellano y se juega también en catalán y en inglés. Cada trad
 | Un idioma | Su nombre en `idiomas`, en `data/juego.yaml`, y su línea en cada traducción |
 | Una colección | Su nombre en `colecciones`, en `data/juego.yaml`, y `coleccion` en sus objetos |
 | Un objeto | Una entrada en `data/objetos.yaml` y su dibujo en `assets/scripts/efectos.mjs` |
-| Un personaje | Una entrada en `data/personajes.yaml`, con su [voz](sonido.md#las-voces), su dibujo y su frase de siempre |
+| Un personaje | Una entrada en `data/personajes.yaml`, con su [voz](sonido.md#las-voces) (o `al_tocarlo` con un sonido, si no habla), su dibujo y su frase de siempre |
 | Un mueble | Su tipo en `data/mobiliario.yaml`, su dibujo y colocarlo en la estancia |
 | Otro final | `final` en `data/juego.yaml`. En `imagen`, una lista de personajes o de sus posturas; con más de uno, sale una foto de grupo |
 | Una condición o un efecto nuevos | Una entrada en `src/logic/story/conditions.ts` o `effects.ts`, y su fila en esta guía |

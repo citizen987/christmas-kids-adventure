@@ -31,6 +31,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 - **Un toque, un sonido.** Se pueden sumar un premio y el papel del diálogo que se cierra; nada más.
 - **Sin errores que riñan.** No hay zumbidos: si algo no sirve, contesta un personaje.
 - **El mundo acompaña:** pasos y ambientes van por debajo de cualquier botón. Al hablar alguien, el ambiente se retira; en la pausa, se calla.
+- **Primero contesta lo que se toca y, al llegar, empieza el diálogo.** Son dos momentos, cada uno con su sonido.
 - **En silencio:** tocar el suelo, las puertas de dentro (son marcos, sin hoja) y lo que ocurre solo, como la pausa al cambiar de app.
 
 ## Cuándo suena cada uno
@@ -44,6 +45,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | `pausa` | La bola del árbol |
 | `campana` | Cambiar el volumen; suena ya con el nuevo |
 | `walkie` | Pedir una pista, y el aviso de que se puede pedir |
+| `toque` | Tocar un objeto o un mueble. Si suelta nieve, suena la nieve en su lugar |
 | `sacar`, `guardar` | Elegir o soltar un objeto del inventario |
 | `carta`, `pasar` | Empieza un diálogo o se abre la hoja del caso; se completa o pasa una frase |
 | `objeto`, `tesoro` | Se consigue un objeto o algo de una colección |
@@ -59,6 +61,7 @@ Guía de estilo y manual para añadir sonidos y música. Las recetas están en `
 | Puertas | `al_pasar: corona`, en `mobiliario.yaml` | Cascabeles de la corona en la puerta de casa y la de la cabaña |
 | Nieve que cae | `suelta_nieve: nevada`, en `mobiliario.yaml` | Árboles, setos y leñera, al tocarlos |
 | El pájaro | `pajaro: {se_posa: trino, se_va: aleteo}`, en `escenario.yaml` | El petirrojo del jardín |
+| Un personaje al tocarlo | `al_tocarlo: {suena: ladrido_zuco}`, en `personajes.yaml` o en un estado. Sin decirlo, saluda con su voz | Los perros, y el Pelusón cuando es un cojín |
 | Quien huye | `huye: {…, suena: correteo}`, en `personajes.yaml` | El Pelusón, al correr a la cabaña |
 | Frases | `- {suena: ladrido_zuco}`, antes de la frase, en `dice` | Ladridos, ronquidos, olfateo, la pelota, la galleta, el desagüe, el paquete del Pelusón y todos los muebles que contestan |
 
@@ -84,6 +87,7 @@ voz: {tono: sol4, timbre: 1.15, ritmo: 85}
 - Al pasar la frase, la voz calla. En la pausa, también.
 - Si la frase lleva `{suena: …}`, la voz espera un poco.
 - Zuco y Siro no tienen voz: sus frases llevan ladridos, ronquidos y demás.
+- Al tocar a alguien, balbucea `llamada`, en `voces`: «¡Hola!». Es solo sonido, igual en los tres idiomas. Si ya se está a su lado, la calla la primera frase.
 - El volumen y las vocales, comunes a todos, están en `voces`, en `sonidos.yaml`.
 
 ## La música

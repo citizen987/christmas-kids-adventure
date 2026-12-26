@@ -2,6 +2,8 @@
 # `cola: true`: la mueve cuando se acerca el protagonista. `pasea: 20`: da paseos cortos, como mucho a 20 píxeles.
 # `huye`: hasta que se entra donde está, espera fuera hecho una bola. Al ver al protagonista, corre a su sitio pasando por esos puntos.
 # Protagonistas: se elige uno; el otro es "acompanante" y se coloca en juego.yaml.
+# `al_tocarlo`: cómo responde mientras el protagonista va hacia él. Sin decirlo, se vuelve y saluda con su voz.
+#   `suena`: otro sonido en vez de su voz. `quieto: true`: no se vuelve, porque duerme o disimula.
 # voz: su balbuceo al hablar. Cómo se escribe: docs/sonido.md. Los perros no tienen: ladran en el guion.
 aleix: {nombre: Aleix, protagonista: true, voz: {tono: do5, timbre: 1.3, ritmo: 90}}
 nora: {nombre: Nora, protagonista: true, voz: {tono: re5, timbre: 1.4, ritmo: 80}}
@@ -63,6 +65,7 @@ zuco:
   nombre: Zuco
   cola: true
   lugar: [402, 467]
+  al_tocarlo: {suena: ladrido_zuco}
   estados:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [399, 269]
@@ -77,6 +80,7 @@ siro:
   nombre: Siro
   cola: true
   lugar: [424, 680]
+  al_tocarlo: {suena: ladrido_siro}
   estados:
     - si: [{marca: invitado}] # En la mesa.
       lugar: [439, 322]
@@ -84,6 +88,7 @@ siro:
       dibujo: siro_en_silla
     - si: [{no: {marca: siro_se_despierta}}]
       dibujo: siro_dormido
+      al_tocarlo: {suena: ronquido, quieto: true}
     - si: [{marca: siro_se_despierta}]
       lugar: [466, 728]
       dibujo: siro_con_pelota
@@ -104,3 +109,4 @@ peluson:
       dibujo: peluson_sentado
     - si: [{no: {saludado: peluson}}] # «Soy un cojín».
       dibujo: peluson_cojin
+      al_tocarlo: {suena: pito, quieto: true} # Un cojín con pito. Muy normal.

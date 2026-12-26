@@ -3,6 +3,8 @@ import * as Phaser from 'phaser';
 import { frames, url as atlasUrl } from 'virtual:atlas';
 import surroundingsUrl from '../../assets/graficos/alrededores.png';
 import backgroundUrl from '../../assets/graficos/escenario.png';
+import { sounds } from '../audio/sounds.ts';
+import { babble } from '../logic/sound/speech.ts';
 import type { Target } from '../logic/session.ts';
 import type { Facing, Point } from '../logic/types.ts';
 import type { Shot } from '../logic/view/camera.ts';
@@ -16,6 +18,7 @@ import { Dust } from './dust.ts';
 import { drawFence } from './fence.ts';
 import { Fugitive } from './fugitive.ts';
 import type { GameOptions } from './game.ts';
+import { Goal } from './goal.ts';
 import { FurnitureSprites } from './furniture.ts';
 import { ItemSprites } from './items.ts';
 import { Lens } from './lens.ts';
@@ -25,14 +28,14 @@ import { Snowfall } from './snowfall.ts';
 import { Soundscape } from './soundscape.ts';
 import { Robin } from './robin.ts';
 import { Sparks } from './sparks.ts';
-import { targetAt, touchables } from './targets.ts';
+import { BUBBLE, targetAt, touchables } from './targets.ts';
 import { Through } from './through.ts';
 import { listenTouches } from './touch.ts';
 
 /** Hasta esta distancia, un personaje que cambia de sitio va andando. */
 const WALK_MAX = 150;
-/** Lo que ocupa el bocadillo sobre la cabeza. */
-const BUBBLE = 16;
+/** Letras por segundo del saludo de quien se toca: más despacio que al hablar, que es una sola palabra. */
+const CALL_LETTERS = 18;
 
 export class WorldScene extends Phaser.Scene {
   private hero!: Actor;
@@ -53,7 +56,7 @@ export class WorldScene extends Phaser.Scene {
   fugitives: Fugitive[] = [];
   sparks!: Sparks;
   beacon!: Beacon;
-  private marker!: Phaser.GameObjects.Image;
+  private goal!: Goal;
   private clock = 0;
   /** Con quien, o con lo que, se está hablando. */
   private company?: Box;
@@ -100,7 +103,7 @@ export class WorldScene extends Phaser.Scene {
     this.beacon = new Beacon(this, session);
     this.robin = new Robin(this, session);
     this.fugitives = session.world.map.characters.filter((c) => c.flees && !c.hidden).map((c) => new Fugitive(this, session, c, this.dust, this.lighting));
-    this.marker = this.add.image(0, 0, 'atlas', 'efecto/marca').setDepth(0).setVisible(false);
+    this.goal = new Goal(this, session, this.actors);
     this.lens = new Lens(this, { w: session.world.width, h: session.world.height }, (surroundings.height - session.world.height) / 2, onFar);
     const release = listenTouches(parent, {
       onTap: (at) => { if (!frozen()) this.tap(at); },
@@ -129,14 +132,24 @@ export class WorldScene extends Phaser.Scene {
     const point = lens.worldAt(finger);
     // Desde lejos todo es pequeño para el dedo: se va hasta allí y ya se tocará de cerca.
     const target: Target = lens.far ? { kind: 'floor', ...point } : targetAt(point, lens.zoom, { session, actors, furniture, using: using() });
+    if (target.kind === 'floor' && !lens.far && !session.moving && this.hero.covers(point)) return this.respond(session.state.hero, this.hero);
     const at = session.tap(target);
+    if (target.kind === 'character') this.respond(target.id, actors.get(target.id)!);
+    if (target.kind === 'item') this.items.bounce(target.id);
     const touched = target.kind === 'furniture' ? target.index : target.kind === 'floor' && !lens.far ? furniture.drawnAt(point) : undefined;
     if (touched !== undefined) furniture.bounce(touched);
     if (!lens.far) this.robin.startle(point, lens.zoom, touched === undefined ? undefined : session.world.map.furniture[touched]);
     lens.comeBack();
-    this.tweens.killTweensOf(this.marker);
-    this.marker.setPosition(at.x, at.y).setVisible(true).setAlpha(1).setScale(1);
-    this.tweens.add({ targets: this.marker, alpha: 0, scale: 0.5, duration: 600 });
+    this.goal.set(at);
+  }
+
+  /** Quien se ha tocado contesta al momento, aunque el protagonista aún esté lejos: un saltito y su voz o su sonido. */
+  private respond(id: string, actor: Actor): void {
+    actor.hop();
+    const { voices, speech } = this.options.session.game.content.sounds;
+    const sound = actor.home.touched?.sound;
+    if (sound) sounds.playWorld(sound);
+    else if (voices[id]) sounds.speak(id, babble(speech.call, voices[id], CALL_LETTERS));
   }
 
   update(_time: number, delta: number): void {
@@ -178,8 +191,10 @@ export class WorldScene extends Phaser.Scene {
       const other = event.id && this.actors.get(event.id);
       if (!other) continue;
       other.attend(this.hero.sprite);
-      this.company = other.box(BUBBLE);
+      this.company = other.box(BUBBLE.height);
     }
+    const { heading } = session;
+    for (const [id, actor] of this.actors) actor.called = heading?.kind === 'character' && heading.id === id;
     for (const actor of this.actors.values()) this.walk(actor, actor.live(seconds, this.hero.sprite));
     if (events.length) {
       this.furniture.refresh();
@@ -198,12 +213,14 @@ export class WorldScene extends Phaser.Scene {
 
   /** Lo que sigue en marcha aunque alguien esté hablando. */
   private breathe(seconds: number): void {
-    const { talks } = this.options.session.state;
+    const { state: { talks }, heading } = this.options.session;
     const bob = Math.round(Math.sin(this.clock * 4));
     for (const [id, bubble] of this.bubbles) {
       const { sprite, tall, visible } = this.actors.get(id)!;
-      bubble.setVisible(visible && !talks[id]).setPosition(sprite.x, sprite.y - tall - 7 + bob);
+      const chosen = heading?.kind === 'character' && heading.id === id;
+      bubble.setVisible(visible && (chosen || !talks[id])).setFrame(chosen ? 'efecto/globo_elegido' : 'efecto/globo').setPosition(sprite.x, sprite.y - tall - BUBBLE.above + bob);
     }
+    this.goal.update(this.clock);
     this.furniture.animate(this.clock);
     this.through.update(seconds, this.hero);
     this.items.animate(this.clock);
@@ -244,6 +261,12 @@ export class WorldScene extends Phaser.Scene {
   /** Hacia dónde mira alguien. */
   facingOf(id: string): Facing | undefined {
     return this.actors.get(id)?.facing;
+  }
+
+  /** ¿Está dando un saltito? */
+  hopping(id: string): boolean {
+    const sprite = (this.actors.get(id) ?? this.hero).sprite;
+    return sprite.scaleY !== 1;
   }
 
   /** Lo que la cámara tiene que enseñar: el protagonista y, si habla con alguien, los dos. */

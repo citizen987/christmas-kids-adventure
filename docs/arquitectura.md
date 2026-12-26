@@ -42,7 +42,8 @@ Tres reglas mantienen las piezas separadas:
 | | `soundscape` | Pasos, puertas y ambientes |
 | | `ambient` | Lo que se mueve solo: fuego, velas, vapor, luces, agua |
 | | `snow`, `breath` | Nieve y vaho, solo en las zonas al aire libre |
-| | `hop`, `dust`, `snowfall` | Saltito del mueble que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
+| | `goal` | Adónde va el protagonista: aro en lo que se ha tocado o marca en el suelo |
+| | `hop`, `dust`, `snowfall` | Saltito de lo que se toca; polvo o nieve a los pies de quien anda; nieve que se desprende de los árboles |
 | | `beacon`, `sparks` | Estrella en la puerta a la que ir; ola de estrellas sobre lo que se puede tocar |
 | | `fence`, `through` | La valla, pieza a pieza; transparentar lo que tapa al protagonista |
 | | `robin` | El petirrojo del jardín, en pantalla |
@@ -70,7 +71,7 @@ Tres reglas mantienen las piezas separadas:
 
 1. `engine/touch.ts` pasa los dedos a `Gestures`, que distingue tocar, mantener, arrastrar y pellizcar. Los dos últimos mueven `Camera` y ahí acaban; mantener enciende las estrellas de `engine/sparks.ts`.
 2. Si es un toque, `engine/targets.ts` decide qué hay debajo: personaje, objeto, mueble que responda o suelo, y si se está usando algo del inventario.
-3. `Session.tap()` calcula el camino.
+3. `Session.tap()` calcula el camino. Lo tocado contesta ya (`respond` en `scene`, `bounce` en muebles y objetos) y `Session.heading` dice qué es hasta que se llega: de ahí salen el aro, el bocadillo dorado y la mirada.
 4. En cada fotograma, `Session.update()` mueve al protagonista. Al llegar, al entrar en una estancia o al completar una colección, pregunta a `Story` qué escena toca y aplica sus efectos.
 5. Devuelve eventos: `room`, `arrived`, `scene`, `gained`, `lost`, `used`, `changed`, `finished`.
 6. `app/play.ts` actualiza la interfaz y guarda. Los avisos y el final esperan a que acaben los diálogos.
@@ -127,7 +128,7 @@ Los muebles que pueden moverse o desaparecer no se pintan en el fondo: los dibuj
 
 - **Datos** (`npm run datos`): nombres que no existen, frases largas, escenas que no saldrían nunca, objetos imposibles de conseguir.
 - **Lógica** (`tests/unit/`): escenario, partida, guion y guardado. El sistema de escenas se prueba con un guion inventado, así que reescribir los diálogos no rompe tests.
-- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `ambiente`, `encuadre`, `gestos`, `sonido`, `instalada` y `completa`, que juega la partida entera solo con toques. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
+- **Móvil** (`tests/e2e/`): Chrome sin ventana, en vertical y horizontal, sobre la versión compilada. Un archivo por tema: `pantallas`, `tamanos`, `puzles`, `toques`, `ambiente`, `encuadre`, `gestos`, `sonido`, `instalada` y `completa`, que juega la partida entera solo con toques. Lo común está en `ayudas.ts`: `continuar` empieza una prueba en cualquier punto de la historia.
 - **Historia** (`historia.test.ts` y `jugador.ts`): partidas al azar, siempre las mismas, hasta que todas las escenas han salido. Usan la sesión real, caminando.
 - Con `?debug` en la dirección, `window.__juego` deja leer el estado y lo último que ha sonado. No permite cambiarlo. Con `?debug=4` se camina cuatro veces más rápido, para las pruebas.
 

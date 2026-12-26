@@ -14,7 +14,9 @@ export interface RoomDef { id: string; zone: string; shapes: Shape[] }
 /** Trozo del escenario que se ilumina a la vez. Lleva el nombre de una de sus estancias. */
 export interface ZoneDef { id: string; rects: Rect[]; /** Al aire libre: nieva y se ve el aliento. */ open?: boolean; /** Lo que se oye en toda ella. */ ambience?: string }
 /** Cómo queda algo mientras se cumpla `when`. Lo que no dice, sigue como estaba. */
-export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing; roams?: number }
+export interface ThingState extends Partial<Point> { when: Clause[]; look?: string; hidden?: boolean; facing?: Facing; roams?: number; touched?: Touched }
+/** Cómo responde un personaje al tocarlo, antes de que se llegue hasta él. */
+export interface Touched { /** En vez de su voz. */ sound?: string; /** No se vuelve a mirar: duerme o disimula. */ still?: boolean }
 /** Algo colocado en el escenario. Vale el primer estado que se cumpla y, si no hay ninguno, lo de fuera. */
 export interface Thing extends Point {
   /** Dibujo, si no es el que le toca por su nombre. */
@@ -24,6 +26,7 @@ export interface Thing extends Point {
   facing?: Facing;
   /** Pasea alrededor de su sitio, como mucho a estos píxeles. */
   roams?: number;
+  touched?: Touched;
   states?: ThingState[];
 }
 /** Hasta que se entra donde está, espera en `from` y, al ver al protagonista, corre a su sitio pasando por `path`. */

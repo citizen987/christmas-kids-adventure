@@ -211,6 +211,13 @@ sonidos:
       - {con: interferencia, en: [0, 35, 70]}
       - {con: cristal, nota: la5, en: 95, fuerza: 0.5}
 
+  toque: # Al tocar un mueble o un objeto: un golpecito con los nudillos.
+    volumen: 0.2
+    variacion: 6
+    notas:
+      - {con: madera, nota: re5, fuerza: 0.8}
+      - {con: gota, nota: sol5, en: 20, fuerza: 0.25}
+
   # — Inventario: sacar sube y guardar baja —
   sacar:
     volumen: 0.28
@@ -365,7 +372,7 @@ sonidos:
   bocado: # Una galleta entera, de una vez.
     volumen: 0.3
     notas: [{con: crujido, en: [0, 18, 40]}, {con: crujido, en: [170, 195, 330, 350], fuerza: 0.5}, {con: gota, nota: sol4, en: 520, fuerza: 0.6}]
-  pito: # La pelota de Siro al apretarla.
+  pito: # La pelota de Siro al apretarla, y el Pelusón cuando es un cojín.
     volumen: 0.25
     variacion: 4
     notas: [{con: goma, nota: la5}, {con: goma, nota: do6, en: 170, fuerza: 0.8}]
@@ -486,6 +493,7 @@ pisadas:
 voces:
   volumen: 0.11
   silaba: 105 # Lo que dura cada una.
+  llamada: ¡Hola! # Lo que balbucea cada uno cuando se le toca. No se lee: solo cuentan las vocales y el signo.
   vocales: # Los tres tonos, en hercios, que hacen que suene a esa letra.
     a: [800, 1250, 2600]
     e: [480, 1900, 2600]

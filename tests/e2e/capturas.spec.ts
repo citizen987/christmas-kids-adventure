@@ -47,6 +47,11 @@ test('capturas', async ({ page }) => {
   await expect(page.getByTestId('dialog')).toContainText('Guay');
   await expect(page.locator('.escribiendo')).toHaveCount(0);
   await foto(page, '20-nota');
+  await en(page, 236, 310, 'left');
+  const roman = await page.evaluate(() => window.__juego.screenOf({ x: 150, y: 258 })!);
+  await page.touchscreen.tap(roman.x, roman.y);
+  await page.waitForTimeout(250);
+  await foto(page, '40-tocar-a-alguien');
   await en(page, 376, 434, 'right');
   const elisa = await page.evaluate(() => window.__juego.screenOf({ x: 394, y: 416 })!);
   await page.touchscreen.tap(elisa.x, elisa.y);

@@ -18,6 +18,9 @@ export function touchables({ session, actors, furniture }: Touchables): (() => P
   ];
 }
 
+/** Centro del bocadillo respecto a la cabeza, y lo que mide. */
+export const BUBBLE = { above: 7, height: 16 };
+
 /** Lo más cercano al dedo gana, y personajes y objetos van antes que muebles. `zoom`: píxeles CSS por píxel del escenario. */
 export function targetAt({ x, y }: Point, zoom: number, { session, actors, furniture, using }: Touchables): Target {
   const min = MIN_TOUCH / zoom / 2;
@@ -36,6 +39,8 @@ export function targetAt({ x, y }: Point, zoom: number, { session, actors, furni
     if (!visible) continue;
     // Quien pasea también vale donde estaba hace un momento, que es adonde va a volver.
     for (const at of home.roams ? [sprite, home] : [sprite]) consider(at.x, at.y - tall / 2, tall, { kind: 'character', id, using });
+    // El bocadillo también es él.
+    if (!session.state.talks[id]) consider(sprite.x, sprite.y - tall - BUBBLE.above, BUBBLE.height, { kind: 'character', id, using });
   }
   for (const item of session.itemsInSight) consider(item.x, item.y - 8, 16, { kind: 'item', id: item.id, using });
   if (best.kind !== 'floor') return best;

@@ -51,9 +51,9 @@ function readPitch(node: Node, scale: string[], octaves = OCTAVES, text = node.t
 const hertz = (name: string, octave: number) => 440 * 2 ** ((SEMITONES[name] - 9) / 12 + octave - 4);
 
 function readSpeech(node: Node): SpeechData {
-  const s = node.fields(['volumen', 'silaba', 'vocales']);
+  const s = node.fields(['volumen', 'silaba', 'llamada', 'vocales']);
   const vowels = s.vocales.fields([...VOWELS]);
-  return { volume: positive(s.volumen, 1), length: ms(s.silaba), vowels: Object.fromEntries(VOWELS.map((v) => [v, vowels[v].numbers(3)])) as SpeechData['vowels'] };
+  return { volume: positive(s.volumen, 1), length: ms(s.silaba), call: s.llamada.text(), vowels: Object.fromEntries(VOWELS.map((v) => [v, vowels[v].numbers(3)])) as SpeechData['vowels'] };
 }
 
 const readScale = (file: Node) => file.fields().escala.list().map((n) => n.one(Object.keys(SEMITONES), 'la nota'));

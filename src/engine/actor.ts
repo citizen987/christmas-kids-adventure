@@ -1,11 +1,12 @@
 /** Un personaje en pantalla: dibujo, sombra, pasos, respiración, gestos al hablar, paseos y cambios de sitio. */
 import type * as Phaser from 'phaser';
 import { frames } from 'virtual:atlas';
-import { facingFor } from '../logic/session.ts';
+import { facingFor, follow } from '../logic/session.ts';
 import type { Facing, Placement, Point } from '../logic/types.ts';
 import type { Box } from '../logic/view/framing.ts';
 import { Stroll } from '../logic/world/stroll.ts';
 import { calm } from '../motion.ts';
+import { hop } from './hop.ts';
 
 const STEP_SECONDS = 0.14;
 const WALK_SPEED = 80;
@@ -27,6 +28,8 @@ const HAPPY = 60;
 const COMPANY = 85;
 /** Aire que se deja alrededor al encuadrarlo. */
 const AIR = 5;
+/** Media anchura del cuerpo. */
+const HALF = 9;
 
 export class Actor {
   readonly sprite: Phaser.GameObjects.Sprite;
@@ -42,6 +45,8 @@ export class Actor {
   home: Placement;
   /** Está vuelto hacia el protagonista, tras hablar con él. */
   private attending = false;
+  /** Se le ha tocado y espera a que llegue el protagonista. */
+  private waiting = false;
   private happy = false;
   private stroll?: Stroll;
   private strolling = false;
@@ -49,7 +54,7 @@ export class Actor {
   private discovered: boolean;
 
   /** `known`: ¿se ha estado ya donde está? Si no, no se enseña. `clear`: ¿puede pasear de un punto a otro? */
-  constructor(scene: Phaser.Scene, at: Placement, public facing: Facing, known = true, private readonly clear: (from: Point, to: Point) => boolean = () => false) {
+  constructor(private readonly scene: Phaser.Scene, at: Placement, public facing: Facing, known = true, private readonly clear: (from: Point, to: Point) => boolean = () => false) {
     this.discovered = known;
     this.look = at.look ?? at.id;
     this.home = at;
@@ -95,6 +100,24 @@ export class Actor {
     this.attending = true;
   }
 
+  /** Responde al dedo: da un saltito. */
+  hop(): void {
+    hop(this.scene, this.sprite);
+  }
+
+  /** ¿Va hacia él el protagonista? Mientras tanto lo espera, siguiéndolo con la mirada. */
+  set called(called: boolean) {
+    if (called === this.waiting) return;
+    this.waiting = called;
+    // Si ha llegado, ya hablan; si se ha ido a otra parte, vuelve a lo suyo.
+    if (!called && !this.attending) this.settle();
+  }
+
+  /** ¿Está sobre él ese punto? */
+  covers({ x, y }: Point): boolean {
+    return Math.abs(x - this.sprite.x) <= HALF && y <= this.sprite.y && y >= this.sprite.y - this.tall;
+  }
+
   /** Vuelve a mirar hacia donde solía. */
   private settle(): void {
     this.facing = this.home.facing ?? 'down';
@@ -106,10 +129,17 @@ export class Actor {
     if (this.next) return this.advance(seconds);
     this.brighten(seconds);
     const gap = Math.hypot(hero.x - this.sprite.x, hero.y - this.sprite.y);
-    this.happy = !!this.home.wags && gap < HAPPY;
+    this.happy = !!this.home.wags && (this.waiting || gap < HAPPY);
     if (this.attending && gap > GONE) this.settle();
+    const walks = this.wander(seconds, this.attending || this.waiting || gap < COMPANY);
+    if (this.waiting && !walks && !this.home.touched?.still) this.facing = follow(this.facing, hero.x - this.sprite.x, hero.y - this.sprite.y);
+    return walks;
+  }
+
+  /** Pasea, si es de los que pasean. Con compañía vuelve a su sitio. Devuelve si va andando. */
+  private wander(seconds: number, company: boolean): boolean {
     if (!this.stroll || calm.matches || !this.visible) return false;
-    const by = this.stroll.update(seconds, this.attending || gap < COMPANY);
+    const by = this.stroll.update(seconds, company);
     if (by) {
       this.place(this.stroll.at);
       this.facing = facingFor(by.x, by.y);

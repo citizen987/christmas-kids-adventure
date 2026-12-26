@@ -9,7 +9,7 @@ import { compileMusic } from './music.ts';
 import { readSources, type Sources } from './read.ts';
 import { SoundReader } from './sounds.ts';
 import { compileStory } from './story.ts';
-import { ThingReader, readFlight } from './things.ts';
+import { ThingReader, readFlight, readTouched } from './things.ts';
 import { compileTranslations } from './translations.ts';
 
 /** `{menu: {new: "…"}}` → `{"menu.new": "…"}` */
@@ -30,17 +30,17 @@ export function compile(sources: Sources = readSources()): Content {
   const game = file('juego.yaml').fields(['idiomas', 'portada', 'inicio', 'acompanante', 'colecciones', 'capitulos', 'final']);
 
   const heroes: string[] = [];
-  const things = new ThingReader();
+  const sounds = new SoundReader(file('sonidos.yaml'));
+  const things = new ThingReader(sounds);
   const companion = Array.isArray(game.acompanante.value) ? { lugar: game.acompanante, estados: game.estados } : game.acompanante.fields(['lugar', 'estados']);
   const placedCharacters: Content['map']['characters'] = [{ id: COMPANION, ...things.read(companion.lugar, companion.estados) }];
-  const sounds = new SoundReader(file('sonidos.yaml'));
   const people = file('personajes.yaml').fields();
   for (const [id, node] of Object.entries(people)) {
-    const c = node.fields(['nombre', 'lugar', 'protagonista', 'voz', 'cola', 'huye', 'estados']);
+    const c = node.fields(['nombre', 'lugar', 'protagonista', 'voz', 'cola', 'huye', 'al_tocarlo', 'estados']);
     texts[`char.${id}`] = c.nombre.text();
     if (!c.voz.missing) sounds.voice(id, c.voz);
     if (c.protagonista.flag()) heroes.push(id);
-    else placedCharacters.push({ id, ...(c.cola.flag() && { wags: true }), ...(!c.huye.missing && { flees: readFlight(c.huye, sounds) }), ...things.read(c.lugar, c.estados) });
+    else placedCharacters.push({ id, ...(c.cola.flag() && { wags: true }), ...(!c.huye.missing && { flees: readFlight(c.huye, sounds) }), ...(!c.al_tocarlo.missing && { touched: readTouched(c.al_tocarlo, sounds) }), ...things.read(c.lugar, c.estados) });
   }
   if (heroes.length !== 2) file('personajes.yaml').fail(`hacen falta dos protagonistas y hay ${heroes.length}`);
   const characters = Object.keys(people);

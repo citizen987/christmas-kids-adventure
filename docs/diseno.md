@@ -61,7 +61,20 @@ Son 13 estancias, inspiradas en un dibujo de la persona responsable. Todo se ve 
 - **Dejar el dedo quieto medio segundo:** una ola de estrellas señala lo que se puede tocar en las zonas ya visitadas: personas, objetos y muebles que contestan. No hace andar. No depende del objeto elegido, para no chivar la solución de un puzle.
 - **Pistas de los gestos:** la primera vez que se juega en un móvil, una etiqueta con una manopla enseña a arrastrar, pellizcar y dejar el dedo quieto. De una en una, solo cuando no hay nada más que leer ni avisa el walkie-talkie. Cada una se va al hacer el gesto o a los nueve segundos, y no vuelve. Lo que ya se ha descubierto no se enseña.
 - Tocar el suelo: caminar. Si se toca un muro o un mueble, se va al punto accesible más cercano, sin dar grandes rodeos.
-- Tocar un personaje u objeto: acercarse y hablar o recoger.
+- Tocar un personaje u objeto: acercarse y hablar o recoger. El bocadillo de un personaje y el brillo de un mueble también cuentan como él.
+- **Lo que se toca contesta al momento,** sin esperar a que llegue el protagonista:
+
+| Se toca | Al momento | Hasta llegar |
+|---|---|---|
+| Una persona | Saltito, y saluda con su voz | Aro dorado a sus pies, bocadillo dorado, y sigue al protagonista con la mirada |
+| Un perro | Saltito y ladrido; dormido, ronquido | Lo mismo. Si paseaba, vuelve a su sitio y espera |
+| El Pelusón hecho cojín | Saltito y pito, como un cojín con pito | Aro y bocadillo. No se vuelve: disimula |
+| Un objeto | Saltito y golpecito | Aro dorado |
+| Un mueble | Saltito y golpecito; los árboles sueltan nieve. Cuadros, ventanas, puertas y lo del suelo que contesta crecen un poco | Marca en el suelo adonde va |
+| El suelo | Marca | La marca, hasta llegar |
+| Uno mismo, estando parado | Saltito y saludo, sin andar | — |
+
+- Con «menos movimiento» no hay saltitos ni late el aro, pero se ven el aro, el bocadillo y la mirada, y se oye el sonido.
 - Tocar un mueble que tenga algo que decir: acercarse y mirarlo. Cuenta el dibujo, no sus esquinas vacías. Si hay dos muy juntos, contesta el que está bajo el dedo. Los demás muebles son parte del paisaje.
 - **Usar un objeto:** tocarlo en el inventario (se resalta y se lee qué es) y después tocar a alguien o algo. Se suelta tocándolo otra vez. Si no sirve, hay una respuesta graciosa y no se pierde.
 - **Botón Atrás del móvil:** hace lo mismo que el botón de volver de cada pantalla. Jugando, abre la pausa; en la pausa, reanuda. Solo sale del juego desde el menú.
@@ -123,7 +136,7 @@ Pixel art propio, sin cuadrícula, en vista cenital inclinada. Casa de madera, c
 - **Tras hablar,** cada uno se queda vuelto hacia el protagonista y, cuando este se va, mira otra vez de frente.
 - **Sorpresas del jardín:** un petirrojo se posa de vez en cuando cerca del protagonista y se va si se le acercan o se le toca. Árboles y setos sueltan nieve al tocarlos. Son un regalo: no dan pistas ni hacen falta para nada. Con «menos movimiento», nada de esto.
 - **El Pelusón huye:** hasta que se entra en la cabaña, espera junto a su puerta hecho una bola que parece un arbusto. Al ver al protagonista rueda adentro, siempre de espaldas: se ve algo verde, no quién es. Dentro se hace pasar por cojín y a ratos abre un ojo, hasta que se habla con él. Aparte de esto no se asoma nunca. Con «menos movimiento», solo queda el cojín.
-- **Todo responde:** el mueble que se toca da un saltito, tenga o no algo que decir; los altos solo se estiran. Al andar se levanta polvo dentro de casa y nieve fuera. Lo que se consigue asoma sobre la cabeza del protagonista y vuela a su hueco o a su cartelito, cuando acaba el diálogo. En el final cae confeti unos segundos. No se dejan huellas: las únicas son las del Pelusón, que son una pista. Con «menos movimiento», nada de esto.
+- **Todo responde:** personas, objetos y muebles dan un saltito al tocarlos, tengan o no algo que decir; los altos solo se estiran (ver [Controles](#controles)). Al andar se levanta polvo dentro de casa y nieve fuera. Lo que se consigue asoma sobre la cabeza del protagonista y vuela a su hueco o a su cartelito, cuando acaba el diálogo. En el final cae confeti unos segundos. No se dejan huellas: las únicas son las del Pelusón, que son una pista. Con «menos movimiento», nada de esto.
 - El suelo tiene poco contraste para que destaquen muebles y personajes.
 
 Cada personaje tiene su cuerpo y su cara: Román, corpulento, calvo, con barba gris y gafas oscuras; Elisa, melena corta granate, gafas claras y delantal; Damián, alto, pelo corto y barba cerrada negros; Livia, media melena castaña con flequillo y gafas claras; Sira, melena larga y lisa y gafas negras; Bruno, ancho, cabeza rapada, barba corta y gafas finas; Aleix, flequillo castaño claro; Nora, melena ondulada con lazo, de la estatura de Aleix.

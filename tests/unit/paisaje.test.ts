@@ -48,7 +48,7 @@ describe('lo que se oye', () => {
   it('no sobra ningún sonido', () => {
     const { story, steps, sounds, map, furniture: defs } = game.content;
     const used = new Set<string | undefined>([
-      ...CUES, ...Object.values(steps), ...map.zones.map((z) => z.ambience), ...Object.values(defs).flatMap((d) => [d.ambience, d.passing, d.sheds]), ...Object.values(map.bird), ...map.characters.map((c) => c.flees?.sound),
+      ...CUES, ...Object.values(steps), ...map.zones.map((z) => z.ambience), ...Object.values(defs).flatMap((d) => [d.ambience, d.passing, d.sheds]), ...Object.values(map.bird), ...map.characters.flatMap((c) => [c.flees?.sound, c.touched?.sound, ...(c.states ?? []).map((s) => s.touched?.sound)]),
       ...story.scenes.flatMap((s) => s.lines.map((l) => l.sound)),
     ]);
     expect(Object.keys(sounds.sounds).filter((id) => !used.has(id))).toEqual([]);

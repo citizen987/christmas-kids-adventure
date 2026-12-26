@@ -7,7 +7,7 @@ Todo el contenido del juego, separado del código. Está en YAML, que admite com
 | `juego.yaml` | Idiomas, portada, punto de inicio, colecciones, orden de los capítulos y final |
 | `guion/` | Un archivo por capítulo: diálogos, condiciones y efectos. [Guía para escribirlo](../docs/escribir-el-guion.md) |
 | `caso.yaml` | La hoja del detective: [qué se sabe de cada regalo](../docs/escribir-el-guion.md#la-hoja-del-caso) |
-| `personajes.yaml` | Nombre, [voz](../docs/sonido.md#las-voces), lugar y [estados](../docs/escribir-el-guion.md#que-las-cosas-cambien) de cada uno, cuáles son protagonistas, quién mueve la cola y quién [corre a esconderse](../docs/escribir-el-guion.md#quien-corre-a-esconderse) |
+| `personajes.yaml` | Nombre, [voz](../docs/sonido.md#las-voces), lugar y [estados](../docs/escribir-el-guion.md#que-las-cosas-cambien) de cada uno, cuáles son protagonistas, quién mueve la cola, cómo responde al tocarlo y quién [corre a esconderse](../docs/escribir-el-guion.md#quien-corre-a-esconderse) |
 | `objetos.yaml` | Nombre, descripción, lugar, estados y colección de lo que se puede coger |
 | `estancias/` | Un archivo por estancia: nombre, forma, luz, suelo y muebles |
 | `escenario.yaml` | Lo común a todas: tamaño, muros, vallas, camino, piscina, bosque y lo que canta el pájaro |

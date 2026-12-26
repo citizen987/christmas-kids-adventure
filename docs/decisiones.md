@@ -199,3 +199,11 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Alternativas:** agrandar el jardín por abajo (no arregla el móvil tumbado, donde pasaba en toda la casa); poner la carta arriba cuando moleste (cambia de sitio y tapa otras cosas); centrar siempre en la pantalla entera pasando del borde (tumbado, el centro también queda bajo la carta).
 **Arriba no hace falta:** el cartel y la bola solo ocupan las esquinas.
 **Coste:** la vista se desliza un poco al abrir y cerrar cada conversación. Con «menos movimiento» cambia de golpe.
+
+## 31. Lo que se toca contesta antes de llegar
+
+**Por qué:** los muebles daban un saltito, pero las personas y los objetos no hacían nada hasta que llegaba el protagonista. Un niño pensaba que no había acertado y volvía a tocar.
+**Qué hacen otros:** en las aventuras infantiles de Humongous (Pajama Sam, Putt-Putt) [todo lo que se toca hace algo](https://www.vice.com/en/article/from-putt-putt-to-freddi-fishhow-humongous-entertainment-made-edutainment-fun). Las guías piden [respuesta inmediata con imagen y sonido](https://developers.google.com/building-for-kids/designing-engaging-apps) para niños, [más de una señal a la vez](https://www.gamedeveloper.com/mobile/designing-better-controls-for-the-touchscreen-experience) porque una pantalla no se nota en el dedo, y [que se distinga con qué se puede interactuar](https://gameaccessibilityguidelines.com/give-a-clear-indication-that-interactive-elements-are-interactive/). Se consultaron por resúmenes de buscador, no enteras.
+**Cómo:** tres señales a la vez (saltito, sonido y aro) y una que dura hasta llegar. Cada personaje responde a su manera sin escribir frases: la voz ya la tenía. El salto mueve el punto de apoyo del dibujo y no su posición, así que no estorba a quien anda.
+**Alternativas:** un contorno brillante (con el pixel art pequeño se come la cara); que el personaje venga hacia el protagonista (rompe los puzles de quien no se mueve, como Zuco); abrir el diálogo desde lejos (el protagonista dejaría de andar y no se verían los dos).
+**Coste:** un sonido más por toque. Las puertas de dentro siguen sin sonar.

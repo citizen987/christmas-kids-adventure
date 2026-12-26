@@ -105,7 +105,16 @@ export const efectos = () => ({
   /** Estrella que señala por dónde ir. */
   guia: plano(17, 16, (c) => c.sprite(2, 2, ['......#......', '.....##+.....', '.....##+.....', '#######++++++', '.######+++++.', '..#####++++..', '...####+++...', '..#####++++..', '..###...+++..', '.##.......++.'], { '#': '#ffe98a', '+': '#f2b632' })),
   marca: plano(16, 10, (c) => c.ellipse(7.5, 4.5, 6, 3.5, P.oro).ellipse(7.5, 4.5, 4, 2, P.blanco)),
-  globo: plano(13, 13, (c) => c.round(1, 1, 11, 8, P.blanco).rect(5, 9, 3, 1, P.blanco).px(6, 10, P.blanco).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo)),
+  /** Bocadillo de quien no se ha saludado, y dorado, el de quien se acaba de tocar. */
+  ...Object.fromEntries([['globo', P.blanco], ['globo_elegido', '#ffd75e']].map(([nombre, papel]) => [nombre,
+    plano(13, 13, (c) => c.round(1, 1, 11, 8, papel).rect(5, 9, 3, 1, papel).px(6, 10, papel).rect(3, 4, 2, 2, P.rojo).rect(6, 4, 1, 2, P.rojo).rect(8, 4, 2, 2, P.rojo))])),
+  /** Aro en el suelo, alrededor de quien se ha tocado: cerrado y abierto. */
+  ...Object.fromEntries([[12, 5.5], [14, 6.5]].map(([rx, ry], i) => [`aro_${i + 1}`, plano(33, 18, (c) => {
+    for (let y = 0; y < 18; y++) for (let x = 0; x < 33; x++) {
+      const [dx, dy] = [x - 16, y - 8.5];
+      if (Math.hypot(dx / rx, dy / ry) <= 1 && Math.hypot(dx / (rx - 2.2), dy / (ry - 1.8)) > 1) c.px(x, y, dx + dy < 0 ? '#ffe98a' : '#f2b632');
+    }
+  })])),
   /** Estrella que señala lo que se puede tocar, en tres tamaños. */
   ...Object.fromEntries([3, 6, 8].map((r, i) => [`destello_${i + 1}`, plano(r * 2 + 3, r * 2 + 3, (c) => {
     const m = r + 1;

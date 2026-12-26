@@ -65,6 +65,11 @@ export class Session {
     return this.path.length > 0;
   }
 
+  /** Lo que se ha tocado, mientras se va hacia ello. */
+  get heading(): Target | undefined {
+    return this.moving && this.goal ? this.goal : undefined;
+  }
+
   get itemsInWorld(): Placement[] {
     return this.world.map.items.filter((i) => !i.hidden && !this.state.taken.includes(i.id));
   }
@@ -299,6 +304,18 @@ export class Session {
     this.state.finished = true;
     events.push({ type: 'finished' });
   }
+}
+
+/** Lo que tiene que ganar un lado al otro para girarse. Sin este margen, quien mira a alguien que llega en diagonal no pararía de girar. */
+const CLEARLY = 1.25;
+
+/** Como `facingFor`, para quien ya mira hacia `current` y sigue a alguien con la vista. */
+export function follow(current: Facing, dx: number, dy: number): Facing {
+  const next = facingFor(dx, dy);
+  const [across, along] = [Math.abs(dx), Math.abs(dy)];
+  const sideways = current === 'left' || current === 'right';
+  const stays = (sideways ? dx > 0 === (current === 'right') : dy > 0 === (current === 'down')) && Math.max(across, along) < Math.min(across, along) * CLEARLY;
+  return stays ? current : next;
 }
 
 export function facingFor(dx: number, dy: number): Facing {

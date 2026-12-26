@@ -3,7 +3,7 @@
 /** Momentos de la interfaz que suenan. Los del mundo no están aquí: los nombran los datos. Cada uno necesita su sonido, con el mismo nombre, en los datos. */
 export const CUES = [
   'boton', 'principal', 'volver', 'elegir', 'destello', 'peligro', 'pausa', 'campana', 'walkie',
-  'sacar', 'guardar', 'carta', 'pasar',
+  'toque', 'sacar', 'guardar', 'carta', 'pasar',
   'objeto', 'tesoro', 'final',
 ] as const;
 export type Cue = (typeof CUES)[number];
@@ -44,6 +44,8 @@ export interface SpeechData {
   length: number;
   /** Los tres tonos que distinguen cada vocal, en hercios, para una persona adulta. */
   vowels: Record<Vowel, number[]>;
+  /** Lo que balbucea alguien cuando se le toca. */
+  call: string;
 }
 /** Cómo habla alguien. Se escribe en `data/personajes.yaml`. */
 export interface Voice {

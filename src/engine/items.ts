@@ -1,6 +1,8 @@
 /** Objetos que se pueden coger, con su brillo. */
 import type * as Phaser from 'phaser';
 import type { Placement } from '../logic/types.ts';
+import { sounds } from '../audio/sounds.ts';
+import { hop, rest } from './hop.ts';
 import type { Lighting } from './lighting.ts';
 
 export class ItemSprites {
@@ -15,7 +17,7 @@ export class ItemSprites {
       const { id, x, y, look = id } = at;
       if (this.sprites.has(id)) continue;
       const depth = this.depthOf(at);
-      const item = this.scene.add.image(x, y - 8, 'atlas', `objeto/${look}`).setDepth(depth);
+      const item = this.scene.add.image(x, y, 'atlas', `objeto/${look}`).setOrigin(0.5, 1).setDepth(depth);
       const shine = this.scene.add.image(x + 6, y - 14, 'atlas', 'efecto/brillo').setDepth(depth);
       this.lighting.add(item, at);
       this.sprites.set(id, { key: keyOf(at), item, shine });
@@ -27,10 +29,19 @@ export class ItemSprites {
     const keys = new Map(items.map((i) => [i.id, keyOf(i)]));
     for (const [id, { key, item, shine }] of this.sprites) {
       if (keys.get(id) === key) continue;
+      rest(this.scene, item);
       item.destroy();
       shine.destroy();
       this.sprites.delete(id);
     }
+  }
+
+  /** Se ha tocado: da un saltito. */
+  bounce(id: string): void {
+    const sprite = this.sprites.get(id);
+    if (!sprite) return;
+    hop(this.scene, sprite.item);
+    sounds.play('toque');
   }
 
   animate(time: number): void {

@@ -1,5 +1,25 @@
 # Registro de iteraciones
 
+## Iteración 47 — Todos contestan (1.1.0)
+
+**Análisis:** solo los muebles reaccionaban al dedo. Las personas, los perros y los objetos no hacían nada hasta que llegaba el protagonista, y tampoco lo que va pintado en el fondo: la nota, el espejo, la diana, los cuadros y la escalerilla. Tocar el bocadillo rojo de alguien, o la estrella de un mueble, podía no contar.
+
+**Entregado**
+
+- Al tocar a alguien, da un saltito, saluda con su voz y sigue al protagonista con la mirada. Un aro y un bocadillo dorados lo señalan hasta que se llega.
+- Los perros ladran; Siro dormido ronca. El Pelusón hecho cojín pita y disimula.
+- Los objetos también saltan. Lo que está pegado a la pared o al suelo crece un poco. Todo suena.
+- Valen como diana el bocadillo de cada uno y la estrella de cada mueble.
+- La marca del suelo dura hasta llegar. Tocarse a uno mismo es saludar.
+- Con «menos movimiento», sin saltos, pero con todo lo demás.
+
+**Para probar**
+
+- Tocar a Román desde lejos: ¿se nota que ha hecho caso? ¿Y si se cambia de idea a medio camino?
+- Tocar solo el bocadillo rojo.
+- Siro dormido y el Pelusón en la cabaña, antes de hablarles.
+- ¿Cansa el golpecito de los muebles, o el saludo de la familia, después de un rato?
+
 ## Iteración 46 — Versión 1 (1.0.0)
 
 **Entregado**
