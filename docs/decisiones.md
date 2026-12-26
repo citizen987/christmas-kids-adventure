@@ -223,3 +223,10 @@ Se añaden al final; si una cambia, se anota cuál la sustituye.
 **Cómo:** los componentes dicen qué momento es, con `feedback`, y los datos deciden si suena, vibra o las dos cosas. Los patrones llevan importancia, porque el móvil tiene un solo motor y cada vibración corta a la anterior. El motor está detrás de una interfaz pequeña: si un día el juego va dentro de una app, solo cambia ese archivo.
 **Alternativas:** que vibre todo lo que suena (los pasos y las frases la harían cansina); un solo control para sonido y vibración (quien quita el sonido es quien más la aprovecha); solo sí o no (las guías de accesibilidad piden poder bajarla); un truco con un interruptor oculto para que vibre el iPhone (no es para eso y puede dejar de funcionar en cualquier actualización).
 **Coste:** en iPhone no hay nada, y la fuerza real depende de cada móvil.
+
+## 34. Con «No molestar», un consejo
+
+**Por qué:** en ese modo el móvil no vibra, mucha gente lo lleva puesto siempre y parecía un fallo del juego.
+**Cómo:** al tocar el ajuste de la vibración, que es donde se busca, una etiqueta lo recuerda.
+**Alternativas:** saltárselo (una web no puede, y quien lo pone ha pedido calma); detectarlo (ningún navegador lo dice); mirar con el sensor de movimiento si el móvil tiembla (falla con el móvil en la mano y gasta batería); avisar al empezar la partida (molestaría a todos por algo que es un adorno); hacer una app de tienda (podría preguntar por el modo, pero es otro proyecto).
+**Coste:** el consejo sale también a quien sí lo nota.

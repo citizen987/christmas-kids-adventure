@@ -27,6 +27,10 @@ test('la vibración se elige, se nota al elegirla y se recuerda', async ({ page 
   await page.waitForTimeout(150);
   await page.getByTestId('volume-vibration').tap();
   await expect(boton(page, 'Vibración: Suave')).toBeVisible();
+  await expect(page.getByTestId('vibration-advice')).toBeVisible();
+  await page.getByTestId('vibration-advice').tap();
+  await expect(page.getByTestId('vibration-advice')).toBeHidden();
+  await expect(boton(page, 'Castellano')).toHaveAttribute('aria-pressed', 'true');
   // La muestra, y no el roce del propio botón.
   expect(await vibrado(page)).toEqual(['boton', 'muestra']);
   await page.waitForTimeout(300);
@@ -34,6 +38,7 @@ test('la vibración se elige, se nota al elegirla y se recuerda', async ({ page 
   expect((await motor(page)).at(-1)![0]).toBeLessThan(normal);
   await page.getByTestId('volume-vibration').tap();
   await expect(boton(page, 'Vibración: No')).toBeVisible();
+  await expect(page.getByTestId('vibration-advice')).toBeHidden();
   const antes = (await vibrado(page)).length;
   await boton(page, 'Volver').tap();
   await boton(page, 'Ajustes').tap();

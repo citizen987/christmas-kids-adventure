@@ -216,4 +216,6 @@
   background: url('../../../assets/interfaz/estrella.png') 0 0 / 100% 100%;
   animation: lucir 2.2s infinite;
 }
+/* Bajo el lazo, sobre la página del libro. */
+.globo-aviso.consejo { top: 38px; bottom: auto; z-index: 1; width: calc(100% - 16px); font-weight: 700; text-align: left; }
 .globo-aviso.visible { opacity: 1; visibility: visible; }

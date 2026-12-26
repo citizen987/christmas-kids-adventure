@@ -43,6 +43,7 @@ settings:
     no: "No"
   vibration:
     label: Vibración
+    advice: ¿No se nota? Quita el modo «No molestar» del móvil.
     normal: Normal
     suave: Suave
     no: "No"

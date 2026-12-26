@@ -1,5 +1,19 @@
 # Registro de iteraciones
 
+## Iteración 53 — Un consejo si no se nota (1.4.3)
+
+**Análisis:** en «No molestar» el móvil calla todas las vibraciones de una web, también las largas. Una web no puede saltárselo ni saber si está puesto: el navegador contesta que ha vibrado.
+
+**Entregado**
+
+- Al tocar el móvil dorado, una etiqueta dice unos segundos: «¿No se nota? Quita el modo «No molestar» del móvil.» En los tres idiomas, en Ajustes y Pausa.
+- Fuera la página de prueba.
+
+**Para probar**
+
+- Con «No molestar» y sin él, tocar el móvil dorado. ¿Se entiende?
+- Jugando sin «No molestar»: ¿la vibración es poca, demasiada o así?
+
 ## Iteración 52 — De frente (1.4.2)
 
 **Análisis:** la 1.3.0 miraba el espejo desde un lado, y a un espejo se mira uno de frente. Además, el lavabo era tan alto que lo tapaba casi entero.
@@ -31,7 +45,7 @@
 - El móvil dorado de Ajustes: ¿se nota al dejarlo en dos ondas?
 - Después, botones, personajes y un regalo. ¿Demasiado, poco o así?
 
-**Resultado:** en un S23 sigue sin notarse, tampoco con Chrome. Sospecha: Android descarta las vibraciones de menos de un segundo si la táctil está apagada. Para confirmarlo se publica `public/prueba-vibracion.html`, que se quita al resolverlo.
+**Resultado:** en un S23 sigue sin notarse, tampoco con Chrome. Con una página de prueba se ve que era el modo «No molestar»: al quitarlo vibra todo.
 
 ## Iteración 50 — Vibración (1.4.0)
 

@@ -58,10 +58,11 @@ momentos:
 - El navegador no deja elegir la fuerza, solo la duración. «Suave» acorta los pulsos al 60 %, sin bajar de 15.
 - No vibra hasta el primer toque ni con el juego en segundo plano.
 - Cada motor es distinto: lo que en un móvil es un roce, en otro casi no se nota. Hay que probarlo en la mano; las pruebas solo comprueban qué se pide.
-- **El móvil manda, y no avisa.** Android trata estas vibraciones como respuesta táctil. Con la vibración táctil apagada, en «No molestar» o ahorrando batería puede descartarlas, y el navegador responde igualmente que sí ha vibrado: el juego no puede saberlo.
+- **El móvil manda, y no avisa.** En «No molestar» no vibra nada: comprobado en un S23, con Chrome y con el navegador de Samsung. También puede callar con la vibración táctil apagada o ahorrando batería, pero eso no se ha probado.
+- El juego no puede saberlo ni saltárselo: ninguna web puede preguntar por ese modo, y el navegador contesta que ha vibrado aunque no sea verdad. Por eso el consejo sale siempre al cambiar el ajuste, y nunca en plena partida.
 
 ## Si no se nota nada
 
-1. Tocar el móvil dorado de Ajustes hasta que tenga dos ondas. Su muestra es de las más claras.
-2. Si no se nota, mirar en los ajustes del móvil, en Sonidos y vibración, que la vibración del sistema o táctil esté encendida y con intensidad.
+1. Quitar «No molestar» y tocar el móvil dorado de Ajustes hasta que tenga dos ondas. Su muestra es de las más claras.
+2. Mirar en los ajustes del móvil, en Sonidos y vibración, que la vibración del sistema o táctil esté encendida y con intensidad.
 3. Si el móvil dorado no sale, ese navegador no sabe vibrar.
