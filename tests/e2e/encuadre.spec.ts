@@ -93,6 +93,18 @@ for (const [width, height] of [[360, 603], [320, 460], [740, 290]]) {
         });
       }
 
+      test('hablando por el walkie detrás de un abeto, ni el abeto ni la carta tapan', async ({ page }, info) => {
+        const pos = { x: 502, y: 822 };
+        await seguir(page, pos, text);
+        await page.getByTestId('walkie').tap();
+        await expect(page.getByTestId('dialog')).toBeVisible();
+        const feet = await parada(page, pos);
+        await page.screenshot({ path: info.outputPath('abeto.png') });
+        expect(feet.y).toBeLessThanOrEqual((await page.locator('.caja strong').boundingBox())!.y);
+        expect((await enPantalla(page, { x: pos.x, y: pos.y - ALTO })).y).toBeGreaterThanOrEqual(0);
+        await expect.poll(() => page.evaluate(() => Math.min(...window.__juego.alphas('abeto_grande')))).toBeCloseTo(0.45);
+      });
+
       test('junto a la valla de abajo, los objetos no tapan a nadie, y fuera no se pisa', async ({ page }, info) => {
         await seguir(page, { x: 270, y: 850 }, text, ['galleta', 'pelota', 'zanahoria', 'bufanda']);
         await expect(page.getByTestId('inventory').getByRole('button')).toHaveCount(4);

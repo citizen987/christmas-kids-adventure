@@ -7,10 +7,11 @@ export class Walkie {
 
   constructor(onCall: () => void) {
     this.root = el('button', { type: 'button', class: 'walkie', 'aria-label': t('walkie.call'), 'data-testid': 'walkie', sound: 'walkie', onClick: onCall },
+      el('span', { class: 'ondas', 'aria-hidden': 'true' }),
       el('span', { class: 'krrr', 'aria-hidden': 'true' }, t('walkie.nudge')));
   }
 
-  /** Parpadea y dice «¿Krrr?», pero no se abre solo: contestar es cosa de quien juega. */
+  /** Tiembla, como si llamaran, y dice «¿Krrr?», pero no se abre solo: contestar es cosa de quien juega. */
   set nudging(on: boolean) {
     this.root.classList.toggle('avisa', on);
   }

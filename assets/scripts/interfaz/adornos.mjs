@@ -62,6 +62,13 @@ const campana = (ondas) => dibujo(26, 24, (c) => {
 });
 
 export const adornos = () => ({
+  /** Dos ondas que salen de la antena del walkie-talkie, hacia arriba a la derecha. */
+  ondas: dibujo(11, 11, (c) => {
+    for (const r of [4, 8]) for (let x = 0; x < 10; x++) for (let y = 1; y < 11; y++) {
+      const lejos = Math.hypot(x, 10 - y);
+      if (Math.abs(lejos - r) < 0.6 && x > 0 && y < 10) c.px(x, y, PAPEL[4]);
+    }
+  }),
   campana_normal: campana(2),
   campana_suave: campana(1),
   campana_no: campana(0),
