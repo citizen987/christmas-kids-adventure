@@ -1,5 +1,18 @@
 # Registro de iteraciones
 
+## Iteración 42 — Al otro lado de la verja (0.42.0)
+
+**Entregado**
+
+- Tras el portón, el camino sigue hasta una calle nevada. La casa está en medio de un bosque, por los cuatro lados. Es decorado: no se puede pasar.
+- El Pelusón sale peinado en los diálogos después de abrir su regalo.
+
+**Para probar**
+
+- Bajar hasta el portón y mirar al otro lado. ¿Se entiende que no se puede ir?
+- Alejar la vista, también con el móvil tumbado.
+- Darle el regalo al Pelusón y volver a hablar con él.
+
 ## Iteración 40 — El walkie llama (0.40.0)
 
 **Análisis:** el walkie ya temblaba a los 75 segundos, pero casi nadie llegaba a verlo: cualquier chiste de un mueble ponía el reloj a cero.
