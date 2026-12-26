@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
-import { nieve } from './escenario/exterior.mjs';
+import { hielo, nieve } from './escenario/exterior.mjs';
 import { oscurecer } from './escenario/luces.mjs';
 import { suelos } from './escenario/suelos.mjs';
 import { Lienzo } from './lienzo.mjs';
@@ -42,13 +42,15 @@ function vineta(suelo, sombras, piezas) {
 }
 
 const muneco = (id, piezas = []) => vineta(nieve, [], [[suelto(`mueble/${id}`), 2, 0], ...piezas]);
+/** El hielo de la piscina donde duerme Siro. */
+const helado = (x, y) => hielo(x + 403, y + 646);
 const banera = (id) => vineta(suelos.azulejo, [[21, 37, 24, 4.4]], [[suelto(`mueble/${id}`), -4, 0]]);
 
 export const vinetas = () => ({
   zuco_encima: vineta(suelos.baldosa, [[21, 39, 12, 3.4]], [[quieto('zuco_sentado'), 4, -1]]),
   zuco_se_va: vineta(suelos.baldosa, [[11, 37, 10, 3.4], [27, 24, 12, 3.4]], [[quieto('zuco', DE_LADO), 8, -3], [suelto('objeto/regalo_rojo'), 3, 22]]),
-  siro_abrazado: vineta(nieve, [[21, 34, 20, 4.4]], [[quieto('siro_dormido'), -1, 7]]),
-  siro_con_pelota: vineta(nieve, [[11, 37, 10, 3.4], [25, 24, 14, 3.4]], [[quieto('siro_con_pelota', DE_LADO), -7, -3], [suelto('objeto/regalo_azul'), 3, 22]]),
+  siro_abrazado: vineta(helado, [[21, 34, 20, 4.4]], [[quieto('siro_dormido'), -1, 7]]),
+  siro_con_pelota: vineta(helado, [[11, 37, 10, 3.4], [25, 24, 14, 3.4]], [[quieto('siro_con_pelota', DE_LADO), -7, -3], [suelto('objeto/regalo_azul'), 3, 22]]),
   muneco_sin_nada: muneco('muneco_sin_nada'),
   muneco_con_nariz: muneco('muneco_con_nariz'),
   muneco_con_bufanda: muneco('muneco_con_bufanda'),
