@@ -15,6 +15,8 @@
 - El móvil dorado de Ajustes: ¿se nota al dejarlo en dos ondas?
 - Después, botones, personajes y un regalo. ¿Demasiado, poco o así?
 
+**Resultado:** en un S23 sigue sin notarse, tampoco con Chrome. Sospecha: Android descarta las vibraciones de menos de un segundo si la táctil está apagada. Para confirmarlo se publica `public/prueba-vibracion.html`, que se quita al resolverlo.
+
 ## Iteración 50 — Vibración (1.4.0)
 
 **Análisis:** Android, Apple y Meta coinciden: pocas, cortas y según lo que importe cada cosa. Xbox pide poder bajarla y quitarla. Está en [vibración](vibracion.md).
